@@ -6,7 +6,7 @@
   // ---------- UI text ----------
   const TEXT = {
     de: {
-      hello: "¡Hola!", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
+      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
       goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
@@ -47,7 +47,7 @@
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
     en: {
-      hello: "Hallo!", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
+      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
       goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
@@ -213,7 +213,7 @@
     while (log[dayKey(d)] && log[dayKey(d)].n) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
-  function dueCards() { return cards.filter((c) => !c.hidden && SRS.isDue(c)).sort((a, b) => a.due - b.due); }
+  function dueCards() { return cards.filter((c) => !c.hidden && !c.arch && SRS.isDue(c)).sort((a, b) => a.due - b.due); }
   const deckOn = (c) => S.decks.includes(c.deck || "top200");
   // Phones: while the answer field has the keyboard open, fit the screen into the visible area
   // above the keyboard, so the question stays in view instead of scrolling away.
@@ -262,9 +262,9 @@
   }
   const hasTag = (c, t) => !c.hidden && ((c.tags || []).includes(t) || (c.deck || (c.src === "deck" ? "top200" : "")) === t);
   function newCards() {
-    const user = cards.filter((c) => !c.hidden && c.src === "user" && c.step < 0).sort((a, b) => a.created - b.created);
+    const user = cards.filter((c) => !c.hidden && !c.arch && c.src === "user" && c.step < 0).sort((a, b) => a.created - b.created);
     const left = Math.max(0, S.newPerDay - todayLog().intro);
-    const deck = cards.filter((c) => !c.hidden && c.src === "deck" && c.step < 0 && deckOn(c)).sort((a, b) => a.order - b.order).slice(0, left);
+    const deck = cards.filter((c) => !c.hidden && !c.arch && c.src === "deck" && c.step < 0 && deckOn(c)).sort((a, b) => a.order - b.order).slice(0, left);
     return [...user, ...deck];
   }
 
@@ -326,9 +326,9 @@
 
   // ---------- keep going after a session ----------
   const MORE = 10;
-  function moreNew() { return cards.filter((c) => !c.hidden && c.step < 0 && (c.src === "user" || deckOn(c))).sort((a, b) => (a.src === "user" ? -1 : 0) - (b.src === "user" ? -1 : 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, MORE); }
+  function moreNew() { return cards.filter((c) => !c.hidden && !c.arch && c.step < 0 && (c.src === "user" || deckOn(c))).sort((a, b) => (a.src === "user" ? -1 : 0) - (b.src === "user" ? -1 : 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, MORE); }
   function freePool() {
-    const learned = cards.filter((c) => !c.hidden && c.step >= 0);
+    const learned = cards.filter((c) => !c.hidden && !c.arch && c.step >= 0);
     // Weakest first: low step and many mistakes, then shuffle a little.
     return learned.map((c) => [c, c.step - (c.lapses || 0) + Math.random() * 2]).sort((a, b) => a[1] - b[1]).slice(0, 20).map((x) => x[0]);
   }
@@ -460,7 +460,12 @@
         ${extra ? `<div class="divider"></div>${extra}` : ""}
       </div>
       ${verdict}
-      <div class="col">${actions}</div>`;
+      <div class="col">${actions}<button class="btn ghost small" id="arch" style="color:var(--muted)">${T.archive}</button></div>`;
+    document.getElementById("arch").onclick = () => {
+      // Known for sure: never ask again (can be undone in the word list).
+      c.arch = true; sess.queue = sess.queue.filter((id) => id !== c.id); sess.done++;
+      persist(); toast(T.archived); renderStudy();
+    };
     document.getElementById("say").onclick = () => speak(c.ex || c.t, L.target.tts);
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
     $app.querySelectorAll("[data-grade]").forEach((b) => (b.onclick = () => grade(c, b.dataset.grade)));
@@ -653,7 +658,7 @@
       saveSettings(); b.setAttribute("aria-pressed", S.decks.includes(id));
     }));
     $app.querySelectorAll("[data-learn]").forEach((b) => (b.onclick = () => {
-      const id = b.dataset.learn, list = cards.filter((c) => hasTag(c, id));
+      const id = b.dataset.learn, list = cards.filter((c) => hasTag(c, id) && !c.arch);
       const due = list.filter((c) => SRS.isDue(c)), fresh = list.filter((c) => c.step < 0).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).slice(0, 10);
       const ids = [...due, ...fresh].map((c) => c.id);
       // Nothing new or due left: practise the whole topic without changing the plan.
@@ -993,7 +998,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const s = SRS.stripAccents(qi.value.toLowerCase());
       const list = cards.filter((c) => !c.hidden && (!wordTag || hasTag(c, wordTag))).filter((c) => !s || SRS.stripAccents((c.t + " " + c.n).toLowerCase()).includes(s))
         .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
-      wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${status(c)}</span></button>`).join("") || `<div class="empty">–</div>`;
+      wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${c.arch ? T.archivedLabel : status(c)}</span></button>`).join("") || `<div class="empty">–</div>`;
       wl.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => editCard(b.dataset.id, b)));
     }
     qi.oninput = fill;
@@ -1009,7 +1014,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <div class="field"><label>${T.exField}</label><input class="input soft" name="ex" lang="${L.target.code}" value="${esc(c.ex || "")}"></div>
       <div class="field"><label>${T.exNField}</label><input class="input soft" name="exN" value="${esc(c.exN || "")}"></div>
       <div class="field"><label>${T.tagsField}</label><input class="input soft" name="tags" value="${esc((c.tags || []).map((t) => allTags().get(t) || t).join(", "))}"></div>
-      <div class="row"><button type="button" class="btn small" data-a="del">${T.del}</button><button type="button" class="btn small" data-a="reset">${T.reset}</button><span class="grow"></span><button class="btn small primary">${T.save}</button></div>`;
+      <div class="row" style="flex-wrap:wrap"><button type="button" class="btn small" data-a="del">${T.del}</button><button type="button" class="btn small" data-a="reset">${T.reset}</button><button type="button" class="btn small" data-a="arch">${c.arch ? T.unarchive : T.archiveShort}</button><span class="grow"></span><button class="btn small primary">${T.save}</button></div>`;
     el.replaceWith(box);
     box.onsubmit = (e) => {
       e.preventDefault();
@@ -1027,6 +1032,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       if (c.src === "deck") cards.push({ ...c, hidden: true }); // keep a tombstone so it is not re-added
       persist(); renderWords(document.getElementById("q").value);
     };
+    box.querySelector('[data-a="arch"]').onclick = () => { c.arch = !c.arch; persist(); toast(c.arch ? T.archived : T.unarchived); renderWords(document.getElementById("q").value); };
     box.querySelector('[data-a="reset"]').onclick = () => { Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [] }); persist(); renderWords(document.getElementById("q").value); };
   }
 

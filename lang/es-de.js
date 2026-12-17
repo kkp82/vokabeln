@@ -3647,6 +3647,962 @@
 ]
 },
 {
+"id": "laender",
+"name": "Länder & Nationalitäten",
+"words": [
+{
+"t": "Alemania",
+"n": "Deutschland",
+"pos": "name",
+"ex": "Soy de Alemania, de Berlín.",
+"exN": "Ich komme aus Deutschland, aus Berlin."
+},
+{
+"t": "alemán / alemana",
+"n": "deutsch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el alemán",
+"n": "Deutsch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Austria",
+"n": "Österreich",
+"pos": "name",
+"ex": "Viena es la capital de Austria.",
+"exN": "Wien ist die Hauptstadt Österreichs."
+},
+{
+"t": "austriaco / austriaca",
+"n": "österreichisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Suiza",
+"n": "die Schweiz",
+"pos": "name",
+"ex": "En Suiza se hablan cuatro idiomas.",
+"exN": "In der Schweiz spricht man vier Sprachen."
+},
+{
+"t": "suizo / suiza",
+"n": "schweizerisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "España",
+"n": "Spanien",
+"pos": "name",
+"ex": "En España se cena muy tarde.",
+"exN": "In Spanien isst man sehr spät zu Abend."
+},
+{
+"t": "español / española",
+"n": "spanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Francia",
+"n": "Frankreich",
+"pos": "name",
+"ex": "Mi amiga francesa vive en Lyon.",
+"exN": "Meine französische Freundin wohnt in Lyon."
+},
+{
+"t": "francés / francesa",
+"n": "französisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el francés",
+"n": "Französisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Italia",
+"n": "Italien",
+"pos": "name",
+"ex": "La comida italiana me encanta.",
+"exN": "Ich liebe das italienische Essen."
+},
+{
+"t": "italiano / italiana",
+"n": "italienisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el italiano",
+"n": "Italienisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Portugal",
+"n": "Portugal",
+"pos": "name",
+"ex": "En Brasil también se habla portugués.",
+"exN": "In Brasilien spricht man auch Portugiesisch."
+},
+{
+"t": "portugués / portuguesa",
+"n": "portugiesisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el portugués",
+"n": "Portugiesisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Inglaterra",
+"n": "England",
+"pos": "name",
+"ex": "El té inglés es famoso.",
+"exN": "Englischer Tee ist berühmt."
+},
+{
+"t": "inglés / inglesa",
+"n": "englisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el inglés",
+"n": "Englisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el Reino Unido",
+"n": "das Vereinigte Königreich",
+"pos": "name",
+"ex": "Londres es la capital del Reino Unido.",
+"exN": "London ist die Hauptstadt des Vereinigten Königreichs."
+},
+{
+"t": "británico / británica",
+"n": "britisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Irlanda",
+"n": "Irland",
+"pos": "name",
+"ex": "Irlanda es muy verde.",
+"exN": "Irland ist sehr grün."
+},
+{
+"t": "irlandés / irlandesa",
+"n": "irisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "los Países Bajos",
+"n": "die Niederlande",
+"pos": "name",
+"ex": "En los Países Bajos todos van en bici.",
+"exN": "In den Niederlanden fahren alle Fahrrad."
+},
+{
+"t": "neerlandés / neerlandesa",
+"n": "niederländisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el neerlandés",
+"n": "Niederländisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Holanda",
+"n": "Holland",
+"pos": "name",
+"ex": "El queso holandés es muy conocido.",
+"exN": "Holländischer Käse ist sehr bekannt."
+},
+{
+"t": "holandés / holandesa",
+"n": "holländisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Bélgica",
+"n": "Belgien",
+"pos": "name",
+"ex": "El chocolate belga es buenísimo.",
+"exN": "Belgische Schokolade ist super lecker."
+},
+{
+"t": "belga",
+"n": "belgisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Polonia",
+"n": "Polen",
+"pos": "name",
+"ex": "Mi vecino es polaco.",
+"exN": "Mein Nachbar ist Pole."
+},
+{
+"t": "polaco / polaca",
+"n": "polnisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el polaco",
+"n": "Polnisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Suecia",
+"n": "Schweden",
+"pos": "name",
+"ex": "En Suecia los inviernos son largos.",
+"exN": "In Schweden sind die Winter lang."
+},
+{
+"t": "sueco / sueca",
+"n": "schwedisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el sueco",
+"n": "Schwedisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Noruega",
+"n": "Norwegen",
+"pos": "name",
+"ex": "Noruega tiene fiordos preciosos.",
+"exN": "Norwegen hat wunderschöne Fjorde."
+},
+{
+"t": "noruego / noruega",
+"n": "norwegisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Dinamarca",
+"n": "Dänemark",
+"pos": "name",
+"ex": "Copenhague es la capital de Dinamarca.",
+"exN": "Kopenhagen ist die Hauptstadt Dänemarks."
+},
+{
+"t": "danés / danesa",
+"n": "dänisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Grecia",
+"n": "Griechenland",
+"pos": "name",
+"ex": "Las islas griegas son preciosas.",
+"exN": "Die griechischen Inseln sind wunderschön."
+},
+{
+"t": "griego / griega",
+"n": "griechisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el griego",
+"n": "Griechisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Turquía",
+"n": "die Türkei",
+"pos": "name",
+"ex": "Estambul está en Turquía.",
+"exN": "Istanbul liegt in der Türkei."
+},
+{
+"t": "turco / turca",
+"n": "türkisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el turco",
+"n": "Türkisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Rusia",
+"n": "Russland",
+"pos": "name",
+"ex": "El ruso es difícil de aprender.",
+"exN": "Russisch ist schwer zu lernen."
+},
+{
+"t": "ruso / rusa",
+"n": "russisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el ruso",
+"n": "Russisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Ucrania",
+"n": "die Ukraine",
+"pos": "name",
+"ex": "Kiev es la capital de Ucrania.",
+"exN": "Kiew ist die Hauptstadt der Ukraine."
+},
+{
+"t": "ucraniano / ucraniana",
+"n": "ukrainisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Chequia",
+"n": "Tschechien",
+"pos": "name",
+"ex": "La cerveza checa es famosa.",
+"exN": "Tschechisches Bier ist berühmt."
+},
+{
+"t": "checo / checa",
+"n": "tschechisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Hungría",
+"n": "Ungarn",
+"pos": "name",
+"ex": "Budapest es la capital de Hungría.",
+"exN": "Budapest ist die Hauptstadt Ungarns."
+},
+{
+"t": "húngaro / húngara",
+"n": "ungarisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Croacia",
+"n": "Kroatien",
+"pos": "name",
+"ex": "Pasamos el verano en Croacia.",
+"exN": "Wir verbringen den Sommer in Kroatien."
+},
+{
+"t": "croata",
+"n": "kroatisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "los Estados Unidos",
+"n": "die Vereinigten Staaten",
+"pos": "name",
+"ex": "Mi primo vive en los Estados Unidos.",
+"exN": "Mein Cousin wohnt in den Vereinigten Staaten."
+},
+{
+"t": "estadounidense",
+"n": "US-amerikanisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Canadá",
+"n": "Kanada",
+"pos": "name",
+"ex": "En Canadá se habla inglés y francés.",
+"exN": "In Kanada spricht man Englisch und Französisch."
+},
+{
+"t": "canadiense",
+"n": "kanadisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "México",
+"n": "Mexiko",
+"pos": "name",
+"ex": "La comida mexicana es picante.",
+"exN": "Mexikanisches Essen ist scharf."
+},
+{
+"t": "mexicano / mexicana",
+"n": "mexikanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Guatemala",
+"n": "Guatemala",
+"pos": "name",
+"ex": "Guatemala tiene volcanes enormes.",
+"exN": "Guatemala hat riesige Vulkane."
+},
+{
+"t": "guatemalteco / guatemalteca",
+"n": "guatemaltekisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Honduras",
+"n": "Honduras",
+"pos": "name",
+"ex": "Honduras está en Centroamérica.",
+"exN": "Honduras liegt in Mittelamerika."
+},
+{
+"t": "hondureño / hondureña",
+"n": "honduranisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "El Salvador",
+"n": "El Salvador",
+"pos": "name",
+"ex": "El Salvador es el país más pequeño de Centroamérica.",
+"exN": "El Salvador ist das kleinste Land Mittelamerikas."
+},
+{
+"t": "salvadoreño / salvadoreña",
+"n": "salvadorianisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Nicaragua",
+"n": "Nicaragua",
+"pos": "name",
+"ex": "Nicaragua tiene dos grandes lagos.",
+"exN": "Nicaragua hat zwei große Seen."
+},
+{
+"t": "nicaragüense",
+"n": "nicaraguanisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Costa Rica",
+"n": "Costa Rica",
+"pos": "name",
+"ex": "En Costa Rica dicen «pura vida».",
+"exN": "In Costa Rica sagt man „pura vida“."
+},
+{
+"t": "costarricense",
+"n": "costa-ricanisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Panamá",
+"n": "Panama",
+"pos": "name",
+"ex": "El canal de Panamá une dos océanos.",
+"exN": "Der Panamakanal verbindet zwei Ozeane."
+},
+{
+"t": "panameño / panameña",
+"n": "panamaisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Cuba",
+"n": "Kuba",
+"pos": "name",
+"ex": "La música cubana es muy alegre.",
+"exN": "Kubanische Musik ist sehr fröhlich."
+},
+{
+"t": "cubano / cubana",
+"n": "kubanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "la República Dominicana",
+"n": "die Dominikanische Republik",
+"pos": "name",
+"ex": "Santo Domingo está en la República Dominicana.",
+"exN": "Santo Domingo liegt in der Dominikanischen Republik."
+},
+{
+"t": "dominicano / dominicana",
+"n": "dominikanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Puerto Rico",
+"n": "Puerto Rico",
+"pos": "name",
+"ex": "En Puerto Rico se habla español e inglés.",
+"exN": "In Puerto Rico spricht man Spanisch und Englisch."
+},
+{
+"t": "puertorriqueño / puertorriqueña",
+"n": "puerto-ricanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Colombia",
+"n": "Kolumbien",
+"pos": "name",
+"ex": "El café colombiano es excelente.",
+"exN": "Kolumbianischer Kaffee ist ausgezeichnet."
+},
+{
+"t": "colombiano / colombiana",
+"n": "kolumbianisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Venezuela",
+"n": "Venezuela",
+"pos": "name",
+"ex": "Las arepas son típicas de Venezuela.",
+"exN": "Arepas sind typisch für Venezuela."
+},
+{
+"t": "venezolano / venezolana",
+"n": "venezolanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Ecuador",
+"n": "Ecuador",
+"pos": "name",
+"ex": "Quito es la capital de Ecuador.",
+"exN": "Quito ist die Hauptstadt Ecuadors."
+},
+{
+"t": "ecuatoriano / ecuatoriana",
+"n": "ecuadorianisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Perú",
+"n": "Peru",
+"pos": "name",
+"ex": "Machu Picchu está en Perú.",
+"exN": "Machu Picchu liegt in Peru."
+},
+{
+"t": "peruano / peruana",
+"n": "peruanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Bolivia",
+"n": "Bolivien",
+"pos": "name",
+"ex": "Bolivia no tiene mar.",
+"exN": "Bolivien hat kein Meer."
+},
+{
+"t": "boliviano / boliviana",
+"n": "bolivianisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Chile",
+"n": "Chile",
+"pos": "name",
+"ex": "Chile es un país muy largo.",
+"exN": "Chile ist ein sehr langes Land."
+},
+{
+"t": "chileno / chilena",
+"n": "chilenisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Argentina",
+"n": "Argentinien",
+"pos": "name",
+"ex": "El tango viene de Argentina.",
+"exN": "Der Tango kommt aus Argentinien."
+},
+{
+"t": "argentino / argentina",
+"n": "argentinisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Uruguay",
+"n": "Uruguay",
+"pos": "name",
+"ex": "En Uruguay se toma mucho mate.",
+"exN": "In Uruguay trinkt man viel Mate."
+},
+{
+"t": "uruguayo / uruguaya",
+"n": "uruguayisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Paraguay",
+"n": "Paraguay",
+"pos": "name",
+"ex": "En Paraguay se habla español y guaraní.",
+"exN": "In Paraguay spricht man Spanisch und Guaraní."
+},
+{
+"t": "paraguayo / paraguaya",
+"n": "paraguayisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el guaraní",
+"n": "Guaraní (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Brasil",
+"n": "Brasilien",
+"pos": "name",
+"ex": "Brasil es el país más grande de Sudamérica.",
+"exN": "Brasilien ist das größte Land Südamerikas."
+},
+{
+"t": "brasileño / brasileña",
+"n": "brasilianisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "China",
+"n": "China",
+"pos": "name",
+"ex": "El chino tiene miles de caracteres.",
+"exN": "Chinesisch hat Tausende von Schriftzeichen."
+},
+{
+"t": "chino / china",
+"n": "chinesisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el chino",
+"n": "Chinesisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Japón",
+"n": "Japan",
+"pos": "name",
+"ex": "La comida japonesa es muy sana.",
+"exN": "Japanisches Essen ist sehr gesund."
+},
+{
+"t": "japonés / japonesa",
+"n": "japanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el japonés",
+"n": "Japanisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "Corea del Sur",
+"n": "Südkorea",
+"pos": "name",
+"ex": "Las series coreanas son muy populares.",
+"exN": "Koreanische Serien sind sehr beliebt."
+},
+{
+"t": "surcoreano / surcoreana",
+"n": "südkoreanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "el coreano",
+"n": "Koreanisch (Sprache)",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la India",
+"n": "Indien",
+"pos": "name",
+"ex": "La India tiene muchísimos habitantes.",
+"exN": "Indien hat sehr viele Einwohner."
+},
+{
+"t": "indio / india",
+"n": "indisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Australia",
+"n": "Australien",
+"pos": "name",
+"ex": "En Australia es verano en Navidad.",
+"exN": "In Australien ist an Weihnachten Sommer."
+},
+{
+"t": "australiano / australiana",
+"n": "australisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Marruecos",
+"n": "Marokko",
+"pos": "name",
+"ex": "Desde Tarifa se ve Marruecos.",
+"exN": "Von Tarifa aus sieht man Marokko."
+},
+{
+"t": "marroquí",
+"n": "marokkanisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Egipto",
+"n": "Ägypten",
+"pos": "name",
+"ex": "Las pirámides están en Egipto.",
+"exN": "Die Pyramiden stehen in Ägypten."
+},
+{
+"t": "egipcio / egipcia",
+"n": "ägyptisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Israel",
+"n": "Israel",
+"pos": "name",
+"ex": "Tel Aviv está en Israel.",
+"exN": "Tel Aviv liegt in Israel."
+},
+{
+"t": "israelí",
+"n": "israelisch",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Sudáfrica",
+"n": "Südafrika",
+"pos": "name",
+"ex": "Ciudad del Cabo está en Sudáfrica.",
+"exN": "Kapstadt liegt in Südafrika."
+},
+{
+"t": "sudafricano / sudafricana",
+"n": "südafrikanisch (m / f)",
+"pos": "adj",
+"note": "Nationalitäten schreibt man auf Spanisch klein."
+},
+{
+"t": "Europa",
+"n": "Europa",
+"pos": "name",
+"ex": "Vivo en el centro de Europa.",
+"exN": "Ich wohne in der Mitte Europas."
+},
+{
+"t": "América",
+"n": "Amerika",
+"pos": "name",
+"ex": "América tiene muchos países hispanohablantes.",
+"exN": "Amerika hat viele spanischsprachige Länder."
+},
+{
+"t": "Sudamérica",
+"n": "Südamerika",
+"pos": "name",
+"ex": "Quiero viajar por Sudamérica.",
+"exN": "Ich möchte durch Südamerika reisen."
+},
+{
+"t": "Centroamérica",
+"n": "Mittelamerika",
+"pos": "name",
+"ex": "Centroamérica une el norte y el sur.",
+"exN": "Mittelamerika verbindet Nord und Süd."
+},
+{
+"t": "Latinoamérica",
+"n": "Lateinamerika",
+"pos": "name",
+"ex": "En Latinoamérica se dice «carro».",
+"exN": "In Lateinamerika sagt man „carro“."
+},
+{
+"t": "África",
+"n": "Afrika",
+"pos": "name",
+"ex": "África es el segundo continente más grande.",
+"exN": "Afrika ist der zweitgrößte Kontinent."
+},
+{
+"t": "Asia",
+"n": "Asien",
+"pos": "name",
+"ex": "Asia es el continente más poblado.",
+"exN": "Asien ist der bevölkerungsreichste Kontinent."
+},
+{
+"t": "Oceanía",
+"n": "Ozeanien",
+"pos": "name",
+"ex": "Australia está en Oceanía.",
+"exN": "Australien liegt in Ozeanien."
+},
+{
+"t": "el continente",
+"n": "der Kontinent",
+"pos": "n",
+"ex": "Hay siete continentes.",
+"exN": "Es gibt sieben Kontinente.",
+"g": "m"
+},
+{
+"t": "la nacionalidad",
+"n": "die Staatsangehörigkeit",
+"pos": "n",
+"ex": "¿Cuál es tu nacionalidad?",
+"exN": "Welche Staatsangehörigkeit hast du?",
+"g": "f"
+},
+{
+"t": "el extranjero",
+"n": "das Ausland; der Ausländer",
+"pos": "n",
+"ex": "Trabajé dos años en el extranjero.",
+"exN": "Ich habe zwei Jahre im Ausland gearbeitet.",
+"g": "m"
+},
+{
+"t": "la frontera",
+"n": "die Grenze",
+"pos": "n",
+"ex": "Cruzamos la frontera en coche.",
+"exN": "Wir haben die Grenze mit dem Auto überquert.",
+"g": "f"
+},
+{
+"t": "la capital",
+"n": "die Hauptstadt",
+"pos": "n",
+"ex": "Madrid es la capital de España.",
+"exN": "Madrid ist die Hauptstadt Spaniens.",
+"g": "f"
+},
+{
+"t": "hispanohablante",
+"n": "spanischsprachig",
+"pos": "adj",
+"ex": "Hay más de veinte países hispanohablantes.",
+"exN": "Es gibt über zwanzig spanischsprachige Länder."
+},
+{
+"t": "¿De dónde eres?",
+"n": "Woher kommst du?",
+"pos": "phr",
+"ex": "—¿De dónde eres? —Soy de Alemania.",
+"exN": "„Woher kommst du?“ – „Ich komme aus Deutschland.“"
+},
+{
+"t": "¿De dónde es usted?",
+"n": "Woher kommen Sie?",
+"pos": "phr",
+"ex": "Perdone, ¿de dónde es usted?",
+"exN": "Entschuldigung, woher kommen Sie?"
+},
+{
+"t": "Soy de (…)",
+"n": "Ich komme aus …",
+"pos": "phr",
+"ex": "Soy de Hamburgo, en el norte de Alemania.",
+"exN": "Ich komme aus Hamburg, im Norden Deutschlands."
+},
+{
+"t": "Soy alemán / Soy alemana",
+"n": "Ich bin Deutscher / Deutsche",
+"pos": "phr",
+"ex": "Soy alemana, pero vivo en Madrid.",
+"exN": "Ich bin Deutsche, aber ich lebe in Madrid."
+},
+{
+"t": "¿Qué idiomas hablas?",
+"n": "Welche Sprachen sprichst du?",
+"pos": "phr",
+"ex": "¿Qué idiomas hablas además del alemán?",
+"exN": "Welche Sprachen sprichst du außer Deutsch?"
+},
+{
+"t": "Vivo en (…)",
+"n": "Ich wohne in …",
+"pos": "phr",
+"ex": "Vivo en Berlín desde hace diez años.",
+"exN": "Ich wohne seit zehn Jahren in Berlin."
+}
+]
+},
+{
 "id": "reisen",
 "name": "Reisen",
 "words": [
@@ -3811,52 +4767,1755 @@
 {
 "id": "essen-obst",
 "name": "Lebensmittel · Obst",
-"words": []
+"words": [
+{
+"t": "la manzana",
+"n": "der Apfel",
+"pos": "n",
+"g": "f",
+"ex": "Me como una manzana cada día.",
+"exN": "Ich esse jeden Tag einen Apfel."
+},
+{
+"t": "la pera",
+"n": "die Birne",
+"pos": "n",
+"g": "f",
+"ex": "Esta pera está muy dulce.",
+"exN": "Diese Birne ist sehr süß."
+},
+{
+"t": "el plátano",
+"n": "die Banane (Spanien)",
+"pos": "n",
+"g": "m",
+"ex": "El plátano de Canarias es famoso.",
+"exN": "Die Kanarische Banane ist berühmt.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la banana",
+"n": "die Banane (Lateinamerika)",
+"pos": "n",
+"g": "f",
+"ex": "Pon una banana en el batido.",
+"exN": "Gib eine Banane in den Shake.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "la naranja",
+"n": "die Orange",
+"pos": "n",
+"g": "f",
+"ex": "Exprimo naranjas para el zumo.",
+"exN": "Ich presse Orangen für den Saft."
+},
+{
+"t": "el limón",
+"n": "die Zitrone",
+"pos": "n",
+"g": "m",
+"ex": "Un poco de limón en el pescado.",
+"exN": "Ein bisschen Zitrone auf den Fisch."
+},
+{
+"t": "la lima",
+"n": "die Limette",
+"pos": "n",
+"g": "f",
+"ex": "Los tacos se sirven con lima.",
+"exN": "Tacos werden mit Limette serviert."
+},
+{
+"t": "la fresa",
+"n": "die Erdbeere",
+"pos": "n",
+"g": "f",
+"ex": "En primavera hay fresas buenas.",
+"exN": "Im Frühling gibt es gute Erdbeeren."
+},
+{
+"t": "la frutilla",
+"n": "die Erdbeere (Südamerika)",
+"pos": "n",
+"g": "f",
+"ex": "En Argentina dicen frutilla.",
+"exN": "In Argentinien sagt man frutilla.",
+"note": "Regional: Südamerika"
+},
+{
+"t": "la uva",
+"n": "die Weintraube",
+"pos": "n",
+"g": "f",
+"ex": "En Nochevieja comemos doce uvas.",
+"exN": "An Silvester essen wir zwölf Trauben."
+},
+{
+"t": "la sandía",
+"n": "die Wassermelone",
+"pos": "n",
+"g": "f",
+"ex": "La sandía refresca en verano.",
+"exN": "Wassermelone erfrischt im Sommer."
+},
+{
+"t": "el melón",
+"n": "die Melone",
+"pos": "n",
+"g": "m",
+"ex": "El melón con jamón es típico.",
+"exN": "Melone mit Schinken ist typisch."
+},
+{
+"t": "el melocotón",
+"n": "der Pfirsich (Spanien)",
+"pos": "n",
+"g": "m",
+"ex": "Este melocotón es muy jugoso.",
+"exN": "Dieser Pfirsich ist sehr saftig.",
+"note": "Regional: Spanien"
+},
+{
+"t": "el durazno",
+"n": "der Pfirsich (Lateinamerika)",
+"pos": "n",
+"g": "m",
+"ex": "Compré duraznos en el mercado.",
+"exN": "Ich habe auf dem Markt Pfirsiche gekauft.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "la cereza",
+"n": "die Kirsche",
+"pos": "n",
+"g": "f",
+"ex": "Las cerezas del Jerte son famosas.",
+"exN": "Die Kirschen aus dem Jerte-Tal sind berühmt."
+},
+{
+"t": "la piña",
+"n": "die Ananas",
+"pos": "n",
+"g": "f",
+"ex": "La piña da sabor a los tacos al pastor.",
+"exN": "Ananas gibt Tacos al pastor Geschmack."
+},
+{
+"t": "el mango",
+"n": "die Mango",
+"pos": "n",
+"g": "m",
+"ex": "El mango con chile es muy mexicano.",
+"exN": "Mango mit Chili ist sehr mexikanisch."
+},
+{
+"t": "la ciruela",
+"n": "die Pflaume",
+"pos": "n",
+"g": "f",
+"ex": "La mermelada de ciruela es casera.",
+"exN": "Die Pflaumenmarmelade ist selbstgemacht."
+},
+{
+"t": "el higo",
+"n": "die Feige",
+"pos": "n",
+"g": "m",
+"ex": "En agosto comemos higos frescos.",
+"exN": "Im August essen wir frische Feigen."
+},
+{
+"t": "la granada",
+"n": "der Granatapfel",
+"pos": "n",
+"g": "f",
+"ex": "La granada tiene muchas semillas.",
+"exN": "Der Granatapfel hat viele Kerne."
+},
+{
+"t": "el albaricoque",
+"n": "die Aprikose (Spanien)",
+"pos": "n",
+"g": "m",
+"ex": "El albaricoque está maduro.",
+"exN": "Die Aprikose ist reif.",
+"note": "Regional: Spanien"
+},
+{
+"t": "el chabacano",
+"n": "die Aprikose (Mex.)",
+"pos": "n",
+"g": "m",
+"ex": "En México el albaricoque se llama chabacano.",
+"exN": "In Mexiko heißt die Aprikose chabacano.",
+"note": "Regional: Mex."
+},
+{
+"t": "la frambuesa",
+"n": "die Himbeere",
+"pos": "n",
+"g": "f",
+"ex": "Una tarta de frambuesas.",
+"exN": "Ein Himbeerkuchen."
+},
+{
+"t": "el arándano",
+"n": "die Heidelbeere",
+"pos": "n",
+"g": "m",
+"ex": "Pongo arándanos en el yogur.",
+"exN": "Ich gebe Heidelbeeren in den Joghurt."
+},
+{
+"t": "el coco",
+"n": "die Kokosnuss",
+"pos": "n",
+"g": "m",
+"ex": "El agua de coco está fresca.",
+"exN": "Das Kokoswasser ist frisch."
+},
+{
+"t": "la papaya",
+"n": "die Papaya",
+"pos": "n",
+"g": "f",
+"ex": "Desayuno papaya con limón.",
+"exN": "Ich frühstücke Papaya mit Limette."
+},
+{
+"t": "maduro / madura",
+"n": "reif (m / f)",
+"pos": "adj",
+"ex": "Este plátano todavía no está maduro.",
+"exN": "Diese Banane ist noch nicht reif."
+}
+]
 },
 {
 "id": "essen-gemuese",
 "name": "Lebensmittel · Gemüse",
-"words": []
+"words": [
+{
+"t": "el tomate",
+"n": "die Tomate",
+"pos": "n",
+"g": "m",
+"ex": "Corta el tomate en rodajas.",
+"exN": "Schneide die Tomate in Scheiben."
+},
+{
+"t": "el jitomate",
+"n": "die Tomate (Mex.)",
+"pos": "n",
+"g": "m",
+"ex": "La salsa lleva jitomate y cebolla.",
+"exN": "Die Soße enthält Tomate und Zwiebel.",
+"note": "Regional: Mex."
+},
+{
+"t": "la lechuga",
+"n": "der Salat (Pflanze)",
+"pos": "n",
+"g": "f",
+"ex": "Lava bien la lechuga.",
+"exN": "Wasch den Salat gut."
+},
+{
+"t": "la ensalada",
+"n": "der Salat (Gericht)",
+"pos": "n",
+"g": "f",
+"ex": "De primero, una ensalada mixta.",
+"exN": "Als Vorspeise einen gemischten Salat."
+},
+{
+"t": "la cebolla",
+"n": "die Zwiebel",
+"pos": "n",
+"g": "f",
+"ex": "La cebolla me hace llorar.",
+"exN": "Die Zwiebel bringt mich zum Weinen."
+},
+{
+"t": "el ajo",
+"n": "der Knoblauch",
+"pos": "n",
+"g": "m",
+"ex": "Las gambas al ajillo llevan mucho ajo.",
+"exN": "Knoblauchgarnelen enthalten viel Knoblauch."
+},
+{
+"t": "la patata",
+"n": "die Kartoffel (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "La tortilla se hace con patatas.",
+"exN": "Die Tortilla macht man mit Kartoffeln.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la papa",
+"n": "die Kartoffel (Lateinamerika)",
+"pos": "n",
+"g": "f",
+"ex": "Quiero papas fritas.",
+"exN": "Ich möchte Pommes.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "la zanahoria",
+"n": "die Karotte",
+"pos": "n",
+"g": "f",
+"ex": "El conejo come una zanahoria.",
+"exN": "Das Kaninchen frisst eine Karotte."
+},
+{
+"t": "el pimiento",
+"n": "die Paprika",
+"pos": "n",
+"g": "m",
+"ex": "El pimiento rojo es dulce.",
+"exN": "Die rote Paprika ist süß."
+},
+{
+"t": "el chile",
+"n": "die Chilischote (Mex.)",
+"pos": "n",
+"g": "m",
+"ex": "Este chile pica mucho.",
+"exN": "Diese Chili ist sehr scharf.",
+"note": "Regional: Mex."
+},
+{
+"t": "el pepino",
+"n": "die Gurke",
+"pos": "n",
+"g": "m",
+"ex": "El gazpacho lleva pepino.",
+"exN": "Gazpacho enthält Gurke."
+},
+{
+"t": "el calabacín",
+"n": "die Zucchini",
+"pos": "n",
+"g": "m",
+"ex": "Haz una crema de calabacín.",
+"exN": "Mach eine Zucchinicremesuppe."
+},
+{
+"t": "la calabaza",
+"n": "der Kürbis",
+"pos": "n",
+"g": "f",
+"ex": "En otoño hay sopa de calabaza.",
+"exN": "Im Herbst gibt es Kürbissuppe."
+},
+{
+"t": "la berenjena",
+"n": "die Aubergine",
+"pos": "n",
+"g": "f",
+"ex": "La berenjena frita está riquísima.",
+"exN": "Frittierte Aubergine ist köstlich."
+},
+{
+"t": "las espinacas",
+"n": "der Spinat",
+"pos": "n",
+"g": "f",
+"ex": "Las espinacas tienen mucho hierro.",
+"exN": "Spinat hat viel Eisen."
+},
+{
+"t": "el brócoli",
+"n": "der Brokkoli",
+"pos": "n",
+"g": "m",
+"ex": "Los niños no quieren brócoli.",
+"exN": "Die Kinder wollen keinen Brokkoli."
+},
+{
+"t": "la coliflor",
+"n": "der Blumenkohl",
+"pos": "n",
+"g": "f",
+"ex": "La coliflor se cuece en diez minutos.",
+"exN": "Blumenkohl kocht in zehn Minuten."
+},
+{
+"t": "la col",
+"n": "der Kohl",
+"pos": "n",
+"g": "f",
+"ex": "La col se usa en muchas sopas.",
+"exN": "Kohl wird in vielen Suppen verwendet."
+},
+{
+"t": "el champiñón",
+"n": "der Champignon",
+"pos": "n",
+"g": "m",
+"ex": "Pizza con champiñones, por favor.",
+"exN": "Pizza mit Champignons, bitte."
+},
+{
+"t": "la seta",
+"n": "der Pilz",
+"pos": "n",
+"g": "f",
+"ex": "En otoño buscamos setas en el bosque.",
+"exN": "Im Herbst suchen wir Pilze im Wald."
+},
+{
+"t": "el maíz",
+"n": "der Mais",
+"pos": "n",
+"g": "m",
+"ex": "Las tortillas se hacen con maíz.",
+"exN": "Tortillas macht man aus Mais."
+},
+{
+"t": "el elote",
+"n": "der Maiskolben (Mex.)",
+"pos": "n",
+"g": "m",
+"ex": "En la calle venden elotes con chile.",
+"exN": "Auf der Straße verkauft man Maiskolben mit Chili.",
+"note": "Regional: Mex."
+},
+{
+"t": "el aguacate",
+"n": "die Avocado",
+"pos": "n",
+"g": "m",
+"ex": "El guacamole se hace con aguacate.",
+"exN": "Guacamole macht man mit Avocado."
+},
+{
+"t": "la palta",
+"n": "die Avocado (Chile/Argentinien)",
+"pos": "n",
+"g": "f",
+"ex": "En Chile el aguacate se llama palta.",
+"exN": "In Chile heißt die Avocado palta.",
+"note": "Regional: Chile/Argentinien"
+},
+{
+"t": "el puerro",
+"n": "der Lauch",
+"pos": "n",
+"g": "m",
+"ex": "Una sopa de puerro y patata.",
+"exN": "Eine Lauch-Kartoffel-Suppe."
+},
+{
+"t": "el apio",
+"n": "der Sellerie",
+"pos": "n",
+"g": "m",
+"ex": "El apio da sabor al caldo.",
+"exN": "Sellerie gibt der Brühe Geschmack."
+},
+{
+"t": "los guisantes",
+"n": "die Erbsen (Spanien)",
+"pos": "n",
+"g": "m",
+"ex": "Arroz con guisantes.",
+"exN": "Reis mit Erbsen.",
+"note": "Regional: Spanien"
+},
+{
+"t": "los chícharos",
+"n": "die Erbsen (Mex.)",
+"pos": "n",
+"g": "m",
+"ex": "La sopa lleva chícharos y zanahoria.",
+"exN": "Die Suppe enthält Erbsen und Karotten.",
+"note": "Regional: Mex."
+},
+{
+"t": "la judía verde",
+"n": "die grüne Bohne (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "Judías verdes con jamón.",
+"exN": "Grüne Bohnen mit Schinken.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la aceituna",
+"n": "die Olive",
+"pos": "n",
+"g": "f",
+"ex": "Unas aceitunas con la cerveza.",
+"exN": "Ein paar Oliven zum Bier."
+},
+{
+"t": "fresco / fresca",
+"n": "frisch (m / f)",
+"pos": "adj",
+"ex": "Las verduras están muy frescas.",
+"exN": "Das Gemüse ist sehr frisch."
+}
+]
 },
 {
 "id": "essen-gewuerze",
 "name": "Lebensmittel · Kräuter & Gewürze",
-"words": []
+"words": [
+{
+"t": "la sal",
+"n": "das Salz",
+"pos": "n",
+"g": "f",
+"ex": "Le falta sal a la sopa.",
+"exN": "In der Suppe fehlt Salz."
+},
+{
+"t": "la pimienta",
+"n": "der Pfeffer",
+"pos": "n",
+"g": "f",
+"ex": "Sal y pimienta al gusto.",
+"exN": "Salz und Pfeffer nach Geschmack."
+},
+{
+"t": "el aceite",
+"n": "das Öl",
+"pos": "n",
+"g": "m",
+"ex": "El aceite de oliva es la base.",
+"exN": "Olivenöl ist die Grundlage."
+},
+{
+"t": "el aceite de oliva",
+"n": "das Olivenöl",
+"pos": "n",
+"g": "m",
+"ex": "Un chorrito de aceite de oliva.",
+"exN": "Ein Schuss Olivenöl."
+},
+{
+"t": "el vinagre",
+"n": "der Essig",
+"pos": "n",
+"g": "m",
+"ex": "La ensalada lleva aceite y vinagre.",
+"exN": "Der Salat bekommt Öl und Essig."
+},
+{
+"t": "el perejil",
+"n": "die Petersilie",
+"pos": "n",
+"g": "m",
+"ex": "Echa perejil picado al final.",
+"exN": "Gib am Ende gehackte Petersilie dazu."
+},
+{
+"t": "el cilantro",
+"n": "der Koriander",
+"pos": "n",
+"g": "m",
+"ex": "Los tacos llevan cilantro y cebolla.",
+"exN": "Tacos bekommen Koriander und Zwiebel."
+},
+{
+"t": "la albahaca",
+"n": "das Basilikum",
+"pos": "n",
+"g": "f",
+"ex": "La albahaca huele a verano.",
+"exN": "Basilikum riecht nach Sommer."
+},
+{
+"t": "el orégano",
+"n": "der Oregano",
+"pos": "n",
+"g": "m",
+"ex": "Orégano para la pizza.",
+"exN": "Oregano für die Pizza."
+},
+{
+"t": "el romero",
+"n": "der Rosmarin",
+"pos": "n",
+"g": "m",
+"ex": "El cordero con romero es delicioso.",
+"exN": "Lamm mit Rosmarin ist köstlich."
+},
+{
+"t": "el tomillo",
+"n": "der Thymian",
+"pos": "n",
+"g": "m",
+"ex": "Añade una ramita de tomillo.",
+"exN": "Füge einen Zweig Thymian hinzu."
+},
+{
+"t": "la menta",
+"n": "die Minze",
+"pos": "n",
+"g": "f",
+"ex": "Un té de menta, por favor.",
+"exN": "Einen Minztee, bitte."
+},
+{
+"t": "el laurel",
+"n": "das Lorbeerblatt",
+"pos": "n",
+"g": "m",
+"ex": "Pon una hoja de laurel en el guiso.",
+"exN": "Leg ein Lorbeerblatt in den Eintopf."
+},
+{
+"t": "el pimentón",
+"n": "das Paprikapulver",
+"pos": "n",
+"g": "m",
+"ex": "El chorizo lleva pimentón.",
+"exN": "Chorizo enthält Paprikapulver."
+},
+{
+"t": "el azafrán",
+"n": "der Safran",
+"pos": "n",
+"g": "m",
+"ex": "Sin azafrán no hay paella.",
+"exN": "Ohne Safran keine Paella."
+},
+{
+"t": "el comino",
+"n": "der Kreuzkümmel",
+"pos": "n",
+"g": "m",
+"ex": "El comino se usa mucho en México.",
+"exN": "Kreuzkümmel wird in Mexiko viel verwendet."
+},
+{
+"t": "la canela",
+"n": "der Zimt",
+"pos": "n",
+"g": "f",
+"ex": "El arroz con leche lleva canela.",
+"exN": "Milchreis bekommt Zimt."
+},
+{
+"t": "la nuez moscada",
+"n": "die Muskatnuss",
+"pos": "n",
+"g": "f",
+"ex": "Un poco de nuez moscada en la bechamel.",
+"exN": "Etwas Muskat in die Béchamelsoße."
+},
+{
+"t": "el clavo",
+"n": "die Gewürznelke",
+"pos": "n",
+"g": "m",
+"ex": "El vino caliente lleva clavo.",
+"exN": "Glühwein enthält Nelken."
+},
+{
+"t": "el jengibre",
+"n": "der Ingwer",
+"pos": "n",
+"g": "m",
+"ex": "Tomo té de jengibre cuando estoy resfriado.",
+"exN": "Bei Erkältung trinke ich Ingwertee."
+},
+{
+"t": "la vainilla",
+"n": "die Vanille",
+"pos": "n",
+"g": "f",
+"ex": "Helado de vainilla, por favor.",
+"exN": "Vanilleeis, bitte."
+},
+{
+"t": "la mostaza",
+"n": "der Senf",
+"pos": "n",
+"g": "f",
+"ex": "Salchicha con mostaza.",
+"exN": "Würstchen mit Senf."
+},
+{
+"t": "la salsa",
+"n": "die Soße",
+"pos": "n",
+"g": "f",
+"ex": "Esta salsa pica un poco.",
+"exN": "Diese Soße ist ein bisschen scharf."
+},
+{
+"t": "la especia",
+"n": "das Gewürz",
+"pos": "n",
+"g": "f",
+"ex": "En el mercado venden especias de todo el mundo.",
+"exN": "Auf dem Markt gibt es Gewürze aus aller Welt."
+}
+]
 },
 {
 "id": "essen-fleisch",
 "name": "Lebensmittel · Fleisch & Wurst",
-"words": []
+"words": [
+{
+"t": "el pollo",
+"n": "das Hähnchen",
+"pos": "n",
+"g": "m",
+"ex": "Pollo asado con patatas.",
+"exN": "Brathähnchen mit Kartoffeln."
+},
+{
+"t": "la ternera",
+"n": "das Kalbfleisch; Rind (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "Un filete de ternera, poco hecho.",
+"exN": "Ein Rindersteak, englisch.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la carne de res",
+"n": "das Rindfleisch (Lateinamerika)",
+"pos": "n",
+"g": "f",
+"ex": "Tacos de carne de res.",
+"exN": "Tacos mit Rindfleisch.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "el cerdo",
+"n": "das Schweinefleisch; das Schwein",
+"pos": "n",
+"g": "m",
+"ex": "Costillas de cerdo a la barbacoa.",
+"exN": "Schweinerippchen vom Grill."
+},
+{
+"t": "el cordero",
+"n": "das Lamm",
+"pos": "n",
+"g": "m",
+"ex": "El cordero asado es típico de Castilla.",
+"exN": "Lammbraten ist typisch für Kastilien."
+},
+{
+"t": "el pavo",
+"n": "der Truthahn; die Pute",
+"pos": "n",
+"g": "m",
+"ex": "Sándwich de pavo y queso.",
+"exN": "Sandwich mit Pute und Käse."
+},
+{
+"t": "el conejo",
+"n": "das Kaninchen",
+"pos": "n",
+"g": "m",
+"ex": "La paella valenciana lleva conejo.",
+"exN": "Paella Valenciana enthält Kaninchen."
+},
+{
+"t": "el jamón",
+"n": "der Schinken",
+"pos": "n",
+"g": "m",
+"ex": "El jamón ibérico es caro.",
+"exN": "Iberischer Schinken ist teuer."
+},
+{
+"t": "el jamón serrano",
+"n": "der luftgetrocknete Schinken",
+"pos": "n",
+"g": "m",
+"ex": "Un bocadillo de jamón serrano.",
+"exN": "Ein Brötchen mit Serranoschinken."
+},
+{
+"t": "el chorizo",
+"n": "die Chorizo (Paprikawurst)",
+"pos": "n",
+"g": "m",
+"ex": "Huevos fritos con chorizo.",
+"exN": "Spiegeleier mit Chorizo."
+},
+{
+"t": "la salchicha",
+"n": "das Würstchen",
+"pos": "n",
+"g": "f",
+"ex": "A los niños les gustan las salchichas.",
+"exN": "Kinder mögen Würstchen."
+},
+{
+"t": "el salchichón",
+"n": "die Salami (Art)",
+"pos": "n",
+"g": "m",
+"ex": "Un plato de salchichón y queso.",
+"exN": "Ein Teller Salami und Käse."
+},
+{
+"t": "el filete",
+"n": "das Steak; das Filet",
+"pos": "n",
+"g": "m",
+"ex": "¿Cómo quiere el filete?",
+"exN": "Wie möchten Sie das Steak?"
+},
+{
+"t": "la chuleta",
+"n": "das Kotelett",
+"pos": "n",
+"g": "f",
+"ex": "Chuletas de cordero a la brasa.",
+"exN": "Lammkoteletts vom Grill."
+},
+{
+"t": "la carne picada",
+"n": "das Hackfleisch (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "Albóndigas de carne picada.",
+"exN": "Fleischbällchen aus Hackfleisch.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la carne molida",
+"n": "das Hackfleisch (Lateinamerika)",
+"pos": "n",
+"g": "f",
+"ex": "Compra medio kilo de carne molida.",
+"exN": "Kauf ein halbes Kilo Hackfleisch.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "la albóndiga",
+"n": "das Fleischbällchen",
+"pos": "n",
+"g": "f",
+"ex": "Albóndigas en salsa de tomate.",
+"exN": "Fleischbällchen in Tomatensoße."
+},
+{
+"t": "el tocino",
+"n": "der Speck",
+"pos": "n",
+"g": "m",
+"ex": "Huevos con tocino para desayunar.",
+"exN": "Eier mit Speck zum Frühstück."
+},
+{
+"t": "la pechuga",
+"n": "die Brust (Geflügel)",
+"pos": "n",
+"g": "f",
+"ex": "Pechuga de pollo a la plancha.",
+"exN": "Gegrillte Hähnchenbrust."
+},
+{
+"t": "el muslo",
+"n": "die Keule; der Schenkel",
+"pos": "n",
+"g": "m",
+"ex": "Prefiero el muslo a la pechuga.",
+"exN": "Ich mag die Keule lieber als die Brust."
+},
+{
+"t": "asado / asada",
+"n": "gebraten; gegrillt (m / f)",
+"pos": "adj",
+"ex": "Pollo asado los domingos.",
+"exN": "Sonntags Brathähnchen."
+},
+{
+"t": "crudo / cruda",
+"n": "roh (m / f)",
+"pos": "adj",
+"ex": "No comas la carne cruda.",
+"exN": "Iss das Fleisch nicht roh."
+}
+]
 },
 {
 "id": "essen-fisch",
 "name": "Lebensmittel · Fisch & Meeresfrüchte",
-"words": []
+"words": [
+{
+"t": "el atún",
+"n": "der Thunfisch",
+"pos": "n",
+"g": "m",
+"ex": "Ensalada con atún.",
+"exN": "Salat mit Thunfisch."
+},
+{
+"t": "el salmón",
+"n": "der Lachs",
+"pos": "n",
+"g": "m",
+"ex": "Salmón al horno con limón.",
+"exN": "Ofenlachs mit Zitrone."
+},
+{
+"t": "la merluza",
+"n": "der Seehecht",
+"pos": "n",
+"g": "f",
+"ex": "La merluza es el pescado favorito de España.",
+"exN": "Seehecht ist Spaniens Lieblingsfisch."
+},
+{
+"t": "el bacalao",
+"n": "der Kabeljau; der Stockfisch",
+"pos": "n",
+"g": "m",
+"ex": "Bacalao a la vizcaína.",
+"exN": "Stockfisch nach baskischer Art."
+},
+{
+"t": "la sardina",
+"n": "die Sardine",
+"pos": "n",
+"g": "f",
+"ex": "Sardinas a la plancha en la playa.",
+"exN": "Gegrillte Sardinen am Strand."
+},
+{
+"t": "la trucha",
+"n": "die Forelle",
+"pos": "n",
+"g": "f",
+"ex": "Trucha con jamón, típica de Navarra.",
+"exN": "Forelle mit Schinken, typisch für Navarra."
+},
+{
+"t": "la gamba",
+"n": "die Garnele (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "Gambas al ajillo de tapa.",
+"exN": "Knoblauchgarnelen als Tapa.",
+"note": "Regional: Spanien"
+},
+{
+"t": "el camarón",
+"n": "die Garnele (Lateinamerika)",
+"pos": "n",
+"g": "m",
+"ex": "Cóctel de camarón en la playa.",
+"exN": "Garnelencocktail am Strand.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "el langostino",
+"n": "die Riesengarnele",
+"pos": "n",
+"g": "m",
+"ex": "Langostinos en Navidad.",
+"exN": "Riesengarnelen zu Weihnachten."
+},
+{
+"t": "el mejillón",
+"n": "die Miesmuschel",
+"pos": "n",
+"g": "m",
+"ex": "Mejillones al vapor.",
+"exN": "Gedämpfte Miesmuscheln."
+},
+{
+"t": "la almeja",
+"n": "die Venusmuschel",
+"pos": "n",
+"g": "f",
+"ex": "Almejas a la marinera.",
+"exN": "Muscheln nach Seemannsart."
+},
+{
+"t": "el calamar",
+"n": "der Tintenfisch",
+"pos": "n",
+"g": "m",
+"ex": "Un bocadillo de calamares en Madrid.",
+"exN": "Ein Tintenfischbrötchen in Madrid."
+},
+{
+"t": "el pulpo",
+"n": "der Krake",
+"pos": "n",
+"g": "m",
+"ex": "Pulpo a la gallega con pimentón.",
+"exN": "Krake nach galicischer Art mit Paprika."
+},
+{
+"t": "la langosta",
+"n": "der Hummer",
+"pos": "n",
+"g": "f",
+"ex": "La langosta es muy cara.",
+"exN": "Hummer ist sehr teuer."
+},
+{
+"t": "el marisco",
+"n": "die Meeresfrüchte",
+"pos": "n",
+"g": "m",
+"ex": "En Galicia se come mucho marisco.",
+"exN": "In Galicien isst man viele Meeresfrüchte."
+},
+{
+"t": "la espina",
+"n": "die Gräte",
+"pos": "n",
+"g": "f",
+"ex": "Cuidado, el pescado tiene espinas.",
+"exN": "Vorsicht, der Fisch hat Gräten."
+}
+]
 },
 {
 "id": "essen-milch",
 "name": "Lebensmittel · Milchprodukte & Eier",
-"words": []
+"words": [
+{
+"t": "la mantequilla",
+"n": "die Butter",
+"pos": "n",
+"g": "f",
+"ex": "Pan con mantequilla y mermelada.",
+"exN": "Brot mit Butter und Marmelade."
+},
+{
+"t": "la nata",
+"n": "die Sahne (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "Fresas con nata.",
+"exN": "Erdbeeren mit Sahne.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la crema",
+"n": "die Sahne (Lateinamerika); die Creme",
+"pos": "n",
+"g": "f",
+"ex": "Tacos con crema y queso.",
+"exN": "Tacos mit Sahne und Käse.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "el yogur",
+"n": "der Joghurt",
+"pos": "n",
+"g": "m",
+"ex": "Un yogur natural sin azúcar.",
+"exN": "Ein Naturjoghurt ohne Zucker."
+},
+{
+"t": "el queso fresco",
+"n": "der Frischkäse",
+"pos": "n",
+"g": "m",
+"ex": "Queso fresco con miel.",
+"exN": "Frischkäse mit Honig."
+},
+{
+"t": "el queso rallado",
+"n": "der geriebene Käse",
+"pos": "n",
+"g": "m",
+"ex": "Pasta con queso rallado.",
+"exN": "Nudeln mit geriebenem Käse."
+},
+{
+"t": "la leche desnatada",
+"n": "die fettarme Milch",
+"pos": "n",
+"g": "f",
+"ex": "Un café con leche desnatada.",
+"exN": "Einen Kaffee mit fettarmer Milch."
+},
+{
+"t": "la clara",
+"n": "das Eiweiß",
+"pos": "n",
+"g": "f",
+"ex": "Bate las claras a punto de nieve.",
+"exN": "Schlag das Eiweiß steif."
+},
+{
+"t": "la yema",
+"n": "das Eigelb",
+"pos": "n",
+"g": "f",
+"ex": "La mayonesa lleva yema de huevo.",
+"exN": "Mayonnaise enthält Eigelb."
+},
+{
+"t": "el huevo frito",
+"n": "das Spiegelei",
+"pos": "n",
+"g": "m",
+"ex": "Dos huevos fritos con patatas.",
+"exN": "Zwei Spiegeleier mit Kartoffeln."
+},
+{
+"t": "el huevo duro",
+"n": "das hartgekochte Ei",
+"pos": "n",
+"g": "m",
+"ex": "Un huevo duro en la ensalada.",
+"exN": "Ein hartgekochtes Ei im Salat."
+},
+{
+"t": "los huevos revueltos",
+"n": "das Rührei",
+"pos": "n",
+"g": "m",
+"ex": "Huevos revueltos para desayunar.",
+"exN": "Rührei zum Frühstück."
+}
+]
 },
 {
 "id": "essen-brot",
 "name": "Lebensmittel · Brot, Getreide & Hülsenfrüchte",
-"words": []
+"words": [
+{
+"t": "la barra de pan",
+"n": "das Baguette; das Weißbrot",
+"pos": "n",
+"g": "f",
+"ex": "Compra una barra de pan en la panadería.",
+"exN": "Kauf ein Weißbrot in der Bäckerei."
+},
+{
+"t": "el panecillo",
+"n": "das Brötchen",
+"pos": "n",
+"g": "m",
+"ex": "Un panecillo con mantequilla.",
+"exN": "Ein Brötchen mit Butter."
+},
+{
+"t": "el bocadillo",
+"n": "das belegte Brötchen (Spanien)",
+"pos": "n",
+"g": "m",
+"ex": "Un bocadillo de tortilla para el viaje.",
+"exN": "Ein Tortillabrötchen für die Reise.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la torta",
+"n": "das belegte Brötchen (Mex.); der Kuchen",
+"pos": "n",
+"g": "f",
+"ex": "Una torta de jamón para llevar.",
+"exN": "Ein Schinkenbrötchen zum Mitnehmen.",
+"note": "Regional: Mex."
+},
+{
+"t": "la tostada",
+"n": "der Toast",
+"pos": "n",
+"g": "f",
+"ex": "Tostada con tomate y aceite.",
+"exN": "Toast mit Tomate und Öl."
+},
+{
+"t": "la tortilla",
+"n": "die Tortilla (Spanien: Omelett, Mex.: Maisfladen)",
+"pos": "n",
+"g": "f",
+"ex": "En México la tortilla es de maíz.",
+"exN": "In Mexiko ist die Tortilla aus Mais.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la harina",
+"n": "das Mehl",
+"pos": "n",
+"g": "f",
+"ex": "Necesito harina para el pastel.",
+"exN": "Ich brauche Mehl für den Kuchen."
+},
+{
+"t": "la pasta",
+"n": "die Nudeln",
+"pos": "n",
+"g": "f",
+"ex": "La pasta está al dente.",
+"exN": "Die Nudeln sind al dente."
+},
+{
+"t": "los cereales",
+"n": "das Müsli; die Cornflakes",
+"pos": "n",
+"g": "m",
+"ex": "Cereales con leche por la mañana.",
+"exN": "Morgens Müsli mit Milch."
+},
+{
+"t": "la avena",
+"n": "der Hafer; die Haferflocken",
+"pos": "n",
+"g": "f",
+"ex": "Avena con fruta para desayunar.",
+"exN": "Haferflocken mit Obst zum Frühstück."
+},
+{
+"t": "los frijoles",
+"n": "die Bohnen (Lateinamerika)",
+"pos": "n",
+"g": "m",
+"ex": "Frijoles refritos con queso.",
+"exN": "Bohnenmus mit Käse.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "las judías",
+"n": "die Bohnen (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "Judías blancas con chorizo.",
+"exN": "Weiße Bohnen mit Chorizo.",
+"note": "Regional: Spanien"
+},
+{
+"t": "los garbanzos",
+"n": "die Kichererbsen",
+"pos": "n",
+"g": "m",
+"ex": "El cocido madrileño lleva garbanzos.",
+"exN": "Der Madrider Eintopf enthält Kichererbsen."
+},
+{
+"t": "las lentejas",
+"n": "die Linsen",
+"pos": "n",
+"g": "f",
+"ex": "Lentejas los lunes, como en casa.",
+"exN": "Montags Linsen, wie zu Hause."
+},
+{
+"t": "la nuez",
+"n": "die Walnuss; die Nuss",
+"pos": "n",
+"g": "f",
+"ex": "Una ensalada con nueces.",
+"exN": "Ein Salat mit Walnüssen."
+},
+{
+"t": "la almendra",
+"n": "die Mandel",
+"pos": "n",
+"g": "f",
+"ex": "El turrón se hace con almendras.",
+"exN": "Turrón macht man aus Mandeln."
+},
+{
+"t": "el cacahuete",
+"n": "die Erdnuss (Spanien)",
+"pos": "n",
+"g": "m",
+"ex": "Unos cacahuetes con la cerveza.",
+"exN": "Ein paar Erdnüsse zum Bier.",
+"note": "Regional: Spanien"
+},
+{
+"t": "el cacahuate",
+"n": "die Erdnuss (Mex.)",
+"pos": "n",
+"g": "m",
+"ex": "Dulce de cacahuate.",
+"exN": "Erdnusssüßigkeit.",
+"note": "Regional: Mex."
+}
+]
 },
 {
 "id": "essen-getraenke",
 "name": "Lebensmittel · Getränke",
-"words": []
+"words": [
+{
+"t": "el café",
+"n": "der Kaffee",
+"pos": "n",
+"g": "m",
+"ex": "Un café solo, por favor.",
+"exN": "Einen Espresso, bitte."
+},
+{
+"t": "el café con leche",
+"n": "der Milchkaffee",
+"pos": "n",
+"g": "m",
+"ex": "Desayuno un café con leche.",
+"exN": "Ich frühstücke einen Milchkaffee."
+},
+{
+"t": "el cortado",
+"n": "der Espresso mit etwas Milch",
+"pos": "n",
+"g": "m",
+"ex": "Un cortado después de comer.",
+"exN": "Ein Cortado nach dem Essen."
+},
+{
+"t": "el zumo",
+"n": "der Saft (Spanien)",
+"pos": "n",
+"g": "m",
+"ex": "Un zumo de naranja natural.",
+"exN": "Ein frisch gepresster Orangensaft.",
+"note": "Regional: Spanien"
+},
+{
+"t": "el jugo",
+"n": "der Saft (Lateinamerika)",
+"pos": "n",
+"g": "m",
+"ex": "Un jugo de mango, por favor.",
+"exN": "Einen Mangosaft, bitte.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "el agua con gas",
+"n": "das Mineralwasser mit Kohlensäure",
+"pos": "n",
+"g": "m",
+"ex": "¿Agua con gas o sin gas?",
+"exN": "Wasser mit oder ohne Kohlensäure?"
+},
+{
+"t": "el refresco",
+"n": "die Limonade; das Erfrischungsgetränk",
+"pos": "n",
+"g": "m",
+"ex": "Los niños piden un refresco.",
+"exN": "Die Kinder bestellen eine Limo."
+},
+{
+"t": "el vino tinto",
+"n": "der Rotwein",
+"pos": "n",
+"g": "m",
+"ex": "Una copa de vino tinto.",
+"exN": "Ein Glas Rotwein."
+},
+{
+"t": "el vino blanco",
+"n": "der Weißwein",
+"pos": "n",
+"g": "m",
+"ex": "El vino blanco va bien con pescado.",
+"exN": "Weißwein passt gut zu Fisch."
+},
+{
+"t": "la caña",
+"n": "das kleine Bier vom Fass (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "Una caña bien fría.",
+"exN": "Ein schön kaltes kleines Bier.",
+"note": "Regional: Spanien"
+},
+{
+"t": "la sangría",
+"n": "die Sangria",
+"pos": "n",
+"g": "f",
+"ex": "La sangría es para los turistas.",
+"exN": "Sangria ist für die Touristen."
+},
+{
+"t": "el agua fresca",
+"n": "das Fruchtwasser (Mex.)",
+"pos": "n",
+"g": "f",
+"ex": "Un agua fresca de jamaica.",
+"exN": "Ein Hibiskus-Fruchtwasser.",
+"note": "Regional: Mex."
+},
+{
+"t": "el chocolate caliente",
+"n": "die heiße Schokolade",
+"pos": "n",
+"g": "m",
+"ex": "Churros con chocolate caliente.",
+"exN": "Churros mit heißer Schokolade."
+},
+{
+"t": "la botella",
+"n": "die Flasche",
+"pos": "n",
+"g": "f",
+"ex": "Una botella de agua, por favor.",
+"exN": "Eine Flasche Wasser, bitte."
+},
+{
+"t": "el vaso",
+"n": "das Glas (Trinkglas)",
+"pos": "n",
+"g": "m",
+"ex": "Un vaso de agua.",
+"exN": "Ein Glas Wasser."
+},
+{
+"t": "la copa",
+"n": "das Weinglas; der Drink",
+"pos": "n",
+"g": "f",
+"ex": "Vamos a tomar una copa.",
+"exN": "Lass uns etwas trinken gehen."
+},
+{
+"t": "el hielo",
+"n": "das Eis (Würfel)",
+"pos": "n",
+"g": "m",
+"ex": "Con mucho hielo, por favor.",
+"exN": "Mit viel Eis, bitte."
+}
+]
 },
 {
 "id": "essen-suess",
 "name": "Lebensmittel · Süßes & Nachspeisen",
-"words": []
+"words": [
+{
+"t": "el postre",
+"n": "die Nachspeise",
+"pos": "n",
+"g": "m",
+"ex": "¿Qué hay de postre?",
+"exN": "Was gibt es zum Nachtisch?"
+},
+{
+"t": "el pastel",
+"n": "der Kuchen",
+"pos": "n",
+"g": "m",
+"ex": "Un pastel de cumpleaños.",
+"exN": "Ein Geburtstagskuchen."
+},
+{
+"t": "la galleta",
+"n": "der Keks",
+"pos": "n",
+"g": "f",
+"ex": "Galletas con leche.",
+"exN": "Kekse mit Milch."
+},
+{
+"t": "el helado",
+"n": "das Eis (Speiseeis)",
+"pos": "n",
+"g": "m",
+"ex": "Un helado de chocolate.",
+"exN": "Ein Schokoladeneis."
+},
+{
+"t": "el chocolate",
+"n": "die Schokolade",
+"pos": "n",
+"g": "m",
+"ex": "Me encanta el chocolate negro.",
+"exN": "Ich liebe dunkle Schokolade."
+},
+{
+"t": "el caramelo",
+"n": "das Bonbon",
+"pos": "n",
+"g": "m",
+"ex": "Los niños quieren caramelos.",
+"exN": "Die Kinder wollen Bonbons."
+},
+{
+"t": "el dulce",
+"n": "die Süßigkeit",
+"pos": "n",
+"g": "m",
+"ex": "En México hay dulces de tamarindo.",
+"exN": "In Mexiko gibt es Tamarindensüßigkeiten."
+},
+{
+"t": "la miel",
+"n": "der Honig",
+"pos": "n",
+"g": "f",
+"ex": "Té con miel y limón.",
+"exN": "Tee mit Honig und Zitrone."
+},
+{
+"t": "la mermelada",
+"n": "die Marmelade",
+"pos": "n",
+"g": "f",
+"ex": "Mermelada de fresa.",
+"exN": "Erdbeermarmelade."
+},
+{
+"t": "el flan",
+"n": "der Karamellpudding",
+"pos": "n",
+"g": "m",
+"ex": "El flan es el postre clásico.",
+"exN": "Flan ist die klassische Nachspeise."
+},
+{
+"t": "el arroz con leche",
+"n": "der Milchreis",
+"pos": "n",
+"g": "m",
+"ex": "La abuela hace arroz con leche.",
+"exN": "Oma macht Milchreis."
+},
+{
+"t": "los churros",
+"n": "die Churros (Spritzgebäck)",
+"pos": "n",
+"g": "m",
+"ex": "Churros con chocolate el domingo.",
+"exN": "Sonntags Churros mit Schokolade."
+},
+{
+"t": "el turrón",
+"n": "der Turrón (Mandelnougat)",
+"pos": "n",
+"g": "m",
+"ex": "En Navidad comemos turrón.",
+"exN": "An Weihnachten essen wir Turrón."
+},
+{
+"t": "el pan dulce",
+"n": "das süße Gebäck (Mex.)",
+"pos": "n",
+"g": "m",
+"ex": "Pan dulce con café por la tarde.",
+"exN": "Nachmittags süßes Gebäck mit Kaffee.",
+"note": "Regional: Mex."
+},
+{
+"t": "dulce",
+"n": "süß",
+"pos": "adj",
+"ex": "Este postre es demasiado dulce.",
+"exN": "Diese Nachspeise ist zu süß."
+}
+]
 },
 {
 "id": "essen-kochen",
 "name": "Lebensmittel · Kochen & Küche",
-"words": []
+"words": [
+{
+"t": "freír",
+"n": "frittieren; braten",
+"pos": "v",
+"ex": "Fríe las patatas en aceite.",
+"exN": "Frittiere die Kartoffeln in Öl."
+},
+{
+"t": "hervir",
+"n": "kochen (Wasser)",
+"pos": "v",
+"ex": "Espera a que hierva el agua.",
+"exN": "Warte, bis das Wasser kocht."
+},
+{
+"t": "asar",
+"n": "braten; grillen",
+"pos": "v",
+"ex": "Vamos a asar carne en el jardín.",
+"exN": "Wir grillen Fleisch im Garten."
+},
+{
+"t": "hornear",
+"n": "backen",
+"pos": "v",
+"ex": "Hornea el pastel cuarenta minutos.",
+"exN": "Back den Kuchen vierzig Minuten."
+},
+{
+"t": "cortar",
+"n": "schneiden",
+"pos": "v",
+"ex": "Corta la cebolla en trozos.",
+"exN": "Schneide die Zwiebel in Stücke."
+},
+{
+"t": "picar",
+"n": "hacken; scharf sein",
+"pos": "v",
+"ex": "Pica el ajo muy fino.",
+"exN": "Hacke den Knoblauch sehr fein."
+},
+{
+"t": "pelar",
+"n": "schälen",
+"pos": "v",
+"ex": "Pela las patatas.",
+"exN": "Schäl die Kartoffeln."
+},
+{
+"t": "mezclar",
+"n": "mischen; verrühren",
+"pos": "v",
+"ex": "Mezcla la harina con los huevos.",
+"exN": "Verrühre das Mehl mit den Eiern."
+},
+{
+"t": "batir",
+"n": "schlagen; verquirlen",
+"pos": "v",
+"ex": "Bate los huevos para la tortilla.",
+"exN": "Verquirle die Eier für die Tortilla."
+},
+{
+"t": "añadir",
+"n": "hinzufügen",
+"pos": "v",
+"ex": "Añade un poco de sal.",
+"exN": "Füge etwas Salz hinzu."
+},
+{
+"t": "probar",
+"n": "probieren",
+"pos": "v",
+"ex": "¿Quieres probar la sopa?",
+"exN": "Willst du die Suppe probieren?"
+},
+{
+"t": "calentar",
+"n": "erhitzen; aufwärmen",
+"pos": "v",
+"ex": "Calienta la leche.",
+"exN": "Mach die Milch warm."
+},
+{
+"t": "la sartén",
+"n": "die Pfanne",
+"pos": "n",
+"g": "f",
+"ex": "Pon aceite en la sartén.",
+"exN": "Gib Öl in die Pfanne."
+},
+{
+"t": "la olla",
+"n": "der Kochtopf",
+"pos": "n",
+"g": "f",
+"ex": "La olla está en el fuego.",
+"exN": "Der Topf steht auf dem Herd."
+},
+{
+"t": "el horno",
+"n": "der Backofen",
+"pos": "n",
+"g": "m",
+"ex": "El pollo está en el horno.",
+"exN": "Das Hähnchen ist im Ofen."
+},
+{
+"t": "el cuchillo",
+"n": "das Messer",
+"pos": "n",
+"g": "m",
+"ex": "Este cuchillo no corta.",
+"exN": "Dieses Messer schneidet nicht."
+},
+{
+"t": "el tenedor",
+"n": "die Gabel",
+"pos": "n",
+"g": "m",
+"ex": "Me falta un tenedor.",
+"exN": "Mir fehlt eine Gabel."
+},
+{
+"t": "la cuchara",
+"n": "der Löffel",
+"pos": "n",
+"g": "f",
+"ex": "Una cuchara para la sopa.",
+"exN": "Einen Löffel für die Suppe."
+},
+{
+"t": "el plato",
+"n": "der Teller; das Gericht",
+"pos": "n",
+"g": "m",
+"ex": "Un plato de sopa caliente.",
+"exN": "Ein Teller heiße Suppe."
+},
+{
+"t": "la receta",
+"n": "das Rezept",
+"pos": "n",
+"g": "f",
+"ex": "Es la receta de mi abuela.",
+"exN": "Das ist das Rezept meiner Oma."
+},
+{
+"t": "el ingrediente",
+"n": "die Zutat",
+"pos": "n",
+"g": "m",
+"ex": "¿Tienes todos los ingredientes?",
+"exN": "Hast du alle Zutaten?"
+},
+{
+"t": "la nevera",
+"n": "der Kühlschrank (Spanien)",
+"pos": "n",
+"g": "f",
+"ex": "La leche está en la nevera.",
+"exN": "Die Milch ist im Kühlschrank.",
+"note": "Regional: Spanien"
+},
+{
+"t": "el refrigerador",
+"n": "der Kühlschrank (Lateinamerika)",
+"pos": "n",
+"g": "m",
+"ex": "Guarda la fruta en el refrigerador.",
+"exN": "Leg das Obst in den Kühlschrank.",
+"note": "Regional: Lateinamerika"
+},
+{
+"t": "el kilo",
+"n": "das Kilo",
+"pos": "n",
+"g": "m",
+"ex": "Un kilo de tomates, por favor.",
+"exN": "Ein Kilo Tomaten, bitte."
+},
+{
+"t": "el trozo",
+"n": "das Stück",
+"pos": "n",
+"g": "m",
+"ex": "Un trozo de pastel.",
+"exN": "Ein Stück Kuchen."
+},
+{
+"t": "la lata",
+"n": "die Dose",
+"pos": "n",
+"g": "f",
+"ex": "Una lata de atún.",
+"exN": "Eine Dose Thunfisch."
+}
+]
 },
 {
 "id": "essen",
