@@ -38,7 +38,7 @@
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
-      topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen",
+      topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen", planOrder: "Reihenfolge im Lernplan", planHint: "Neue Wörter kommen in dieser Reihenfolge dran. Mit den Pfeilen verschieben.", ownWords: "Deine eigenen Wörter", ownAll: "alle sofort", moveUp: "Nach oben", moveDown: "Nach unten", inOrder: "Der Reihe nach", mixed: "Abwechselnd", inOrderHint: "Erst das oberste Thema fertig, dann das nächste.", mixedHint: "Jeden Tag ein Wort aus jedem Thema im Wechsel.",
       topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
       tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)", exField: "Beispielsatz (Spanisch)", exNField: "Beispielsatz (Deutsch)",
       verbs: "Verben üben", verbsSub: "Zeit und Person zufällig", verbForm: "Verbform", tenses: "Zeiten", vos: "mit vosotros",
@@ -79,7 +79,7 @@
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
-      topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics",
+      topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics", planOrder: "Order in your plan", planHint: "New words come in this order. Move with the arrows.", ownWords: "Your own words", ownAll: "all right away", moveUp: "Move up", moveDown: "Move down", inOrder: "One after another", mixed: "Alternating", inOrderHint: "Finish the top topic first, then the next.", mixedHint: "One word from each topic in turn.",
       topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
       tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)", exField: "Example sentence", exNField: "Example translation",
       verbs: "Practise verbs", verbsSub: "Random tense and person", verbForm: "Verb form", tenses: "Tenses", vos: "with vosotros",
@@ -91,7 +91,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false };
+  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
   const saveSettings = () => localStorage.setItem(SKEY, JSON.stringify(S));
@@ -265,11 +265,30 @@
     return out;
   }
   const hasTag = (c, t) => !c.hidden && ((c.tags || []).includes(t) || (c.deck || (c.src === "deck" ? "top200" : "")) === t);
+  // The plan is S.decks in priority order. "_own" stands for your own words: at the top they all
+  // come first every day (outside the daily limit), further down they count like a theme deck.
+  const OWN = "_own";
+  function planIds() { if (!S.decks.includes(OWN)) S.decks = [OWN, ...S.decks]; return S.decks; }
+  const ownFirst = () => planIds()[0] === OWN;
+  function newQueue() {
+    const ids = planIds(), groups = new Map(ids.map((id) => [id, []]));
+    for (const c of cards) {
+      if (c.hidden || c.arch || c.step >= 0) continue;
+      const g = groups.get(c.src === "user" ? OWN : c.src === "deck" ? c.deck || "top200" : null);
+      if (g) g.push(c);
+    }
+    for (const [k, g] of groups) g.sort(k === OWN ? (a, b) => (a.created || 0) - (b.created || 0) : (a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const head = ownFirst() ? groups.get(OWN) : [];
+    const rest = ids.filter((id) => !(id === OWN && ownFirst())).map((id) => groups.get(id)).filter((g) => g.length);
+    let tail = [];
+    if (S.newMix) { // take one word from each deck in turn
+      for (let i = 0; rest.some((g) => i < g.length); i++) for (const g of rest) if (i < g.length) tail.push(g[i]);
+    } else tail = rest.flat();
+    return [head, tail];
+  }
   function newCards() {
-    const user = cards.filter((c) => !c.hidden && !c.arch && c.src === "user" && c.step < 0).sort((a, b) => a.created - b.created);
-    const left = Math.max(0, S.newPerDay - todayLog().intro);
-    const deck = cards.filter((c) => !c.hidden && !c.arch && c.src === "deck" && c.step < 0 && deckOn(c)).sort((a, b) => a.order - b.order).slice(0, left);
-    return [...user, ...deck];
+    const [head, tail] = newQueue(), left = Math.max(0, S.newPerDay - todayLog().intro);
+    return [...head, ...tail.slice(0, left)];
   }
 
   // ---------- router ----------
@@ -330,7 +349,7 @@
 
   // ---------- keep going after a session ----------
   const MORE = 10;
-  function moreNew() { return cards.filter((c) => !c.hidden && !c.arch && c.step < 0 && (c.src === "user" || deckOn(c))).sort((a, b) => (a.src === "user" ? -1 : 0) - (b.src === "user" ? -1 : 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, MORE); }
+  function moreNew() { const [head, tail] = newQueue(); return [...head, ...tail].slice(0, MORE); }
   function freePool() {
     const learned = cards.filter((c) => !c.hidden && !c.arch && c.step >= 0);
     // Weakest first: low step and many mistakes, then shuffle a little.
@@ -484,7 +503,7 @@
     tl.n++; if (g !== "again") tl.ok++;
     // Free practice never changes the schedule; other practice only records mistakes.
     if (sess.practice !== "free" && (!sess.practice || g === "again")) {
-      if (c.step < 0 && c.src === "deck") tl.intro++;
+      if (c.step < 0 && (c.src === "deck" || !ownFirst())) tl.intro++;
       Object.assign(c, SRS.schedule(c, g));
     }
     sess.queue.shift();
@@ -639,6 +658,19 @@
   }
 
   // ---------- topics ----------
+  // The learning plan: which decks deliver new words, in which order.
+  function planPanel() {
+    const names = new Map([[OWN, T.ownWords], ["top200", L.deckName], ...(L.topics || []).map((t) => [t.id, t.name])]);
+    const ids = planIds().filter((id) => names.has(id));
+    const up = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>`;
+    const dn = up.replace("M6 15l6-6 6 6", "M6 9l6 6 6-6");
+    return `<section class="panel" style="gap:8px" aria-label="${T.planOrder}"><b>${T.planOrder}</b><span class="small">${T.planHint}</span>
+      <ol class="plan">${ids.map((id, i) => `<li><span class="grow">${i + 1}. ${esc(names.get(id))}${id === OWN && i === 0 ? ` <span class="small">· ${T.ownAll}</span>` : ""}</span>
+        <button class="icon-btn" data-mv="-1" data-id="${esc(id)}" aria-label="${T.moveUp}: ${esc(names.get(id))}" ${i ? "" : "disabled"}>${up}</button>
+        <button class="icon-btn" data-mv="1" data-id="${esc(id)}" aria-label="${T.moveDown}: ${esc(names.get(id))}" ${i < ids.length - 1 ? "" : "disabled"}>${dn}</button></li>`).join("")}</ol>
+      <div class="chips"><button class="chip" data-mix="0" aria-pressed="${!S.newMix}">${T.inOrder}</button><button class="chip" data-mix="1" aria-pressed="${!!S.newMix}">${T.mixed}</button></div>
+      <span class="small">${S.newMix ? T.mixedHint : T.inOrderHint}</span></section>`;
+  }
   function renderTopics() {
     const tags = allTags(), topicIds = new Set((L.topics || []).map((t) => t.id));
     const row = (id, name, toggle) => {
@@ -652,6 +684,7 @@
     $app.innerHTML = `
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.topics}</h1></div>
       <p class="small" style="margin:0">${T.topicsHint}</p>
+      ${planPanel()}
       ${row("top200", L.deckName, true)}
       ${(L.topics || []).map((t) => row(t.id, t.name, true)).join("")}
       <div class="label">${T.ownTags}</div>
@@ -659,8 +692,15 @@
     $app.querySelectorAll("[data-deck]").forEach((b) => (b.onclick = () => {
       const id = b.dataset.deck;
       S.decks = S.decks.includes(id) ? S.decks.filter((x) => x !== id) : [...S.decks, id];
-      saveSettings(); b.setAttribute("aria-pressed", S.decks.includes(id));
+      saveSettings(); renderTopics();
     }));
+    $app.querySelectorAll("[data-mv]").forEach((b) => (b.onclick = () => {
+      const ids = planIds(), i = ids.indexOf(b.dataset.id), j = i + +b.dataset.mv;
+      if (i < 0 || j < 0 || j >= ids.length) return;
+      [ids[i], ids[j]] = [ids[j], ids[i]]; saveSettings(); renderTopics();
+      const f = $app.querySelector(`[data-id="${CSS.escape(b.dataset.id)}"][data-mv="${b.dataset.mv}"]`); if (f && !f.disabled) f.focus();
+    }));
+    $app.querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { S.newMix = b.dataset.mix === "1"; saveSettings(); renderTopics(); }));
     $app.querySelectorAll("[data-learn]").forEach((b) => (b.onclick = () => {
       const id = b.dataset.learn, list = cards.filter((c) => hasTag(c, id) && !c.arch);
       const due = list.filter((c) => SRS.isDue(c)), fresh = list.filter((c) => c.step < 0).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).slice(0, 10);
@@ -1157,5 +1197,5 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       if (view === "home") location.reload(); else updatePending = true;
     });
   }
-  window.__vocab = { get cards() { return cards; }, get settings() { return S; } };
+  window.__vocab = { get cards() { return cards; }, get settings() { return S; }, newCards: () => newCards(), moreNew: () => moreNew() };
 })();

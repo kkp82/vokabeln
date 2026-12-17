@@ -187,3 +187,8 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 .muted #say { display: none; }
 .mute-btn[aria-pressed="true"] { color: var(--f); }
 .topbar .mute-btn { flex: none; }
+.plan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.plan li { display: flex; align-items: center; gap: 2px; padding: 2px 0; border-bottom: 1px solid var(--track); }
+.plan li:last-child { border-bottom: 0; }
+.plan .icon-btn { color: var(--ink); }
+.plan .icon-btn:disabled { opacity: .25; }
