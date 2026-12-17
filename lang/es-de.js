@@ -35,7 +35,10 @@
 "pos": "n",
 "g": "m",
 "ex": "El alcalde inauguró el nuevo parque.",
-"exN": "Der Bürgermeister hat den neuen Park eröffnet."
+"exN": "Der Bürgermeister hat den neuen Park eröffnet.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "el guion",
@@ -44,14 +47,20 @@
 "g": "m",
 "note": "Seit 2010 offiziell ohne Akzent (früher: guión).",
 "ex": "El guion de la película es muy bueno.",
-"exN": "Das Drehbuch des Films ist sehr gut."
+"exN": "Das Drehbuch des Films ist sehr gut.",
+"tags": [
+"medien"
+]
 },
 {
 "t": "ensayar",
 "n": "proben; üben",
 "pos": "v",
 "ex": "La banda ensaya los martes.",
-"exN": "Die Band probt dienstags."
+"exN": "Die Band probt dienstags.",
+"tags": [
+"medien"
+]
 },
 {
 "t": "el papel",
@@ -60,42 +69,60 @@
 "g": "m",
 "note": "el papel de un actor. el papel heißt auch: das Papier.",
 "ex": "Hace el papel de un médico.",
-"exN": "Er spielt die Rolle eines Arztes."
+"exN": "Er spielt die Rolle eines Arztes.",
+"tags": [
+"medien"
+]
 },
 {
 "t": "bloquear",
 "n": "blockieren; sperren",
 "pos": "v",
 "ex": "La nieve bloquea la carretera.",
-"exN": "Der Schnee blockiert die Straße."
+"exN": "Der Schnee blockiert die Straße.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "prepotente",
 "n": "überheblich; arrogant",
 "pos": "adj",
 "ex": "Es un jefe muy prepotente.",
-"exN": "Er ist ein sehr überheblicher Chef."
+"exN": "Er ist ein sehr überheblicher Chef.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "despectivo",
 "n": "abwertend; verächtlich",
 "pos": "adj",
 "ex": "Habló en tono despectivo.",
-"exN": "Er sprach in abwertendem Ton."
+"exN": "Er sprach in abwertendem Ton.",
+"tags": [
+"medien"
+]
 },
 {
 "t": "peyorativo",
 "n": "abwertend; pejorativ",
 "pos": "adj",
 "ex": "Esa palabra tiene un sentido peyorativo.",
-"exN": "Dieses Wort hat eine abwertende Bedeutung."
+"exN": "Dieses Wort hat eine abwertende Bedeutung.",
+"tags": [
+"medien"
+]
 },
 {
 "t": "irrespetuoso",
 "n": "respektlos",
 "pos": "adj",
 "ex": "Fue un comentario irrespetuoso.",
-"exN": "Das war ein respektloser Kommentar."
+"exN": "Das war ein respektloser Kommentar.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "el abastecimiento de agua",
@@ -103,7 +130,10 @@
 "pos": "n",
 "g": "m",
 "ex": "El abastecimiento de agua está garantizado.",
-"exN": "Die Wasserversorgung ist gesichert."
+"exN": "Die Wasserversorgung ist gesichert.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "el pozo",
@@ -111,7 +141,10 @@
 "pos": "n",
 "g": "m",
 "ex": "Sacan agua del pozo.",
-"exN": "Sie holen Wasser aus dem Brunnen."
+"exN": "Sie holen Wasser aus dem Brunnen.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "grabar",
@@ -119,7 +152,10 @@
 "pos": "v",
 "note": "grabar en vídeo = auf Video aufnehmen (in Lateinamerika: video, ohne Akzent).",
 "ex": "Vamos a grabar un vídeo.",
-"exN": "Wir nehmen ein Video auf."
+"exN": "Wir nehmen ein Video auf.",
+"tags": [
+"medien"
+]
 },
 {
 "t": "escasos recursos",
@@ -127,14 +163,20 @@
 "pos": "phr",
 "note": "una familia de escasos recursos = eine einkommensschwache Familie.",
 "ex": "Ayudan a familias de escasos recursos.",
-"exN": "Sie helfen einkommensschwachen Familien."
+"exN": "Sie helfen einkommensschwachen Familien.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "vigente",
 "n": "gültig; in Kraft",
 "pos": "adj",
 "ex": "La ley sigue vigente.",
-"exN": "Das Gesetz ist weiterhin in Kraft."
+"exN": "Das Gesetz ist weiterhin in Kraft.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "el anuncio",
@@ -142,14 +184,20 @@
 "pos": "n",
 "g": "m",
 "ex": "Vi el anuncio en el periódico.",
-"exN": "Ich habe die Anzeige in der Zeitung gesehen."
+"exN": "Ich habe die Anzeige in der Zeitung gesehen.",
+"tags": [
+"medien"
+]
 },
 {
 "t": "boicotear",
 "n": "boykottieren",
 "pos": "v",
 "ex": "Decidieron boicotear la marca.",
-"exN": "Sie beschlossen, die Marke zu boykottieren."
+"exN": "Sie beschlossen, die Marke zu boykottieren.",
+"tags": [
+"politik"
+]
 },
 {
 "t": "el baño de sangre",
@@ -157,7 +205,663 @@
 "pos": "n",
 "g": "m",
 "ex": "La guerra terminó en un baño de sangre.",
-"exN": "Der Krieg endete in einem Blutbad."
+"exN": "Der Krieg endete in einem Blutbad.",
+"tags": [
+"politik"
+]
+}
+],
+  // Theme decks: switched on under "Themen". Their words come in like the Top 200.
+  topics: [
+{
+"id": "reisen",
+"name": "Reisen",
+"words": [
+{
+"t": "el viaje",
+"n": "die Reise",
+"pos": "n",
+"ex": "¡Buen viaje!",
+"exN": "Gute Reise!",
+"g": "m"
+},
+{
+"t": "el billete",
+"n": "die Fahrkarte; das Ticket",
+"pos": "n",
+"ex": "Necesito un billete de ida y vuelta.",
+"exN": "Ich brauche eine Hin- und Rückfahrkarte.",
+"g": "m"
+},
+{
+"t": "el aeropuerto",
+"n": "der Flughafen",
+"pos": "n",
+"ex": "¿Cómo llego al aeropuerto?",
+"exN": "Wie komme ich zum Flughafen?",
+"g": "m"
+},
+{
+"t": "el vuelo",
+"n": "der Flug",
+"pos": "n",
+"ex": "El vuelo sale con retraso.",
+"exN": "Der Flug hat Verspätung.",
+"g": "m"
+},
+{
+"t": "la maleta",
+"n": "der Koffer",
+"pos": "n",
+"ex": "Mi maleta no ha llegado.",
+"exN": "Mein Koffer ist nicht angekommen.",
+"g": "f"
+},
+{
+"t": "la estación",
+"n": "der Bahnhof",
+"pos": "n",
+"ex": "La estación está cerca del centro.",
+"exN": "Der Bahnhof ist in der Nähe des Zentrums.",
+"g": "f"
+},
+{
+"t": "el tren",
+"n": "der Zug",
+"pos": "n",
+"ex": "El tren a Toledo sale a las diez.",
+"exN": "Der Zug nach Toledo fährt um zehn.",
+"g": "m"
+},
+{
+"t": "el hotel",
+"n": "das Hotel",
+"pos": "n",
+"ex": "El hotel tiene piscina.",
+"exN": "Das Hotel hat einen Pool.",
+"g": "m"
+},
+{
+"t": "la habitación",
+"n": "das Zimmer",
+"pos": "n",
+"ex": "Quiero una habitación doble.",
+"exN": "Ich möchte ein Doppelzimmer.",
+"g": "f"
+},
+{
+"t": "la reserva",
+"n": "die Reservierung",
+"pos": "n",
+"ex": "Tengo una reserva a nombre de Kai.",
+"exN": "Ich habe eine Reservierung auf den Namen Kai.",
+"g": "f"
+},
+{
+"t": "la playa",
+"n": "der Strand",
+"pos": "n",
+"ex": "Pasamos el día en la playa.",
+"exN": "Wir verbringen den Tag am Strand.",
+"g": "f"
+},
+{
+"t": "el mapa",
+"n": "die Karte; der Stadtplan",
+"pos": "n",
+"ex": "¿Tiene un mapa de la ciudad?",
+"exN": "Haben Sie einen Stadtplan?",
+"g": "m"
+},
+{
+"t": "la izquierda",
+"n": "links; die linke Seite",
+"pos": "n",
+"ex": "Gire a la izquierda.",
+"exN": "Biegen Sie links ab.",
+"g": "f"
+},
+{
+"t": "la derecha",
+"n": "rechts; die rechte Seite",
+"pos": "n",
+"ex": "El museo está a la derecha.",
+"exN": "Das Museum ist rechts.",
+"g": "f"
+},
+{
+"t": "todo recto",
+"n": "geradeaus",
+"pos": "phr",
+"ex": "Siga todo recto.",
+"exN": "Gehen Sie geradeaus."
+},
+{
+"t": "cerca",
+"n": "in der Nähe; nah",
+"pos": "adv",
+"ex": "¿Hay un cajero cerca?",
+"exN": "Gibt es einen Geldautomaten in der Nähe?"
+},
+{
+"t": "lejos",
+"n": "weit weg",
+"pos": "adv",
+"ex": "El castillo está lejos.",
+"exN": "Die Burg ist weit weg."
+},
+{
+"t": "el pasaporte",
+"n": "der Reisepass",
+"pos": "n",
+"ex": "Necesito mi pasaporte.",
+"exN": "Ich brauche meinen Reisepass.",
+"g": "m"
+},
+{
+"t": "alquilar",
+"n": "mieten",
+"pos": "v",
+"ex": "Queremos alquilar un coche.",
+"exN": "Wir möchten ein Auto mieten."
+},
+{
+"t": "el horario",
+"n": "der Fahrplan; die Öffnungszeiten",
+"pos": "n",
+"ex": "¿Cuál es el horario del museo?",
+"exN": "Wie sind die Öffnungszeiten des Museums?",
+"g": "m"
+}
+]
+},
+{
+"id": "essen",
+"name": "Essen & Trinken",
+"words": [
+{
+"t": "el desayuno",
+"n": "das Frühstück",
+"pos": "n",
+"ex": "El desayuno está incluido.",
+"exN": "Das Frühstück ist inklusive.",
+"g": "m"
+},
+{
+"t": "la cena",
+"n": "das Abendessen",
+"pos": "n",
+"ex": "La cena es a las nueve.",
+"exN": "Das Abendessen ist um neun.",
+"g": "f"
+},
+{
+"t": "la cuenta",
+"n": "die Rechnung",
+"pos": "n",
+"ex": "La cuenta, por favor.",
+"exN": "Die Rechnung, bitte.",
+"g": "f"
+},
+{
+"t": "el camarero",
+"n": "der Kellner",
+"pos": "n",
+"ex": "El camarero es muy amable.",
+"exN": "Der Kellner ist sehr freundlich.",
+"g": "m"
+},
+{
+"t": "la carta",
+"n": "die Speisekarte",
+"pos": "n",
+"ex": "¿Nos trae la carta, por favor?",
+"exN": "Bringen Sie uns bitte die Speisekarte?",
+"g": "f"
+},
+{
+"t": "el pan",
+"n": "das Brot",
+"pos": "n",
+"ex": "El pan está recién hecho.",
+"exN": "Das Brot ist frisch gebacken.",
+"g": "m"
+},
+{
+"t": "el queso",
+"n": "der Käse",
+"pos": "n",
+"ex": "Me encanta el queso manchego.",
+"exN": "Ich liebe Manchego-Käse.",
+"g": "m"
+},
+{
+"t": "la carne",
+"n": "das Fleisch",
+"pos": "n",
+"ex": "No como carne.",
+"exN": "Ich esse kein Fleisch.",
+"g": "f"
+},
+{
+"t": "el pescado",
+"n": "der Fisch (als Essen)",
+"pos": "n",
+"ex": "El pescado está muy fresco.",
+"exN": "Der Fisch ist sehr frisch.",
+"g": "m"
+},
+{
+"t": "la verdura",
+"n": "das Gemüse",
+"pos": "n",
+"ex": "Como mucha verdura.",
+"exN": "Ich esse viel Gemüse.",
+"g": "f"
+},
+{
+"t": "la fruta",
+"n": "das Obst",
+"pos": "n",
+"ex": "La fruta del mercado es buenísima.",
+"exN": "Das Obst vom Markt ist super.",
+"g": "f"
+},
+{
+"t": "el huevo",
+"n": "das Ei",
+"pos": "n",
+"ex": "Quiero dos huevos fritos.",
+"exN": "Ich möchte zwei Spiegeleier.",
+"g": "m"
+},
+{
+"t": "la leche",
+"n": "die Milch",
+"pos": "n",
+"ex": "Un café con leche, por favor.",
+"exN": "Einen Milchkaffee, bitte.",
+"g": "f"
+},
+{
+"t": "el vino",
+"n": "der Wein",
+"pos": "n",
+"ex": "Una copa de vino tinto.",
+"exN": "Ein Glas Rotwein.",
+"g": "m"
+},
+{
+"t": "la cerveza",
+"n": "das Bier",
+"pos": "n",
+"ex": "Dos cervezas, por favor.",
+"exN": "Zwei Bier, bitte.",
+"g": "f"
+},
+{
+"t": "el azúcar",
+"n": "der Zucker",
+"pos": "n",
+"ex": "Sin azúcar, gracias.",
+"exN": "Ohne Zucker, danke.",
+"g": "m"
+},
+{
+"t": "rico",
+"n": "lecker",
+"pos": "adj",
+"ex": "¡Qué rico está!",
+"exN": "Wie lecker!"
+},
+{
+"t": "picante",
+"n": "scharf",
+"pos": "adj",
+"ex": "¿Es picante?",
+"exN": "Ist es scharf?"
+},
+{
+"t": "cocinar",
+"n": "kochen",
+"pos": "v",
+"ex": "Me gusta cocinar para mis amigos.",
+"exN": "Ich koche gern für meine Freunde."
+},
+{
+"t": "tener hambre",
+"n": "Hunger haben",
+"pos": "phr",
+"ex": "Tengo mucha hambre.",
+"exN": "Ich habe großen Hunger."
+}
+]
+},
+{
+"id": "politik",
+"name": "Politik & Gesellschaft",
+"words": [
+{
+"t": "el gobierno",
+"n": "die Regierung",
+"pos": "n",
+"ex": "El gobierno anunció nuevas medidas.",
+"exN": "Die Regierung kündigte neue Maßnahmen an.",
+"g": "m"
+},
+{
+"t": "las elecciones",
+"n": "die Wahlen",
+"pos": "n",
+"ex": "Las elecciones son en mayo.",
+"exN": "Die Wahlen sind im Mai.",
+"g": "f"
+},
+{
+"t": "votar",
+"n": "wählen; abstimmen",
+"pos": "v",
+"ex": "Mañana vamos a votar.",
+"exN": "Morgen gehen wir wählen."
+},
+{
+"t": "el partido",
+"n": "die Partei; das Spiel",
+"pos": "n",
+"ex": "Es el partido más votado.",
+"exN": "Es ist die Partei mit den meisten Stimmen.",
+"g": "m"
+},
+{
+"t": "la ley",
+"n": "das Gesetz",
+"pos": "n",
+"ex": "El parlamento aprobó la ley.",
+"exN": "Das Parlament hat das Gesetz verabschiedet.",
+"g": "f"
+},
+{
+"t": "el derecho",
+"n": "das Recht",
+"pos": "n",
+"ex": "Es un derecho fundamental.",
+"exN": "Das ist ein Grundrecht.",
+"g": "m"
+},
+{
+"t": "la sociedad",
+"n": "die Gesellschaft",
+"pos": "n",
+"ex": "Es un problema de toda la sociedad.",
+"exN": "Das ist ein Problem der ganzen Gesellschaft.",
+"g": "f"
+},
+{
+"t": "la crisis",
+"n": "die Krise",
+"pos": "n",
+"ex": "La crisis económica afecta a todos.",
+"exN": "Die Wirtschaftskrise betrifft alle.",
+"g": "f"
+},
+{
+"t": "la guerra",
+"n": "der Krieg",
+"pos": "n",
+"ex": "La guerra duró tres años.",
+"exN": "Der Krieg dauerte drei Jahre.",
+"g": "f"
+},
+{
+"t": "la paz",
+"n": "der Frieden",
+"pos": "n",
+"ex": "Todos queremos la paz.",
+"exN": "Wir alle wollen Frieden.",
+"g": "f"
+},
+{
+"t": "el ciudadano",
+"n": "der Bürger",
+"pos": "n",
+"ex": "Los ciudadanos protestan en la calle.",
+"exN": "Die Bürger protestieren auf der Straße.",
+"g": "m"
+},
+{
+"t": "la manifestación",
+"n": "die Demonstration",
+"pos": "n",
+"ex": "Hubo una gran manifestación en Madrid.",
+"exN": "Es gab eine große Demonstration in Madrid.",
+"g": "f"
+},
+{
+"t": "el presidente",
+"n": "der Präsident",
+"pos": "n",
+"ex": "El presidente dio un discurso.",
+"exN": "Der Präsident hielt eine Rede.",
+"g": "m"
+},
+{
+"t": "el ministro",
+"n": "der Minister",
+"pos": "n",
+"ex": "La ministra de Sanidad habló hoy.",
+"exN": "Die Gesundheitsministerin sprach heute.",
+"g": "m"
+},
+{
+"t": "la salud",
+"n": "die Gesundheit",
+"pos": "n",
+"ex": "La salud es lo más importante.",
+"exN": "Gesundheit ist das Wichtigste.",
+"g": "f"
+},
+{
+"t": "la vacuna",
+"n": "der Impfstoff; die Impfung",
+"pos": "n",
+"ex": "La vacuna está disponible para todos.",
+"exN": "Der Impfstoff ist für alle verfügbar.",
+"g": "f"
+},
+{
+"t": "la pobreza",
+"n": "die Armut",
+"pos": "n",
+"ex": "La pobreza ha aumentado.",
+"exN": "Die Armut hat zugenommen.",
+"g": "f"
+},
+{
+"t": "la desigualdad",
+"n": "die Ungleichheit",
+"pos": "n",
+"ex": "La desigualdad es un gran problema.",
+"exN": "Ungleichheit ist ein großes Problem.",
+"g": "f"
+},
+{
+"t": "apoyar",
+"n": "unterstützen",
+"pos": "v",
+"ex": "Muchos apoyan la propuesta.",
+"exN": "Viele unterstützen den Vorschlag."
+},
+{
+"t": "exigir",
+"n": "fordern; verlangen",
+"pos": "v",
+"ex": "Los trabajadores exigen mejores sueldos.",
+"exN": "Die Arbeiter fordern bessere Löhne."
+}
+]
+},
+{
+"id": "medien",
+"name": "Medien & Kultur",
+"words": [
+{
+"t": "el periódico",
+"n": "die Zeitung",
+"pos": "n",
+"ex": "Leo el periódico cada mañana.",
+"exN": "Ich lese jeden Morgen die Zeitung.",
+"g": "m"
+},
+{
+"t": "la noticia",
+"n": "die Nachricht",
+"pos": "n",
+"ex": "¿Has visto la noticia?",
+"exN": "Hast du die Nachricht gesehen?",
+"g": "f"
+},
+{
+"t": "el periodista",
+"n": "der Journalist",
+"pos": "n",
+"ex": "La periodista hizo una entrevista.",
+"exN": "Die Journalistin hat ein Interview geführt.",
+"g": "m"
+},
+{
+"t": "la entrevista",
+"n": "das Interview",
+"pos": "n",
+"ex": "La entrevista sale mañana.",
+"exN": "Das Interview erscheint morgen.",
+"g": "f"
+},
+{
+"t": "el artículo",
+"n": "der Artikel",
+"pos": "n",
+"ex": "Escribí un artículo sobre vacunas.",
+"exN": "Ich habe einen Artikel über Impfstoffe geschrieben.",
+"g": "m"
+},
+{
+"t": "la fuente",
+"n": "die Quelle; der Brunnen",
+"pos": "n",
+"ex": "¿Cuál es la fuente de esta información?",
+"exN": "Was ist die Quelle dieser Information?",
+"g": "f"
+},
+{
+"t": "investigar",
+"n": "recherchieren; forschen",
+"pos": "v",
+"ex": "Estoy investigando un tema nuevo.",
+"exN": "Ich recherchiere zu einem neuen Thema."
+},
+{
+"t": "publicar",
+"n": "veröffentlichen",
+"pos": "v",
+"ex": "Van a publicar el libro en marzo.",
+"exN": "Sie veröffentlichen das Buch im März."
+},
+{
+"t": "la película",
+"n": "der Film",
+"pos": "n",
+"ex": "Vimos una película española.",
+"exN": "Wir haben einen spanischen Film gesehen.",
+"g": "f"
+},
+{
+"t": "el actor",
+"n": "der Schauspieler",
+"pos": "n",
+"ex": "El actor ganó un premio.",
+"exN": "Der Schauspieler hat einen Preis gewonnen.",
+"g": "m"
+},
+{
+"t": "la obra",
+"n": "das Werk; das Theaterstück",
+"pos": "n",
+"ex": "La obra de teatro fue un éxito.",
+"exN": "Das Theaterstück war ein Erfolg.",
+"g": "f"
+},
+{
+"t": "el escenario",
+"n": "die Bühne",
+"pos": "n",
+"ex": "Los actores salen al escenario.",
+"exN": "Die Schauspieler kommen auf die Bühne.",
+"g": "m"
+},
+{
+"t": "el estreno",
+"n": "die Premiere",
+"pos": "n",
+"ex": "El estreno es el viernes.",
+"exN": "Die Premiere ist am Freitag.",
+"g": "m"
+},
+{
+"t": "la serie",
+"n": "die Serie",
+"pos": "n",
+"ex": "Estoy viendo una serie muy buena.",
+"exN": "Ich schaue gerade eine sehr gute Serie.",
+"g": "f"
+},
+{
+"t": "el podcast",
+"n": "der Podcast",
+"pos": "n",
+"ex": "Escucho un podcast en español.",
+"exN": "Ich höre einen Podcast auf Spanisch.",
+"g": "m"
+},
+{
+"t": "la pantalla",
+"n": "der Bildschirm; die Leinwand",
+"pos": "n",
+"ex": "La pantalla es muy pequeña.",
+"exN": "Der Bildschirm ist sehr klein.",
+"g": "f"
+},
+{
+"t": "el titular",
+"n": "die Schlagzeile",
+"pos": "n",
+"ex": "El titular es muy exagerado.",
+"exN": "Die Schlagzeile ist sehr übertrieben.",
+"g": "m"
+},
+{
+"t": "la portada",
+"n": "die Titelseite",
+"pos": "n",
+"ex": "La noticia sale en portada.",
+"exN": "Die Nachricht steht auf der Titelseite.",
+"g": "f"
+},
+{
+"t": "emitir",
+"n": "senden; ausstrahlen",
+"pos": "v",
+"ex": "El programa se emite a las diez.",
+"exN": "Die Sendung läuft um zehn."
+},
+{
+"t": "el público",
+"n": "das Publikum",
+"pos": "n",
+"ex": "El público aplaudió mucho.",
+"exN": "Das Publikum hat viel geklatscht.",
+"g": "m"
+}
+]
 }
 ],
   deck: [

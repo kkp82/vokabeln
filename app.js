@@ -38,6 +38,9 @@
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
+      topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen",
+      topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
+      tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)",
       verbs: "Verben üben", verbsSub: "Zeit und Person zufällig", verbForm: "Verbform", tenses: "Zeiten", vos: "mit vosotros",
       verbDone: (n, k) => `${k} von ${n} richtig.`, again2: "Noch eine Runde", allForms: "Alle Formen",
       moreNew: (n) => `${n} weitere neue Wörter`, freePractice: "Freies Üben", freeHint: "Wiederholt gelernte Wörter, die schwächsten zuerst. Ändert deinen Lernplan nicht.",
@@ -76,6 +79,9 @@
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
+      topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics",
+      topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
+      tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)",
       verbs: "Practise verbs", verbsSub: "Random tense and person", verbForm: "Verb form", tenses: "Tenses", vos: "with vosotros",
       verbDone: (n, k) => `${k} of ${n} correct.`, again2: "Another round", allForms: "All forms",
       moreNew: (n) => `${n} more new words`, freePractice: "Free practice", freeHint: "Repeats words you have learned, weakest first. Does not change your schedule.",
@@ -85,7 +91,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5" };
+  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5" };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
   const saveSettings = () => localStorage.setItem(SKEY, JSON.stringify(S));
@@ -102,7 +108,7 @@
     log = JSON.parse(localStorage.getItem(lk()) || "{}");
     // Add deck words that are not yet in the store (keeps progress on existing ones).
     const have = new Set(cards.map((c) => c.id));
-    const byOrder = new Map(cards.filter((c) => c.src === "deck").map((c) => [c.order, c]));
+    const byOrder = new Map(cards.filter((c) => c.src === "deck" && (c.deck || "top200") === "top200").map((c) => [c.order, c]));
     L.deck.forEach((d, i) => {
       const id = "d:" + d.t + "|" + d.n;
       // Word list updated (e.g. clearer translation): keep the progress, take the new text.
@@ -113,11 +119,16 @@
       if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
+    (L.topics || []).forEach((tp) => tp.words.forEach((d, i) => {
+      const id = "t:" + tp.id + ":" + d.t + "|" + d.n;
+      if (!have.has(id)) cards.push({ id, src: "deck", deck: tp.id, tags: [tp.id], order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
+    }));
     (L.extra || []).forEach((d, i) => {
       const id = "x:" + d.t + "|" + d.n;
       const mine = cards.find((c) => c.id === id);
       if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
-      if (!have.has(id)) cards.push({ id, src: "user", t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() + i });
+      if (mine && d.tags && !mine.tags) mine.tags = d.tags;
+      if (!have.has(id)) cards.push({ id, src: "user", tags: d.tags || [], t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() + i });
     });
     persist();
   }
@@ -138,6 +149,7 @@
     flip: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>',
     speaker: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
     verb: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/></svg>',
+    tag: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
     check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
     alert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
   };
@@ -182,10 +194,24 @@
     return n;
   }
   function dueCards() { return cards.filter((c) => !c.hidden && SRS.isDue(c)).sort((a, b) => a.due - b.due); }
+  const deckOn = (c) => S.decks.includes(c.deck || "top200");
+  let lastTags = [], wordTag = "";
+  // A typed tag name becomes the id of the theme deck with that name, otherwise the name itself.
+  function tagId(name) {
+    const tp = (L.topics || []).find((t) => t.id === name || t.name.toLowerCase() === name.toLowerCase());
+    return tp ? tp.id : name;
+  }
+  // Names of all themes and tags: theme decks first, then your own tags.
+  function allTags() {
+    const out = new Map((L.topics || []).map((t) => [t.id, t.name]));
+    for (const c of cards) for (const t of c.tags || []) if (!out.has(t)) out.set(t, t);
+    return out;
+  }
+  const hasTag = (c, t) => !c.hidden && ((c.tags || []).includes(t) || (c.deck || (c.src === "deck" ? "top200" : "")) === t);
   function newCards() {
     const user = cards.filter((c) => !c.hidden && c.src === "user" && c.step < 0).sort((a, b) => a.created - b.created);
     const left = Math.max(0, S.newPerDay - todayLog().intro);
-    const deck = cards.filter((c) => !c.hidden && c.src === "deck" && c.step < 0).sort((a, b) => a.order - b.order).slice(0, left);
+    const deck = cards.filter((c) => !c.hidden && c.src === "deck" && c.step < 0 && deckOn(c)).sort((a, b) => a.order - b.order).slice(0, left);
     return [...user, ...deck];
   }
 
@@ -195,7 +221,7 @@
     if (v === "verbs" && view !== "verbs") vs = null;
     if (updatePending && v === "home") return location.reload(); document.querySelectorAll(".toast").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
-    ({ verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
+    ({ topics: renderTopics, verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
   $app.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]");
@@ -226,6 +252,7 @@
         <button class="tile" data-go="add">${icon.plus}${T.addWord}</button>
         <button class="tile" data-go="stats">${icon.chart}${T.progress}</button>
         <button class="tile" data-go="words">${icon.list}${T.words}</button>
+        <button class="tile" data-go="topics">${icon.tag}${T.topics}</button>
         <button class="tile" data-go="settings">${icon.gear}${T.settings}</button>
       </div>
       <div class="col">
@@ -246,7 +273,7 @@
 
   // ---------- keep going after a session ----------
   const MORE = 10;
-  function moreNew() { return cards.filter((c) => !c.hidden && c.step < 0).sort((a, b) => (a.src === "user" ? -1 : 0) - (b.src === "user" ? -1 : 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, MORE); }
+  function moreNew() { return cards.filter((c) => !c.hidden && c.step < 0 && (c.src === "user" || deckOn(c))).sort((a, b) => (a.src === "user" ? -1 : 0) - (b.src === "user" ? -1 : 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, MORE); }
   function freePool() {
     const learned = cards.filter((c) => !c.hidden && c.step >= 0);
     // Weakest first: low step and many mistakes, then shuffle a little.
@@ -304,7 +331,7 @@
     const toName = dir === "n2t" ? L.target.name : L.native.name;
     const isNew = c.step < 0;
     const badge = isNew ? `<span class="tag new corner-l">${T.isNew}</span>` : "";
-    const src = c.src === "deck" ? `<span class="corner-r">${esc(L.deckName)} · #${c.order + 1}</span>` : "";
+    const src = c.src === "deck" ? `<span class="corner-r">${esc(c.deck && c.deck !== "top200" ? allTags().get(c.deck) || c.deck : L.deckName + " · #" + (c.order + 1))}</span>` : "";
     if (S.mode === "flip") {
       $app.innerHTML = `${topbar()}
         <button class="flash" id="card">${badge}${src}<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>
@@ -463,6 +490,38 @@
     }
     if (found.length) return [found[0], "typo", found.slice(1)];
     return [word, "unknown", []];
+  }
+
+  // ---------- topics ----------
+  function renderTopics() {
+    const tags = allTags(), topicIds = new Set((L.topics || []).map((t) => t.id));
+    const row = (id, name, toggle) => {
+      const list = cards.filter((c) => hasTag(c, id)), learned = list.filter((c) => c.step >= 0).length;
+      return `<div class="panel" style="gap:10px"><div class="row between"><b>${esc(name)}</b><span class="small">${T.learnedOf(learned, list.length)}</span></div>
+        <div class="bar"><div style="width:${list.length ? (learned / list.length) * 100 : 0}%"></div></div>
+        <div class="row">${toggle ? `<button class="chip" data-deck="${esc(id)}" aria-pressed="${S.decks.includes(id)}">${T.inPlan}</button>` : ""}<span class="grow"></span>
+        <button class="btn small" data-learn="${esc(id)}" ${list.length ? "" : "disabled"}>${T.learnNow}</button></div></div>`;
+    };
+    const own = [...tags].filter(([id]) => !topicIds.has(id));
+    $app.innerHTML = `
+      <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.topics}</h1></div>
+      <p class="small" style="margin:0">${T.topicsHint}</p>
+      ${row("top200", L.deckName, true)}
+      ${(L.topics || []).map((t) => row(t.id, t.name, true)).join("")}
+      <div class="label">${T.ownTags}</div>
+      ${own.length ? own.map(([id, name]) => row(id, name, false)).join("") : `<p class="small" style="margin:0">${T.noOwnTags}</p>`}`;
+    $app.querySelectorAll("[data-deck]").forEach((b) => (b.onclick = () => {
+      const id = b.dataset.deck;
+      S.decks = S.decks.includes(id) ? S.decks.filter((x) => x !== id) : [...S.decks, id];
+      saveSettings(); b.setAttribute("aria-pressed", S.decks.includes(id));
+    }));
+    $app.querySelectorAll("[data-learn]").forEach((b) => (b.onclick = () => {
+      const id = b.dataset.learn, list = cards.filter((c) => hasTag(c, id));
+      const due = list.filter((c) => SRS.isDue(c)), fresh = list.filter((c) => c.step < 0).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).slice(0, 10);
+      const ids = [...due, ...fresh].map((c) => c.id);
+      // Nothing new or due left: practise the whole topic without changing the plan.
+      if (ids.length) startSession(ids); else startSession(list.map((c) => c.id).slice(0, 20), "free");
+    }));
   }
 
   // ---------- verb trainer ----------
@@ -654,6 +713,9 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="field"><label for="n">${esc(L.native.name)}</label><input id="n" class="input soft" lang="${L.native.code}"></div>
         <div class="field"><span class="small" style="font-weight:600">${T.gender}</span>
           <div class="chips" role="group" aria-label="${T.gender}">${gOpts.map(([g, l]) => `<button type="button" class="chip" data-g="${g}" aria-pressed="${g === ""}">${esc(l)}</button>`).join("")}</div></div>
+        <div class="field"><span class="small" style="font-weight:600">${T.tagLabel}</span>
+          <div class="chips" id="tagchips"></div>
+          <input id="newtag" class="input soft" placeholder="${T.newTag}" style="min-height:44px;font-size:15px"></div>
         <div id="preview"></div>
         <div class="row">${S.apiKey ? `<button type="button" class="btn" id="aibtn" style="flex:1">${T.aiCheck}</button>` : ""}<button class="btn primary" style="flex:2">${T.save}</button></div>
         ${S.apiKey ? "" : `<div class="small">${T.aiHint}</div>`}
@@ -662,6 +724,18 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="list">${waiting.length ? waiting.slice(0, 30).map((c) => `<div class="item"><span>${fmtTarget(c)}</span><span class="r">${esc(c.n)}</span></div>`).join("") : `<div class="empty">–</div>`}</div></div>`;
     const ti = document.getElementById("t"), ni = document.getElementById("n"), pv = document.getElementById("preview");
     let gChoice = "", keepSpelling = "";
+    const chosen = new Set(lastTags);
+    const tc = document.getElementById("tagchips"), nt = document.getElementById("newtag");
+    function drawTags() {
+      const names = allTags();
+      for (const t of chosen) if (!names.has(t)) names.set(t, t);
+      tc.innerHTML = [...names].map(([id, name]) => `<button type="button" class="chip" data-tag="${esc(id)}" aria-pressed="${chosen.has(id)}">${esc(name)}</button>`).join("");
+    }
+    tc.onclick = (e) => { const b = e.target.closest("[data-tag]"); if (!b) return; const t = b.dataset.tag; chosen.has(t) ? chosen.delete(t) : chosen.add(t); drawTags(); };
+    nt.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addNewTag(); } };
+    nt.onchange = addNewTag;
+    function addNewTag() { const v = nt.value.trim(); if (!v) return; chosen.add(tagId(v)); nt.value = ""; drawTags(); }
+    drawTags();
     const current = () => {
       if (ai) return ai;
       return cleanup(ti.value, ni.value, gChoice, keepSpelling);
@@ -714,7 +788,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const key = SRS.stripAccents(r.t.toLowerCase());
       if (cards.some((c) => !c.hidden && SRS.stripAccents(c.t.toLowerCase()) === key)) return toast(T.exists);
       cards.push({ id: "u:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), src: "user", t: r.t, n: r.n, g: r.g, pos: r.pos, note: r.note || "",
-        plural: r.plural || "", ex: r.ex || "", exN: r.exN || "", step: -1, due: null, created: Date.now() });
+        plural: r.plural || "", ex: r.ex || "", exN: r.exN || "", tags: [...chosen], step: -1, due: null, created: Date.now() });
+      lastTags = [...chosen];
       persist();
       toast(T.saved);
       renderAdd();
@@ -725,16 +800,19 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   }
 
   // ---------- word list ----------
-  function renderWords(q = "") {
+  function renderWords(q = "", tag = wordTag) {
+    wordTag = tag;
     const status = (c) => (c.step < 0 ? T.status.new : daysUntil(c.due) <= 0 ? T.status.dueToday : T.status.inD(daysUntil(c.due)));
     $app.innerHTML = `
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.words}</h1><span class="small grow" style="text-align:right">${cards.length}</span></div>
       <input id="q" class="input soft" type="search" placeholder="${T.search}" aria-label="${T.search}" value="${esc(q)}">
+      <div class="chips" id="wtags" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${[["", T.all], ...allTags()].map(([id, name]) => `<button class="chip" style="flex:none" data-wt="${esc(id)}" aria-pressed="${id === tag}">${esc(name)}</button>`).join("")}</div>
       <div class="list" id="wl"></div>`;
+    document.getElementById("wtags").onclick = (e) => { const b = e.target.closest("[data-wt]"); if (b) renderWords(document.getElementById("q").value, b.dataset.wt); };
     const wl = document.getElementById("wl"), qi = document.getElementById("q");
     function fill() {
       const s = SRS.stripAccents(qi.value.toLowerCase());
-      const list = cards.filter((c) => !c.hidden).filter((c) => !s || SRS.stripAccents((c.t + " " + c.n).toLowerCase()).includes(s))
+      const list = cards.filter((c) => !c.hidden && (!wordTag || hasTag(c, wordTag))).filter((c) => !s || SRS.stripAccents((c.t + " " + c.n).toLowerCase()).includes(s))
         .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
       wl.innerHTML = list.map((c) => `<button class="item" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${status(c)}</span></button>`).join("") || `<div class="empty">–</div>`;
       wl.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => editCard(b.dataset.id, b)));
@@ -745,16 +823,19 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   function editCard(id, el) {
     const c = cardById(id);
     const box = document.createElement("form");
-    box.className = "col"; box.style.padding = "14px 16px"; box.style.background = "#F4F6F8";
+    box.className = "col"; box.style.padding = "14px 16px"; box.style.background = "var(--bg)";
     box.innerHTML = `<div class="field"><label>${esc(L.target.name)}</label><input class="input soft" name="t" value="${esc(c.t)}"></div>
       <div class="field"><label>${esc(L.native.name)}</label><input class="input soft" name="n" value="${esc(c.n)}"></div>
       <div class="field"><label>${T.noteTitle}</label><input class="input soft" name="note" value="${esc(c.note || "")}"></div>
+      <div class="field"><label>${T.tagsField}</label><input class="input soft" name="tags" value="${esc((c.tags || []).map((t) => allTags().get(t) || t).join(", "))}"></div>
       <div class="row"><button type="button" class="btn small" data-a="del">${T.del}</button><button type="button" class="btn small" data-a="reset">${T.reset}</button><span class="grow"></span><button class="btn small primary">${T.save}</button></div>`;
     el.replaceWith(box);
     box.onsubmit = (e) => {
       e.preventDefault();
       const f = new FormData(box);
       c.t = f.get("t").trim(); c.n = f.get("n").trim(); c.note = f.get("note").trim();
+      c.tags = [...new Set(f.get("tags").split(",").map((x) => x.trim()).filter(Boolean).map(tagId))];
+      if (c.deck && c.deck !== "top200" && !c.tags.includes(c.deck)) c.tags.unshift(c.deck);
       const [a] = stripArt(c.t, L.target.articleWords);
       if (a) c.g = genderFromArticle(a) || c.g;
       persist(); renderWords(document.getElementById("q").value);
@@ -774,7 +855,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     let tot = 0, ok = 0;
     for (const [k, v] of Object.entries(log)) if (Date.now() - new Date(k).getTime() < 30 * SRS.DAY) { tot += v.n; ok += v.ok; }
     const acc = tot ? Math.round((ok / tot) * 100) : 0;
-    const deck = cards.filter((c) => c.src === "deck" && !c.hidden), deckDone = deck.filter((c) => c.step >= 0).length;
+    const deck = cards.filter((c) => c.src === "deck" && !c.hidden && (c.deck || "top200") === "top200"), deckDone = deck.filter((c) => c.step >= 0).length;
     const buckets = [cards.filter((c) => c.step < 0 && !c.hidden).length, ...SRS.STEPS.map((_, i) => learned.filter((c) => c.step === i).length)];
     const labels = [T.newShort, ...SRS.STEPS.map((d) => d + (L.ui === "de" ? " T" : " d"))];
     const max = Math.max(1, ...buckets.slice(1), Math.min(buckets[0], Math.max(...buckets.slice(1), 1) * 2));
