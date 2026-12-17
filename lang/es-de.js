@@ -33,1205 +33,1639 @@
 "t": "el alcalde",
 "n": "der Bürgermeister",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "El alcalde inauguró el nuevo parque.",
+"exN": "Der Bürgermeister hat den neuen Park eröffnet."
 },
 {
 "t": "el guion",
 "n": "das Drehbuch; das Skript",
 "pos": "n",
 "g": "m",
-"note": "Seit 2010 offiziell ohne Akzent (früher: guión)."
+"note": "Seit 2010 offiziell ohne Akzent (früher: guión).",
+"ex": "El guion de la película es muy bueno.",
+"exN": "Das Drehbuch des Films ist sehr gut."
 },
 {
 "t": "ensayar",
 "n": "proben; üben",
-"pos": "v"
+"pos": "v",
+"ex": "La banda ensaya los martes.",
+"exN": "Die Band probt dienstags."
 },
 {
 "t": "el papel",
 "n": "die Rolle (eines Schauspielers)",
 "pos": "n",
 "g": "m",
-"note": "el papel de un actor. el papel heißt auch: das Papier."
+"note": "el papel de un actor. el papel heißt auch: das Papier.",
+"ex": "Hace el papel de un médico.",
+"exN": "Er spielt die Rolle eines Arztes."
 },
 {
 "t": "bloquear",
 "n": "blockieren; sperren",
-"pos": "v"
+"pos": "v",
+"ex": "La nieve bloquea la carretera.",
+"exN": "Der Schnee blockiert die Straße."
 },
 {
 "t": "prepotente",
 "n": "überheblich; arrogant",
-"pos": "adj"
+"pos": "adj",
+"ex": "Es un jefe muy prepotente.",
+"exN": "Er ist ein sehr überheblicher Chef."
 },
 {
 "t": "despectivo",
 "n": "abwertend; verächtlich",
-"pos": "adj"
+"pos": "adj",
+"ex": "Habló en tono despectivo.",
+"exN": "Er sprach in abwertendem Ton."
 },
 {
 "t": "peyorativo",
 "n": "abwertend; pejorativ",
-"pos": "adj"
+"pos": "adj",
+"ex": "Esa palabra tiene un sentido peyorativo.",
+"exN": "Dieses Wort hat eine abwertende Bedeutung."
 },
 {
 "t": "irrespetuoso",
 "n": "respektlos",
-"pos": "adj"
+"pos": "adj",
+"ex": "Fue un comentario irrespetuoso.",
+"exN": "Das war ein respektloser Kommentar."
 },
 {
 "t": "el abastecimiento de agua",
 "n": "die Wasserversorgung",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "El abastecimiento de agua está garantizado.",
+"exN": "Die Wasserversorgung ist gesichert."
 },
 {
 "t": "el pozo",
 "n": "der Brunnen",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Sacan agua del pozo.",
+"exN": "Sie holen Wasser aus dem Brunnen."
 },
 {
 "t": "grabar",
 "n": "aufnehmen; aufzeichnen",
 "pos": "v",
-"note": "grabar en vídeo = auf Video aufnehmen (in Lateinamerika: video, ohne Akzent)."
+"note": "grabar en vídeo = auf Video aufnehmen (in Lateinamerika: video, ohne Akzent).",
+"ex": "Vamos a grabar un vídeo.",
+"exN": "Wir nehmen ein Video auf."
 },
 {
 "t": "escasos recursos",
 "n": "geringe Mittel",
 "pos": "phr",
-"note": "una familia de escasos recursos = eine einkommensschwache Familie."
+"note": "una familia de escasos recursos = eine einkommensschwache Familie.",
+"ex": "Ayudan a familias de escasos recursos.",
+"exN": "Sie helfen einkommensschwachen Familien."
 },
 {
 "t": "vigente",
 "n": "gültig; in Kraft",
-"pos": "adj"
+"pos": "adj",
+"ex": "La ley sigue vigente.",
+"exN": "Das Gesetz ist weiterhin in Kraft."
 },
 {
 "t": "el anuncio",
 "n": "die Anzeige; die Ankündigung; die Werbung",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Vi el anuncio en el periódico.",
+"exN": "Ich habe die Anzeige in der Zeitung gesehen."
 },
 {
 "t": "boicotear",
 "n": "boykottieren",
-"pos": "v"
+"pos": "v",
+"ex": "Decidieron boicotear la marca.",
+"exN": "Sie beschlossen, die Marke zu boykottieren."
 },
 {
 "t": "el baño de sangre",
 "n": "das Blutbad",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "La guerra terminó en un baño de sangre.",
+"exN": "Der Krieg endete in einem Blutbad."
 }
 ],
   deck: [
 {
 "t": "de",
 "n": "von; aus",
-"pos": "prep"
+"pos": "prep",
+"ex": "Soy de Alemania.",
+"exN": "Ich bin aus Deutschland."
 },
 {
 "t": "que",
 "n": "dass; der/die/das (Relativ)",
 "pos": "conj",
-"note": "Fragewort „was“ = qué."
+"note": "Fragewort „was“ = qué.",
+"ex": "Creo que tienes razón.",
+"exN": "Ich glaube, dass du recht hast."
 },
 {
 "t": "y",
 "n": "und",
-"pos": "conj"
+"pos": "conj",
+"ex": "Pan y agua, por favor.",
+"exN": "Brot und Wasser, bitte."
 },
 {
 "t": "a",
 "n": "zu; nach; an",
-"pos": "prep"
+"pos": "prep",
+"ex": "Mañana voy a Madrid.",
+"exN": "Morgen fahre ich nach Madrid."
 },
 {
 "t": "en",
 "n": "in; auf",
-"pos": "prep"
+"pos": "prep",
+"ex": "Vivo en una ciudad pequeña.",
+"exN": "Ich wohne in einer kleinen Stadt."
 },
 {
 "t": "un / una",
 "n": "ein / eine",
-"pos": "art"
+"pos": "art",
+"ex": "Tengo un hermano y una hermana.",
+"exN": "Ich habe einen Bruder und eine Schwester."
 },
 {
 "t": "ser",
 "n": "sein (Wesen, dauerhaft)",
 "pos": "v",
-"note": "Wer/was jemand ist: Soy alemán. Soy alto."
+"note": "Wer/was jemand ist: Soy alemán. Soy alto.",
+"ex": "Mi madre es médica.",
+"exN": "Meine Mutter ist Ärztin."
 },
 {
 "t": "no",
 "n": "nicht; nein",
-"pos": "adv"
+"pos": "adv",
+"ex": "No hablo francés.",
+"exN": "Ich spreche kein Französisch."
 },
 {
 "t": "haber",
 "n": "haben / es gibt",
 "pos": "v",
-"note": "Hilfsverb: he comido = ich habe gegessen. hay = es gibt. Besitzen = tener."
+"note": "Hilfsverb: he comido = ich habe gegessen. hay = es gibt. Besitzen = tener.",
+"ex": "Hay un café en la esquina.",
+"exN": "Es gibt ein Café an der Ecke."
 },
 {
 "t": "por",
 "n": "durch; wegen; für (Grund)",
 "pos": "prep",
-"note": "Grund, Weg, Austausch: gracias por todo. Zweck/Empfänger = para."
+"note": "Grund, Weg, Austausch: gracias por todo. Zweck/Empfänger = para.",
+"ex": "Gracias por tu ayuda.",
+"exN": "Danke für deine Hilfe."
 },
 {
 "t": "con",
 "n": "mit",
-"pos": "prep"
+"pos": "prep",
+"ex": "Café con leche, por favor.",
+"exN": "Kaffee mit Milch, bitte."
 },
 {
 "t": "para",
 "n": "für (Zweck, Empfänger); um zu",
 "pos": "prep",
-"note": "Es para ti. Grund = por."
+"note": "Es para ti. Grund = por.",
+"ex": "Este regalo es para ti.",
+"exN": "Dieses Geschenk ist für dich."
 },
 {
 "t": "como",
 "n": "wie (Vergleich)",
 "pos": "conj",
-"note": "Ohne Akzent. Fragewort = cómo."
+"note": "Ohne Akzent. Fragewort = cómo.",
+"ex": "Duerme como un niño.",
+"exN": "Er schläft wie ein Kind."
 },
 {
 "t": "estar",
 "n": "sein (Zustand, Ort)",
 "pos": "v",
-"note": "Wie/wo jemand ist: Estoy cansado. Estoy en casa."
+"note": "Wie/wo jemand ist: Estoy cansado. Estoy en casa.",
+"ex": "Estoy cansado hoy.",
+"exN": "Ich bin heute müde."
 },
 {
 "t": "tener",
 "n": "haben (besitzen)",
 "pos": "v",
-"note": "Tengo un perro = Ich habe einen Hund. Hilfsverb ist haber."
+"note": "Tengo un perro = Ich habe einen Hund. Hilfsverb ist haber.",
+"ex": "Tengo dos gatos.",
+"exN": "Ich habe zwei Katzen."
 },
 {
 "t": "todo",
 "n": "alles; ganz",
-"pos": "pron"
+"pos": "pron",
+"ex": "Todo está bien.",
+"exN": "Alles ist gut."
 },
 {
 "t": "pero",
 "n": "aber",
 "pos": "conj",
-"note": "Mit einem r. perro = Hund."
+"note": "Mit einem r. perro = Hund.",
+"ex": "Es caro, pero es bueno.",
+"exN": "Es ist teuer, aber gut."
 },
 {
 "t": "más",
 "n": "mehr",
-"pos": "adv"
+"pos": "adv",
+"ex": "Quiero más agua.",
+"exN": "Ich möchte mehr Wasser."
 },
 {
 "t": "hacer",
 "n": "machen; tun",
-"pos": "v"
+"pos": "v",
+"ex": "¿Qué haces mañana?",
+"exN": "Was machst du morgen?"
 },
 {
 "t": "o",
 "n": "oder",
-"pos": "conj"
+"pos": "conj",
+"ex": "¿Té o café?",
+"exN": "Tee oder Kaffee?"
 },
 {
 "t": "poder",
 "n": "können (fähig sein, dürfen)",
 "pos": "v",
-"note": "¿Puedo entrar? Gelernt können (z. B. schwimmen) = saber."
+"note": "¿Puedo entrar? Gelernt können (z. B. schwimmen) = saber.",
+"ex": "¿Puedo abrir la ventana?",
+"exN": "Darf ich das Fenster öffnen?"
 },
 {
 "t": "decir",
 "n": "sagen",
-"pos": "v"
+"pos": "v",
+"ex": "¿Qué dice el médico?",
+"exN": "Was sagt der Arzt?"
 },
 {
 "t": "este / esta",
 "n": "dieser / diese",
-"pos": "pron"
+"pos": "pron",
+"ex": "Esta casa es muy bonita.",
+"exN": "Dieses Haus ist sehr schön."
 },
 {
 "t": "ir",
 "n": "gehen; fahren (hin)",
-"pos": "v"
+"pos": "v",
+"ex": "Vamos a la playa.",
+"exN": "Wir gehen zum Strand."
 },
 {
 "t": "otro",
 "n": "anderer",
 "pos": "adj",
-"note": "Nie \"un otro\": otro libro = ein anderes Buch."
+"note": "Nie \"un otro\": otro libro = ein anderes Buch.",
+"ex": "Quiero otro café.",
+"exN": "Ich möchte noch einen Kaffee."
 },
 {
 "t": "si",
 "n": "wenn (Bedingung); ob",
 "pos": "conj",
-"note": "Ohne Akzent. sí = ja. Zeitlich „wenn“ = cuando."
+"note": "Ohne Akzent. sí = ja. Zeitlich „wenn“ = cuando.",
+"ex": "Si llueve, me quedo en casa.",
+"exN": "Wenn es regnet, bleibe ich zu Hause."
 },
 {
 "t": "ya",
 "n": "schon",
-"pos": "adv"
+"pos": "adv",
+"ex": "Ya he comido.",
+"exN": "Ich habe schon gegessen."
 },
 {
 "t": "ver",
 "n": "sehen",
-"pos": "v"
+"pos": "v",
+"ex": "¿Ves el mar desde aquí?",
+"exN": "Siehst du das Meer von hier?"
 },
 {
 "t": "porque",
 "n": "weil",
 "pos": "conj",
-"note": "Zusammen, ohne Akzent. por qué = warum."
+"note": "Zusammen, ohne Akzent. por qué = warum.",
+"ex": "Estudio español porque me gusta.",
+"exN": "Ich lerne Spanisch, weil es mir gefällt."
 },
 {
 "t": "dar",
 "n": "geben",
-"pos": "v"
+"pos": "v",
+"ex": "Te doy mi número.",
+"exN": "Ich gebe dir meine Nummer."
 },
 {
 "t": "cuando",
 "n": "wenn (zeitlich); als",
 "pos": "conj",
-"note": "Bedingung „wenn“ = si."
+"note": "Bedingung „wenn“ = si.",
+"ex": "Cuando llego a casa, cocino.",
+"exN": "Wenn ich nach Hause komme, koche ich."
 },
 {
 "t": "él",
 "n": "er",
 "pos": "pron",
-"note": "Mit Akzent. el = der."
+"note": "Mit Akzent. el = der.",
+"ex": "Él trabaja en un banco.",
+"exN": "Er arbeitet in einer Bank."
 },
 {
 "t": "muy",
 "n": "sehr",
-"pos": "adv"
+"pos": "adv",
+"ex": "La sopa está muy caliente.",
+"exN": "Die Suppe ist sehr heiß."
 },
 {
 "t": "sin",
 "n": "ohne",
-"pos": "prep"
+"pos": "prep",
+"ex": "Un café sin azúcar.",
+"exN": "Einen Kaffee ohne Zucker."
 },
 {
 "t": "la vez",
 "n": "das Mal",
 "pos": "n",
 "g": "f",
-"note": "Plural: las veces."
+"note": "Plural: las veces.",
+"ex": "La próxima vez pago yo.",
+"exN": "Nächstes Mal zahle ich."
 },
 {
 "t": "mucho",
 "n": "viel",
-"pos": "adj"
+"pos": "adj",
+"ex": "Hace mucho calor.",
+"exN": "Es ist sehr heiß."
 },
 {
 "t": "saber",
 "n": "wissen; können (gelernt)",
 "pos": "v",
-"note": "Fakten wissen oder etwas gelernt haben: Sé nadar. Personen/Orte kennen = conocer."
+"note": "Fakten wissen oder etwas gelernt haben: Sé nadar. Personen/Orte kennen = conocer.",
+"ex": "No sé dónde está.",
+"exN": "Ich weiß nicht, wo er ist."
 },
 {
 "t": "qué",
 "n": "was (Frage)",
 "pos": "pron",
-"note": "Mit Akzent. que = dass."
+"note": "Mit Akzent. que = dass.",
+"ex": "¿Qué quieres comer?",
+"exN": "Was möchtest du essen?"
 },
 {
 "t": "sobre",
 "n": "über",
-"pos": "prep"
+"pos": "prep",
+"ex": "El libro está sobre la mesa.",
+"exN": "Das Buch liegt auf dem Tisch."
 },
 {
 "t": "mi",
 "n": "mein",
 "pos": "pron",
-"note": "Ohne Akzent. mí = mich (nach Präposition)."
+"note": "Ohne Akzent. mí = mich (nach Präposition).",
+"ex": "Mi casa es tu casa.",
+"exN": "Mein Haus ist dein Haus."
 },
 {
 "t": "yo",
 "n": "ich",
-"pos": "pron"
+"pos": "pron",
+"ex": "Yo me llamo Kai.",
+"exN": "Ich heiße Kai."
 },
 {
 "t": "también",
 "n": "auch",
-"pos": "adv"
+"pos": "adv",
+"ex": "Yo también quiero ir.",
+"exN": "Ich will auch mitkommen."
 },
 {
 "t": "hasta",
 "n": "bis",
-"pos": "prep"
+"pos": "prep",
+"ex": "¡Hasta mañana!",
+"exN": "Bis morgen!"
 },
 {
 "t": "el año",
 "n": "das Jahr",
 "pos": "n",
 "g": "m",
-"note": "Mit ñ! ano heißt etwas ganz anderes."
+"note": "Mit ñ! ano heißt etwas ganz anderes.",
+"ex": "El año que viene voy a España.",
+"exN": "Nächstes Jahr fahre ich nach Spanien."
 },
 {
 "t": "dos",
 "n": "zwei",
-"pos": "num"
+"pos": "num",
+"ex": "Tengo dos hijos.",
+"exN": "Ich habe zwei Kinder."
 },
 {
 "t": "querer",
 "n": "wollen; lieben",
-"pos": "v"
+"pos": "v",
+"ex": "Quiero aprender español.",
+"exN": "Ich will Spanisch lernen."
 },
 {
 "t": "entre",
 "n": "zwischen",
-"pos": "prep"
+"pos": "prep",
+"ex": "La farmacia está entre el banco y el bar.",
+"exN": "Die Apotheke ist zwischen der Bank und der Bar."
 },
 {
 "t": "así",
 "n": "so (auf diese Weise)",
 "pos": "adv",
-"note": "Así es. Vor Adjektiv = tan."
+"note": "Así es. Vor Adjektiv = tan.",
+"ex": "Así no funciona.",
+"exN": "So funktioniert das nicht."
 },
 {
 "t": "primero",
 "n": "erster",
-"pos": "adj"
+"pos": "adj",
+"ex": "Es mi primer viaje a México.",
+"exN": "Es ist meine erste Reise nach Mexiko."
 },
 {
 "t": "desde",
 "n": "seit; von",
-"pos": "prep"
+"pos": "prep",
+"ex": "Vivo aquí desde 2020.",
+"exN": "Ich wohne seit 2020 hier."
 },
 {
 "t": "grande",
 "n": "groß (Größe)",
 "pos": "adj",
-"note": "Körpergröße = alto."
+"note": "Körpergröße = alto.",
+"ex": "Madrid es una ciudad grande.",
+"exN": "Madrid ist eine große Stadt."
 },
 {
 "t": "llegar",
 "n": "ankommen",
-"pos": "v"
+"pos": "v",
+"ex": "El tren llega a las ocho.",
+"exN": "Der Zug kommt um acht an."
 },
 {
 "t": "pasar",
 "n": "passieren; verbringen",
-"pos": "v"
+"pos": "v",
+"ex": "¿Qué pasa?",
+"exN": "Was ist los?"
 },
 {
 "t": "el tiempo",
 "n": "die Zeit; das Wetter",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Hoy hace buen tiempo.",
+"exN": "Heute ist schönes Wetter."
 },
 {
 "t": "ella",
 "n": "sie (Einzahl)",
 "pos": "pron",
-"note": "Einzahl: sie (eine Frau)."
+"note": "Einzahl: sie (eine Frau).",
+"ex": "Ella habla tres idiomas.",
+"exN": "Sie spricht drei Sprachen."
 },
 {
 "t": "sí",
 "n": "ja",
 "pos": "adv",
-"note": "Mit Akzent. si = wenn."
+"note": "Mit Akzent. si = wenn.",
+"ex": "Sí, claro.",
+"exN": "Ja, natürlich."
 },
 {
 "t": "el día",
 "n": "der Tag",
 "pos": "n",
 "g": "m",
-"note": "Endet auf -a, ist aber maskulin."
+"note": "Endet auf -a, ist aber maskulin.",
+"ex": "Hoy es un buen día.",
+"exN": "Heute ist ein guter Tag."
 },
 {
 "t": "bien",
 "n": "gut (Adverb)",
 "pos": "adv",
-"note": "Estoy bien. Adjektiv = bueno."
+"note": "Estoy bien. Adjektiv = bueno.",
+"ex": "Estoy bien, gracias.",
+"exN": "Mir geht es gut, danke."
 },
 {
 "t": "poco",
 "n": "wenig",
-"pos": "adj"
+"pos": "adj",
+"ex": "Hablo un poco de español.",
+"exN": "Ich spreche ein bisschen Spanisch."
 },
 {
 "t": "deber",
 "n": "müssen; sollen",
-"pos": "v"
+"pos": "v",
+"ex": "Debes descansar.",
+"exN": "Du solltest dich ausruhen."
 },
 {
 "t": "entonces",
 "n": "dann (in dem Fall); also",
-"pos": "adv"
+"pos": "adv",
+"ex": "Entonces, ¿vienes o no?",
+"exN": "Also, kommst du oder nicht?"
 },
 {
 "t": "poner",
 "n": "setzen; stellen; legen",
-"pos": "v"
+"pos": "v",
+"ex": "Pon la leche en la nevera.",
+"exN": "Stell die Milch in den Kühlschrank."
 },
 {
 "t": "la cosa",
 "n": "die Sache; das Ding",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Tengo muchas cosas que hacer.",
+"exN": "Ich habe viel zu tun."
 },
 {
 "t": "el hombre",
 "n": "der Mann; der Mensch",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Ese hombre es mi vecino.",
+"exN": "Dieser Mann ist mein Nachbar."
 },
 {
 "t": "nuestro",
 "n": "unser",
-"pos": "pron"
+"pos": "pron",
+"ex": "Nuestro piso es pequeño.",
+"exN": "Unsere Wohnung ist klein."
 },
 {
 "t": "tan",
 "n": "so (+ Adjektiv)",
 "pos": "adv",
-"note": "tan grande = so groß. „auf diese Weise“ = así."
+"note": "tan grande = so groß. „auf diese Weise“ = así.",
+"ex": "¡Eres tan amable!",
+"exN": "Du bist so nett!"
 },
 {
 "t": "donde",
 "n": "wo (im Relativsatz)",
 "pos": "adv",
-"note": "la casa donde vivo. Fragewort = dónde."
+"note": "la casa donde vivo. Fragewort = dónde.",
+"ex": "Esta es la casa donde vivo.",
+"exN": "Das ist das Haus, in dem ich wohne."
 },
 {
 "t": "ahora",
 "n": "jetzt",
-"pos": "adv"
+"pos": "adv",
+"ex": "Ahora no tengo tiempo.",
+"exN": "Jetzt habe ich keine Zeit."
 },
 {
 "t": "después",
 "n": "danach; nachher",
-"pos": "adv"
+"pos": "adv",
+"ex": "Después de comer, duermo la siesta.",
+"exN": "Nach dem Essen mache ich Siesta."
 },
 {
 "t": "la vida",
 "n": "das Leben",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "La vida es bella.",
+"exN": "Das Leben ist schön."
 },
 {
 "t": "siempre",
 "n": "immer",
-"pos": "adv"
+"pos": "adv",
+"ex": "Siempre bebo café por la mañana.",
+"exN": "Morgens trinke ich immer Kaffee."
 },
 {
 "t": "creer",
 "n": "glauben",
-"pos": "v"
+"pos": "v",
+"ex": "Creo que va a llover.",
+"exN": "Ich glaube, es wird regnen."
 },
 {
 "t": "hablar",
 "n": "sprechen",
-"pos": "v"
+"pos": "v",
+"ex": "¿Hablas inglés?",
+"exN": "Sprichst du Englisch?"
 },
 {
 "t": "llevar",
 "n": "tragen; (mit)bringen",
-"pos": "v"
+"pos": "v",
+"ex": "Llevo un paraguas.",
+"exN": "Ich habe einen Regenschirm dabei."
 },
 {
 "t": "nada",
 "n": "nichts",
-"pos": "pron"
+"pos": "pron",
+"ex": "No pasa nada.",
+"exN": "Macht nichts."
 },
 {
 "t": "cada",
 "n": "jeder; jede; jedes",
-"pos": "adj"
+"pos": "adj",
+"ex": "Voy al gimnasio cada día.",
+"exN": "Ich gehe jeden Tag ins Fitnessstudio."
 },
 {
 "t": "menos",
 "n": "weniger",
-"pos": "adv"
+"pos": "adv",
+"ex": "Hoy hace menos frío.",
+"exN": "Heute ist es weniger kalt."
 },
 {
 "t": "nuevo",
 "n": "neu",
-"pos": "adj"
+"pos": "adj",
+"ex": "Tengo un móvil nuevo.",
+"exN": "Ich habe ein neues Handy."
 },
 {
 "t": "encontrar",
 "n": "finden",
-"pos": "v"
+"pos": "v",
+"ex": "No encuentro mis llaves.",
+"exN": "Ich finde meine Schlüssel nicht."
 },
 {
 "t": "algo",
 "n": "etwas",
-"pos": "pron"
+"pos": "pron",
+"ex": "¿Quieres algo de beber?",
+"exN": "Möchtest du etwas trinken?"
 },
 {
 "t": "solo",
 "n": "nur; allein",
-"pos": "adv"
+"pos": "adv",
+"ex": "Solo quiero un café.",
+"exN": "Ich möchte nur einen Kaffee."
 },
 {
 "t": "pensar",
 "n": "denken",
-"pos": "v"
+"pos": "v",
+"ex": "¿Qué piensas?",
+"exN": "Was denkst du?"
 },
 {
 "t": "la casa",
 "n": "das Haus",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Vuelvo a casa a las seis.",
+"exN": "Ich komme um sechs nach Hause."
 },
 {
 "t": "el mundo",
 "n": "die Welt",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Quiero viajar por todo el mundo.",
+"exN": "Ich möchte um die ganze Welt reisen."
 },
 {
 "t": "el país",
 "n": "das Land (Staat)",
 "pos": "n",
 "g": "m",
-"note": "Mit Akzent auf dem í. Boden/Erde = la tierra."
+"note": "Mit Akzent auf dem í. Boden/Erde = la tierra.",
+"ex": "España es un país muy bonito.",
+"exN": "Spanien ist ein sehr schönes Land."
 },
 {
 "t": "tres",
 "n": "drei",
-"pos": "num"
+"pos": "num",
+"ex": "Son las tres.",
+"exN": "Es ist drei Uhr."
 },
 {
 "t": "salir",
 "n": "ausgehen; hinausgehen",
-"pos": "v"
+"pos": "v",
+"ex": "Salgo de casa a las ocho.",
+"exN": "Ich gehe um acht aus dem Haus."
 },
 {
 "t": "volver",
 "n": "zurückkommen",
-"pos": "v"
+"pos": "v",
+"ex": "¿Cuándo vuelves?",
+"exN": "Wann kommst du zurück?"
 },
 {
 "t": "tomar",
 "n": "nehmen; (etwas) trinken",
 "pos": "v",
-"note": "¿Qué quieres tomar? = Was möchtest du trinken?"
+"note": "¿Qué quieres tomar? = Was möchtest du trinken?",
+"ex": "¿Qué vas a tomar?",
+"exN": "Was nimmst du?"
 },
 {
 "t": "conocer",
 "n": "kennen (Person, Ort); kennenlernen",
 "pos": "v",
-"note": "Conozco Madrid. Wissen (Fakten) = saber."
+"note": "Conozco Madrid. Wissen (Fakten) = saber.",
+"ex": "¿Conoces a mi hermana?",
+"exN": "Kennst du meine Schwester?"
 },
 {
 "t": "vivir",
 "n": "leben; wohnen",
-"pos": "v"
+"pos": "v",
+"ex": "Vivo en Berlín.",
+"exN": "Ich wohne in Berlin."
 },
 {
 "t": "sentir",
 "n": "fühlen",
-"pos": "v"
+"pos": "v",
+"ex": "Lo siento mucho.",
+"exN": "Es tut mir sehr leid."
 },
 {
 "t": "mirar",
 "n": "anschauen",
-"pos": "v"
+"pos": "v",
+"ex": "Mira, ¡qué bonito!",
+"exN": "Schau mal, wie schön!"
 },
 {
 "t": "empezar",
 "n": "anfangen",
-"pos": "v"
+"pos": "v",
+"ex": "La clase empieza a las nueve.",
+"exN": "Der Unterricht fängt um neun an."
 },
 {
 "t": "esperar",
 "n": "warten; hoffen",
-"pos": "v"
+"pos": "v",
+"ex": "Te espero en la estación.",
+"exN": "Ich warte am Bahnhof auf dich."
 },
 {
 "t": "buscar",
 "n": "suchen",
-"pos": "v"
+"pos": "v",
+"ex": "Busco un hotel barato.",
+"exN": "Ich suche ein günstiges Hotel."
 },
 {
 "t": "entrar",
 "n": "hineingehen; eintreten",
-"pos": "v"
+"pos": "v",
+"ex": "¿Podemos entrar?",
+"exN": "Dürfen wir hereinkommen?"
 },
 {
 "t": "trabajar",
 "n": "arbeiten",
-"pos": "v"
+"pos": "v",
+"ex": "Trabajo en casa los lunes.",
+"exN": "Montags arbeite ich zu Hause."
 },
 {
 "t": "escribir",
 "n": "schreiben",
-"pos": "v"
+"pos": "v",
+"ex": "Te escribo un mensaje.",
+"exN": "Ich schreibe dir eine Nachricht."
 },
 {
 "t": "perder",
 "n": "verlieren",
-"pos": "v"
+"pos": "v",
+"ex": "He perdido el autobús.",
+"exN": "Ich habe den Bus verpasst."
 },
 {
 "t": "entender",
 "n": "verstehen",
-"pos": "v"
+"pos": "v",
+"ex": "No entiendo la pregunta.",
+"exN": "Ich verstehe die Frage nicht."
 },
 {
 "t": "pedir",
 "n": "bitten; bestellen",
-"pos": "v"
+"pos": "v",
+"ex": "Voy a pedir una paella.",
+"exN": "Ich bestelle eine Paella."
 },
 {
 "t": "recordar",
 "n": "sich erinnern",
-"pos": "v"
+"pos": "v",
+"ex": "No recuerdo su nombre.",
+"exN": "Ich erinnere mich nicht an seinen Namen."
 },
 {
 "t": "terminar",
 "n": "beenden",
-"pos": "v"
+"pos": "v",
+"ex": "La película termina a las diez.",
+"exN": "Der Film endet um zehn."
 },
 {
 "t": "necesitar",
 "n": "brauchen",
-"pos": "v"
+"pos": "v",
+"ex": "Necesito ayuda.",
+"exN": "Ich brauche Hilfe."
 },
 {
 "t": "leer",
 "n": "lesen",
-"pos": "v"
+"pos": "v",
+"ex": "Me gusta leer por la noche.",
+"exN": "Ich lese gern abends."
 },
 {
 "t": "cambiar",
 "n": "ändern; wechseln",
-"pos": "v"
+"pos": "v",
+"ex": "Quiero cambiar dinero.",
+"exN": "Ich möchte Geld wechseln."
 },
 {
 "t": "abrir",
 "n": "öffnen",
-"pos": "v"
+"pos": "v",
+"ex": "¿A qué hora abre el museo?",
+"exN": "Wann öffnet das Museum?"
 },
 {
 "t": "oír",
 "n": "hören",
-"pos": "v"
+"pos": "v",
+"ex": "¿Me oyes bien?",
+"exN": "Hörst du mich gut?"
 },
 {
 "t": "comer",
 "n": "essen",
-"pos": "v"
+"pos": "v",
+"ex": "Comemos a las dos.",
+"exN": "Wir essen um zwei zu Mittag."
 },
 {
 "t": "beber",
 "n": "trinken",
-"pos": "v"
+"pos": "v",
+"ex": "No bebo alcohol.",
+"exN": "Ich trinke keinen Alkohol."
 },
 {
 "t": "dormir",
 "n": "schlafen",
-"pos": "v"
+"pos": "v",
+"ex": "Duermo ocho horas.",
+"exN": "Ich schlafe acht Stunden."
 },
 {
 "t": "venir",
 "n": "kommen (hierher)",
 "pos": "v",
-"note": "Weggehen/hingehen = ir."
+"note": "Weggehen/hingehen = ir.",
+"ex": "¿Vienes con nosotros?",
+"exN": "Kommst du mit uns?"
 },
 {
 "t": "gustar",
 "n": "gefallen",
 "pos": "v",
-"note": "Me gusta = Es gefällt mir / Ich mag."
+"note": "Me gusta = Es gefällt mir / Ich mag.",
+"ex": "Me gusta mucho la música.",
+"exN": "Ich mag Musik sehr."
 },
 {
 "t": "jugar",
 "n": "spielen",
-"pos": "v"
+"pos": "v",
+"ex": "Los niños juegan en el parque.",
+"exN": "Die Kinder spielen im Park."
 },
 {
 "t": "la mujer",
 "n": "die Frau",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Esa mujer es mi jefa.",
+"exN": "Diese Frau ist meine Chefin."
 },
 {
 "t": "el momento",
 "n": "der Moment; der Augenblick",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Un momento, por favor.",
+"exN": "Einen Moment, bitte."
 },
 {
 "t": "el lugar",
 "n": "der Ort",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Es un lugar tranquilo.",
+"exN": "Es ist ein ruhiger Ort."
 },
 {
 "t": "la persona",
 "n": "die Person",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Es una persona muy simpática.",
+"exN": "Sie ist ein sehr netter Mensch."
 },
 {
 "t": "el trabajo",
 "n": "die Arbeit",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Tengo mucho trabajo.",
+"exN": "Ich habe viel Arbeit."
 },
 {
 "t": "la hora",
 "n": "die Stunde; die Uhrzeit",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "¿Qué hora es?",
+"exN": "Wie spät ist es?"
 },
 {
 "t": "la mano",
 "n": "die Hand",
 "pos": "n",
 "g": "f",
-"note": "Endet auf -o, ist aber feminin."
+"note": "Endet auf -o, ist aber feminin.",
+"ex": "Lávate las manos.",
+"exN": "Wasch dir die Hände."
 },
 {
 "t": "la ciudad",
 "n": "die Stadt",
 "pos": "n",
 "g": "f",
-"note": "Wörter auf -dad sind feminin."
+"note": "Wörter auf -dad sind feminin.",
+"ex": "Barcelona es una ciudad preciosa.",
+"exN": "Barcelona ist eine wunderschöne Stadt."
 },
 {
 "t": "la noche",
 "n": "die Nacht; der (späte) Abend",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "¡Buenas noches!",
+"exN": "Gute Nacht!"
 },
 {
 "t": "el problema",
 "n": "das Problem",
 "pos": "n",
 "g": "m",
-"note": "Endet auf -a, ist aber maskulin (wie viele Wörter auf -ma)."
+"note": "Endet auf -a, ist aber maskulin (wie viele Wörter auf -ma).",
+"ex": "No hay problema.",
+"exN": "Kein Problem."
 },
 {
 "t": "el agua",
 "n": "das Wasser",
 "pos": "n",
 "g": "f",
-"note": "Feminin, aber \"el agua\" wegen des betonten a am Anfang."
+"note": "Feminin, aber \"el agua\" wegen des betonten a am Anfang.",
+"ex": "El agua está fría.",
+"exN": "Das Wasser ist kalt."
 },
 {
 "t": "la gente",
 "n": "die Leute",
 "pos": "n",
 "g": "f",
-"note": "Einzahl im Spanischen: la gente es simpática."
+"note": "Einzahl im Spanischen: la gente es simpática.",
+"ex": "La gente aquí es muy amable.",
+"exN": "Die Leute hier sind sehr freundlich."
 },
 {
 "t": "la familia",
 "n": "die Familie",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Mi familia vive en Hamburgo.",
+"exN": "Meine Familie wohnt in Hamburg."
 },
 {
 "t": "el nombre",
 "n": "der Name",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "¿Cuál es tu nombre?",
+"exN": "Wie ist dein Name?"
 },
 {
 "t": "la palabra",
 "n": "das Wort",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "No conozco esta palabra.",
+"exN": "Ich kenne dieses Wort nicht."
 },
 {
 "t": "el padre",
 "n": "der Vater",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Mi padre cocina muy bien.",
+"exN": "Mein Vater kocht sehr gut."
 },
 {
 "t": "la madre",
 "n": "die Mutter",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Mi madre vive en el campo.",
+"exN": "Meine Mutter wohnt auf dem Land."
 },
 {
 "t": "el hijo",
 "n": "der Sohn",
 "pos": "n",
 "g": "m",
-"note": "la hija = die Tochter."
+"note": "la hija = die Tochter.",
+"ex": "Su hijo tiene cinco años.",
+"exN": "Ihr Sohn ist fünf Jahre alt."
 },
 {
 "t": "el amigo",
 "n": "der Freund",
 "pos": "n",
 "g": "m",
-"note": "la amiga = die Freundin."
+"note": "la amiga = die Freundin.",
+"ex": "Voy al cine con un amigo.",
+"exN": "Ich gehe mit einem Freund ins Kino."
 },
 {
 "t": "la semana",
 "n": "die Woche",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Nos vemos la semana que viene.",
+"exN": "Wir sehen uns nächste Woche."
 },
 {
 "t": "el mes",
 "n": "der Monat",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "El mes pasado estuve en Sevilla.",
+"exN": "Letzten Monat war ich in Sevilla."
 },
 {
 "t": "la historia",
 "n": "die Geschichte",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Me encanta la historia de España.",
+"exN": "Ich liebe die Geschichte Spaniens."
 },
 {
 "t": "el camino",
 "n": "der Weg",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "¿Es este el camino a la playa?",
+"exN": "Ist das der Weg zum Strand?"
 },
 {
 "t": "la cabeza",
 "n": "der Kopf",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Me duele la cabeza.",
+"exN": "Ich habe Kopfschmerzen."
 },
 {
 "t": "el ojo",
 "n": "das Auge",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Tiene los ojos azules.",
+"exN": "Sie hat blaue Augen."
 },
 {
 "t": "la calle",
 "n": "die Straße",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Vivo en esta calle.",
+"exN": "Ich wohne in dieser Straße."
 },
 {
 "t": "el libro",
 "n": "das Buch",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Estoy leyendo un libro muy bueno.",
+"exN": "Ich lese gerade ein sehr gutes Buch."
 },
 {
 "t": "el dinero",
 "n": "das Geld",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "No tengo dinero.",
+"exN": "Ich habe kein Geld."
 },
 {
 "t": "la puerta",
 "n": "die Tür",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Cierra la puerta, por favor.",
+"exN": "Mach bitte die Tür zu."
 },
 {
 "t": "la verdad",
 "n": "die Wahrheit",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "¿Es verdad?",
+"exN": "Stimmt das?"
 },
 {
 "t": "la idea",
 "n": "die Idee",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "¡Qué buena idea!",
+"exN": "Was für eine gute Idee!"
 },
 {
 "t": "la tierra",
 "n": "die Erde; das Land (Boden)",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "La tierra está seca.",
+"exN": "Die Erde ist trocken."
 },
 {
 "t": "el fin",
 "n": "das Ende",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Por fin es viernes.",
+"exN": "Endlich ist Freitag."
 },
 {
 "t": "la razón",
 "n": "der Grund; die Vernunft",
 "pos": "n",
 "g": "f",
-"note": "tener razón = recht haben."
+"note": "tener razón = recht haben.",
+"ex": "Tienes razón.",
+"exN": "Du hast recht."
 },
 {
 "t": "la mañana",
 "n": "der Morgen (Tageszeit)",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Trabajo por la mañana.",
+"exN": "Ich arbeite vormittags."
 },
 {
 "t": "la tarde",
 "n": "der Nachmittag; der frühe Abend",
 "pos": "n",
 "g": "f",
-"note": "Als Adverb: tarde = spät."
+"note": "Als Adverb: tarde = spät.",
+"ex": "¡Buenas tardes!",
+"exN": "Guten Tag! (nachmittags)"
 },
 {
 "t": "el coche",
 "n": "das Auto",
 "pos": "n",
-"g": "m"
+"g": "m",
+"ex": "Vamos en coche.",
+"exN": "Wir fahren mit dem Auto."
 },
 {
 "t": "la comida",
 "n": "das Essen",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "La comida está lista.",
+"exN": "Das Essen ist fertig."
 },
 {
 "t": "la escuela",
 "n": "die Schule",
 "pos": "n",
-"g": "f"
+"g": "f",
+"ex": "Los niños van a la escuela.",
+"exN": "Die Kinder gehen zur Schule."
 },
 {
 "t": "el niño",
 "n": "das Kind (Junge)",
 "pos": "n",
 "g": "m",
-"note": "la niña = das Mädchen."
+"note": "la niña = das Mädchen.",
+"ex": "El niño tiene hambre.",
+"exN": "Das Kind hat Hunger."
 },
 {
 "t": "bueno",
 "n": "gut (Adjektiv)",
 "pos": "adj",
-"note": "Vor männl. Substantiv: buen. Adverb = bien."
+"note": "Vor männl. Substantiv: buen. Adverb = bien.",
+"ex": "Es un buen restaurante.",
+"exN": "Es ist ein gutes Restaurant."
 },
 {
 "t": "mejor",
 "n": "besser",
-"pos": "adj"
+"pos": "adj",
+"ex": "Hoy me siento mejor.",
+"exN": "Heute geht es mir besser."
 },
 {
 "t": "pequeño",
 "n": "klein",
-"pos": "adj"
+"pos": "adj",
+"ex": "Tengo un perro pequeño.",
+"exN": "Ich habe einen kleinen Hund."
 },
 {
 "t": "largo",
 "n": "lang",
 "pos": "adj",
-"note": "Falscher Freund: largo heißt nicht \"groß\"."
+"note": "Falscher Freund: largo heißt nicht \"groß\".",
+"ex": "Es un viaje muy largo.",
+"exN": "Es ist eine sehr lange Reise."
 },
 {
 "t": "importante",
 "n": "wichtig",
-"pos": "adj"
+"pos": "adj",
+"ex": "Es muy importante.",
+"exN": "Das ist sehr wichtig."
 },
 {
 "t": "posible",
 "n": "möglich",
-"pos": "adj"
+"pos": "adj",
+"ex": "¿Es posible pagar con tarjeta?",
+"exN": "Kann man mit Karte zahlen?"
 },
 {
 "t": "difícil",
 "n": "schwierig",
-"pos": "adj"
+"pos": "adj",
+"ex": "El examen fue difícil.",
+"exN": "Die Prüfung war schwierig."
 },
 {
 "t": "fácil",
 "n": "leicht; einfach",
-"pos": "adj"
+"pos": "adj",
+"ex": "El español no es tan difícil, es fácil.",
+"exN": "Spanisch ist nicht so schwer, es ist leicht."
 },
 {
 "t": "alto",
 "n": "hoch; groß (Körpergröße)",
-"pos": "adj"
+"pos": "adj",
+"ex": "Mi hermano es muy alto.",
+"exN": "Mein Bruder ist sehr groß."
 },
 {
 "t": "joven",
 "n": "jung",
-"pos": "adj"
+"pos": "adj",
+"ex": "Mi abuela se siente joven.",
+"exN": "Meine Oma fühlt sich jung."
 },
 {
 "t": "malo",
 "n": "schlecht",
-"pos": "adj"
+"pos": "adj",
+"ex": "Hace mal tiempo.",
+"exN": "Es ist schlechtes Wetter."
 },
 {
 "t": "claro",
 "n": "klar; hell",
 "pos": "adj",
-"note": "¡Claro! = Natürlich!"
+"note": "¡Claro! = Natürlich!",
+"ex": "¿Vienes? ¡Claro!",
+"exN": "Kommst du? Klar!"
 },
 {
 "t": "viejo",
 "n": "alt",
-"pos": "adj"
+"pos": "adj",
+"ex": "Es un edificio muy viejo.",
+"exN": "Das ist ein sehr altes Gebäude."
 },
 {
 "t": "blanco",
 "n": "weiß",
-"pos": "adj"
+"pos": "adj",
+"ex": "Quiero vino blanco.",
+"exN": "Ich möchte Weißwein."
 },
 {
 "t": "nunca",
 "n": "nie",
-"pos": "adv"
+"pos": "adv",
+"ex": "Nunca como carne.",
+"exN": "Ich esse nie Fleisch."
 },
 {
 "t": "aquí",
 "n": "hier",
-"pos": "adv"
+"pos": "adv",
+"ex": "Vivo aquí.",
+"exN": "Ich wohne hier."
 },
 {
 "t": "allí",
 "n": "dort",
-"pos": "adv"
+"pos": "adv",
+"ex": "El hotel está allí.",
+"exN": "Das Hotel ist dort."
 },
 {
 "t": "hoy",
 "n": "heute",
-"pos": "adv"
+"pos": "adv",
+"ex": "Hoy es lunes.",
+"exN": "Heute ist Montag."
 },
 {
 "t": "ayer",
 "n": "gestern",
-"pos": "adv"
+"pos": "adv",
+"ex": "Ayer fui al cine.",
+"exN": "Gestern war ich im Kino."
 },
 {
 "t": "mañana",
 "n": "morgen (Zeitangabe)",
 "pos": "adv",
-"note": "Ohne Artikel = morgen. la mañana = der Morgen."
+"note": "Ohne Artikel = morgen. la mañana = der Morgen.",
+"ex": "Mañana tengo tiempo.",
+"exN": "Morgen habe ich Zeit."
 },
 {
 "t": "casi",
 "n": "fast",
-"pos": "adv"
+"pos": "adv",
+"ex": "Son casi las diez.",
+"exN": "Es ist fast zehn Uhr."
 },
 {
 "t": "mientras",
 "n": "während (+ Satz)",
 "pos": "conj",
-"note": "mientras como = während ich esse. Vor Nomen = durante."
+"note": "mientras como = während ich esse. Vor Nomen = durante.",
+"ex": "Escucho música mientras cocino.",
+"exN": "Ich höre Musik, während ich koche."
 },
 {
 "t": "aunque",
 "n": "obwohl",
-"pos": "conj"
+"pos": "conj",
+"ex": "Salgo aunque llueve.",
+"exN": "Ich gehe raus, obwohl es regnet."
 },
 {
 "t": "contra",
 "n": "gegen",
-"pos": "prep"
+"pos": "prep",
+"ex": "Estoy contra la guerra.",
+"exN": "Ich bin gegen den Krieg."
 },
 {
 "t": "durante",
 "n": "während (+ Nomen)",
 "pos": "prep",
-"note": "durante la cena. Vor Satz = mientras."
+"note": "durante la cena. Vor Satz = mientras.",
+"ex": "Durmió durante el viaje.",
+"exN": "Sie hat während der Reise geschlafen."
 },
 {
 "t": "antes",
 "n": "vorher; früher",
-"pos": "adv"
+"pos": "adv",
+"ex": "Antes vivía en Múnich.",
+"exN": "Früher wohnte ich in München."
 },
 {
 "t": "luego",
 "n": "dann (danach); später",
-"pos": "adv"
+"pos": "adv",
+"ex": "¡Hasta luego!",
+"exN": "Bis später!"
 },
 {
 "t": "además",
 "n": "außerdem",
-"pos": "adv"
+"pos": "adv",
+"ex": "Es barato y además está cerca.",
+"exN": "Es ist billig und außerdem in der Nähe."
 },
 {
 "t": "tal vez",
 "n": "vielleicht",
-"pos": "adv"
+"pos": "adv",
+"ex": "Tal vez mañana.",
+"exN": "Vielleicht morgen."
 },
 {
 "t": "quién",
 "n": "wer",
-"pos": "pron"
+"pos": "pron",
+"ex": "¿Quién es?",
+"exN": "Wer ist da?"
 },
 {
 "t": "cómo",
 "n": "wie (Frage)",
 "pos": "adv",
-"note": "Fragewort: ¿Cómo estás?"
+"note": "Fragewort: ¿Cómo estás?",
+"ex": "¿Cómo te llamas?",
+"exN": "Wie heißt du?"
 },
 {
 "t": "dónde",
 "n": "wo (Frage)",
 "pos": "adv",
-"note": "Fragewort: ¿Dónde está?"
+"note": "Fragewort: ¿Dónde está?",
+"ex": "¿Dónde está el baño?",
+"exN": "Wo ist die Toilette?"
 },
 {
 "t": "cuándo",
 "n": "wann",
-"pos": "adv"
+"pos": "adv",
+"ex": "¿Cuándo empieza la película?",
+"exN": "Wann fängt der Film an?"
 },
 {
 "t": "por qué",
 "n": "warum",
 "pos": "adv",
-"note": "Getrennt, mit Akzent. porque = weil."
+"note": "Getrennt, mit Akzent. porque = weil.",
+"ex": "¿Por qué estudias español?",
+"exN": "Warum lernst du Spanisch?"
 },
 {
 "t": "nosotros",
 "n": "wir",
-"pos": "pron"
+"pos": "pron",
+"ex": "Nosotros somos de Berlín.",
+"exN": "Wir sind aus Berlin."
 },
 {
 "t": "tú",
 "n": "du",
 "pos": "pron",
-"note": "Mit Akzent. tu = dein."
+"note": "Mit Akzent. tu = dein.",
+"ex": "¿Y tú?",
+"exN": "Und du?"
 },
 {
 "t": "usted",
 "n": "Sie (höflich)",
 "pos": "pron",
-"note": "Höfliche Anrede."
+"note": "Höfliche Anrede.",
+"ex": "¿Usted es el señor García?",
+"exN": "Sind Sie Herr García?"
 },
 {
 "t": "ellos",
 "n": "sie (Mehrzahl)",
 "pos": "pron",
-"note": "Mehrzahl."
+"note": "Mehrzahl.",
+"ex": "Ellos llegan mañana.",
+"exN": "Sie kommen morgen an."
 },
 {
 "t": "cuatro",
 "n": "vier",
-"pos": "num"
+"pos": "num",
+"ex": "Somos cuatro personas.",
+"exN": "Wir sind vier Personen."
 },
 {
 "t": "cinco",
 "n": "fünf",
-"pos": "num"
+"pos": "num",
+"ex": "Cinco euros, por favor.",
+"exN": "Fünf Euro, bitte."
 },
 {
 "t": "diez",
 "n": "zehn",
-"pos": "num"
+"pos": "num",
+"ex": "Abrimos a las diez.",
+"exN": "Wir öffnen um zehn."
 },
 {
 "t": "cien",
 "n": "hundert",
-"pos": "num"
+"pos": "num",
+"ex": "Cuesta cien euros.",
+"exN": "Es kostet hundert Euro."
 },
 {
 "t": "gracias",
 "n": "danke",
-"pos": "phr"
+"pos": "phr",
+"ex": "Muchas gracias.",
+"exN": "Vielen Dank."
 },
 {
 "t": "por favor",
 "n": "bitte",
-"pos": "phr"
+"pos": "phr",
+"ex": "Un café, por favor.",
+"exN": "Einen Kaffee, bitte."
 },
 {
 "t": "hola",
 "n": "hallo",
 "pos": "phr",
-"note": "Das h ist stumm."
+"note": "Das h ist stumm.",
+"ex": "¡Hola! ¿Qué tal?",
+"exN": "Hallo! Wie geht's?"
 }
 ]
 };

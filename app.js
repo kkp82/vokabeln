@@ -38,6 +38,8 @@
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
+      verbs: "Verben üben", verbsSub: "Zeit und Person zufällig", verbForm: "Verbform", tenses: "Zeiten", vos: "mit vosotros",
+      verbDone: (n, k) => `${k} von ${n} richtig.`, again2: "Noch eine Runde", allForms: "Alle Formen",
       moreNew: (n) => `${n} weitere neue Wörter`, freePractice: "Freies Üben", freeHint: "Wiederholt gelernte Wörter, die schwächsten zuerst. Ändert deinen Lernplan nicht.",
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
@@ -74,6 +76,8 @@
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
+      verbs: "Practise verbs", verbsSub: "Random tense and person", verbForm: "Verb form", tenses: "Tenses", vos: "with vosotros",
+      verbDone: (n, k) => `${k} of ${n} correct.`, again2: "Another round", allForms: "All forms",
       moreNew: (n) => `${n} more new words`, freePractice: "Free practice", freeHint: "Repeats words you have learned, weakest first. Does not change your schedule.",
       chSpell: (a, b) => `Spelling: ${a} → ${b}`, notFound: (w) => `“${w}” is not in the dictionary – please check`, spellGuess: "Correction suggested – please check",
     },
@@ -81,7 +85,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5" };
+  const defaults = { vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5" };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
   const saveSettings = () => localStorage.setItem(SKEY, JSON.stringify(S));
@@ -104,11 +108,16 @@
       // Word list updated (e.g. clearer translation): keep the progress, take the new text.
       const old = byOrder.get(i);
       if (!have.has(id) && old && old.t === d.t) { Object.assign(old, { id, n: d.n, note: d.note || "", pos: d.pos, g: d.g || "" }); have.add(id); return; }
-      if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", step: -1, due: null, created: Date.now() });
+      // Fill in example sentences added later, without touching your own edits.
+      const mine = cards.find((c) => c.id === id);
+      if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
+      if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
     (L.extra || []).forEach((d, i) => {
       const id = "x:" + d.t + "|" + d.n;
-      if (!have.has(id)) cards.push({ id, src: "user", t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", step: -1, due: null, created: Date.now() + i });
+      const mine = cards.find((c) => c.id === id);
+      if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
+      if (!have.has(id)) cards.push({ id, src: "user", t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() + i });
     });
     persist();
   }
@@ -122,12 +131,13 @@
     x: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     flame: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg>',
-    plus: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9480F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-    chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
-    list: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
-    gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    plus: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--n)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    list: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--m)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+    gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     flip: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>',
     speaker: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+    verb: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/></svg>',
     check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
     alert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
   };
@@ -182,9 +192,10 @@
   // ---------- router ----------
   let view = "home", updatePending = false;
   function go(v, arg) {
+    if (v === "verbs" && view !== "verbs") vs = null;
     if (updatePending && v === "home") return location.reload(); document.querySelectorAll(".toast").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
-    ({ home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
+    ({ verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
   $app.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]");
@@ -211,6 +222,7 @@
         ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${T.nothing} ✓</div>${moreButtons()}`}
       </section>
       <div class="tiles">
+        ${window.VERBS && L.target.code === "es" ? `<button class="tile" data-go="verbs" style="grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px">${icon.verb}<span class="col" style="gap:2px">${T.verbs}<span class="small" style="font-weight:400">${T.verbsSub}</span></span></button>` : ""}
         <button class="tile" data-go="add">${icon.plus}${T.addWord}</button>
         <button class="tile" data-go="stats">${icon.chart}${T.progress}</button>
         <button class="tile" data-go="words">${icon.list}${T.words}</button>
@@ -453,6 +465,105 @@
     return [word, "unknown", []];
   }
 
+  // ---------- verb trainer ----------
+  let vs = null;
+  const vk = () => `vocab:${L.id}:verbs`;
+  function verbStats() { return JSON.parse(localStorage.getItem(vk()) || "{}"); }
+  function pickVerb() {
+    const st = verbStats(), V = window.VERBS;
+    const tenses = S.vTenses.length ? S.vTenses : ["presente"];
+    const persons = [0, 1, 2, 3, 4, 5].filter((p) => S.vVos || p !== 4);
+    // More weight on verb/tense pairs you got wrong before.
+    const pool = [];
+    for (const v of V.VERBS) for (const t of tenses) {
+      const s = st[v[0] + "|" + t] || { n: 0, ok: 0 };
+      pool.push([v, t, 1 + 2 * (s.n - s.ok) + (s.n ? 0 : 0.5)]);
+    }
+    let r = Math.random() * pool.reduce((a, x) => a + x[2], 0), pick = pool[0];
+    for (const x of pool) { r -= x[2]; if (r <= 0) { pick = x; break; } }
+    const [v, t] = pick;
+    const p = persons[Math.floor(Math.random() * persons.length)];
+    return { inf: v[0], de: v[1], tense: t, person: p, forms: V.conjugate(v[0], v[2], t) };
+  }
+  function renderVerbs() {
+    if (!vs) vs = { total: 15, done: 0, ok: 0, cur: pickVerb(), res: null };
+    if (vs.done >= vs.total) return verbsDone();
+    const V = window.VERBS, c = vs.cur;
+    const pct = Math.round((vs.done / vs.total) * 100);
+    const tchips = Object.entries(V.TENSES).map(([k, t]) => `<button class="chip" data-t="${k}" aria-pressed="${S.vTenses.includes(k)}">${esc(t.name)}</button>`).join("");
+    const expected = c.forms[c.person];
+    let bottom;
+    if (!vs.res) {
+      bottom = `<form id="vf" class="col" autocomplete="off">
+        <label for="vans" class="small" style="font-weight:600">${T.verbForm}</label>
+        <input id="vans" class="input" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" lang="es">
+        <div class="keys">${L.target.chars.slice(0, 6).map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>
+        <div class="row"><button type="button" class="btn" id="vidk" style="flex:1">${T.dontKnow}</button><button class="btn primary" style="flex:2">${T.check}</button></div></form>`;
+    } else {
+      const r = vs.res, d = SRS.diff(r.typed, expected);
+      const cls = r.result === "right" ? "ok" : r.result === "wrong" ? "bad" : "almost";
+      const verdict = `<div class="verdict ${cls}"><div class="title">${r.result === "right" ? icon.check : icon.alert} ${T[r.result === "right" ? "right" : r.result === "accent" ? "accent" : r.result === "typo" ? "typo" : "wrong"]}</div>
+        ${r.result !== "right" && r.typed ? `<div class="difflines"><span class="k">${T.you}</span><span>${diffHtml(d.typed, "x")}</span><span class="k">${T.correct}</span><span>${diffHtml(d.expected, "y")}</span></div>` : ""}
+        ${r.result !== "right" && !r.typed ? `<div class="difflines"><span class="k">${T.correct}</span><span>${esc(expected)}</span></div>` : ""}</div>`;
+      const table = `<div class="panel" style="gap:8px"><div class="small" style="font-weight:600">${T.allForms} · ${esc(V.TENSES[c.tense].name)}</div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px">${c.forms.map((f, i) => `<span class="small">${esc(V.PERSONS[i])}</span><span style="${i === c.person ? "font-weight:700;color:var(--good)" : ""}">${esc(f)}</span>`).join("")}</div></div>`;
+      bottom = verdict + table + `<button class="btn primary" id="vnext">${T.next}</button>`;
+    }
+    $app.innerHTML = `<div class="topbar"><button class="icon-btn" id="vquit" aria-label="${T.close}">${icon.x}</button>
+        <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(vs.done + 1, vs.total)}/${vs.total}</span></div>
+      <details ${vs.done === 0 && !vs.res ? "open" : ""}><summary class="small" style="font-weight:600;cursor:pointer;min-height:32px">${T.tenses}</summary>
+        <div class="chips" style="margin-top:8px">${tchips}<button class="chip" id="vvos" aria-pressed="${S.vVos}">${T.vos}</button></div></details>
+      <div class="flash" style="min-height:200px;flex:0 0 auto;padding:28px 22px">
+        <span class="prompt">${esc(c.inf)}</span><span class="small">${esc(c.de)}</span>
+        <div class="chips" style="justify-content:center"><span class="tag m" style="font-size:14px;padding:8px 12px">${esc(V.TENSES[c.tense].name)}</span><span class="tag f" style="font-size:14px;padding:8px 12px">${esc(V.PERSONS[c.person])}</span></div>
+        <span class="small">${esc(V.TENSES[c.tense].de)}</span>
+      </div>
+      ${bottom}`;
+    document.getElementById("vquit").onclick = () => { vs = null; go("home"); };
+    $app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => {
+      const k = b.dataset.t;
+      S.vTenses = S.vTenses.includes(k) ? S.vTenses.filter((x) => x !== k) : [...S.vTenses, k];
+      if (!S.vTenses.length) S.vTenses = [k];
+      saveSettings(); if (!vs.res) vs.cur = pickVerb(); renderVerbs();
+      const det = $app.querySelector("details"); if (det) det.open = true;
+    }));
+    document.getElementById("vvos").onclick = () => { S.vVos = !S.vVos; saveSettings(); if (!vs.res) vs.cur = pickVerb(); renderVerbs(); $app.querySelector("details").open = true; };
+    if (!vs.res) {
+      const inp = document.getElementById("vans");
+      setTimeout(() => inp.focus(), 50);
+      $app.querySelectorAll("[data-ch]").forEach((b) => (b.onclick = () => {
+        const s = inp.selectionStart ?? inp.value.length;
+        inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(inp.selectionEnd ?? s);
+        inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+      }));
+      const answer = (typed) => {
+        // Accept the form with or without the subject pronoun.
+        const t = typed.trim().replace(/^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\s+/i, "");
+        const r = t ? SRS.check(t, expected, []) : { result: "wrong" };
+        vs.res = { typed: t, result: r.result };
+        const st = verbStats(), key = c.inf + "|" + c.tense;
+        st[key] = st[key] || { n: 0, ok: 0 }; st[key].n++; if (r.result === "right") { st[key].ok++; vs.ok++; }
+        localStorage.setItem(vk(), JSON.stringify(st));
+        const tl = todayLog(); tl.n++; if (r.result === "right") tl.ok++; persist();
+        renderVerbs();
+        if (r.result === "right") speak(expected, L.target.tts);
+      };
+      document.getElementById("vf").onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) answer(inp.value); };
+      document.getElementById("vidk").onclick = () => answer("");
+    } else {
+      const nb = document.getElementById("vnext");
+      nb.focus({ preventScroll: true });
+      nb.onclick = () => { vs.done++; vs.res = null; vs.cur = pickVerb(); renderVerbs(); };
+    }
+  }
+  function verbsDone() {
+    const n = vs.total, k = vs.ok;
+    $app.innerHTML = `<div class="col" style="flex:1;justify-content:center;align-items:center;text-align:center;gap:16px">
+      <div class="big" style="font-size:40px">${T.doneTitle}</div><div style="font-size:17px;color:var(--muted)">${T.verbDone(n, k)}</div></div>
+      <button class="btn primary" id="vagain">${T.again2}</button><button class="btn" data-go="home">${T.home}</button>`;
+    document.getElementById("vagain").onclick = () => { vs = null; renderVerbs(); };
+  }
+
   // ---------- add a word ----------
   function stripArt(s, words) {
     const p = s.split(" ");
@@ -634,7 +745,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   function editCard(id, el) {
     const c = cardById(id);
     const box = document.createElement("form");
-    box.className = "col"; box.style.padding = "14px 16px"; box.style.background = "#FAFAF9";
+    box.className = "col"; box.style.padding = "14px 16px"; box.style.background = "#F4F6F8";
     box.innerHTML = `<div class="field"><label>${esc(L.target.name)}</label><input class="input soft" name="t" value="${esc(c.t)}"></div>
       <div class="field"><label>${esc(L.native.name)}</label><input class="input soft" name="n" value="${esc(c.n)}"></div>
       <div class="field"><label>${T.noteTitle}</label><input class="input soft" name="note" value="${esc(c.note || "")}"></div>
@@ -685,10 +796,10 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <div class="panel" style="gap:10px"><div class="row between" style="font-size:14px"><b>${esc(T.deckProgress(L.deckName))}</b><span class="small">${deckDone} / ${deck.length}</span></div>
         <div class="bar" style="height:10px"><div style="width:${deck.length ? (deckDone / deck.length) * 100 : 0}%"></div></div></div>
       <div class="panel" style="gap:8px"><b style="font-size:14px">${T.strength}</b><span class="small">${T.perInterval}</span>
-        <div class="hist">${buckets.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((Math.min(n, max) / max) * 80)}px;${i === 0 ? "background:#A8A29E" : `opacity:${0.45 + i * 0.08}`}"></div><span class="k">${labels[i]}</span></div>`).join("")}</div></div>
+        <div class="hist">${buckets.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((Math.min(n, max) / max) * 80)}px;${i === 0 ? "background:#9AA6B2" : `opacity:${0.45 + i * 0.08}`}"></div><span class="k">${labels[i]}</span></div>`).join("")}</div></div>
       <div class="panel" style="gap:10px"><div class="row between" style="font-size:14px"><b>${T.last4}</b><span class="small">${T.daysOf(active, 28)}</span></div><div class="heat">${heat.join("")}</div></div>
       <div class="panel" style="gap:10px"><b style="font-size:14px">${T.stumble}</b>
-        ${tricky.length ? `<div class="chips">${tricky.map((c) => `<span class="tag" style="background:var(--bad-soft);color:#991B1B;font-size:13px">${esc(c.t)}</span>`).join("")}</div>
+        ${tricky.length ? `<div class="chips">${tricky.map((c) => `<span class="tag" style="background:var(--bad-soft);color:var(--f-deep);font-size:13px">${esc(c.t)}</span>`).join("")}</div>
         <button class="btn small" id="practice">${T.practice}</button>` : `<span class="small">${T.noStumble}</span>`}</div>`;
     const pb = document.getElementById("practice");
     if (pb) pb.onclick = () => startSession(tricky.map((c) => c.id), true);
