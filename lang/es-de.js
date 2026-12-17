@@ -95,8 +95,8 @@
 ]
 },
 {
-"t": "despectivo",
-"n": "abwertend; verächtlich",
+"t": "despectivo / despectiva",
+"n": "abwertend; verächtlich (m / f)",
 "pos": "adj",
 "ex": "Habló en tono despectivo.",
 "exN": "Er sprach in abwertendem Ton.",
@@ -105,8 +105,8 @@
 ]
 },
 {
-"t": "peyorativo",
-"n": "abwertend; pejorativ",
+"t": "peyorativo / peyorativa",
+"n": "abwertend; pejorativ (m / f)",
 "pos": "adj",
 "ex": "Esa palabra tiene un sentido peyorativo.",
 "exN": "Dieses Wort hat eine abwertende Bedeutung.",
@@ -115,8 +115,8 @@
 ]
 },
 {
-"t": "irrespetuoso",
-"n": "respektlos",
+"t": "irrespetuoso / irrespetuosa",
+"n": "respektlos (m / f)",
 "pos": "adj",
 "ex": "Fue un comentario irrespetuoso.",
 "exN": "Das war ein respektloser Kommentar.",
@@ -508,8 +508,8 @@
 "g": "m"
 },
 {
-"t": "rico",
-"n": "lecker",
+"t": "rico / rica",
+"n": "lecker (m / f)",
 "pos": "adj",
 "ex": "¡Qué rico está!",
 "exN": "Wie lecker!"
@@ -903,7 +903,7 @@
 },
 {
 "t": "un / una",
-"n": "ein / eine",
+"n": "ein (m) / eine (f)",
 "pos": "art",
 "ex": "Tengo un hermano y una hermana.",
 "exN": "Ich habe einen Bruder und eine Schwester."
@@ -979,8 +979,8 @@
 "exN": "Ich habe zwei Katzen."
 },
 {
-"t": "todo",
-"n": "alles; ganz",
+"t": "todo / toda",
+"n": "ganz (m / f); alles",
 "pos": "pron",
 "ex": "Todo está bien.",
 "exN": "Alles ist gut."
@@ -1031,7 +1031,7 @@
 },
 {
 "t": "este / esta",
-"n": "dieser / diese",
+"n": "dieser (m) / diese (f)",
 "pos": "pron",
 "ex": "Esta casa es muy bonita.",
 "exN": "Dieses Haus ist sehr schön."
@@ -1044,8 +1044,8 @@
 "exN": "Wir gehen zum Strand."
 },
 {
-"t": "otro",
-"n": "anderer",
+"t": "otro / otra",
+"n": "anderer (m) / andere (f)",
 "pos": "adj",
 "note": "Nie \"un otro\": otro libro = ein anderes Buch.",
 "ex": "Quiero otro café.",
@@ -1128,8 +1128,8 @@
 "exN": "Nächstes Mal zahle ich."
 },
 {
-"t": "mucho",
-"n": "viel",
+"t": "mucho / mucha",
+"n": "viel (m / f)",
 "pos": "adj",
 "ex": "Hace mucho calor.",
 "exN": "Es ist sehr heiß."
@@ -1225,8 +1225,8 @@
 "exN": "So funktioniert das nicht."
 },
 {
-"t": "primero",
-"n": "erster",
+"t": "primero / primera",
+"n": "erster (m) / erste (f)",
 "pos": "adj",
 "ex": "Es mi primer viaje a México.",
 "exN": "Es ist meine erste Reise nach Mexiko."
@@ -1302,8 +1302,8 @@
 "exN": "Mir geht es gut, danke."
 },
 {
-"t": "poco",
-"n": "wenig",
+"t": "poco / poca",
+"n": "wenig (m / f)",
 "pos": "adj",
 "ex": "Hablo un poco de español.",
 "exN": "Ich spreche ein bisschen Spanisch."
@@ -1346,8 +1346,8 @@
 "exN": "Dieser Mann ist mein Nachbar."
 },
 {
-"t": "nuestro",
-"n": "unser",
+"t": "nuestro / nuestra",
+"n": "unser (m) / unsere (f)",
 "pos": "pron",
 "ex": "Nuestro piso es pequeño.",
 "exN": "Unsere Wohnung ist klein."
@@ -1440,8 +1440,8 @@
 "exN": "Heute ist es weniger kalt."
 },
 {
-"t": "nuevo",
-"n": "neu",
+"t": "nuevo / nueva",
+"n": "neu (m / f)",
 "pos": "adj",
 "ex": "Tengo un móvil nuevo.",
 "exN": "Ich habe ein neues Handy."
@@ -2044,8 +2044,8 @@
 "exN": "Das Kind hat Hunger."
 },
 {
-"t": "bueno",
-"n": "gut (Adjektiv)",
+"t": "bueno / buena",
+"n": "gut (m / f, Adjektiv)",
 "pos": "adj",
 "note": "Vor männl. Substantiv: buen. Adverb = bien.",
 "ex": "Es un buen restaurante.",
@@ -2059,15 +2059,15 @@
 "exN": "Heute geht es mir besser."
 },
 {
-"t": "pequeño",
-"n": "klein",
+"t": "pequeño / pequeña",
+"n": "klein (m / f)",
 "pos": "adj",
 "ex": "Tengo un perro pequeño.",
 "exN": "Ich habe einen kleinen Hund."
 },
 {
-"t": "largo",
-"n": "lang",
+"t": "largo / larga",
+"n": "lang (m / f)",
 "pos": "adj",
 "note": "Falscher Freund: largo heißt nicht \"groß\".",
 "ex": "Es un viaje muy largo.",
@@ -2102,8 +2102,8 @@
 "exN": "Spanisch ist nicht so schwer, es ist leicht."
 },
 {
-"t": "alto",
-"n": "hoch; groß (Körpergröße)",
+"t": "alto / alta",
+"n": "hoch; groß (Körpergröße) (m / f)",
 "pos": "adj",
 "ex": "Mi hermano es muy alto.",
 "exN": "Mein Bruder ist sehr groß."
@@ -2116,30 +2116,30 @@
 "exN": "Meine Oma fühlt sich jung."
 },
 {
-"t": "malo",
-"n": "schlecht",
+"t": "malo / mala",
+"n": "schlecht (m / f)",
 "pos": "adj",
 "ex": "Hace mal tiempo.",
 "exN": "Es ist schlechtes Wetter."
 },
 {
-"t": "claro",
-"n": "klar; hell",
+"t": "claro / clara",
+"n": "klar; hell (m / f)",
 "pos": "adj",
 "note": "¡Claro! = Natürlich!",
 "ex": "¿Vienes? ¡Claro!",
 "exN": "Kommst du? Klar!"
 },
 {
-"t": "viejo",
-"n": "alt",
+"t": "viejo / vieja",
+"n": "alt (m / f)",
 "pos": "adj",
 "ex": "Es un edificio muy viejo.",
 "exN": "Das ist ein sehr altes Gebäude."
 },
 {
-"t": "blanco",
-"n": "weiß",
+"t": "blanco / blanca",
+"n": "weiß (m / f)",
 "pos": "adj",
 "ex": "Quiero vino blanco.",
 "exN": "Ich möchte Weißwein."

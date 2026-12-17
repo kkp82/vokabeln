@@ -108,12 +108,18 @@
     log = JSON.parse(localStorage.getItem(lk()) || "{}");
     // Add deck words that are not yet in the store (keeps progress on existing ones).
     const have = new Set(cards.map((c) => c.id));
+    // "otro" became "otro / otra": same card, keep the progress.
+    const first = (t) => t.split(" / ")[0].trim();
+    const renamed = (prefix, d, id) => {
+      const old = cards.find((c) => c.id.startsWith(prefix) && c.id !== id && first(c.t) === first(d.t) && !have.has(id));
+      if (old) { Object.assign(old, { id, t: d.t, n: d.n }); have.add(id); }
+    };
     const byOrder = new Map(cards.filter((c) => c.src === "deck" && (c.deck || "top200") === "top200").map((c) => [c.order, c]));
     L.deck.forEach((d, i) => {
       const id = "d:" + d.t + "|" + d.n;
       // Word list updated (e.g. clearer translation): keep the progress, take the new text.
       const old = byOrder.get(i);
-      if (!have.has(id) && old && old.t === d.t) { Object.assign(old, { id, n: d.n, note: d.note || "", pos: d.pos, g: d.g || "" }); have.add(id); return; }
+      if (!have.has(id) && old && first(old.t) === first(d.t)) { Object.assign(old, { id, t: d.t, n: d.n, note: d.note || "", pos: d.pos, g: d.g || "" }); have.add(id); return; }
       // Fill in example sentences added later, without touching your own edits.
       const mine = cards.find((c) => c.id === id);
       if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
@@ -121,10 +127,12 @@
     });
     (L.topics || []).forEach((tp) => tp.words.forEach((d, i) => {
       const id = "t:" + tp.id + ":" + d.t + "|" + d.n;
+      renamed("t:" + tp.id + ":", d, id);
       if (!have.has(id)) cards.push({ id, src: "deck", deck: tp.id, tags: [tp.id], order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     }));
     (L.extra || []).forEach((d, i) => {
       const id = "x:" + d.t + "|" + d.n;
+      renamed("x:", d, id);
       const mine = cards.find((c) => c.id === id);
       if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (mine && d.tags && !mine.tags) mine.tags = d.tags;
@@ -389,7 +397,7 @@
       };
       document.getElementById("idk").onclick = () => renderBack(c, dir, { typed: "", result: "wrong", expected: dir === "n2t" ? c.t : c.n });
       const say = document.getElementById("say");
-      if (say) say.onclick = () => speak(c.t, L.target.tts);
+      if (say) say.onclick = () => speak(c.ex || c.t, L.target.tts);
     }
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
   }
@@ -429,10 +437,10 @@
       </div>
       ${verdict}
       <div class="col">${actions}</div>`;
-    document.getElementById("say").onclick = () => speak(c.t, L.target.tts);
+    document.getElementById("say").onclick = () => speak(c.ex || c.t, L.target.tts);
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
     $app.querySelectorAll("[data-grade]").forEach((b) => (b.onclick = () => grade(c, b.dataset.grade)));
-    if (res && res.result === "right") speak(c.t, L.target.tts);
+    if (res && res.result === "right") speak(c.ex || c.t, L.target.tts);
     const first = $app.querySelector(".suggest") || $app.querySelector("[data-grade]");
     if (first) first.focus({ preventScroll: true });
   }

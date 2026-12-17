@@ -70,7 +70,7 @@
   }
   // Every accepted answer: "este / esta" -> both; "von; aus" -> both; "(...)" removed.
   function variants(answer) {
-    return answer.split(/\s*[\/;]\s*|\s*,\s+/).map((s) => norm(s.replace(/\(.*?\)/g, ""))).filter(Boolean);
+    return answer.replace(/\(.*?\)/g, "").split(/\s*[\/;]\s*|\s*,\s+/).map((s) => norm(s)).filter(Boolean);
   }
   function splitArticle(s, articles) {
     const parts = s.split(" ");
@@ -83,6 +83,17 @@
     const t = norm(typed);
     const opts = variants(answer);
     if (!t) return { result: "wrong", expected: answer };
+    // Both forms typed together ("un / una", "un, una", "un una"): each one must match.
+    if (opts.length > 1) {
+      let parts = t.split(/\s*[\/,;]\s*|\s+(?:y|und|o|oder)\s+/).filter(Boolean);
+      if (parts.length < 2 && opts.every((o) => !o.includes(" "))) parts = t.split(/\s+/);
+      if (parts.length > 1) {
+        const rank = { right: 0, accent: 1, article: 2, typo: 3, wrong: 4 };
+        let worst = "right";
+        for (const p of parts) { const r = check(p, answer, articles).result; if (rank[r] > rank[worst]) worst = r; }
+        return { result: worst, expected: answer, matched: answer };
+      }
+    }
     // When the card is "die Stadt", "Stadt" alone is fine in the native direction,
     // but in the target direction the article is required.
     let best = { result: "wrong", expected: answer, score: 9 };
