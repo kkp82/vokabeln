@@ -221,6 +221,5986 @@
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
   topics: [
 {
+"id": "freq2",
+"name": "Häufigste 201–400",
+"words": [
+{
+"t": "dejar",
+"n": "lassen; verlassen; aufhören (dejar de)",
+"ex": "Deja de mirar el móvil.",
+"exN": "Hör auf, aufs Handy zu schauen.",
+"pos": "v"
+},
+{
+"t": "alguno / alguna",
+"n": "irgendein; einige (m / f)",
+"ex": "¿Tienes alguna pregunta?",
+"exN": "Hast du irgendeine Frage?",
+"pos": "adj"
+},
+{
+"t": "el favor",
+"n": "der Gefallen",
+"ex": "¿Me haces un favor?",
+"exN": "Tust du mir einen Gefallen?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "parecer",
+"n": "scheinen; aussehen wie",
+"ex": "Parece cansado.",
+"exN": "Er sieht müde aus.",
+"pos": "v"
+},
+{
+"t": "mismo / misma",
+"n": "derselbe; selbst (m / f)",
+"ex": "Llevamos el mismo vestido.",
+"exN": "Wir tragen dasselbe Kleid.",
+"pos": "adj"
+},
+{
+"t": "Dios",
+"n": "Gott",
+"ex": "¡Dios mío, qué susto!",
+"exN": "Mein Gott, was für ein Schreck!",
+"pos": "other"
+},
+{
+"t": "alguien",
+"n": "jemand",
+"ex": "¿Hay alguien en casa?",
+"exN": "Ist jemand zu Hause?",
+"pos": "other"
+},
+{
+"t": "ahí",
+"n": "da; dort (nahe beim Gegenüber)",
+"ex": "Déjalo ahí, en la mesa.",
+"exN": "Leg es da auf den Tisch.",
+"pos": "other"
+},
+{
+"t": "llamar",
+"n": "rufen; anrufen; nennen",
+"ex": "Te llamo esta noche.",
+"exN": "Ich rufe dich heute Abend an.",
+"pos": "v"
+},
+{
+"t": "ni",
+"n": "nicht einmal; weder … noch",
+"ex": "No tengo ni idea.",
+"exN": "Ich habe keine Ahnung.",
+"pos": "other"
+},
+{
+"t": "el acuerdo",
+"n": "die Vereinbarung; einverstanden (de acuerdo)",
+"ex": "Estoy de acuerdo contigo.",
+"exN": "Ich bin mit dir einverstanden.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "nadie",
+"n": "niemand",
+"ex": "Nadie lo sabe.",
+"exN": "Niemand weiß es.",
+"pos": "other"
+},
+{
+"t": "tal",
+"n": "solch; so (¿qué tal?)",
+"ex": "¿Qué tal estás?",
+"exN": "Wie geht's dir?",
+"pos": "other"
+},
+{
+"t": "ayudar",
+"n": "helfen",
+"ex": "¿Te ayudo con las bolsas?",
+"exN": "Soll ich dir mit den Taschen helfen?",
+"pos": "v"
+},
+{
+"t": "mal",
+"n": "schlecht (Adverb)",
+"ex": "Hoy he dormido mal.",
+"exN": "Heute habe ich schlecht geschlafen.",
+"pos": "other"
+},
+{
+"t": "el tipo",
+"n": "der Typ; die Art",
+"ex": "Es un tipo muy simpático.",
+"exN": "Er ist ein sehr netter Typ.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "valer",
+"n": "kosten; wert sein; gelten",
+"ex": "¿Cuánto vale esta camiseta?",
+"exN": "Was kostet dieses T-Shirt?",
+"pos": "v"
+},
+{
+"t": "seguro / segura",
+"n": "sicher (m / f)",
+"ex": "¿Estás segura?",
+"exN": "Bist du sicher?",
+"pos": "adj"
+},
+{
+"t": "quedar",
+"n": "bleiben; sich verabreden; übrig sein",
+"ex": "¿Quedamos a las ocho?",
+"exN": "Treffen wir uns um acht?",
+"pos": "v"
+},
+{
+"t": "acabar",
+"n": "beenden; gerade getan haben (acabar de)",
+"ex": "Acabo de llegar.",
+"exN": "Ich bin gerade angekommen.",
+"pos": "v"
+},
+{
+"t": "morir",
+"n": "sterben",
+"ex": "Su abuelo murió el año pasado.",
+"exN": "Sein Großvater ist letztes Jahr gestorben.",
+"pos": "v"
+},
+{
+"t": "vestirse",
+"n": "sich anziehen",
+"ex": "Me visto y salimos.",
+"exN": "Ich ziehe mich an und wir gehen.",
+"pos": "v"
+},
+{
+"t": "la parte",
+"n": "der Teil",
+"ex": "La mejor parte de la película es el final.",
+"exN": "Der beste Teil des Films ist das Ende.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "tratar",
+"n": "behandeln; versuchen (tratar de)",
+"ex": "Trata de llegar a tiempo.",
+"exN": "Versuch, pünktlich zu kommen.",
+"pos": "v"
+},
+{
+"t": "ninguno / ninguna",
+"n": "kein; keiner (m / f)",
+"ex": "No tengo ninguna idea.",
+"exN": "Ich habe keine Idee.",
+"pos": "adj"
+},
+{
+"t": "importar",
+"n": "wichtig sein; ausmachen",
+"ex": "No me importa.",
+"exN": "Das ist mir egal.",
+"pos": "v"
+},
+{
+"t": "la mamá",
+"n": "die Mama",
+"ex": "Mi mamá cocina muy bien.",
+"exN": "Meine Mama kocht sehr gut.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el papá",
+"n": "der Papa",
+"ex": "Mi papá trabaja en un banco.",
+"exN": "Mein Papa arbeitet in einer Bank.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "intentar",
+"n": "versuchen",
+"ex": "Voy a intentarlo otra vez.",
+"exN": "Ich versuche es noch einmal.",
+"pos": "v"
+},
+{
+"t": "traer",
+"n": "bringen; mitbringen",
+"ex": "¿Traes el vino?",
+"exN": "Bringst du den Wein mit?",
+"pos": "v"
+},
+{
+"t": "conseguir",
+"n": "bekommen; schaffen; erreichen",
+"ex": "Por fin conseguí entradas.",
+"exN": "Endlich habe ich Karten bekommen.",
+"pos": "v"
+},
+{
+"t": "último / última",
+"n": "letzter (m / f)",
+"ex": "Es la última vez.",
+"exN": "Es ist das letzte Mal.",
+"pos": "adj"
+},
+{
+"t": "suponer",
+"n": "annehmen; vermuten",
+"ex": "Supongo que sí.",
+"exN": "Ich nehme es an.",
+"pos": "v"
+},
+{
+"t": "preocupar",
+"n": "Sorgen machen (me preocupa)",
+"ex": "Me preocupa tu salud.",
+"exN": "Deine Gesundheit macht mir Sorgen.",
+"pos": "v"
+},
+{
+"t": "realmente",
+"n": "wirklich",
+"ex": "¿Realmente quieres ir?",
+"exN": "Willst du wirklich gehen?",
+"pos": "other"
+},
+{
+"t": "cierto / cierta",
+"n": "wahr; gewiss (m / f)",
+"ex": "Eso no es cierto.",
+"exN": "Das ist nicht wahr.",
+"pos": "adj"
+},
+{
+"t": "usar",
+"n": "benutzen",
+"ex": "¿Puedo usar tu ordenador?",
+"exN": "Darf ich deinen Computer benutzen?",
+"pos": "v"
+},
+{
+"t": "aún",
+"n": "noch (= todavía)",
+"ex": "Aún no he comido.",
+"exN": "Ich habe noch nicht gegessen.",
+"pos": "other"
+},
+{
+"t": "demasiado",
+"n": "zu (sehr); zu viel",
+"ex": "Hace demasiado calor.",
+"exN": "Es ist zu heiß.",
+"pos": "other"
+},
+{
+"t": "el pasado",
+"n": "die Vergangenheit",
+"ex": "Olvida el pasado.",
+"exN": "Vergiss die Vergangenheit.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "preguntar",
+"n": "fragen",
+"ex": "¿Le preguntamos al camarero?",
+"exN": "Fragen wir den Kellner?",
+"pos": "v"
+},
+{
+"t": "serio / seria",
+"n": "ernst (m / f)",
+"ex": "¿Lo dices en serio?",
+"exN": "Meinst du das ernst?",
+"pos": "adj"
+},
+{
+"t": "único / única",
+"n": "einzig (m / f)",
+"ex": "Eres mi única amiga aquí.",
+"exN": "Du bist meine einzige Freundin hier.",
+"pos": "adj"
+},
+{
+"t": "el minuto",
+"n": "die Minute",
+"ex": "Espera un minuto.",
+"exN": "Warte eine Minute.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "cualquiera",
+"n": "irgendein; jeder beliebige",
+"ex": "Cualquiera puede aprenderlo.",
+"exN": "Jeder kann es lernen.",
+"pos": "other"
+},
+{
+"t": "la forma",
+"n": "die Form; die Art und Weise",
+"ex": "De todas formas, gracias.",
+"exN": "Trotzdem danke.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "junto / junta",
+"n": "zusammen (m / f)",
+"ex": "Vamos juntos al cine.",
+"exN": "Wir gehen zusammen ins Kino.",
+"pos": "adj"
+},
+{
+"t": "muerto / muerta",
+"n": "tot (m / f)",
+"ex": "Las plantas están muertas.",
+"exN": "Die Pflanzen sind tot.",
+"pos": "adj"
+},
+{
+"t": "vengar",
+"n": "rächen",
+"ex": "Quería vengar a su hermano.",
+"exN": "Er wollte seinen Bruder rächen.",
+"pos": "v"
+},
+{
+"t": "loco / loca",
+"n": "verrückt (m / f)",
+"ex": "¡Estás loco!",
+"exN": "Du bist verrückt!",
+"pos": "adj"
+},
+{
+"t": "la ayuda",
+"n": "die Hilfe",
+"ex": "Gracias por tu ayuda.",
+"exN": "Danke für deine Hilfe.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "todavía",
+"n": "noch",
+"ex": "Todavía estoy en el trabajo.",
+"exN": "Ich bin noch auf der Arbeit.",
+"pos": "other"
+},
+{
+"t": "el lado",
+"n": "die Seite",
+"ex": "Siéntate a mi lado.",
+"exN": "Setz dich neben mich.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "maldito / maldita",
+"n": "verflucht; verdammt (m / f)",
+"ex": "¡Maldito tráfico!",
+"exN": "Verdammter Verkehr!",
+"pos": "adj"
+},
+{
+"t": "mantener",
+"n": "halten; aufrechterhalten",
+"ex": "Mantén la calma.",
+"exN": "Bleib ruhig.",
+"pos": "v"
+},
+{
+"t": "la pregunta",
+"n": "die Frage",
+"ex": "Tengo una pregunta.",
+"exN": "Ich habe eine Frage.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "segundo / segunda",
+"n": "zweiter (m / f)",
+"ex": "Vivo en el segundo piso.",
+"exN": "Ich wohne im zweiten Stock.",
+"pos": "adj"
+},
+{
+"t": "rápido / rápida",
+"n": "schnell (m / f)",
+"ex": "Es un tren muy rápido.",
+"exN": "Das ist ein sehr schneller Zug.",
+"pos": "adj"
+},
+{
+"t": "el cariño",
+"n": "die Zuneigung; Schatz (Anrede)",
+"ex": "Gracias, cariño.",
+"exN": "Danke, Schatz.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "genial",
+"n": "genial; super",
+"ex": "¡Qué idea tan genial!",
+"exN": "Was für eine geniale Idee!",
+"pos": "other"
+},
+{
+"t": "la manera",
+"n": "die Art und Weise",
+"ex": "No hay otra manera.",
+"exN": "Es gibt keinen anderen Weg.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "cuál",
+"n": "welcher (Frage)",
+"ex": "¿Cuál prefieres?",
+"exN": "Welchen möchtest du lieber?",
+"pos": "other"
+},
+{
+"t": "feliz",
+"n": "glücklich",
+"ex": "¡Feliz cumpleaños!",
+"exN": "Alles Gute zum Geburtstag!",
+"pos": "other"
+},
+{
+"t": "por supuesto",
+"n": "selbstverständlich",
+"ex": "—¿Me ayudas? —Por supuesto.",
+"exN": "„Hilfst du mir?“ – „Selbstverständlich.“",
+"pos": "other"
+},
+{
+"t": "pues",
+"n": "also; nun ja",
+"ex": "Pues no sé qué decir.",
+"exN": "Also, ich weiß nicht, was ich sagen soll.",
+"pos": "other"
+},
+{
+"t": "adiós",
+"n": "tschüss; auf Wiedersehen",
+"ex": "Adiós, hasta mañana.",
+"exN": "Tschüss, bis morgen.",
+"pos": "other"
+},
+{
+"t": "sacar",
+"n": "herausnehmen; holen",
+"ex": "Saca la basura, por favor.",
+"exN": "Bring bitte den Müll raus.",
+"pos": "v"
+},
+{
+"t": "el tío",
+"n": "der Onkel; (Spanien ugs.) Typ",
+"ex": "Mi tío vive en Sevilla.",
+"exN": "Mein Onkel wohnt in Sevilla.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "quizá",
+"n": "vielleicht",
+"ex": "Quizá llueva mañana.",
+"exN": "Vielleicht regnet es morgen.",
+"pos": "other"
+},
+{
+"t": "ocurrir",
+"n": "passieren; einfallen",
+"ex": "¿Qué ha ocurrido?",
+"exN": "Was ist passiert?",
+"pos": "v"
+},
+{
+"t": "encantar",
+"n": "sehr gefallen (me encanta)",
+"ex": "Me encanta esta canción.",
+"exN": "Ich liebe dieses Lied.",
+"pos": "v"
+},
+{
+"t": "pagar",
+"n": "bezahlen",
+"ex": "¿Puedo pagar con tarjeta?",
+"exN": "Kann ich mit Karte zahlen?",
+"pos": "v"
+},
+{
+"t": "contar",
+"n": "zählen; erzählen",
+"ex": "Cuéntame qué pasó.",
+"exN": "Erzähl mir, was passiert ist.",
+"pos": "v"
+},
+{
+"t": "suceder",
+"n": "geschehen",
+"ex": "Nadie sabe qué sucedió.",
+"exN": "Niemand weiß, was geschehen ist.",
+"pos": "v"
+},
+{
+"t": "comprar",
+"n": "kaufen",
+"ex": "Tengo que comprar pan.",
+"exN": "Ich muss Brot kaufen.",
+"pos": "v"
+},
+{
+"t": "dentro",
+"n": "drinnen; innerhalb (dentro de)",
+"ex": "Te espero dentro.",
+"exN": "Ich warte drinnen auf dich.",
+"pos": "other"
+},
+{
+"t": "la hija",
+"n": "die Tochter",
+"ex": "Su hija estudia medicina.",
+"exN": "Ihre Tochter studiert Medizin.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "querido / querida",
+"n": "lieb; geliebt (m / f)",
+"ex": "Querida Ana: ¿cómo estás?",
+"exN": "Liebe Ana, wie geht es dir?",
+"pos": "adj"
+},
+{
+"t": "hacia",
+"n": "in Richtung; gegen (zeitlich)",
+"ex": "Caminamos hacia el río.",
+"exN": "Wir gingen in Richtung Fluss.",
+"pos": "other"
+},
+{
+"t": "quizás",
+"n": "vielleicht",
+"ex": "Quizás nos vemos el lunes.",
+"exN": "Vielleicht sehen wir uns am Montag.",
+"pos": "other"
+},
+{
+"t": "listo / lista",
+"n": "fertig (estar); klug (ser) (m / f)",
+"ex": "¿Estás lista?",
+"exN": "Bist du fertig?",
+"pos": "adj"
+},
+{
+"t": "pronto",
+"n": "bald; früh",
+"ex": "¡Hasta pronto!",
+"exN": "Bis bald!",
+"pos": "other"
+},
+{
+"t": "el punto",
+"n": "der Punkt",
+"ex": "Estoy a punto de salir.",
+"exN": "Ich bin kurz davor zu gehen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "funcionar",
+"n": "funktionieren",
+"ex": "El ascensor no funciona.",
+"exN": "Der Aufzug funktioniert nicht.",
+"pos": "v"
+},
+{
+"t": "justo / justa",
+"n": "gerecht; genau (m / f)",
+"ex": "No es justo.",
+"exN": "Das ist nicht fair.",
+"pos": "adj"
+},
+{
+"t": "la cara",
+"n": "das Gesicht",
+"ex": "Tienes la cara roja.",
+"exN": "Du hast ein rotes Gesicht.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la realidad",
+"n": "die Wirklichkeit",
+"ex": "En realidad, no tengo hambre.",
+"exN": "Eigentlich habe ich keinen Hunger.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "suficiente",
+"n": "genug",
+"ex": "No tenemos suficiente tiempo.",
+"exN": "Wir haben nicht genug Zeit.",
+"pos": "other"
+},
+{
+"t": "enviar",
+"n": "schicken",
+"ex": "Te envío las fotos por correo.",
+"exN": "Ich schicke dir die Fotos per Mail.",
+"pos": "v"
+},
+{
+"t": "el juego",
+"n": "das Spiel",
+"ex": "Es solo un juego.",
+"exN": "Es ist nur ein Spiel.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "bajo / baja",
+"n": "niedrig; klein (m / f)",
+"ex": "Mi hermano es bajo.",
+"exN": "Mein Bruder ist klein.",
+"pos": "adj"
+},
+{
+"t": "el cuidado",
+"n": "die Vorsicht; die Pflege",
+"ex": "¡Ten cuidado!",
+"exN": "Pass auf!",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el cuerpo",
+"n": "der Körper",
+"ex": "Me duele todo el cuerpo.",
+"exN": "Mir tut der ganze Körper weh.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "bastante",
+"n": "ziemlich; genug",
+"ex": "Es bastante caro.",
+"exN": "Es ist ziemlich teuer.",
+"pos": "other"
+},
+{
+"t": "adelante",
+"n": "vorwärts; herein!",
+"ex": "¡Adelante, pasa!",
+"exN": "Herein, komm rein!",
+"pos": "other"
+},
+{
+"t": "igual",
+"n": "gleich; egal",
+"ex": "Me da igual.",
+"exN": "Das ist mir egal.",
+"pos": "other"
+},
+{
+"t": "la vuelta",
+"n": "die Rückkehr; der Spaziergang; das Wechselgeld",
+"ex": "Vamos a dar una vuelta.",
+"exN": "Lass uns eine Runde drehen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "correr",
+"n": "rennen; laufen",
+"ex": "Corro cada mañana en el parque.",
+"exN": "Ich laufe jeden Morgen im Park.",
+"pos": "v"
+},
+{
+"t": "echar",
+"n": "werfen; (echar de menos) vermissen",
+"ex": "Te echo de menos.",
+"exN": "Ich vermisse dich.",
+"pos": "v"
+},
+{
+"t": "recibir",
+"n": "bekommen; empfangen",
+"ex": "¿Recibiste mi mensaje?",
+"exN": "Hast du meine Nachricht bekommen?",
+"pos": "v"
+},
+{
+"t": "acercarse",
+"n": "sich nähern",
+"ex": "Acércate, no muerdo.",
+"exN": "Komm näher, ich beiße nicht.",
+"pos": "v"
+},
+{
+"t": "el número",
+"n": "die Nummer; die Zahl",
+"ex": "¿Me das tu número?",
+"exN": "Gibst du mir deine Nummer?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "caer",
+"n": "fallen",
+"ex": "Se me cayó el vaso.",
+"exN": "Mir ist das Glas runtergefallen.",
+"pos": "v"
+},
+{
+"t": "el auto",
+"n": "das Auto (Lateinamerika)",
+"ex": "Vamos en auto.",
+"exN": "Wir fahren mit dem Auto.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "fuerte",
+"n": "stark",
+"ex": "El café está muy fuerte.",
+"exN": "Der Kaffee ist sehr stark.",
+"pos": "other"
+},
+{
+"t": "incluso",
+"n": "sogar",
+"ex": "Incluso mi abuela usa el móvil.",
+"exN": "Sogar meine Oma benutzt das Handy.",
+"pos": "other"
+},
+{
+"t": "el doctor",
+"n": "der Arzt; der Doktor",
+"ex": "Tengo cita con el doctor.",
+"exN": "Ich habe einen Termin beim Arzt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "comenzar",
+"n": "anfangen",
+"ex": "La clase comienza a las nueve.",
+"exN": "Der Unterricht beginnt um neun.",
+"pos": "v"
+},
+{
+"t": "allá",
+"n": "dort (weiter weg)",
+"ex": "Allá en el norte hace frío.",
+"exN": "Dort oben im Norden ist es kalt.",
+"pos": "other"
+},
+{
+"t": "la oportunidad",
+"n": "die Gelegenheit",
+"ex": "Es una gran oportunidad.",
+"exN": "Es ist eine große Chance.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el teléfono",
+"n": "das Telefon",
+"ex": "Suena el teléfono.",
+"exN": "Das Telefon klingelt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "arriba",
+"n": "oben; nach oben",
+"ex": "Mi habitación está arriba.",
+"exN": "Mein Zimmer ist oben.",
+"pos": "other"
+},
+{
+"t": "disculpar",
+"n": "entschuldigen",
+"ex": "Disculpe, ¿dónde está el baño?",
+"exN": "Entschuldigen Sie, wo ist die Toilette?",
+"pos": "v"
+},
+{
+"t": "el final",
+"n": "das Ende",
+"ex": "Al final todo salió bien.",
+"exN": "Am Ende ging alles gut.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "perdonar",
+"n": "verzeihen",
+"ex": "Perdona, no te vi.",
+"exN": "Entschuldige, ich habe dich nicht gesehen.",
+"pos": "v"
+},
+{
+"t": "subir",
+"n": "hinaufgehen; steigen",
+"ex": "Sube al coche.",
+"exN": "Steig ins Auto.",
+"pos": "v"
+},
+{
+"t": "mayor",
+"n": "älter; größer",
+"ex": "Mi hermana mayor vive en Madrid.",
+"exN": "Meine ältere Schwester wohnt in Madrid.",
+"pos": "other"
+},
+{
+"t": "permitir",
+"n": "erlauben",
+"ex": "No se permite fumar.",
+"exN": "Rauchen ist nicht erlaubt.",
+"pos": "v"
+},
+{
+"t": "meter",
+"n": "hineinstecken; hineinlegen",
+"ex": "Mete la leche en la nevera.",
+"exN": "Stell die Milch in den Kühlschrank.",
+"pos": "v"
+},
+{
+"t": "el bebé",
+"n": "das Baby",
+"ex": "El bebé está dormido.",
+"exN": "Das Baby schläft.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "decidir",
+"n": "entscheiden",
+"ex": "Todavía no he decidido.",
+"exN": "Ich habe mich noch nicht entschieden.",
+"pos": "v"
+},
+{
+"t": "la luz",
+"n": "das Licht",
+"ex": "Apaga la luz, por favor.",
+"exN": "Mach bitte das Licht aus.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "sentarse",
+"n": "sich setzen",
+"ex": "Siéntate aquí.",
+"exN": "Setz dich hierher.",
+"pos": "v"
+},
+{
+"t": "mover",
+"n": "bewegen",
+"ex": "No puedo mover el brazo.",
+"exN": "Ich kann den Arm nicht bewegen.",
+"pos": "v"
+},
+{
+"t": "el plan",
+"n": "der Plan",
+"ex": "¿Qué planes tienes para el finde?",
+"exN": "Was hast du am Wochenende vor?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el diablo",
+"n": "der Teufel",
+"ex": "¿Qué diablos pasa aquí?",
+"exN": "Was zum Teufel ist hier los?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "sonar",
+"n": "klingen; klingeln",
+"ex": "Me suena tu cara.",
+"exN": "Dein Gesicht kommt mir bekannt vor.",
+"pos": "v"
+},
+{
+"t": "cerrar",
+"n": "schließen",
+"ex": "Cierra la puerta, por favor.",
+"exN": "Mach bitte die Tür zu.",
+"pos": "v"
+},
+{
+"t": "ocupado / ocupada",
+"n": "beschäftigt; besetzt (m / f)",
+"ex": "Lo siento, estoy ocupado.",
+"exN": "Tut mir leid, ich bin beschäftigt.",
+"pos": "adj"
+},
+{
+"t": "medio / media",
+"n": "halb (m / f)",
+"ex": "Son las dos y media.",
+"exN": "Es ist halb drei.",
+"pos": "adj"
+},
+{
+"t": "el demonio",
+"n": "der Dämon; der Teufel",
+"ex": "¿Dónde demonios están mis llaves?",
+"exN": "Wo zum Teufel sind meine Schlüssel?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "santo / santa",
+"n": "heilig (m / f)",
+"ex": "La Semana Santa es en abril.",
+"exN": "Die Karwoche ist im April.",
+"pos": "adj"
+},
+{
+"t": "exactamente",
+"n": "genau",
+"ex": "Eso es exactamente lo que quiero.",
+"exN": "Das ist genau, was ich will.",
+"pos": "other"
+},
+{
+"t": "correcto / correcta",
+"n": "richtig (m / f)",
+"ex": "La respuesta es correcta.",
+"exN": "Die Antwort ist richtig.",
+"pos": "adj"
+},
+{
+"t": "abajo",
+"n": "unten; nach unten",
+"ex": "Te espero abajo.",
+"exN": "Ich warte unten auf dich.",
+"pos": "other"
+},
+{
+"t": "bonito / bonita",
+"n": "hübsch; schön (m / f)",
+"ex": "¡Qué casa tan bonita!",
+"exN": "Was für ein schönes Haus!",
+"pos": "adj"
+},
+{
+"t": "el modo",
+"n": "die Art; der Modus",
+"ex": "De todos modos, voy a ir.",
+"exN": "Ich gehe jedenfalls hin.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la foto",
+"n": "das Foto",
+"ex": "¿Nos haces una foto?",
+"exN": "Machst du ein Foto von uns?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "convertirse",
+"n": "werden (zu); sich verwandeln",
+"ex": "Se convirtió en un gran actor.",
+"exN": "Er wurde ein großer Schauspieler.",
+"pos": "v"
+},
+{
+"t": "el capitán",
+"n": "der Kapitän",
+"ex": "El capitán habla por el altavoz.",
+"exN": "Der Kapitän spricht durch den Lautsprecher.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "negro / negra",
+"n": "schwarz (m / f)",
+"ex": "Me gusta el café negro.",
+"exN": "Ich mag schwarzen Kaffee.",
+"pos": "adj"
+},
+{
+"t": "la chica",
+"n": "das Mädchen; die junge Frau",
+"ex": "La chica de la tienda es muy amable.",
+"exN": "Die junge Frau im Laden ist sehr nett.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el negocio",
+"n": "das Geschäft",
+"ex": "Tiene un negocio de ropa.",
+"exN": "Sie hat ein Bekleidungsgeschäft.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el muchacho",
+"n": "der Junge; der Bursche",
+"ex": "El muchacho corre hacia la playa.",
+"exN": "Der Junge rennt zum Strand.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "atrás",
+"n": "hinten; zurück",
+"ex": "Da un paso atrás.",
+"exN": "Geh einen Schritt zurück.",
+"pos": "other"
+},
+{
+"t": "perdido / perdida",
+"n": "verloren; verirrt (m / f)",
+"ex": "Creo que estamos perdidos.",
+"exN": "Ich glaube, wir haben uns verirrt.",
+"pos": "adj"
+},
+{
+"t": "próximo / próxima",
+"n": "nächster (m / f)",
+"ex": "Bajo en la próxima parada.",
+"exN": "Ich steige an der nächsten Haltestelle aus.",
+"pos": "adj"
+},
+{
+"t": "el pie",
+"n": "der Fuß",
+"ex": "Vamos a pie.",
+"exN": "Wir gehen zu Fuß.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el par",
+"n": "das Paar",
+"ex": "Un par de zapatos.",
+"exN": "Ein Paar Schuhe.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "hermoso / hermosa",
+"n": "wunderschön (m / f)",
+"ex": "Es un día hermoso.",
+"exN": "Es ist ein wunderschöner Tag.",
+"pos": "adj"
+},
+{
+"t": "el idiota / la idiota",
+"n": "der Idiot / die Idiotin",
+"ex": "No seas idiota.",
+"exN": "Sei kein Idiot.",
+"pos": "n"
+},
+{
+"t": "prometer",
+"n": "versprechen",
+"ex": "Te lo prometo.",
+"exN": "Ich verspreche es dir.",
+"pos": "v"
+},
+{
+"t": "vivo / viva",
+"n": "lebendig; am Leben (m / f)",
+"ex": "El pez todavía está vivo.",
+"exN": "Der Fisch lebt noch.",
+"pos": "adj"
+},
+{
+"t": "quedarse",
+"n": "bleiben",
+"ex": "Me quedo en casa esta noche.",
+"exN": "Ich bleibe heute Abend zu Hause.",
+"pos": "v"
+},
+{
+"t": "coger",
+"n": "nehmen; (Spanien) greifen; (Lateinamerika: vulgär!)",
+"ex": "Cojo el autobús a las ocho.",
+"exN": "Ich nehme den Bus um acht.",
+"pos": "v"
+},
+{
+"t": "equivocarse",
+"n": "sich irren",
+"ex": "Perdón, me equivoqué de número.",
+"exN": "Entschuldigung, ich habe mich verwählt.",
+"pos": "v"
+},
+{
+"t": "salvar",
+"n": "retten",
+"ex": "El perro le salvó la vida.",
+"exN": "Der Hund rettete ihm das Leben.",
+"pos": "v"
+},
+{
+"t": "perfecto / perfecta",
+"n": "perfekt (m / f)",
+"ex": "¡Perfecto, nos vemos allí!",
+"exN": "Perfekt, wir sehen uns dort!",
+"pos": "adj"
+},
+{
+"t": "raro / rara",
+"n": "seltsam; selten (m / f)",
+"ex": "Qué raro, no contesta.",
+"exN": "Komisch, er antwortet nicht.",
+"pos": "adj"
+},
+{
+"t": "probablemente",
+"n": "wahrscheinlich",
+"ex": "Probablemente llegue tarde.",
+"exN": "Ich komme wahrscheinlich spät.",
+"pos": "other"
+},
+{
+"t": "diferente",
+"n": "anders; verschieden",
+"ex": "Somos muy diferentes.",
+"exN": "Wir sind sehr verschieden.",
+"pos": "other"
+},
+{
+"t": "crear",
+"n": "erschaffen; gründen",
+"ex": "Creó su propia empresa.",
+"exN": "Sie gründete ihre eigene Firma.",
+"pos": "v"
+},
+{
+"t": "el millón",
+"n": "die Million",
+"ex": "Madrid tiene más de tres millones de habitantes.",
+"exN": "Madrid hat über drei Millionen Einwohner.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el dólar",
+"n": "der Dollar",
+"ex": "Cuesta diez dólares.",
+"exN": "Es kostet zehn Dollar.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el sentido",
+"n": "der Sinn",
+"ex": "No tiene sentido.",
+"exN": "Das ergibt keinen Sinn.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "quitar",
+"n": "wegnehmen; ausziehen",
+"ex": "Quítate los zapatos.",
+"exN": "Zieh die Schuhe aus.",
+"pos": "v"
+},
+{
+"t": "tampoco",
+"n": "auch nicht",
+"ex": "Yo tampoco lo sé.",
+"exN": "Ich weiß es auch nicht.",
+"pos": "other"
+},
+{
+"t": "el oído",
+"n": "das Gehör; das (innere) Ohr",
+"ex": "Me duele el oído.",
+"exN": "Mir tut das Ohr weh.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "molestar",
+"n": "stören",
+"ex": "¿Te molesta la música?",
+"exN": "Stört dich die Musik?",
+"pos": "v"
+},
+{
+"t": "tocar",
+"n": "berühren; spielen (Instrument); dran sein",
+"ex": "Toco la guitarra.",
+"exN": "Ich spiele Gitarre.",
+"pos": "v"
+},
+{
+"t": "mil",
+"n": "tausend",
+"ex": "Mil gracias.",
+"exN": "Tausend Dank.",
+"pos": "other"
+},
+{
+"t": "el paso",
+"n": "der Schritt",
+"ex": "Paso a paso.",
+"exN": "Schritt für Schritt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el sitio",
+"n": "der Ort; der Platz",
+"ex": "No hay sitio para aparcar.",
+"exN": "Es gibt keinen Parkplatz.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "imaginar",
+"n": "sich vorstellen",
+"ex": "Imagina que estás en la playa.",
+"exN": "Stell dir vor, du bist am Strand.",
+"pos": "v"
+},
+{
+"t": "la llamada",
+"n": "der Anruf",
+"ex": "Tienes tres llamadas perdidas.",
+"exN": "Du hast drei verpasste Anrufe.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "andar",
+"n": "gehen; laufen",
+"ex": "Me gusta andar por la ciudad.",
+"exN": "Ich gehe gern durch die Stadt.",
+"pos": "v"
+},
+{
+"t": "servir",
+"n": "dienen; servieren; taugen",
+"ex": "¿Para qué sirve esto?",
+"exN": "Wofür ist das gut?",
+"pos": "v"
+},
+{
+"t": "simplemente",
+"n": "einfach; bloß",
+"ex": "Simplemente no tengo tiempo.",
+"exN": "Ich habe einfach keine Zeit.",
+"pos": "other"
+},
+{
+"t": "el asunto",
+"n": "die Angelegenheit",
+"ex": "No es asunto tuyo.",
+"exN": "Das geht dich nichts an.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la oficina",
+"n": "das Büro",
+"ex": "Trabajo en una oficina.",
+"exN": "Ich arbeite in einem Büro.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "humano / humana",
+"n": "menschlich (m / f)",
+"ex": "Es un error humano.",
+"exN": "Das ist menschliches Versagen.",
+"pos": "adj"
+},
+{
+"t": "peor",
+"n": "schlechter; schlimmer",
+"ex": "Hoy estoy peor que ayer.",
+"exN": "Heute geht es mir schlechter als gestern.",
+"pos": "other"
+},
+{
+"t": "tranquilo / tranquila",
+"n": "ruhig (m / f)",
+"ex": "Tranquilo, no pasa nada.",
+"exN": "Ruhig, alles gut.",
+"pos": "adj"
+},
+{
+"t": "la cama",
+"n": "das Bett",
+"ex": "Me voy a la cama.",
+"exN": "Ich gehe ins Bett.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "estúpido / estúpida",
+"n": "dumm (m / f)",
+"ex": "Fue una pregunta estúpida.",
+"exN": "Das war eine dumme Frage.",
+"pos": "adj"
+},
+{
+"t": "arreglar",
+"n": "reparieren; in Ordnung bringen",
+"ex": "¿Puedes arreglar la bici?",
+"exN": "Kannst du das Fahrrad reparieren?",
+"pos": "v"
+},
+{
+"t": "desear",
+"n": "wünschen",
+"ex": "Te deseo mucha suerte.",
+"exN": "Ich wünsche dir viel Glück.",
+"pos": "v"
+},
+{
+"t": "aceptar",
+"n": "annehmen; akzeptieren",
+"ex": "Aceptamos tarjetas.",
+"exN": "Wir akzeptieren Karten.",
+"pos": "v"
+},
+{
+"t": "seis",
+"n": "sechs",
+"ex": "Somos seis personas.",
+"exN": "Wir sind sechs Personen.",
+"pos": "other"
+},
+{
+"t": "unir",
+"n": "verbinden; vereinen",
+"ex": "El puente une las dos orillas.",
+"exN": "Die Brücke verbindet die beiden Ufer.",
+"pos": "v"
+},
+{
+"t": "la seguridad",
+"n": "die Sicherheit",
+"ex": "La seguridad es lo primero.",
+"exN": "Sicherheit geht vor.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "especial",
+"n": "besonders",
+"ex": "Hoy es un día especial.",
+"exN": "Heute ist ein besonderer Tag.",
+"pos": "other"
+},
+{
+"t": "enseñar",
+"n": "lehren; zeigen",
+"ex": "Te enseño la casa.",
+"exN": "Ich zeige dir das Haus.",
+"pos": "v"
+},
+{
+"t": "parar",
+"n": "anhalten; aufhören",
+"ex": "Para aquí, por favor.",
+"exN": "Halt bitte hier.",
+"pos": "v"
+},
+{
+"t": "real",
+"n": "echt; königlich",
+"ex": "Es una historia real.",
+"exN": "Das ist eine wahre Geschichte.",
+"pos": "other"
+},
+{
+"t": "romper",
+"n": "zerbrechen; kaputt machen",
+"ex": "Rompí mi móvil.",
+"exN": "Ich habe mein Handy kaputt gemacht.",
+"pos": "v"
+},
+{
+"t": "tonto / tonta",
+"n": "dumm; albern (m / f)",
+"ex": "No seas tonto.",
+"exN": "Sei nicht albern.",
+"pos": "adj"
+},
+{
+"t": "mostrar",
+"n": "zeigen",
+"ex": "Muéstrame tu pasaporte.",
+"exN": "Zeig mir deinen Pass.",
+"pos": "v"
+},
+{
+"t": "libre",
+"n": "frei",
+"ex": "¿Está libre este asiento?",
+"exN": "Ist dieser Platz frei?",
+"pos": "other"
+},
+{
+"t": "el pueblo",
+"n": "das Dorf; das Volk",
+"ex": "Mis abuelos viven en un pueblo pequeño.",
+"exN": "Meine Großeltern wohnen in einem kleinen Dorf.",
+"pos": "n",
+"g": "m"
+}
+]
+},
+{
+"id": "freq3",
+"name": "Häufigste 401–600",
+"words": [
+{
+"t": "asegurar",
+"n": "versichern; sicherstellen",
+"ex": "Te aseguro que es verdad.",
+"exN": "Ich versichere dir, dass es wahr ist.",
+"pos": "v"
+},
+{
+"t": "la fuerza",
+"n": "die Kraft",
+"ex": "No tengo fuerza para levantarlo.",
+"exN": "Ich habe nicht die Kraft, es hochzuheben.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "bastar",
+"n": "genügen",
+"ex": "¡Basta ya!",
+"exN": "Jetzt reicht's!",
+"pos": "v"
+},
+{
+"t": "el cambio",
+"n": "die Änderung; das Wechselgeld",
+"ex": "¿Tienes cambio de veinte?",
+"exN": "Kannst du zwanzig wechseln?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el cuarto",
+"n": "das Zimmer; das Viertel",
+"ex": "Son las tres y cuarto.",
+"exN": "Es ist Viertel nach drei.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "presentar",
+"n": "vorstellen",
+"ex": "Te presento a mi novia.",
+"exN": "Ich stelle dir meine Freundin vor.",
+"pos": "v"
+},
+{
+"t": "el puesto",
+"n": "die Stelle; der Stand",
+"ex": "Busco un puesto de trabajo.",
+"exN": "Ich suche eine Arbeitsstelle.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "explicar",
+"n": "erklären",
+"ex": "¿Me lo explicas otra vez?",
+"exN": "Erklärst du es mir noch einmal?",
+"pos": "v"
+},
+{
+"t": "despertarse",
+"n": "aufwachen",
+"ex": "Me despierto a las siete.",
+"exN": "Ich wache um sieben auf.",
+"pos": "v"
+},
+{
+"t": "el resto",
+"n": "der Rest",
+"ex": "El resto lo hago mañana.",
+"exN": "Den Rest mache ich morgen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el mensaje",
+"n": "die Nachricht",
+"ex": "Te mandé un mensaje.",
+"exN": "Ich habe dir eine Nachricht geschickt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "increíble",
+"n": "unglaublich",
+"ex": "¡Es increíble!",
+"exN": "Das ist unglaublich!",
+"pos": "other"
+},
+{
+"t": "el fuego",
+"n": "das Feuer",
+"ex": "¿Tienes fuego?",
+"exN": "Hast du Feuer?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "duro / dura",
+"n": "hart (m / f)",
+"ex": "Fue un día muy duro.",
+"exN": "Es war ein sehr harter Tag.",
+"pos": "adj"
+},
+{
+"t": "referirse",
+"n": "sich beziehen",
+"ex": "¿A qué te refieres?",
+"exN": "Was meinst du damit?",
+"pos": "v"
+},
+{
+"t": "la música",
+"n": "die Musik",
+"ex": "Escucho música en el tren.",
+"exN": "Ich höre im Zug Musik.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "anoche",
+"n": "gestern Abend; letzte Nacht",
+"ex": "Anoche salimos a cenar.",
+"exN": "Gestern Abend sind wir essen gegangen.",
+"pos": "other"
+},
+{
+"t": "el error",
+"n": "der Fehler",
+"ex": "Fue un error.",
+"exN": "Das war ein Fehler.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el caballero",
+"n": "der Herr; der Ritter",
+"ex": "Damas y caballeros, bienvenidos.",
+"exN": "Meine Damen und Herren, willkommen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la falta",
+"n": "der Mangel; das Fehlen",
+"ex": "No hace falta.",
+"exN": "Das ist nicht nötig.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el perdón",
+"n": "die Verzeihung",
+"ex": "Te pido perdón.",
+"exN": "Ich bitte dich um Verzeihung.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "preparar",
+"n": "vorbereiten; zubereiten",
+"ex": "Preparo la cena.",
+"exN": "Ich mache das Abendessen.",
+"pos": "v"
+},
+{
+"t": "bajar",
+"n": "hinuntergehen; aussteigen; leiser machen",
+"ex": "Baja el volumen, por favor.",
+"exN": "Mach bitte leiser.",
+"pos": "v"
+},
+{
+"t": "la niña",
+"n": "das Mädchen",
+"ex": "La niña juega en el parque.",
+"exN": "Das Mädchen spielt im Park.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "ambos / ambas",
+"n": "beide (m / f)",
+"ex": "Ambos hablan español.",
+"exN": "Beide sprechen Spanisch.",
+"pos": "adj"
+},
+{
+"t": "la relación",
+"n": "die Beziehung",
+"ex": "Tenemos una buena relación.",
+"exN": "Wir haben eine gute Beziehung.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "verdadero / verdadera",
+"n": "wahr; echt (m / f)",
+"ex": "Es un verdadero amigo.",
+"exN": "Er ist ein echter Freund.",
+"pos": "adj"
+},
+{
+"t": "divertido / divertida",
+"n": "lustig; unterhaltsam (m / f)",
+"ex": "La fiesta fue muy divertida.",
+"exN": "Die Party war sehr lustig.",
+"pos": "adj"
+},
+{
+"t": "temer",
+"n": "fürchten",
+"ex": "Me temo que no.",
+"exN": "Ich fürchte, nein.",
+"pos": "v"
+},
+{
+"t": "el grupo",
+"n": "die Gruppe",
+"ex": "Viajamos en grupo.",
+"exN": "Wir reisen in einer Gruppe.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el daño",
+"n": "der Schaden",
+"ex": "¿Te has hecho daño?",
+"exN": "Hast du dir wehgetan?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la disculpa",
+"n": "die Entschuldigung",
+"ex": "Te debo una disculpa.",
+"exN": "Ich schulde dir eine Entschuldigung.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "general",
+"n": "allgemein",
+"ex": "En general, estoy contento.",
+"exN": "Im Allgemeinen bin ich zufrieden.",
+"pos": "other"
+},
+{
+"t": "detrás",
+"n": "hinten; hinter (detrás de)",
+"ex": "El parque está detrás del hotel.",
+"exN": "Der Park ist hinter dem Hotel.",
+"pos": "other"
+},
+{
+"t": "golpear",
+"n": "schlagen",
+"ex": "No golpees la puerta.",
+"exN": "Schlag nicht gegen die Tür.",
+"pos": "v"
+},
+{
+"t": "el trato",
+"n": "der Umgang; der Deal",
+"ex": "¡Trato hecho!",
+"exN": "Abgemacht!",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "amar",
+"n": "lieben",
+"ex": "Te amo.",
+"exN": "Ich liebe dich.",
+"pos": "v"
+},
+{
+"t": "existir",
+"n": "existieren",
+"ex": "Los fantasmas no existen.",
+"exN": "Gespenster gibt es nicht.",
+"pos": "v"
+},
+{
+"t": "el abogado",
+"n": "der Anwalt",
+"ex": "Necesito hablar con mi abogado.",
+"exN": "Ich muss mit meinem Anwalt sprechen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la información",
+"n": "die Information",
+"ex": "Más información en la web.",
+"exN": "Mehr Informationen auf der Website.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la voz",
+"n": "die Stimme",
+"ex": "Tiene una voz muy bonita.",
+"exN": "Sie hat eine sehr schöne Stimme.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el control",
+"n": "die Kontrolle",
+"ex": "Todo está bajo control.",
+"exN": "Alles ist unter Kontrolle.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "siguiente",
+"n": "folgend; nächster",
+"ex": "Al día siguiente llovió.",
+"exN": "Am nächsten Tag regnete es.",
+"pos": "other"
+},
+{
+"t": "preferir",
+"n": "vorziehen; lieber mögen",
+"ex": "Prefiero el té al café.",
+"exN": "Ich mag Tee lieber als Kaffee.",
+"pos": "v"
+},
+{
+"t": "continuar",
+"n": "weitermachen",
+"ex": "Continúa recto.",
+"exN": "Geh geradeaus weiter.",
+"pos": "v"
+},
+{
+"t": "levantarse",
+"n": "aufstehen",
+"ex": "Me levanto temprano.",
+"exN": "Ich stehe früh auf.",
+"pos": "v"
+},
+{
+"t": "la cita",
+"n": "der Termin; das Date",
+"ex": "Tengo una cita a las cinco.",
+"exN": "Ich habe um fünf einen Termin.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "maravilloso / maravillosa",
+"n": "wunderbar (m / f)",
+"ex": "Fue un viaje maravilloso.",
+"exN": "Es war eine wunderbare Reise.",
+"pos": "adj"
+},
+{
+"t": "la respuesta",
+"n": "die Antwort",
+"ex": "No sé la respuesta.",
+"exN": "Ich weiß die Antwort nicht.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "lograr",
+"n": "erreichen; schaffen",
+"ex": "¡Lo logramos!",
+"exN": "Wir haben es geschafft!",
+"pos": "v"
+},
+{
+"t": "soler",
+"n": "pflegen zu; normalerweise tun",
+"ex": "Suelo desayunar en casa.",
+"exN": "Ich frühstücke normalerweise zu Hause.",
+"pos": "v"
+},
+{
+"t": "el sistema",
+"n": "das System",
+"ex": "El sistema no funciona.",
+"exN": "Das System funktioniert nicht.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el frente",
+"n": "die Front; gegenüber (frente a)",
+"ex": "El hotel está frente al mar.",
+"exN": "Das Hotel liegt gegenüber dem Meer.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el baño",
+"n": "das Bad; die Toilette",
+"ex": "¿Dónde está el baño?",
+"exN": "Wo ist die Toilette?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "agradecer",
+"n": "danken",
+"ex": "Te agradezco mucho.",
+"exN": "Ich danke dir sehr.",
+"pos": "v"
+},
+{
+"t": "personal",
+"n": "persönlich",
+"ex": "Es un asunto personal.",
+"exN": "Das ist eine persönliche Angelegenheit.",
+"pos": "other"
+},
+{
+"t": "caminar",
+"n": "gehen; laufen",
+"ex": "Caminamos por la playa.",
+"exN": "Wir gingen am Strand spazieren.",
+"pos": "v"
+},
+{
+"t": "el odio",
+"n": "der Hass",
+"ex": "El odio no ayuda a nadie.",
+"exN": "Hass hilft niemandem.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la línea",
+"n": "die Linie",
+"ex": "Toma la línea tres del metro.",
+"exN": "Nimm die U-Bahn-Linie drei.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la caja",
+"n": "die Kiste; die Kasse",
+"ex": "Pague en la caja, por favor.",
+"exN": "Bitte zahlen Sie an der Kasse.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "tirar",
+"n": "werfen; wegwerfen; ziehen",
+"ex": "No tires papeles al suelo.",
+"exN": "Wirf kein Papier auf den Boden.",
+"pos": "v"
+},
+{
+"t": "la pena",
+"n": "die Strafe; der Kummer (¡qué pena!)",
+"ex": "¡Qué pena que no vengas!",
+"exN": "Schade, dass du nicht kommst!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el dolor",
+"n": "der Schmerz",
+"ex": "Tengo dolor de cabeza.",
+"exN": "Ich habe Kopfschmerzen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "aparecer",
+"n": "erscheinen; auftauchen",
+"ex": "Mis llaves aparecieron en el coche.",
+"exN": "Meine Schlüssel sind im Auto aufgetaucht.",
+"pos": "v"
+},
+{
+"t": "responder",
+"n": "antworten",
+"ex": "No responde al teléfono.",
+"exN": "Er geht nicht ans Telefon.",
+"pos": "v"
+},
+{
+"t": "la boca",
+"n": "der Mund",
+"ex": "Abre la boca.",
+"exN": "Mach den Mund auf.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "encima",
+"n": "oben drauf; auf (encima de)",
+"ex": "El libro está encima de la mesa.",
+"exN": "Das Buch liegt auf dem Tisch.",
+"pos": "other"
+},
+{
+"t": "la atención",
+"n": "die Aufmerksamkeit",
+"ex": "Presta atención, por favor.",
+"exN": "Pass bitte auf.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la calma",
+"n": "die Ruhe",
+"ex": "Con calma, no hay prisa.",
+"exN": "Ganz ruhig, keine Eile.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el servicio",
+"n": "der Service; die Toilette (Spanien)",
+"ex": "El servicio es excelente.",
+"exN": "Der Service ist ausgezeichnet.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la mente",
+"n": "der Geist; der Verstand",
+"ex": "Tengo la mente en blanco.",
+"exN": "Ich habe einen Blackout.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "sino",
+"n": "sondern",
+"ex": "No es rojo, sino naranja.",
+"exN": "Es ist nicht rot, sondern orange.",
+"pos": "other"
+},
+{
+"t": "destruir",
+"n": "zerstören",
+"ex": "La tormenta destruyó el puente.",
+"exN": "Der Sturm zerstörte die Brücke.",
+"pos": "v"
+},
+{
+"t": "el aire",
+"n": "die Luft",
+"ex": "Necesito aire fresco.",
+"exN": "Ich brauche frische Luft.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la decisión",
+"n": "die Entscheidung",
+"ex": "Es una decisión difícil.",
+"exN": "Das ist eine schwierige Entscheidung.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "rojo / roja",
+"n": "rot (m / f)",
+"ex": "Me gusta el vestido rojo.",
+"exN": "Mir gefällt das rote Kleid.",
+"pos": "adj"
+},
+{
+"t": "jamás",
+"n": "niemals",
+"ex": "Jamás lo olvidaré.",
+"exN": "Ich werde es niemals vergessen.",
+"pos": "other"
+},
+{
+"t": "cantar",
+"n": "singen",
+"ex": "Canta muy bien.",
+"exN": "Sie singt sehr gut.",
+"pos": "v"
+},
+{
+"t": "la situación",
+"n": "die Situation",
+"ex": "Es una situación difícil.",
+"exN": "Das ist eine schwierige Lage.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "conducir",
+"n": "fahren (Auto, Spanien)",
+"ex": "No sé conducir.",
+"exN": "Ich kann nicht Auto fahren.",
+"pos": "v"
+},
+{
+"t": "frío / fría",
+"n": "kalt (m / f)",
+"ex": "El agua está fría.",
+"exN": "Das Wasser ist kalt.",
+"pos": "adj"
+},
+{
+"t": "la novia",
+"n": "die (feste) Freundin; die Braut",
+"ex": "Te presento a mi novia.",
+"exN": "Ich stelle dir meine Freundin vor.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "enterarse",
+"n": "erfahren; mitbekommen",
+"ex": "¿Te has enterado de la noticia?",
+"exN": "Hast du die Nachricht mitbekommen?",
+"pos": "v"
+},
+{
+"t": "el gusto",
+"n": "der Geschmack; das Vergnügen",
+"ex": "Mucho gusto.",
+"exN": "Freut mich.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la compañía",
+"n": "die Gesellschaft; die Firma",
+"ex": "Gracias por tu compañía.",
+"exN": "Danke für deine Gesellschaft.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la edad",
+"n": "das Alter",
+"ex": "¿Qué edad tienes?",
+"exN": "Wie alt bist du?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el maestro",
+"n": "der Lehrer (Grundschule); der Meister",
+"ex": "La maestra es muy paciente.",
+"exN": "Die Lehrerin ist sehr geduldig.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el regalo",
+"n": "das Geschenk",
+"ex": "Es un regalo para ti.",
+"exN": "Das ist ein Geschenk für dich.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "ofrecer",
+"n": "anbieten",
+"ex": "¿Te puedo ofrecer algo?",
+"exN": "Kann ich dir etwas anbieten?",
+"pos": "v"
+},
+{
+"t": "alrededor",
+"n": "herum; ungefähr",
+"ex": "Llegamos alrededor de las diez.",
+"exN": "Wir kommen gegen zehn an.",
+"pos": "other"
+},
+{
+"t": "normal",
+"n": "normal",
+"ex": "Es normal estar nervioso.",
+"exN": "Es ist normal, nervös zu sein.",
+"pos": "other"
+},
+{
+"t": "lamentar",
+"n": "bedauern (lo lamento)",
+"ex": "Lo lamento mucho.",
+"exN": "Es tut mir sehr leid.",
+"pos": "v"
+},
+{
+"t": "el montón",
+"n": "der Haufen; eine Menge",
+"ex": "Tengo un montón de trabajo.",
+"exN": "Ich habe einen Haufen Arbeit.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el accidente",
+"n": "der Unfall",
+"ex": "Hubo un accidente en la autopista.",
+"exN": "Auf der Autobahn gab es einen Unfall.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "luchar",
+"n": "kämpfen",
+"ex": "Hay que luchar por tus sueños.",
+"exN": "Man muss für seine Träume kämpfen.",
+"pos": "v"
+},
+{
+"t": "capaz",
+"n": "fähig",
+"ex": "Eres capaz de todo.",
+"exN": "Du schaffst alles.",
+"pos": "other"
+},
+{
+"t": "la carrera",
+"n": "das Studium; das Rennen; die Karriere",
+"ex": "Estudio la carrera de Derecho.",
+"exN": "Ich studiere Jura.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "cansado / cansada",
+"n": "müde (m / f)",
+"ex": "Estoy muy cansada.",
+"exN": "Ich bin sehr müde.",
+"pos": "adj"
+},
+{
+"t": "adónde",
+"n": "wohin",
+"ex": "¿Adónde vas?",
+"exN": "Wohin gehst du?",
+"pos": "other"
+},
+{
+"t": "actuar",
+"n": "handeln; schauspielern",
+"ex": "Actúa en una serie de televisión.",
+"exN": "Sie spielt in einer Fernsehserie.",
+"pos": "v"
+},
+{
+"t": "la reunión",
+"n": "die Besprechung; das Treffen",
+"ex": "Tengo una reunión a las diez.",
+"exN": "Ich habe um zehn eine Besprechung.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el traje",
+"n": "der Anzug; das Kostüm",
+"ex": "Lleva un traje azul.",
+"exN": "Er trägt einen blauen Anzug.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el novio",
+"n": "der (feste) Freund; der Bräutigam",
+"ex": "Su novio es mexicano.",
+"exN": "Ihr Freund ist Mexikaner.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "merecer",
+"n": "verdienen (Lob, Strafe)",
+"ex": "Te mereces unas vacaciones.",
+"exN": "Du hast dir Urlaub verdient.",
+"pos": "v"
+},
+{
+"t": "el cargo",
+"n": "das Amt; die Verantwortung",
+"ex": "Está a cargo del proyecto.",
+"exN": "Sie ist für das Projekt verantwortlich.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la droga",
+"n": "die Droge",
+"ex": "Las drogas son peligrosas.",
+"exN": "Drogen sind gefährlich.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "necesario / necesaria",
+"n": "nötig (m / f)",
+"ex": "No es necesario.",
+"exN": "Das ist nicht nötig.",
+"pos": "adj"
+},
+{
+"t": "abandonar",
+"n": "verlassen; aufgeben",
+"ex": "Nunca abandones tus sueños.",
+"exN": "Gib deine Träume nie auf.",
+"pos": "v"
+},
+{
+"t": "las ganas",
+"n": "die Lust (tener ganas de)",
+"ex": "Tengo ganas de ir a la playa.",
+"exN": "Ich habe Lust, an den Strand zu gehen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la vista",
+"n": "die Aussicht; der Blick",
+"ex": "¡Qué vista tan bonita!",
+"exN": "Was für eine schöne Aussicht!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "obtener",
+"n": "erhalten",
+"ex": "Obtuvo el primer premio.",
+"exN": "Sie erhielt den ersten Preis.",
+"pos": "v"
+},
+{
+"t": "averiguar",
+"n": "herausfinden",
+"ex": "Voy a averiguar el horario.",
+"exN": "Ich finde den Fahrplan heraus.",
+"pos": "v"
+},
+{
+"t": "tras",
+"n": "nach; hinter",
+"ex": "Tras la cena, fuimos a bailar.",
+"exN": "Nach dem Abendessen gingen wir tanzen.",
+"pos": "other"
+},
+{
+"t": "el placer",
+"n": "das Vergnügen",
+"ex": "Es un placer conocerte.",
+"exN": "Es ist mir ein Vergnügen, dich kennenzulernen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "casado / casada",
+"n": "verheiratet (m / f)",
+"ex": "¿Estás casado?",
+"exN": "Bist du verheiratet?",
+"pos": "adj"
+},
+{
+"t": "considerar",
+"n": "in Betracht ziehen; halten für",
+"ex": "Lo considero un amigo.",
+"exN": "Ich halte ihn für einen Freund.",
+"pos": "v"
+},
+{
+"t": "el brazo",
+"n": "der Arm",
+"ex": "Me rompí el brazo.",
+"exN": "Ich habe mir den Arm gebrochen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la mesa",
+"n": "der Tisch",
+"ex": "La comida está en la mesa.",
+"exN": "Das Essen steht auf dem Tisch.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la dirección",
+"n": "die Adresse; die Richtung",
+"ex": "¿Cuál es tu dirección?",
+"exN": "Wie ist deine Adresse?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "comprender",
+"n": "verstehen",
+"ex": "No comprendo esta palabra.",
+"exN": "Ich verstehe dieses Wort nicht.",
+"pos": "v"
+},
+{
+"t": "el avión",
+"n": "das Flugzeug",
+"ex": "El avión sale a las seis.",
+"exN": "Das Flugzeug startet um sechs.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "conocido / conocida",
+"n": "bekannt (m / f)",
+"ex": "Es un actor muy conocido.",
+"exN": "Er ist ein sehr bekannter Schauspieler.",
+"pos": "adj"
+},
+{
+"t": "la mitad",
+"n": "die Hälfte",
+"ex": "Dame la mitad.",
+"exN": "Gib mir die Hälfte.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el centro",
+"n": "das Zentrum",
+"ex": "Vivimos en el centro.",
+"exN": "Wir wohnen im Zentrum.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el programa",
+"n": "das Programm; die Sendung",
+"ex": "Es mi programa favorito.",
+"exN": "Das ist meine Lieblingssendung.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la broma",
+"n": "der Witz; der Scherz",
+"ex": "Es una broma.",
+"exN": "Das ist ein Scherz.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el ataque",
+"n": "der Angriff",
+"ex": "Sufrió un ataque de nervios.",
+"exN": "Sie hatte einen Nervenzusammenbruch.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "jurar",
+"n": "schwören",
+"ex": "Te lo juro.",
+"exN": "Ich schwöre es dir.",
+"pos": "v"
+},
+{
+"t": "bienvenido / bienvenida",
+"n": "willkommen (m / f)",
+"ex": "¡Bienvenidos a Madrid!",
+"exN": "Willkommen in Madrid!",
+"pos": "adj"
+},
+{
+"t": "el soldado",
+"n": "der Soldat",
+"ex": "El soldado volvió a casa.",
+"exN": "Der Soldat kehrte nach Hause zurück.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "horrible",
+"n": "schrecklich",
+"ex": "Hace un tiempo horrible.",
+"exN": "Es ist schreckliches Wetter.",
+"pos": "other"
+},
+{
+"t": "atacar",
+"n": "angreifen",
+"ex": "El perro no ataca.",
+"exN": "Der Hund greift nicht an.",
+"pos": "v"
+},
+{
+"t": "gracioso / graciosa",
+"n": "witzig (m / f)",
+"ex": "Tu hermano es muy gracioso.",
+"exN": "Dein Bruder ist sehr witzig.",
+"pos": "adj"
+},
+{
+"t": "el principio",
+"n": "der Anfang; das Prinzip",
+"ex": "Al principio no entendía nada.",
+"exN": "Am Anfang verstand ich nichts.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "pelear",
+"n": "streiten; kämpfen",
+"ex": "Mis hermanos siempre pelean.",
+"exN": "Meine Geschwister streiten immer.",
+"pos": "v"
+},
+{
+"t": "el animal",
+"n": "das Tier",
+"ex": "¿Te gustan los animales?",
+"exN": "Magst du Tiere?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la duda",
+"n": "der Zweifel",
+"ex": "Sin duda.",
+"exN": "Ohne Zweifel.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "interesante",
+"n": "interessant",
+"ex": "Es un libro muy interesante.",
+"exN": "Das ist ein sehr interessantes Buch.",
+"pos": "other"
+},
+{
+"t": "imposible",
+"n": "unmöglich",
+"ex": "Es imposible.",
+"exN": "Das ist unmöglich.",
+"pos": "other"
+},
+{
+"t": "recoger",
+"n": "abholen; aufräumen",
+"ex": "Te recojo a las ocho.",
+"exN": "Ich hole dich um acht ab.",
+"pos": "v"
+},
+{
+"t": "la nave",
+"n": "das Schiff; das Raumschiff",
+"ex": "La nave espacial llegó a Marte.",
+"exN": "Das Raumschiff erreichte den Mars.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "reír",
+"n": "lachen",
+"ex": "Nos reímos mucho.",
+"exN": "Wir haben viel gelacht.",
+"pos": "v"
+},
+{
+"t": "terrible",
+"n": "schrecklich",
+"ex": "Fue un error terrible.",
+"exN": "Es war ein schrecklicher Fehler.",
+"pos": "other"
+},
+{
+"t": "odiar",
+"n": "hassen",
+"ex": "Odio levantarme temprano.",
+"exN": "Ich hasse es, früh aufzustehen.",
+"pos": "v"
+},
+{
+"t": "bromear",
+"n": "scherzen",
+"ex": "¡Estás bromeando!",
+"exN": "Du machst Witze!",
+"pos": "v"
+},
+{
+"t": "la pierna",
+"n": "das Bein",
+"ex": "Me duele la pierna.",
+"exN": "Mir tut das Bein weh.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el hambre",
+"n": "der Hunger (f!)",
+"ex": "Tengo mucha hambre.",
+"exN": "Ich habe großen Hunger.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el paciente",
+"n": "der Patient",
+"ex": "El paciente está mejor.",
+"exN": "Dem Patienten geht es besser.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "completamente",
+"n": "völlig",
+"ex": "Estoy completamente de acuerdo.",
+"exN": "Ich bin völlig einverstanden.",
+"pos": "other"
+},
+{
+"t": "totalmente",
+"n": "total; völlig",
+"ex": "Es totalmente gratis.",
+"exN": "Es ist völlig kostenlos.",
+"pos": "other"
+},
+{
+"t": "amable",
+"n": "freundlich",
+"ex": "Es usted muy amable.",
+"exN": "Sie sind sehr freundlich.",
+"pos": "other"
+},
+{
+"t": "antiguo / antigua",
+"n": "alt; antik (m / f)",
+"ex": "Vivimos en un edificio antiguo.",
+"exN": "Wir wohnen in einem Altbau.",
+"pos": "adj"
+},
+{
+"t": "la universidad",
+"n": "die Universität",
+"ex": "Estudio en la universidad.",
+"exN": "Ich studiere an der Universität.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "recuperar",
+"n": "zurückbekommen; sich erholen",
+"ex": "Necesito recuperar fuerzas.",
+"exN": "Ich muss wieder zu Kräften kommen.",
+"pos": "v"
+},
+{
+"t": "la sala",
+"n": "der Saal; das Wohnzimmer",
+"ex": "Te espero en la sala de espera.",
+"exN": "Ich warte im Wartezimmer auf dich.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "siete",
+"n": "sieben",
+"ex": "Abrimos a las siete.",
+"exN": "Wir öffnen um sieben.",
+"pos": "other"
+},
+{
+"t": "el club",
+"n": "der Verein; der Club",
+"ex": "Juego en un club de tenis.",
+"exN": "Ich spiele in einem Tennisverein.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el contacto",
+"n": "der Kontakt",
+"ex": "Seguimos en contacto.",
+"exN": "Wir bleiben in Kontakt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "resultar",
+"n": "sich ergeben; sich erweisen",
+"ex": "Resultó ser muy fácil.",
+"exN": "Es stellte sich als sehr einfach heraus.",
+"pos": "v"
+},
+{
+"t": "invitar",
+"n": "einladen",
+"ex": "Te invito a un café.",
+"exN": "Ich lade dich auf einen Kaffee ein.",
+"pos": "v"
+},
+{
+"t": "evitar",
+"n": "vermeiden",
+"ex": "Intento evitar el azúcar.",
+"exN": "Ich versuche, Zucker zu vermeiden.",
+"pos": "v"
+},
+{
+"t": "la muestra",
+"n": "die Probe; das Zeichen",
+"ex": "Una muestra gratis.",
+"exN": "Eine Gratisprobe.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el consejo",
+"n": "der Rat; der Tipp",
+"ex": "¿Me das un consejo?",
+"exN": "Gibst du mir einen Rat?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la acción",
+"n": "die Handlung; die Aktion",
+"ex": "Me gustan las películas de acción.",
+"exN": "Ich mag Actionfilme.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "dirigir",
+"n": "leiten; regieren (Film: Regie führen)",
+"ex": "Dirige una empresa pequeña.",
+"exN": "Sie leitet ein kleines Unternehmen.",
+"pos": "v"
+},
+{
+"t": "la prisa",
+"n": "die Eile",
+"ex": "Tengo prisa.",
+"exN": "Ich habe es eilig.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "doler",
+"n": "wehtun",
+"ex": "Me duele la cabeza.",
+"exN": "Mir tut der Kopf weh.",
+"pos": "v"
+},
+{
+"t": "el suelo",
+"n": "der Boden",
+"ex": "El vaso cayó al suelo.",
+"exN": "Das Glas fiel auf den Boden.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "reunirse",
+"n": "sich treffen",
+"ex": "Nos reunimos los viernes.",
+"exN": "Wir treffen uns freitags.",
+"pos": "v"
+},
+{
+"t": "la Navidad",
+"n": "Weihnachten",
+"ex": "¡Feliz Navidad!",
+"exN": "Frohe Weihnachten!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la nota",
+"n": "die Notiz; die Note",
+"ex": "Saqué buena nota en el examen.",
+"exN": "Ich habe in der Prüfung eine gute Note bekommen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "sin embargo",
+"n": "jedoch",
+"ex": "Es caro; sin embargo, lo compro.",
+"exN": "Es ist teuer; trotzdem kaufe ich es.",
+"pos": "other"
+},
+{
+"t": "el tema",
+"n": "das Thema",
+"ex": "Cambiemos de tema.",
+"exN": "Lass uns das Thema wechseln.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la escena",
+"n": "die Szene",
+"ex": "Es la mejor escena de la película.",
+"exN": "Das ist die beste Szene des Films.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "mandar",
+"n": "schicken; befehlen",
+"ex": "Mándame la dirección.",
+"exN": "Schick mir die Adresse.",
+"pos": "v"
+},
+{
+"t": "revisar",
+"n": "überprüfen",
+"ex": "Revisa tus mensajes.",
+"exN": "Prüf deine Nachrichten.",
+"pos": "v"
+},
+{
+"t": "el ejército",
+"n": "die Armee",
+"ex": "Mi abuelo estuvo en el ejército.",
+"exN": "Mein Großvater war in der Armee.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la sorpresa",
+"n": "die Überraschung",
+"ex": "¡Qué sorpresa!",
+"exN": "Was für eine Überraschung!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la regla",
+"n": "die Regel",
+"ex": "Hay que seguir las reglas.",
+"exN": "Man muss die Regeln befolgen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "acá",
+"n": "hier (Lateinamerika)",
+"ex": "Ven acá.",
+"exN": "Komm her.",
+"pos": "other"
+},
+{
+"t": "disfrutar",
+"n": "genießen",
+"ex": "¡Disfruta del viaje!",
+"exN": "Genieß die Reise!",
+"pos": "v"
+},
+{
+"t": "huir",
+"n": "fliehen",
+"ex": "El ladrón huyó en moto.",
+"exN": "Der Dieb floh mit dem Motorrad.",
+"pos": "v"
+},
+{
+"t": "inteligente",
+"n": "intelligent",
+"ex": "Es una niña muy inteligente.",
+"exN": "Sie ist ein sehr kluges Mädchen.",
+"pos": "other"
+},
+{
+"t": "sorprender",
+"n": "überraschen",
+"ex": "Me sorprende tu respuesta.",
+"exN": "Deine Antwort überrascht mich.",
+"pos": "v"
+},
+{
+"t": "costar",
+"n": "kosten",
+"ex": "¿Cuánto cuesta?",
+"exN": "Was kostet das?",
+"pos": "v"
+},
+{
+"t": "el edificio",
+"n": "das Gebäude",
+"ex": "Es el edificio más alto de la ciudad.",
+"exN": "Das ist das höchste Gebäude der Stadt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "ponerse",
+"n": "anziehen; werden (Gefühl)",
+"ex": "Se puso muy nerviosa.",
+"exN": "Sie wurde sehr nervös.",
+"pos": "v"
+},
+{
+"t": "controlar",
+"n": "kontrollieren",
+"ex": "No puedo controlarlo.",
+"exN": "Ich kann es nicht kontrollieren.",
+"pos": "v"
+},
+{
+"t": "arruinar",
+"n": "ruinieren",
+"ex": "La lluvia arruinó la fiesta.",
+"exN": "Der Regen ruinierte das Fest.",
+"pos": "v"
+},
+{
+"t": "el fondo",
+"n": "der Grund; der Hintergrund",
+"ex": "Al fondo a la derecha.",
+"exN": "Hinten rechts.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "durar",
+"n": "dauern",
+"ex": "¿Cuánto dura la película?",
+"exN": "Wie lange dauert der Film?",
+"pos": "v"
+},
+{
+"t": "oler",
+"n": "riechen",
+"ex": "¡Qué bien huele!",
+"exN": "Wie gut das riecht!",
+"pos": "v"
+},
+{
+"t": "el corte",
+"n": "der Schnitt; der Ausfall",
+"ex": "Hubo un corte de luz.",
+"exN": "Es gab einen Stromausfall.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "engañar",
+"n": "betrügen; täuschen",
+"ex": "Las apariencias engañan.",
+"exN": "Der Schein trügt.",
+"pos": "v"
+},
+{
+"t": "lleno / llena",
+"n": "voll (m / f)",
+"ex": "El restaurante está lleno.",
+"exN": "Das Restaurant ist voll.",
+"pos": "adj"
+},
+{
+"t": "la espalda",
+"n": "der Rücken",
+"ex": "Me duele la espalda.",
+"exN": "Mir tut der Rücken weh.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "gritar",
+"n": "schreien",
+"ex": "No grites, por favor.",
+"exN": "Schrei bitte nicht.",
+"pos": "v"
+},
+{
+"t": "entregar",
+"n": "abgeben; liefern",
+"ex": "Entrego el trabajo mañana.",
+"exN": "Ich gebe die Arbeit morgen ab.",
+"pos": "v"
+},
+{
+"t": "la locura",
+"n": "der Wahnsinn",
+"ex": "¡Esto es una locura!",
+"exN": "Das ist Wahnsinn!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la pelea",
+"n": "der Streit; der Kampf",
+"ex": "Hubo una pelea en el bar.",
+"exN": "Es gab eine Schlägerei in der Bar.",
+"pos": "n",
+"g": "f"
+}
+]
+},
+{
+"id": "freq4",
+"name": "Häufigste 601–800",
+"words": [
+{
+"t": "reconocer",
+"n": "erkennen; zugeben",
+"ex": "No te reconocí con gafas.",
+"exN": "Mit Brille habe ich dich nicht erkannt.",
+"pos": "v"
+},
+{
+"t": "ocho",
+"n": "acht",
+"ex": "Trabajo ocho horas al día.",
+"exN": "Ich arbeite acht Stunden am Tag.",
+"pos": "other"
+},
+{
+"t": "construir",
+"n": "bauen",
+"ex": "Están construyendo un hospital.",
+"exN": "Sie bauen ein Krankenhaus.",
+"pos": "v"
+},
+{
+"t": "elegir",
+"n": "wählen; aussuchen",
+"ex": "Elige un número.",
+"exN": "Wähl eine Zahl.",
+"pos": "v"
+},
+{
+"t": "el cerebro",
+"n": "das Gehirn",
+"ex": "El cerebro nunca descansa.",
+"exN": "Das Gehirn ruht nie.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "lindo / linda",
+"n": "hübsch; süß (vor allem Lateinamerika) (m / f)",
+"ex": "¡Qué perro tan lindo!",
+"exN": "Was für ein süßer Hund!",
+"pos": "adj"
+},
+{
+"t": "precioso / preciosa",
+"n": "wunderschön (m / f)",
+"ex": "La playa es preciosa.",
+"exN": "Der Strand ist wunderschön.",
+"pos": "adj"
+},
+{
+"t": "el espacio",
+"n": "der Raum; der Weltraum",
+"ex": "No hay espacio en la maleta.",
+"exN": "Im Koffer ist kein Platz.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "cenar",
+"n": "zu Abend essen",
+"ex": "Cenamos a las nueve.",
+"exN": "Wir essen um neun zu Abend.",
+"pos": "v"
+},
+{
+"t": "caliente",
+"n": "heiß; warm",
+"ex": "Una sopa caliente, por favor.",
+"exN": "Eine heiße Suppe, bitte.",
+"pos": "other"
+},
+{
+"t": "delante",
+"n": "vorne; vor (delante de)",
+"ex": "Te espero delante del cine.",
+"exN": "Ich warte vor dem Kino auf dich.",
+"pos": "other"
+},
+{
+"t": "simple",
+"n": "einfach",
+"ex": "Es muy simple.",
+"exN": "Es ist ganz einfach.",
+"pos": "other"
+},
+{
+"t": "el color",
+"n": "die Farbe",
+"ex": "¿Cuál es tu color favorito?",
+"exN": "Was ist deine Lieblingsfarbe?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el bar",
+"n": "die Bar; die Kneipe",
+"ex": "Nos vemos en el bar de la esquina.",
+"exN": "Wir sehen uns in der Bar an der Ecke.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "manejar",
+"n": "fahren (Auto, Lateinamerika); handhaben",
+"ex": "¿Sabes manejar?",
+"exN": "Kannst du Auto fahren?",
+"pos": "v"
+},
+{
+"t": "el intento",
+"n": "der Versuch",
+"ex": "Lo logré al tercer intento.",
+"exN": "Ich habe es beim dritten Versuch geschafft.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la basura",
+"n": "der Müll",
+"ex": "Saca la basura, por favor.",
+"exN": "Bring bitte den Müll raus.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "preparado / preparada",
+"n": "bereit; vorbereitet (m / f)",
+"ex": "¿Estás preparada para el examen?",
+"exN": "Bist du für die Prüfung vorbereitet?",
+"pos": "adj"
+},
+{
+"t": "tercero / tercera",
+"n": "dritter (m / f)",
+"ex": "Es la tercera vez que llamo.",
+"exN": "Ich rufe zum dritten Mal an.",
+"pos": "adj"
+},
+{
+"t": "nervioso / nerviosa",
+"n": "nervös (m / f)",
+"ex": "Estoy muy nervioso.",
+"exN": "Ich bin sehr nervös.",
+"pos": "adj"
+},
+{
+"t": "agradable",
+"n": "angenehm",
+"ex": "Fue una tarde muy agradable.",
+"exN": "Es war ein sehr angenehmer Nachmittag.",
+"pos": "other"
+},
+{
+"t": "la opción",
+"n": "die Möglichkeit; die Option",
+"ex": "No tenemos otra opción.",
+"exN": "Wir haben keine andere Wahl.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la misión",
+"n": "die Mission; der Auftrag",
+"ex": "Misión cumplida.",
+"exN": "Auftrag erledigt.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el rato",
+"n": "die Weile",
+"ex": "Espera un rato.",
+"exN": "Warte eine Weile.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la opinión",
+"n": "die Meinung",
+"ex": "En mi opinión, es caro.",
+"exN": "Meiner Meinung nach ist es teuer.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el golpe",
+"n": "der Schlag",
+"ex": "Se dio un golpe en la cabeza.",
+"exN": "Er hat sich den Kopf gestoßen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el dedo",
+"n": "der Finger",
+"ex": "Me corté el dedo.",
+"exN": "Ich habe mir in den Finger geschnitten.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el mar",
+"n": "das Meer",
+"ex": "Vivimos cerca del mar.",
+"exN": "Wir wohnen in der Nähe des Meeres.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la bomba",
+"n": "die Bombe; die Pumpe",
+"ex": "¡La fiesta fue la bomba!",
+"exN": "Die Party war der Hammer!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el baile",
+"n": "der Tanz",
+"ex": "El flamenco es un baile andaluz.",
+"exN": "Flamenco ist ein andalusischer Tanz.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "utilizar",
+"n": "benutzen",
+"ex": "Utiliza esta llave.",
+"exN": "Benutze diesen Schlüssel.",
+"pos": "v"
+},
+{
+"t": "acordarse",
+"n": "sich erinnern (acordarse de)",
+"ex": "¿Te acuerdas de mí?",
+"exN": "Erinnerst du dich an mich?",
+"pos": "v"
+},
+{
+"t": "enfrentar",
+"n": "sich stellen; konfrontieren",
+"ex": "Tienes que enfrentar tus miedos.",
+"exN": "Du musst dich deinen Ängsten stellen.",
+"pos": "v"
+},
+{
+"t": "saltar",
+"n": "springen",
+"ex": "El gato saltó a la mesa.",
+"exN": "Die Katze sprang auf den Tisch.",
+"pos": "v"
+},
+{
+"t": "nacer",
+"n": "geboren werden",
+"ex": "Nací en Hamburgo.",
+"exN": "Ich bin in Hamburg geboren.",
+"pos": "v"
+},
+{
+"t": "según",
+"n": "laut; je nach",
+"ex": "Según el pronóstico, va a llover.",
+"exN": "Laut Vorhersage wird es regnen.",
+"pos": "other"
+},
+{
+"t": "el departamento",
+"n": "die Abteilung; (Lateinamerika) die Wohnung",
+"ex": "Vivo en un departamento pequeño.",
+"exN": "Ich wohne in einer kleinen Wohnung.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el infierno",
+"n": "die Hölle",
+"ex": "El tráfico es un infierno.",
+"exN": "Der Verkehr ist die Hölle.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "besar",
+"n": "küssen",
+"ex": "La besó en la mejilla.",
+"exN": "Er küsste sie auf die Wange.",
+"pos": "v"
+},
+{
+"t": "resolver",
+"n": "lösen",
+"ex": "Hay que resolver el problema.",
+"exN": "Man muss das Problem lösen.",
+"pos": "v"
+},
+{
+"t": "contento / contenta",
+"n": "zufrieden; froh (m / f)",
+"ex": "Estoy muy contenta con el resultado.",
+"exN": "Ich bin mit dem Ergebnis sehr zufrieden.",
+"pos": "adj"
+},
+{
+"t": "orgulloso / orgullosa",
+"n": "stolz (m / f)",
+"ex": "Estoy orgulloso de ti.",
+"exN": "Ich bin stolz auf dich.",
+"pos": "adj"
+},
+{
+"t": "la zona",
+"n": "die Gegend; die Zone",
+"ex": "Vivo en una zona tranquila.",
+"exN": "Ich wohne in einer ruhigen Gegend.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "ante",
+"n": "vor; angesichts",
+"ex": "Ante todo, gracias.",
+"exN": "Vor allem danke.",
+"pos": "other"
+},
+{
+"t": "la luna",
+"n": "der Mond",
+"ex": "Hoy hay luna llena.",
+"exN": "Heute ist Vollmond.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la base",
+"n": "die Grundlage; die Basis",
+"ex": "La base de la dieta es el arroz.",
+"exN": "Die Grundlage der Ernährung ist Reis.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el ángel",
+"n": "der Engel",
+"ex": "Eres un ángel.",
+"exN": "Du bist ein Engel.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la causa",
+"n": "die Ursache; der Grund",
+"ex": "¿Cuál es la causa del problema?",
+"exN": "Was ist die Ursache des Problems?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "falso / falsa",
+"n": "falsch; unecht (m / f)",
+"ex": "La noticia es falsa.",
+"exN": "Die Nachricht ist falsch.",
+"pos": "adj"
+},
+{
+"t": "guardar",
+"n": "aufbewahren; speichern",
+"ex": "Guarda el archivo.",
+"exN": "Speichere die Datei.",
+"pos": "v"
+},
+{
+"t": "la mayoría",
+"n": "die Mehrheit",
+"ex": "La mayoría de la gente trabaja.",
+"exN": "Die meisten Leute arbeiten.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la energía",
+"n": "die Energie",
+"ex": "No tengo energía hoy.",
+"exN": "Ich habe heute keine Energie.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la bolsa",
+"n": "die Tüte; die Tasche; die Börse",
+"ex": "¿Necesita una bolsa?",
+"exN": "Brauchen Sie eine Tüte?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "cumplir",
+"n": "erfüllen; (Jahre) werden",
+"ex": "Mañana cumplo treinta años.",
+"exN": "Morgen werde ich dreißig.",
+"pos": "v"
+},
+{
+"t": "descansar",
+"n": "sich ausruhen",
+"ex": "Necesito descansar.",
+"exN": "Ich muss mich ausruhen.",
+"pos": "v"
+},
+{
+"t": "la posición",
+"n": "die Position",
+"ex": "Cambia de posición.",
+"exN": "Wechsel die Position.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el honor",
+"n": "die Ehre",
+"ex": "Es un honor conocerle.",
+"exN": "Es ist mir eine Ehre, Sie kennenzulernen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la entrada",
+"n": "der Eingang; die Eintrittskarte",
+"ex": "Compré dos entradas para el concierto.",
+"exN": "Ich habe zwei Konzertkarten gekauft.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el nivel",
+"n": "das Niveau",
+"ex": "Mi nivel de español es básico.",
+"exN": "Mein Spanischniveau ist Anfänger.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el juez",
+"n": "der Richter",
+"ex": "El juez escuchó a los testigos.",
+"exN": "Der Richter hörte die Zeugen an.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "varios / varias",
+"n": "mehrere (m / f)",
+"ex": "Tengo varias preguntas.",
+"exN": "Ich habe mehrere Fragen.",
+"pos": "adj"
+},
+{
+"t": "enamorado / enamorada",
+"n": "verliebt (m / f)",
+"ex": "Está enamorado de su vecina.",
+"exN": "Er ist in seine Nachbarin verliebt.",
+"pos": "adj"
+},
+{
+"t": "la diferencia",
+"n": "der Unterschied",
+"ex": "¿Cuál es la diferencia?",
+"exN": "Was ist der Unterschied?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el zapato",
+"n": "der Schuh",
+"ex": "Estos zapatos son cómodos.",
+"exN": "Diese Schuhe sind bequem.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "azul",
+"n": "blau",
+"ex": "El cielo está azul.",
+"exN": "Der Himmel ist blau.",
+"pos": "other"
+},
+{
+"t": "despedirse",
+"n": "sich verabschieden",
+"ex": "Me despido de todos.",
+"exN": "Ich verabschiede mich von allen.",
+"pos": "v"
+},
+{
+"t": "interesar",
+"n": "interessieren (me interesa)",
+"ex": "Me interesa mucho la historia.",
+"exN": "Geschichte interessiert mich sehr.",
+"pos": "v"
+},
+{
+"t": "adentro",
+"n": "drinnen (Lateinamerika)",
+"ex": "Vamos adentro, hace frío.",
+"exN": "Gehen wir rein, es ist kalt.",
+"pos": "other"
+},
+{
+"t": "el resultado",
+"n": "das Ergebnis",
+"ex": "¿Cuál fue el resultado?",
+"exN": "Wie war das Ergebnis?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "limpio / limpia",
+"n": "sauber (m / f)",
+"ex": "La casa está limpia.",
+"exN": "Das Haus ist sauber.",
+"pos": "adj"
+},
+{
+"t": "enseguida",
+"n": "sofort",
+"ex": "Enseguida vuelvo.",
+"exN": "Ich bin gleich zurück.",
+"pos": "other"
+},
+{
+"t": "el planeta",
+"n": "der Planet",
+"ex": "Cuidemos el planeta.",
+"exN": "Lasst uns den Planeten schützen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la especie",
+"n": "die Art (Tiere)",
+"ex": "Es una especie en peligro.",
+"exN": "Das ist eine gefährdete Art.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la tarjeta",
+"n": "die Karte (Kredit-, Visiten-)",
+"ex": "¿Puedo pagar con tarjeta?",
+"exN": "Kann ich mit Karte bezahlen?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "planear",
+"n": "planen",
+"ex": "Estamos planeando un viaje.",
+"exN": "Wir planen eine Reise.",
+"pos": "v"
+},
+{
+"t": "privado / privada",
+"n": "privat (m / f)",
+"ex": "Es una fiesta privada.",
+"exN": "Das ist eine private Feier.",
+"pos": "adj"
+},
+{
+"t": "la reina",
+"n": "die Königin",
+"ex": "La reina visitó la ciudad.",
+"exN": "Die Königin besuchte die Stadt.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el estudio",
+"n": "das Studium; das Studio; die Studie",
+"ex": "Vive en un estudio en el centro.",
+"exN": "Er wohnt in einem Einzimmerapartment im Zentrum.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la máquina",
+"n": "die Maschine",
+"ex": "La máquina de café no funciona.",
+"exN": "Die Kaffeemaschine funktioniert nicht.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "temprano",
+"n": "früh",
+"ex": "Mañana me levanto temprano.",
+"exN": "Morgen stehe ich früh auf.",
+"pos": "other"
+},
+{
+"t": "la prisión",
+"n": "das Gefängnis",
+"ex": "Pasó diez años en prisión.",
+"exN": "Er war zehn Jahre im Gefängnis.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "excelente",
+"n": "ausgezeichnet",
+"ex": "La comida es excelente.",
+"exN": "Das Essen ist ausgezeichnet.",
+"pos": "other"
+},
+{
+"t": "finalmente",
+"n": "schließlich",
+"ex": "Finalmente llegamos.",
+"exN": "Schließlich kamen wir an.",
+"pos": "other"
+},
+{
+"t": "el encuentro",
+"n": "das Treffen; die Begegnung",
+"ex": "Fue un encuentro inesperado.",
+"exN": "Es war eine unerwartete Begegnung.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "fantástico / fantástica",
+"n": "fantastisch (m / f)",
+"ex": "¡Fantástico!",
+"exN": "Fantastisch!",
+"pos": "adj"
+},
+{
+"t": "la imagen",
+"n": "das Bild",
+"ex": "La imagen no se ve bien.",
+"exN": "Das Bild ist nicht gut zu sehen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "sufrir",
+"n": "leiden",
+"ex": "Sufre de dolor de cabeza.",
+"exN": "Sie leidet unter Kopfschmerzen.",
+"pos": "v"
+},
+{
+"t": "sobrevivir",
+"n": "überleben",
+"ex": "Sobrevivieron al accidente.",
+"exN": "Sie überlebten den Unfall.",
+"pos": "v"
+},
+{
+"t": "el hogar",
+"n": "das Zuhause",
+"ex": "Hogar, dulce hogar.",
+"exN": "Trautes Heim, Glück allein.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la posibilidad",
+"n": "die Möglichkeit",
+"ex": "Hay una posibilidad.",
+"exN": "Es gibt eine Möglichkeit.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la banda",
+"n": "die Band; die Bande",
+"ex": "Toca en una banda de rock.",
+"exN": "Er spielt in einer Rockband.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "estudiar",
+"n": "lernen; studieren",
+"ex": "Estudio español todos los días.",
+"exN": "Ich lerne jeden Tag Spanisch.",
+"pos": "v"
+},
+{
+"t": "relajarse",
+"n": "sich entspannen",
+"ex": "Necesito relajarme.",
+"exN": "Ich muss mich entspannen.",
+"pos": "v"
+},
+{
+"t": "mencionar",
+"n": "erwähnen",
+"ex": "No lo mencionó.",
+"exN": "Er hat es nicht erwähnt.",
+"pos": "v"
+},
+{
+"t": "compartir",
+"n": "teilen",
+"ex": "¿Compartimos una pizza?",
+"exN": "Teilen wir uns eine Pizza?",
+"pos": "v"
+},
+{
+"t": "el sentimiento",
+"n": "das Gefühl",
+"ex": "Es un sentimiento extraño.",
+"exN": "Das ist ein seltsames Gefühl.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el arte",
+"n": "die Kunst",
+"ex": "Me interesa el arte moderno.",
+"exN": "Mich interessiert moderne Kunst.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "limpiar",
+"n": "putzen",
+"ex": "Los sábados limpio la casa.",
+"exN": "Samstags putze ich das Haus.",
+"pos": "v"
+},
+{
+"t": "separar",
+"n": "trennen",
+"ex": "Separa la basura.",
+"exN": "Trenn den Müll.",
+"pos": "v"
+},
+{
+"t": "apenas",
+"n": "kaum",
+"ex": "Apenas tengo tiempo.",
+"exN": "Ich habe kaum Zeit.",
+"pos": "other"
+},
+{
+"t": "el invitado",
+"n": "der Gast",
+"ex": "Los invitados llegan a las ocho.",
+"exN": "Die Gäste kommen um acht.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la visita",
+"n": "der Besuch",
+"ex": "Tenemos visita.",
+"exN": "Wir haben Besuch.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el motivo",
+"n": "der Grund",
+"ex": "¿Cuál es el motivo?",
+"exN": "Was ist der Grund?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la operación",
+"n": "die Operation",
+"ex": "La operación fue un éxito.",
+"exN": "Die Operation war ein Erfolg.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "marcharse",
+"n": "weggehen",
+"ex": "Ya me marcho.",
+"exN": "Ich gehe jetzt.",
+"pos": "v"
+},
+{
+"t": "el juicio",
+"n": "der Prozess; das Urteil",
+"ex": "El juicio empieza mañana.",
+"exN": "Der Prozess beginnt morgen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "cometer",
+"n": "begehen (Fehler, Tat)",
+"ex": "Cometí un error.",
+"exN": "Ich habe einen Fehler gemacht.",
+"pos": "v"
+},
+{
+"t": "discutir",
+"n": "streiten; diskutieren",
+"ex": "No quiero discutir contigo.",
+"exN": "Ich will nicht mit dir streiten.",
+"pos": "v"
+},
+{
+"t": "oscuro / oscura",
+"n": "dunkel (m / f)",
+"ex": "La calle está muy oscura.",
+"exN": "Die Straße ist sehr dunkel.",
+"pos": "adj"
+},
+{
+"t": "el miembro",
+"n": "das Mitglied",
+"ex": "Es miembro del club.",
+"exN": "Er ist Mitglied des Vereins.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "alegrarse",
+"n": "sich freuen",
+"ex": "Me alegro de verte.",
+"exN": "Ich freue mich, dich zu sehen.",
+"pos": "v"
+},
+{
+"t": "el metro",
+"n": "die U-Bahn; der Meter",
+"ex": "Voy al trabajo en metro.",
+"exN": "Ich fahre mit der U-Bahn zur Arbeit.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el movimiento",
+"n": "die Bewegung",
+"ex": "El movimiento feminista creció mucho.",
+"exN": "Die feministische Bewegung wuchs stark.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "encargarse",
+"n": "sich kümmern um",
+"ex": "Yo me encargo de la cena.",
+"exN": "Ich kümmere mich ums Abendessen.",
+"pos": "v"
+},
+{
+"t": "el éxito",
+"n": "der Erfolg (nicht: Ausgang!)",
+"ex": "¡Mucho éxito!",
+"exN": "Viel Erfolg!",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "respirar",
+"n": "atmen",
+"ex": "Respira hondo.",
+"exN": "Atme tief durch.",
+"pos": "v"
+},
+{
+"t": "pesar",
+"n": "wiegen; (a pesar de) trotz",
+"ex": "A pesar de la lluvia, salimos.",
+"exN": "Trotz des Regens gingen wir raus.",
+"pos": "v"
+},
+{
+"t": "la pareja",
+"n": "das Paar; der Partner",
+"ex": "Mi pareja es de Chile.",
+"exN": "Mein Partner ist aus Chile.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la experiencia",
+"n": "die Erfahrung; das Erlebnis",
+"ex": "Fue una experiencia increíble.",
+"exN": "Es war ein unglaubliches Erlebnis.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la felicidad",
+"n": "das Glück (Gefühl)",
+"ex": "¡Felicidades!",
+"exN": "Herzlichen Glückwunsch!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la bala",
+"n": "die Kugel (Waffe)",
+"ex": "La bala no le tocó.",
+"exN": "Die Kugel traf ihn nicht.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "enojarse",
+"n": "sich ärgern (Lateinamerika)",
+"ex": "No te enojes conmigo.",
+"exN": "Sei nicht sauer auf mich.",
+"pos": "v"
+},
+{
+"t": "el precio",
+"n": "der Preis",
+"ex": "El precio incluye el desayuno.",
+"exN": "Der Preis enthält das Frühstück.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "favorito / favorita",
+"n": "Lieblings- (m / f)",
+"ex": "Es mi película favorita.",
+"exN": "Das ist mein Lieblingsfilm.",
+"pos": "adj"
+},
+{
+"t": "principal",
+"n": "Haupt-",
+"ex": "La calle principal está cerrada.",
+"exN": "Die Hauptstraße ist gesperrt.",
+"pos": "other"
+},
+{
+"t": "exacto / exacta",
+"n": "genau (m / f)",
+"ex": "¡Exacto!",
+"exN": "Genau!",
+"pos": "adj"
+},
+{
+"t": "inocente",
+"n": "unschuldig",
+"ex": "Soy inocente.",
+"exN": "Ich bin unschuldig.",
+"pos": "other"
+},
+{
+"t": "la salida",
+"n": "der Ausgang; die Abfahrt",
+"ex": "¿Dónde está la salida?",
+"exN": "Wo ist der Ausgang?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la radio",
+"n": "das Radio",
+"ex": "Escucho la radio en el coche.",
+"exN": "Ich höre im Auto Radio.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el ejemplo",
+"n": "das Beispiel",
+"ex": "Por ejemplo, el español.",
+"exN": "Zum Beispiel Spanisch.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "culpable",
+"n": "schuldig",
+"ex": "Me siento culpable.",
+"exN": "Ich fühle mich schuldig.",
+"pos": "other"
+},
+{
+"t": "agarrar",
+"n": "greifen; nehmen (Lateinamerika)",
+"ex": "Agarra mi mano.",
+"exN": "Nimm meine Hand.",
+"pos": "v"
+},
+{
+"t": "el norte",
+"n": "der Norden",
+"ex": "Vivo en el norte de Alemania.",
+"exN": "Ich wohne in Norddeutschland.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "ordenar",
+"n": "aufräumen; bestellen; befehlen",
+"ex": "Tengo que ordenar mi cuarto.",
+"exN": "Ich muss mein Zimmer aufräumen.",
+"pos": "v"
+},
+{
+"t": "estupendo / estupenda",
+"n": "toll (m / f)",
+"ex": "¡Estupendo, nos vemos mañana!",
+"exN": "Toll, wir sehen uns morgen!",
+"pos": "adj"
+},
+{
+"t": "el objetivo",
+"n": "das Ziel",
+"ex": "Mi objetivo es hablar español.",
+"exN": "Mein Ziel ist es, Spanisch zu sprechen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "divertirse",
+"n": "sich amüsieren",
+"ex": "¡Que te diviertas!",
+"exN": "Viel Spaß!",
+"pos": "v"
+},
+{
+"t": "excepto",
+"n": "außer",
+"ex": "Abrimos todos los días excepto el lunes.",
+"exN": "Wir haben täglich außer montags geöffnet.",
+"pos": "other"
+},
+{
+"t": "la pared",
+"n": "die Wand",
+"ex": "Hay un cuadro en la pared.",
+"exN": "An der Wand hängt ein Bild.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la tontería",
+"n": "der Unsinn",
+"ex": "No digas tonterías.",
+"exN": "Red keinen Unsinn.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la herida",
+"n": "die Wunde",
+"ex": "La herida no es grave.",
+"exN": "Die Wunde ist nicht schlimm.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "depender",
+"n": "abhängen",
+"ex": "Depende del tiempo.",
+"exN": "Das hängt vom Wetter ab.",
+"pos": "v"
+},
+{
+"t": "contestar",
+"n": "antworten; rangehen",
+"ex": "No contesta al teléfono.",
+"exN": "Er geht nicht ans Telefon.",
+"pos": "v"
+},
+{
+"t": "firmar",
+"n": "unterschreiben",
+"ex": "Firme aquí, por favor.",
+"exN": "Unterschreiben Sie bitte hier.",
+"pos": "v"
+},
+{
+"t": "la cuestión",
+"n": "die Frage (Angelegenheit)",
+"ex": "Es cuestión de tiempo.",
+"exN": "Das ist eine Frage der Zeit.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "común",
+"n": "gemeinsam; üblich",
+"ex": "Tenemos mucho en común.",
+"exN": "Wir haben viel gemeinsam.",
+"pos": "other"
+},
+{
+"t": "enfadarse",
+"n": "sich ärgern (Spanien)",
+"ex": "No te enfades.",
+"exN": "Ärger dich nicht.",
+"pos": "v"
+},
+{
+"t": "el río",
+"n": "der Fluss",
+"ex": "El río pasa por la ciudad.",
+"exN": "Der Fluss fließt durch die Stadt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "acompañar",
+"n": "begleiten",
+"ex": "¿Te acompaño a casa?",
+"exN": "Soll ich dich nach Hause begleiten?",
+"pos": "v"
+},
+{
+"t": "la isla",
+"n": "die Insel",
+"ex": "Mallorca es una isla.",
+"exN": "Mallorca ist eine Insel.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "sucio / sucia",
+"n": "schmutzig (m / f)",
+"ex": "Tienes las manos sucias.",
+"exN": "Du hast schmutzige Hände.",
+"pos": "adj"
+},
+{
+"t": "respecto",
+"n": "bezüglich (respecto a)",
+"ex": "Respecto a tu pregunta, no sé.",
+"exN": "Was deine Frage angeht, weiß ich es nicht.",
+"pos": "other"
+},
+{
+"t": "el regreso",
+"n": "die Rückkehr",
+"ex": "El regreso es el domingo.",
+"exN": "Die Rückreise ist am Sonntag.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "partir",
+"n": "teilen; abreisen (a partir de = ab)",
+"ex": "A partir de mañana, no fumo.",
+"exN": "Ab morgen rauche ich nicht mehr.",
+"pos": "v"
+},
+{
+"t": "completo / completa",
+"n": "vollständig; ausgebucht (m / f)",
+"ex": "El hotel está completo.",
+"exN": "Das Hotel ist ausgebucht.",
+"pos": "adj"
+},
+{
+"t": "el héroe",
+"n": "der Held",
+"ex": "Eres mi héroe.",
+"exN": "Du bist mein Held.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el apartamento",
+"n": "die Wohnung",
+"ex": "Alquilamos un apartamento en la playa.",
+"exN": "Wir haben eine Wohnung am Strand gemietet.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "debajo",
+"n": "unten; unter (debajo de)",
+"ex": "El gato está debajo de la cama.",
+"exN": "Die Katze ist unter dem Bett.",
+"pos": "other"
+},
+{
+"t": "el colega",
+"n": "der Kollege; (Spanien ugs.) Kumpel",
+"ex": "Mi colega habla cuatro idiomas.",
+"exN": "Meine Kollegin spricht vier Sprachen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "informar",
+"n": "informieren",
+"ex": "Le informamos de los cambios.",
+"exN": "Wir informieren Sie über die Änderungen.",
+"pos": "v"
+},
+{
+"t": "familiar",
+"n": "familiär; Familien-",
+"ex": "Es una empresa familiar.",
+"exN": "Das ist ein Familienunternehmen.",
+"pos": "v"
+},
+{
+"t": "acostarse",
+"n": "ins Bett gehen",
+"ex": "Me acuesto a las once.",
+"exN": "Ich gehe um elf ins Bett.",
+"pos": "v"
+},
+{
+"t": "brillante",
+"n": "glänzend; brillant",
+"ex": "Es una idea brillante.",
+"exN": "Das ist eine brillante Idee.",
+"pos": "other"
+},
+{
+"t": "admitir",
+"n": "zugeben",
+"ex": "Admito que me equivoqué.",
+"exN": "Ich gebe zu, dass ich mich geirrt habe.",
+"pos": "v"
+},
+{
+"t": "ridículo / ridícula",
+"n": "lächerlich (m / f)",
+"ex": "Me siento ridícula.",
+"exN": "Ich komme mir lächerlich vor.",
+"pos": "adj"
+},
+{
+"t": "borracho / borracha",
+"n": "betrunken (m / f)",
+"ex": "Estaba un poco borracho.",
+"exN": "Er war ein bisschen betrunken.",
+"pos": "adj"
+},
+{
+"t": "el espíritu",
+"n": "der Geist",
+"ex": "Tiene un espíritu joven.",
+"exN": "Sie ist jung im Herzen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la unidad",
+"n": "die Einheit",
+"ex": "Es una unidad de la policía.",
+"exN": "Das ist eine Polizeieinheit.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el beso",
+"n": "der Kuss",
+"ex": "Dame un beso.",
+"exN": "Gib mir einen Kuss.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "causar",
+"n": "verursachen",
+"ex": "La lluvia causó problemas.",
+"exN": "Der Regen verursachte Probleme.",
+"pos": "v"
+},
+{
+"t": "enorme",
+"n": "riesig",
+"ex": "La casa es enorme.",
+"exN": "Das Haus ist riesig.",
+"pos": "other"
+},
+{
+"t": "el detalle",
+"n": "das Detail; die Aufmerksamkeit",
+"ex": "¡Qué detalle!",
+"exN": "Wie aufmerksam!",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el vistazo",
+"n": "der Blick (echar un vistazo)",
+"ex": "Échale un vistazo a esto.",
+"exN": "Wirf einen Blick darauf.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el interior",
+"n": "das Innere",
+"ex": "El interior de la casa es moderno.",
+"exN": "Das Innere des Hauses ist modern.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "soportar",
+"n": "ertragen",
+"ex": "No soporto el calor.",
+"exN": "Ich ertrage die Hitze nicht.",
+"pos": "v"
+},
+{
+"t": "la marcha",
+"n": "der Gang; die Stimmung; der Marsch",
+"ex": "¡Vaya marcha hay aquí!",
+"exN": "Hier ist ja Stimmung!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "americano / americana",
+"n": "amerikanisch (m / f)",
+"ex": "Un café americano, por favor.",
+"exN": "Einen Americano, bitte.",
+"pos": "adj"
+},
+{
+"t": "doble",
+"n": "doppelt",
+"ex": "Una habitación doble.",
+"exN": "Ein Doppelzimmer.",
+"pos": "other"
+},
+{
+"t": "prestar",
+"n": "leihen",
+"ex": "¿Me prestas tu bici?",
+"exN": "Leihst du mir dein Fahrrad?",
+"pos": "v"
+},
+{
+"t": "la marca",
+"n": "die Marke",
+"ex": "¿De qué marca es tu móvil?",
+"exN": "Von welcher Marke ist dein Handy?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "bello / bella",
+"n": "schön (m / f)",
+"ex": "Es una ciudad muy bella.",
+"exN": "Das ist eine sehr schöne Stadt.",
+"pos": "adj"
+},
+{
+"t": "el estudiante / la estudiante",
+"n": "der Student / die Studentin",
+"ex": "Soy estudiante de español.",
+"exN": "Ich lerne Spanisch.",
+"pos": "n"
+},
+{
+"t": "la batalla",
+"n": "die Schlacht",
+"ex": "Ganaron la batalla.",
+"exN": "Sie gewannen die Schlacht.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el sur",
+"n": "der Süden",
+"ex": "Andalucía está en el sur.",
+"exN": "Andalusien liegt im Süden.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "desaparecido / desaparecida",
+"n": "verschwunden; vermisst (m / f)",
+"ex": "Hay un niño desaparecido.",
+"exN": "Ein Kind wird vermisst.",
+"pos": "adj"
+},
+{
+"t": "gordo / gorda",
+"n": "dick (m / f)",
+"ex": "El gato está muy gordo.",
+"exN": "Die Katze ist sehr dick.",
+"pos": "adj"
+},
+{
+"t": "la piel",
+"n": "die Haut",
+"ex": "Tiene la piel muy blanca.",
+"exN": "Sie hat sehr helle Haut.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el riesgo",
+"n": "das Risiko",
+"ex": "No quiero correr riesgos.",
+"exN": "Ich will kein Risiko eingehen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "negar",
+"n": "leugnen; verneinen",
+"ex": "Niega todo.",
+"exN": "Er leugnet alles.",
+"pos": "v"
+},
+{
+"t": "lastimar",
+"n": "verletzen (Lateinamerika)",
+"ex": "Me lastimé la rodilla.",
+"exN": "Ich habe mir das Knie verletzt.",
+"pos": "v"
+},
+{
+"t": "el estilo",
+"n": "der Stil",
+"ex": "Me gusta tu estilo.",
+"exN": "Mir gefällt dein Stil.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "aguantar",
+"n": "aushalten",
+"ex": "No aguanto más.",
+"exN": "Ich halte es nicht mehr aus.",
+"pos": "v"
+},
+{
+"t": "el asiento",
+"n": "der Sitzplatz",
+"ex": "¿Está ocupado este asiento?",
+"exN": "Ist dieser Platz besetzt?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la conversación",
+"n": "das Gespräch",
+"ex": "Fue una conversación interesante.",
+"exN": "Es war ein interessantes Gespräch.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "sugerir",
+"n": "vorschlagen",
+"ex": "¿Qué me sugieres?",
+"exN": "Was schlägst du mir vor?",
+"pos": "v"
+},
+{
+"t": "apagar",
+"n": "ausschalten",
+"ex": "Apaga el móvil en el cine.",
+"exN": "Schalte im Kino das Handy aus.",
+"pos": "v"
+},
+{
+"t": "la trampa",
+"n": "die Falle; der Betrug (hacer trampa)",
+"ex": "¡No hagas trampa!",
+"exN": "Schummle nicht!",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "absoluto / absoluta",
+"n": "absolut (en absoluto = überhaupt nicht) (m / f)",
+"ex": "—¿Te molesta? —En absoluto.",
+"exN": "„Stört es dich?“ – „Überhaupt nicht.“",
+"pos": "adj"
+},
+{
+"t": "el trago",
+"n": "der Schluck; der Drink",
+"ex": "¿Vamos a tomar un trago?",
+"exN": "Gehen wir was trinken?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "fumar",
+"n": "rauchen",
+"ex": "Prohibido fumar.",
+"exN": "Rauchen verboten.",
+"pos": "v"
+}
+]
+},
+{
+"id": "freq5",
+"name": "Häufigste 801–1000",
+"words": [
+{
+"t": "el camión",
+"n": "der Lastwagen; (Mex.) der Bus",
+"ex": "El camión de la basura pasa a las seis.",
+"exN": "Die Müllabfuhr kommt um sechs.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "ciento",
+"n": "hundert (in Zahlen: ciento uno)",
+"ex": "Cuesta ciento veinte euros.",
+"exN": "Es kostet hundertzwanzig Euro.",
+"pos": "other"
+},
+{
+"t": "a menudo",
+"n": "oft",
+"ex": "Voy a menudo al cine.",
+"exN": "Ich gehe oft ins Kino.",
+"pos": "other"
+},
+{
+"t": "la piedra",
+"n": "der Stein",
+"ex": "La casa es de piedra.",
+"exN": "Das Haus ist aus Stein.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el estado",
+"n": "der Zustand; der Staat",
+"ex": "El coche está en buen estado.",
+"exN": "Das Auto ist in gutem Zustand.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el pedido",
+"n": "die Bestellung",
+"ex": "Su pedido llega mañana.",
+"exN": "Ihre Bestellung kommt morgen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el registro",
+"n": "die Registrierung; das Verzeichnis",
+"ex": "Haga el registro en la web.",
+"exN": "Registrieren Sie sich auf der Website.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "cubrir",
+"n": "bedecken",
+"ex": "La nieve cubre las montañas.",
+"exN": "Schnee bedeckt die Berge.",
+"pos": "v"
+},
+{
+"t": "avisar",
+"n": "Bescheid geben; warnen",
+"ex": "Avísame cuando llegues.",
+"exN": "Sag mir Bescheid, wenn du ankommst.",
+"pos": "v"
+},
+{
+"t": "famoso / famosa",
+"n": "berühmt (m / f)",
+"ex": "Es una cantante famosa.",
+"exN": "Sie ist eine berühmte Sängerin.",
+"pos": "adj"
+},
+{
+"t": "la montaña",
+"n": "der Berg; das Gebirge",
+"ex": "Pasamos el fin de semana en la montaña.",
+"exN": "Wir verbrachten das Wochenende in den Bergen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "ojalá",
+"n": "hoffentlich",
+"ex": "¡Ojalá haga sol mañana!",
+"exN": "Hoffentlich scheint morgen die Sonne!",
+"pos": "other"
+},
+{
+"t": "la compra",
+"n": "der Einkauf",
+"ex": "Hago la compra los sábados.",
+"exN": "Ich gehe samstags einkaufen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el verano",
+"n": "der Sommer",
+"ex": "En verano vamos a la playa.",
+"exN": "Im Sommer fahren wir an den Strand.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el anillo",
+"n": "der Ring",
+"ex": "Le regaló un anillo.",
+"exN": "Er schenkte ihr einen Ring.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "responsable",
+"n": "verantwortlich",
+"ex": "¿Quién es el responsable?",
+"exN": "Wer ist verantwortlich?",
+"pos": "other"
+},
+{
+"t": "la huella",
+"n": "die Spur; der Fußabdruck",
+"ex": "Dejó huellas en la arena.",
+"exN": "Er hinterließ Spuren im Sand.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "nueve",
+"n": "neun",
+"ex": "El tren sale a las nueve.",
+"exN": "Der Zug fährt um neun.",
+"pos": "other"
+},
+{
+"t": "definitivamente",
+"n": "endgültig; definitiv",
+"ex": "Me mudo definitivamente a Madrid.",
+"exN": "Ich ziehe endgültig nach Madrid.",
+"pos": "other"
+},
+{
+"t": "el diente",
+"n": "der Zahn",
+"ex": "Me duele un diente.",
+"exN": "Mir tut ein Zahn weh.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el cuello",
+"n": "der Hals",
+"ex": "Llevo una bufanda en el cuello.",
+"exN": "Ich trage einen Schal um den Hals.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "tardar",
+"n": "(Zeit) brauchen; sich verspäten",
+"ex": "¿Cuánto tardas en llegar?",
+"exN": "Wie lange brauchst du bis hierher?",
+"pos": "v"
+},
+{
+"t": "verde",
+"n": "grün",
+"ex": "Los árboles están verdes.",
+"exN": "Die Bäume sind grün.",
+"pos": "other"
+},
+{
+"t": "el efecto",
+"n": "die Wirkung",
+"ex": "El medicamento no hace efecto.",
+"exN": "Das Medikament wirkt nicht.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "visitar",
+"n": "besuchen",
+"ex": "Visitamos a mis padres.",
+"exN": "Wir besuchen meine Eltern.",
+"pos": "v"
+},
+{
+"t": "profundo / profunda",
+"n": "tief (m / f)",
+"ex": "El lago es muy profundo.",
+"exN": "Der See ist sehr tief.",
+"pos": "adj"
+},
+{
+"t": "los pantalones",
+"n": "die Hose",
+"ex": "Estos pantalones me quedan grandes.",
+"exN": "Diese Hose ist mir zu groß.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el restaurante",
+"n": "das Restaurant",
+"ex": "Conozco un buen restaurante.",
+"exN": "Ich kenne ein gutes Restaurant.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "directo / directa",
+"n": "direkt (m / f)",
+"ex": "Hay un vuelo directo.",
+"exN": "Es gibt einen Direktflug.",
+"pos": "adj"
+},
+{
+"t": "convencer",
+"n": "überzeugen",
+"ex": "Me has convencido.",
+"exN": "Du hast mich überzeugt.",
+"pos": "v"
+},
+{
+"t": "el sonido",
+"n": "der Klang; der Ton",
+"ex": "El sonido es muy malo.",
+"exN": "Der Ton ist sehr schlecht.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la defensa",
+"n": "die Verteidigung",
+"ex": "La defensa del equipo es muy buena.",
+"exN": "Die Abwehr der Mannschaft ist sehr gut.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la presión",
+"n": "der Druck",
+"ex": "Trabajo bajo mucha presión.",
+"exN": "Ich arbeite unter großem Druck.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "acaso",
+"n": "etwa; vielleicht (Frage)",
+"ex": "¿Acaso no lo sabías?",
+"exN": "Wusstest du das etwa nicht?",
+"pos": "other"
+},
+{
+"t": "el turno",
+"n": "die Schicht; die Reihe",
+"ex": "Ahora es tu turno.",
+"exN": "Jetzt bist du dran.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "encantador / encantadora",
+"n": "bezaubernd (m / f)",
+"ex": "Tu abuela es encantadora.",
+"exN": "Deine Oma ist bezaubernd.",
+"pos": "adj"
+},
+{
+"t": "la red",
+"n": "das Netz",
+"ex": "No hay red en el pueblo.",
+"exN": "Im Dorf gibt es kein Netz.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la silla",
+"n": "der Stuhl",
+"ex": "Trae otra silla.",
+"exN": "Bring noch einen Stuhl.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el código",
+"n": "der Code",
+"ex": "¿Cuál es el código del wifi?",
+"exN": "Wie lautet das WLAN-Passwort?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la nariz",
+"n": "die Nase",
+"ex": "Tengo la nariz roja del frío.",
+"exN": "Ich habe eine rote Nase von der Kälte.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la emergencia",
+"n": "der Notfall",
+"ex": "En caso de emergencia, llame al 112.",
+"exN": "Im Notfall rufen Sie die 112 an.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "embarazada",
+"n": "schwanger (nicht: verlegen!)",
+"ex": "Mi hermana está embarazada.",
+"exN": "Meine Schwester ist schwanger.",
+"pos": "other"
+},
+{
+"t": "la justicia",
+"n": "die Gerechtigkeit; die Justiz",
+"ex": "Pedimos justicia.",
+"exN": "Wir fordern Gerechtigkeit.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el archivo",
+"n": "die Datei; das Archiv",
+"ex": "Te mando el archivo.",
+"exN": "Ich schicke dir die Datei.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la condición",
+"n": "die Bedingung; der Zustand",
+"ex": "Con una condición.",
+"exN": "Unter einer Bedingung.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el disparo",
+"n": "der Schuss",
+"ex": "Se oyó un disparo.",
+"exN": "Man hörte einen Schuss.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el interés",
+"n": "das Interesse; die Zinsen",
+"ex": "No tengo interés.",
+"exN": "Ich habe kein Interesse.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "obviamente",
+"n": "offensichtlich",
+"ex": "Obviamente, no vino.",
+"exN": "Offensichtlich ist er nicht gekommen.",
+"pos": "other"
+},
+{
+"t": "militar",
+"n": "militärisch; Militär-",
+"ex": "Hizo el servicio militar.",
+"exN": "Er hat Wehrdienst geleistet.",
+"pos": "v"
+},
+{
+"t": "el calor",
+"n": "die Hitze; die Wärme",
+"ex": "¡Qué calor hace hoy!",
+"exN": "Was für eine Hitze heute!",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "vacío / vacía",
+"n": "leer (m / f)",
+"ex": "La nevera está vacía.",
+"exN": "Der Kühlschrank ist leer.",
+"pos": "adj"
+},
+{
+"t": "el proyecto",
+"n": "das Projekt",
+"ex": "Trabajo en un proyecto nuevo.",
+"exN": "Ich arbeite an einem neuen Projekt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el pedazo",
+"n": "das Stück",
+"ex": "Un pedazo de pan.",
+"exN": "Ein Stück Brot.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el cine",
+"n": "das Kino",
+"ex": "¿Vamos al cine esta noche?",
+"exN": "Gehen wir heute Abend ins Kino?",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "alejarse",
+"n": "sich entfernen",
+"ex": "No te alejes mucho.",
+"exN": "Entfern dich nicht zu weit.",
+"pos": "v"
+},
+{
+"t": "la memoria",
+"n": "das Gedächtnis; der Speicher",
+"ex": "Tengo mala memoria.",
+"exN": "Ich habe ein schlechtes Gedächtnis.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la intención",
+"n": "die Absicht",
+"ex": "No era mi intención.",
+"exN": "Das war nicht meine Absicht.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "adivinar",
+"n": "raten",
+"ex": "¡Adivina quién soy!",
+"exN": "Rate, wer ich bin!",
+"pos": "v"
+},
+{
+"t": "absolutamente",
+"n": "absolut; völlig",
+"ex": "Absolutamente nada.",
+"exN": "Absolut nichts.",
+"pos": "other"
+},
+{
+"t": "la política",
+"n": "die Politik",
+"ex": "No me interesa la política.",
+"exN": "Politik interessiert mich nicht.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el propósito",
+"n": "der Zweck; der Vorsatz",
+"ex": "Mi propósito para el año nuevo es aprender español.",
+"exN": "Mein Vorsatz fürs neue Jahr ist, Spanisch zu lernen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "colgar",
+"n": "aufhängen; auflegen",
+"ex": "No cuelgues, por favor.",
+"exN": "Leg bitte nicht auf.",
+"pos": "v"
+},
+{
+"t": "escrito / escrita",
+"n": "geschrieben; schriftlich (m / f)",
+"ex": "El examen escrito es mañana.",
+"exN": "Die schriftliche Prüfung ist morgen.",
+"pos": "adj"
+},
+{
+"t": "pegar",
+"n": "kleben; schlagen",
+"ex": "Pega la foto en la página.",
+"exN": "Kleb das Foto auf die Seite.",
+"pos": "v"
+},
+{
+"t": "el criminal",
+"n": "der Verbrecher",
+"ex": "El criminal escapó de la cárcel.",
+"exN": "Der Verbrecher floh aus dem Gefängnis.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el taxi",
+"n": "das Taxi",
+"ex": "Vamos en taxi al aeropuerto.",
+"exN": "Wir fahren mit dem Taxi zum Flughafen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "profesional",
+"n": "beruflich; professionell",
+"ex": "Es una fotógrafa profesional.",
+"exN": "Sie ist professionelle Fotografin.",
+"pos": "other"
+},
+{
+"t": "las vacaciones",
+"n": "der Urlaub; die Ferien",
+"ex": "Estoy de vacaciones.",
+"exN": "Ich bin im Urlaub.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "local",
+"n": "örtlich; das Lokal",
+"ex": "Prueba la comida local.",
+"exN": "Probier das lokale Essen.",
+"pos": "other"
+},
+{
+"t": "grave",
+"n": "schwer; ernst",
+"ex": "No es nada grave.",
+"exN": "Es ist nichts Ernstes.",
+"pos": "other"
+},
+{
+"t": "el tiro",
+"n": "der Schuss",
+"ex": "Fue un tiro perfecto.",
+"exN": "Das war ein perfekter Schuss.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la evidencia",
+"n": "der Beweis (Lateinamerika); die Offensichtlichkeit",
+"ex": "No hay evidencia.",
+"exN": "Es gibt keine Beweise.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la lucha",
+"n": "der Kampf",
+"ex": "La lucha por la igualdad sigue.",
+"exN": "Der Kampf für Gleichberechtigung geht weiter.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el presente",
+"n": "die Gegenwart",
+"ex": "Vive el presente.",
+"exN": "Lebe im Jetzt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la confianza",
+"n": "das Vertrauen",
+"ex": "Tengo confianza en ti.",
+"exN": "Ich vertraue dir.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "distinto / distinta",
+"n": "anders; verschieden (m / f)",
+"ex": "Cada día es distinto.",
+"exN": "Jeder Tag ist anders.",
+"pos": "adj"
+},
+{
+"t": "contratar",
+"n": "einstellen; buchen",
+"ex": "La empresa contrató a diez personas.",
+"exN": "Die Firma stellte zehn Leute ein.",
+"pos": "v"
+},
+{
+"t": "la paga",
+"n": "der Lohn; das Taschengeld",
+"ex": "Los niños reciben paga los sábados.",
+"exN": "Die Kinder bekommen samstags Taschengeld.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "especialmente",
+"n": "besonders",
+"ex": "Me gusta especialmente el queso.",
+"exN": "Ich mag besonders Käse.",
+"pos": "other"
+},
+{
+"t": "el robo",
+"n": "der Diebstahl; der Raub",
+"ex": "Denunció el robo de su bici.",
+"exN": "Sie zeigte den Diebstahl ihres Fahrrads an.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la victoria",
+"n": "der Sieg",
+"ex": "Celebramos la victoria.",
+"exN": "Wir feierten den Sieg.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el líder / la líder",
+"n": "der Anführer / die Anführerin",
+"ex": "Es la líder del grupo.",
+"exN": "Sie ist die Leiterin der Gruppe.",
+"pos": "n"
+},
+{
+"t": "al cabo",
+"n": "schließlich (al fin y al cabo)",
+"ex": "Al fin y al cabo, es tu decisión.",
+"exN": "Letztendlich ist es deine Entscheidung.",
+"pos": "other"
+},
+{
+"t": "la cantidad",
+"n": "die Menge",
+"ex": "Una pequeña cantidad de sal.",
+"exN": "Eine kleine Menge Salz.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "inmediatamente",
+"n": "sofort",
+"ex": "Ven inmediatamente.",
+"exN": "Komm sofort.",
+"pos": "other"
+},
+{
+"t": "el mono",
+"n": "der Affe; (Spanien) der Overall",
+"ex": "Los monos viven en la selva.",
+"exN": "Affen leben im Dschungel.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "quemar",
+"n": "verbrennen",
+"ex": "Me quemé con el café.",
+"exN": "Ich habe mich am Kaffee verbrannt.",
+"pos": "v"
+},
+{
+"t": "permanecer",
+"n": "bleiben",
+"ex": "Permanezcan sentados, por favor.",
+"exN": "Bitte bleiben Sie sitzen.",
+"pos": "v"
+},
+{
+"t": "enfermarse",
+"n": "krank werden",
+"ex": "Me enfermé en el viaje.",
+"exN": "Ich bin auf der Reise krank geworden.",
+"pos": "v"
+},
+{
+"t": "la necesidad",
+"n": "die Notwendigkeit; das Bedürfnis",
+"ex": "No hay necesidad de correr.",
+"exN": "Es ist nicht nötig zu rennen.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la amenaza",
+"n": "die Drohung",
+"ex": "Eso suena a amenaza.",
+"exN": "Das klingt nach einer Drohung.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "puro / pura",
+"n": "rein (m / f)",
+"ex": "Es pura casualidad.",
+"exN": "Das ist reiner Zufall.",
+"pos": "adj"
+},
+{
+"t": "dudar",
+"n": "zweifeln",
+"ex": "Lo dudo.",
+"exN": "Das bezweifle ich.",
+"pos": "v"
+},
+{
+"t": "roto / rota",
+"n": "kaputt (m / f)",
+"ex": "La lavadora está rota.",
+"exN": "Die Waschmaschine ist kaputt.",
+"pos": "adj"
+},
+{
+"t": "menor",
+"n": "jünger; kleiner",
+"ex": "Mi hermano menor tiene diez años.",
+"exN": "Mein jüngerer Bruder ist zehn.",
+"pos": "other"
+},
+{
+"t": "la bola",
+"n": "die Kugel; der Ball",
+"ex": "Una bola de helado.",
+"exN": "Eine Kugel Eis.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "charlar",
+"n": "plaudern",
+"ex": "Charlamos un rato en el café.",
+"exN": "Wir plauderten eine Weile im Café.",
+"pos": "v"
+},
+{
+"t": "la pieza",
+"n": "das Stück; das Teil",
+"ex": "Falta una pieza del puzle.",
+"exN": "Ein Puzzleteil fehlt.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "encender",
+"n": "anzünden; einschalten",
+"ex": "Enciende la luz.",
+"exN": "Mach das Licht an.",
+"pos": "v"
+},
+{
+"t": "el área",
+"n": "die Fläche; der Bereich (f!)",
+"ex": "Es un área protegida.",
+"exN": "Das ist ein Schutzgebiet.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "ocultar",
+"n": "verbergen",
+"ex": "No tengo nada que ocultar.",
+"exN": "Ich habe nichts zu verbergen.",
+"pos": "v"
+},
+{
+"t": "poderoso / poderosa",
+"n": "mächtig (m / f)",
+"ex": "Es un hombre muy poderoso.",
+"exN": "Er ist ein sehr mächtiger Mann.",
+"pos": "adj"
+},
+{
+"t": "contrario / contraria",
+"n": "gegenteilig (al contrario) (m / f)",
+"ex": "Al contrario, me encanta.",
+"exN": "Im Gegenteil, ich liebe es.",
+"pos": "adj"
+},
+{
+"t": "observar",
+"n": "beobachten",
+"ex": "Me gusta observar a la gente.",
+"exN": "Ich beobachte gern Leute.",
+"pos": "v"
+},
+{
+"t": "repetir",
+"n": "wiederholen",
+"ex": "¿Puede repetir, por favor?",
+"exN": "Können Sie das bitte wiederholen?",
+"pos": "v"
+},
+{
+"t": "el enfermero",
+"n": "der Krankenpfleger",
+"ex": "La enfermera me tomó la tensión.",
+"exN": "Die Krankenschwester maß meinen Blutdruck.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "solamente",
+"n": "nur",
+"ex": "Solamente quiero dormir.",
+"exN": "Ich will nur schlafen.",
+"pos": "other"
+},
+{
+"t": "la medicina",
+"n": "die Medizin; das Medikament",
+"ex": "Estudia medicina.",
+"exN": "Sie studiert Medizin.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el desastre",
+"n": "die Katastrophe",
+"ex": "¡Qué desastre!",
+"exN": "Was für eine Katastrophe!",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el correo",
+"n": "die Post; die E-Mail",
+"ex": "Te escribo un correo.",
+"exN": "Ich schreibe dir eine E-Mail.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el contrato",
+"n": "der Vertrag",
+"ex": "Firmé el contrato.",
+"exN": "Ich habe den Vertrag unterschrieben.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el acto",
+"n": "die Tat; der Akt; die Veranstaltung",
+"ex": "El acto empieza a las seis.",
+"exN": "Die Veranstaltung beginnt um sechs.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el cabello",
+"n": "das Haar (gehoben)",
+"ex": "Tiene el cabello largo.",
+"exN": "Sie hat langes Haar.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el agujero",
+"n": "das Loch",
+"ex": "Hay un agujero en el calcetín.",
+"exN": "Im Socken ist ein Loch.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el príncipe",
+"n": "der Prinz",
+"ex": "El príncipe se casó.",
+"exN": "Der Prinz hat geheiratet.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "interesado / interesada",
+"n": "interessiert (m / f)",
+"ex": "Estoy interesada en el curso.",
+"exN": "Ich bin an dem Kurs interessiert.",
+"pos": "adj"
+},
+{
+"t": "comprobar",
+"n": "überprüfen",
+"ex": "Comprueba la dirección.",
+"exN": "Überprüf die Adresse.",
+"pos": "v"
+},
+{
+"t": "la cinta",
+"n": "das Band; das Klebeband",
+"ex": "Necesito cinta adhesiva.",
+"exN": "Ich brauche Klebeband.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el pecho",
+"n": "die Brust",
+"ex": "Me duele el pecho.",
+"exN": "Mir tut die Brust weh.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la bebida",
+"n": "das Getränk",
+"ex": "¿Qué bebida quieres?",
+"exN": "Welches Getränk möchtest du?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "nacional",
+"n": "national",
+"ex": "Hoy es fiesta nacional.",
+"exN": "Heute ist Nationalfeiertag.",
+"pos": "other"
+},
+{
+"t": "el socio",
+"n": "der Partner (Geschäft); das Mitglied",
+"ex": "Es socio del club.",
+"exN": "Er ist Mitglied im Verein.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el autobús",
+"n": "der Bus",
+"ex": "Cojo el autobús a las ocho.",
+"exN": "Ich nehme den Bus um acht.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el amante",
+"n": "der Liebhaber",
+"ex": "Tenía un amante secreto.",
+"exN": "Sie hatte einen heimlichen Liebhaber.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "celebrar",
+"n": "feiern",
+"ex": "Vamos a celebrarlo.",
+"exN": "Lass uns das feiern.",
+"pos": "v"
+},
+{
+"t": "débil",
+"n": "schwach",
+"ex": "Me siento débil.",
+"exN": "Ich fühle mich schwach.",
+"pos": "other"
+},
+{
+"t": "el truco",
+"n": "der Trick",
+"ex": "Te enseño un truco.",
+"exN": "Ich zeige dir einen Trick.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el parque",
+"n": "der Park",
+"ex": "Paseamos por el parque.",
+"exN": "Wir spazieren durch den Park.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el voto",
+"n": "die Stimme (Wahl)",
+"ex": "Cada voto cuenta.",
+"exN": "Jede Stimme zählt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la rosa",
+"n": "die Rose",
+"ex": "Le regaló una rosa roja.",
+"exN": "Er schenkte ihr eine rote Rose.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el hueso",
+"n": "der Knochen",
+"ex": "El perro tiene un hueso.",
+"exN": "Der Hund hat einen Knochen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el dato",
+"n": "die Angabe; (datos) die Daten",
+"ex": "Necesito tus datos personales.",
+"exN": "Ich brauche deine persönlichen Daten.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el puente",
+"n": "die Brücke; der Brückentag",
+"ex": "Este fin de semana es puente.",
+"exN": "Dieses Wochenende ist ein langes Wochenende.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "completar",
+"n": "vervollständigen; ausfüllen",
+"ex": "Completa el formulario.",
+"exN": "Füll das Formular aus.",
+"pos": "v"
+},
+{
+"t": "rendirse",
+"n": "aufgeben",
+"ex": "¡No te rindas!",
+"exN": "Gib nicht auf!",
+"pos": "v"
+},
+{
+"t": "cargar",
+"n": "laden; tragen",
+"ex": "Tengo que cargar el móvil.",
+"exN": "Ich muss das Handy aufladen.",
+"pos": "v"
+},
+{
+"t": "la prensa",
+"n": "die Presse",
+"ex": "La prensa habla del escándalo.",
+"exN": "Die Presse spricht über den Skandal.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "natural",
+"n": "natürlich",
+"ex": "Es un zumo natural.",
+"exN": "Das ist ein frischer Saft.",
+"pos": "other"
+},
+{
+"t": "encerrar",
+"n": "einsperren",
+"ex": "Se encerró en su habitación.",
+"exN": "Sie schloss sich in ihrem Zimmer ein.",
+"pos": "v"
+},
+{
+"t": "el grado",
+"n": "der Grad",
+"ex": "Estamos a treinta grados.",
+"exN": "Es hat dreißig Grad.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el siglo",
+"n": "das Jahrhundert",
+"ex": "Es una iglesia del siglo XV.",
+"exN": "Das ist eine Kirche aus dem 15. Jahrhundert.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "feo / fea",
+"n": "hässlich (m / f)",
+"ex": "Ese sofá es muy feo.",
+"exN": "Das Sofa ist sehr hässlich.",
+"pos": "adj"
+},
+{
+"t": "la televisión",
+"n": "das Fernsehen",
+"ex": "No veo mucha televisión.",
+"exN": "Ich schaue nicht viel fern.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la velocidad",
+"n": "die Geschwindigkeit",
+"ex": "Reduce la velocidad.",
+"exN": "Fahr langsamer.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la oferta",
+"n": "das Angebot",
+"ex": "Hay una oferta de dos por uno.",
+"exN": "Es gibt ein Zwei-für-eins-Angebot.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "alcanzar",
+"n": "erreichen",
+"ex": "No alcanzo el estante.",
+"exN": "Ich komme nicht an das Regal.",
+"pos": "v"
+},
+{
+"t": "la propiedad",
+"n": "das Eigentum",
+"ex": "Propiedad privada.",
+"exN": "Privatbesitz.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "seguramente",
+"n": "wahrscheinlich; sicher",
+"ex": "Seguramente está en casa.",
+"exN": "Er ist wahrscheinlich zu Hause.",
+"pos": "other"
+},
+{
+"t": "inmediato / inmediata",
+"n": "sofortig (de inmediato) (m / f)",
+"ex": "Llámame de inmediato.",
+"exN": "Ruf mich sofort an.",
+"pos": "adj"
+},
+{
+"t": "el pez",
+"n": "der Fisch (lebend)",
+"ex": "Tenemos un pez rojo.",
+"exN": "Wir haben einen Goldfisch.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "soltar",
+"n": "loslassen",
+"ex": "¡Suéltame!",
+"exN": "Lass mich los!",
+"pos": "v"
+},
+{
+"t": "la naturaleza",
+"n": "die Natur",
+"ex": "Me encanta la naturaleza.",
+"exN": "Ich liebe die Natur.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "superar",
+"n": "überwinden; übertreffen",
+"ex": "Superó su miedo a volar.",
+"exN": "Sie überwand ihre Flugangst.",
+"pos": "v"
+},
+{
+"t": "faltar",
+"n": "fehlen",
+"ex": "Faltan dos sillas.",
+"exN": "Es fehlen zwei Stühle.",
+"pos": "v"
+},
+{
+"t": "el disco",
+"n": "die Platte; die Scheibe",
+"ex": "Compré un disco de vinilo.",
+"exN": "Ich habe eine Schallplatte gekauft.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la distancia",
+"n": "die Entfernung",
+"ex": "¿Qué distancia hay hasta Toledo?",
+"exN": "Wie weit ist es bis Toledo?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "notar",
+"n": "bemerken",
+"ex": "¿Notas la diferencia?",
+"exN": "Merkst du den Unterschied?",
+"pos": "v"
+},
+{
+"t": "el espectáculo",
+"n": "die Vorstellung; die Show",
+"ex": "El espectáculo empieza a las diez.",
+"exN": "Die Show beginnt um zehn.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la época",
+"n": "die Zeit; die Epoche",
+"ex": "En aquella época vivía en Berlín.",
+"exN": "Damals wohnte ich in Berlin.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la responsabilidad",
+"n": "die Verantwortung",
+"ex": "Es mi responsabilidad.",
+"exN": "Das ist meine Verantwortung.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la espada",
+"n": "das Schwert",
+"ex": "El caballero sacó la espada.",
+"exN": "Der Ritter zog das Schwert.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la pelota",
+"n": "der Ball",
+"ex": "Los niños juegan a la pelota.",
+"exN": "Die Kinder spielen Ball.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el artista / la artista",
+"n": "der Künstler / die Künstlerin",
+"ex": "Es una artista muy conocida.",
+"exN": "Sie ist eine sehr bekannte Künstlerin.",
+"pos": "n"
+},
+{
+"t": "incluir",
+"n": "einschließen",
+"ex": "El desayuno está incluido.",
+"exN": "Das Frühstück ist inbegriffen.",
+"pos": "v"
+},
+{
+"t": "el peso",
+"n": "das Gewicht",
+"ex": "He perdido peso.",
+"exN": "Ich habe abgenommen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el modelo",
+"n": "das Modell; das Vorbild",
+"ex": "Es un modelo nuevo.",
+"exN": "Das ist ein neues Modell.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "renunciar",
+"n": "verzichten; kündigen",
+"ex": "Renunció a su trabajo.",
+"exN": "Sie hat ihre Stelle gekündigt.",
+"pos": "v"
+},
+{
+"t": "corto / corta",
+"n": "kurz (m / f)",
+"ex": "Tiene el pelo corto.",
+"exN": "Er hat kurze Haare.",
+"pos": "adj"
+},
+{
+"t": "la planta",
+"n": "die Pflanze; das Stockwerk",
+"ex": "Vivo en la tercera planta.",
+"exN": "Ich wohne im dritten Stock.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el paseo",
+"n": "der Spaziergang",
+"ex": "Damos un paseo por el río.",
+"exN": "Wir machen einen Spaziergang am Fluss.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "total",
+"n": "gesamt; insgesamt",
+"ex": "En total son veinte euros.",
+"exN": "Insgesamt sind es zwanzig Euro.",
+"pos": "other"
+},
+{
+"t": "el sombrero",
+"n": "der Hut",
+"ex": "Lleva un sombrero de paja.",
+"exN": "Er trägt einen Strohhut.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "cómodo / cómoda",
+"n": "bequem (m / f)",
+"ex": "Este sofá es muy cómodo.",
+"exN": "Dieses Sofa ist sehr bequem.",
+"pos": "adj"
+},
+{
+"t": "la princesa",
+"n": "die Prinzessin",
+"ex": "La niña quiere ser princesa.",
+"exN": "Das Mädchen will Prinzessin sein.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "la belleza",
+"n": "die Schönheit",
+"ex": "La belleza del paisaje es increíble.",
+"exN": "Die Schönheit der Landschaft ist unglaublich.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el científico",
+"n": "der Wissenschaftler",
+"ex": "Los científicos estudian el clima.",
+"exN": "Wissenschaftler untersuchen das Klima.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "calmarse",
+"n": "sich beruhigen",
+"ex": "¡Cálmate!",
+"exN": "Beruhig dich!",
+"pos": "v"
+},
+{
+"t": "fingir",
+"n": "vortäuschen",
+"ex": "Finge que no me conoce.",
+"exN": "Er tut so, als würde er mich nicht kennen.",
+"pos": "v"
+},
+{
+"t": "la mirada",
+"n": "der Blick",
+"ex": "Tiene una mirada triste.",
+"exN": "Sie hat einen traurigen Blick.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "fallar",
+"n": "versagen; scheitern",
+"ex": "Me falló la memoria.",
+"exN": "Mein Gedächtnis hat mich im Stich gelassen.",
+"pos": "v"
+},
+{
+"t": "el premio",
+"n": "der Preis (Auszeichnung)",
+"ex": "Ganó el primer premio.",
+"exN": "Sie gewann den ersten Preis.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el mercado",
+"n": "der Markt",
+"ex": "Compro fruta en el mercado.",
+"exN": "Ich kaufe Obst auf dem Markt.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "la tarea",
+"n": "die Aufgabe; die Hausaufgabe",
+"ex": "¿Has hecho la tarea?",
+"exN": "Hast du die Hausaufgaben gemacht?",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "el pensamiento",
+"n": "der Gedanke",
+"ex": "Me leíste el pensamiento.",
+"exN": "Du hast meine Gedanken gelesen.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el domingo",
+"n": "der Sonntag",
+"ex": "El domingo descansamos.",
+"exN": "Am Sonntag ruhen wir uns aus.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el aspecto",
+"n": "das Aussehen; der Aspekt",
+"ex": "Tienes buen aspecto.",
+"exN": "Du siehst gut aus.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "gastar",
+"n": "ausgeben (Geld)",
+"ex": "Gasto mucho en ropa.",
+"exN": "Ich gebe viel für Kleidung aus.",
+"pos": "v"
+},
+{
+"t": "acostumbrarse",
+"n": "sich gewöhnen",
+"ex": "Ya me acostumbré al horario español.",
+"exN": "Ich habe mich schon an die spanischen Zeiten gewöhnt.",
+"pos": "v"
+},
+{
+"t": "el adulto",
+"n": "der Erwachsene",
+"ex": "Entrada: diez euros por adulto.",
+"exN": "Eintritt: zehn Euro pro Erwachsenem.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "entero / entera",
+"n": "ganz (m / f)",
+"ex": "Me comí la pizza entera.",
+"exN": "Ich habe die ganze Pizza gegessen.",
+"pos": "adj"
+},
+{
+"t": "lanzar",
+"n": "werfen; starten",
+"ex": "Lanzaron un nuevo producto.",
+"exN": "Sie haben ein neues Produkt herausgebracht.",
+"pos": "v"
+},
+{
+"t": "inútil",
+"n": "nutzlos",
+"ex": "Es inútil discutir.",
+"exN": "Es ist sinnlos zu streiten.",
+"pos": "other"
+},
+{
+"t": "despacio",
+"n": "langsam",
+"ex": "Habla más despacio, por favor.",
+"exN": "Sprich bitte langsamer.",
+"pos": "other"
+},
+{
+"t": "la carretera",
+"n": "die Landstraße",
+"ex": "La carretera está cortada.",
+"exN": "Die Straße ist gesperrt.",
+"pos": "n",
+"g": "f"
+},
+{
+"t": "escoger",
+"n": "auswählen",
+"ex": "Escoge el que más te guste.",
+"exN": "Such dir den aus, der dir am besten gefällt.",
+"pos": "v"
+},
+{
+"t": "defender",
+"n": "verteidigen",
+"ex": "Siempre defiende a su hermana.",
+"exN": "Er verteidigt immer seine Schwester.",
+"pos": "v"
+},
+{
+"t": "el viernes",
+"n": "der Freitag",
+"ex": "El viernes salimos.",
+"exN": "Am Freitag gehen wir aus.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el pájaro",
+"n": "der Vogel",
+"ex": "Los pájaros cantan por la mañana.",
+"exN": "Morgens singen die Vögel.",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "sonreír",
+"n": "lächeln",
+"ex": "Sonríe a la cámara.",
+"exN": "Lächle in die Kamera.",
+"pos": "v"
+},
+{
+"t": "la ciencia",
+"n": "die Wissenschaft",
+"ex": "Me gusta la ciencia ficción.",
+"exN": "Ich mag Science-Fiction.",
+"pos": "n",
+"g": "f"
+}
+]
+},
+{
 "id": "marina",
 "name": "Marina (Buch)",
 "words": [

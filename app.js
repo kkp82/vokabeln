@@ -125,9 +125,13 @@
       if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
+    const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
+    const mineBare = new Set(cards.filter((c) => c.src === "user").map((c) => bareT(c.t)));
     (L.topics || []).forEach((tp) => tp.words.forEach((d, i) => {
       const id = "t:" + tp.id + ":" + d.t + "|" + d.n;
       renamed("t:" + tp.id + ":", d, id);
+      // Already one of your own words: don't learn it twice.
+      if (!have.has(id) && mineBare.has(bareT(d.t))) return;
       if (!have.has(id)) cards.push({ id, src: "deck", deck: tp.id, tags: [tp.id], order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     }));
     (L.extra || []).forEach((d, i) => {
