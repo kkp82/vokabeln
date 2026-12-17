@@ -106,6 +106,23 @@
     document.title = L.title;
     cards = JSON.parse(localStorage.getItem(ck()) || "[]");
     log = JSON.parse(localStorage.getItem(lk()) || "{}");
+    // Merged theme decks (e.g. the food sub-decks became one): move cards, tags and plan entries over.
+    const merged = L.mergedTopics || {};
+    if (Object.keys(merged).length) {
+      for (const c of cards) {
+        const to = merged[c.deck];
+        if (to) { c.id = c.id.replace("t:" + c.deck + ":", "t:" + to + ":"); c.deck = to; }
+        if (c.tags) c.tags = [...new Set(c.tags.map((t) => merged[t] || t))];
+      }
+      const pos = S.decks.findIndex((d) => merged[d] || Object.values(merged).includes(d));
+      if (pos >= 0) {
+        const to = merged[S.decks[pos]] || S.decks[pos];
+        S.decks = S.decks.filter((d, i) => i === pos || !(merged[d] || d === to)).map((d) => merged[d] || d);
+        saveSettings();
+      }
+    }
+    const tOrder = new Map((L.topics || []).flatMap((tp) => tp.words.map((d, i) => ["t:" + tp.id + ":" + d.t + "|" + d.n, i])));
+    for (const c of cards) if (tOrder.has(c.id)) c.order = tOrder.get(c.id);
     // Add deck words that are not yet in the store (keeps progress on existing ones).
     const have = new Set(cards.map((c) => c.id));
     // "otro" became "otro / otra": same card, keep the progress.

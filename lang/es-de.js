@@ -219,6 +219,8 @@
 }
 ],
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
+  // Former theme decks that were merged into another one (old id -> new id).
+  mergedTopics: { "essen-obst": "essen", "essen-gemuese": "essen", "essen-gewuerze": "essen", "essen-fleisch": "essen", "essen-fisch": "essen", "essen-milch": "essen", "essen-brot": "essen", "essen-getraenke": "essen", "essen-suess": "essen", "essen-kochen": "essen" },
   topics: [
 {
 "id": "freq2",
@@ -10774,9 +10776,165 @@
 ]
 },
 {
-"id": "essen-obst",
-"name": "Lebensmittel · Obst",
+"id": "essen",
+"name": "Essen & Trinken",
 "words": [
+{
+"t": "el desayuno",
+"n": "das Frühstück",
+"pos": "n",
+"ex": "El desayuno está incluido.",
+"exN": "Das Frühstück ist inklusive.",
+"g": "m"
+},
+{
+"t": "la cena",
+"n": "das Abendessen",
+"pos": "n",
+"ex": "La cena es a las nueve.",
+"exN": "Das Abendessen ist um neun.",
+"g": "f"
+},
+{
+"t": "la cuenta",
+"n": "die Rechnung",
+"pos": "n",
+"ex": "La cuenta, por favor.",
+"exN": "Die Rechnung, bitte.",
+"g": "f"
+},
+{
+"t": "el camarero",
+"n": "der Kellner",
+"pos": "n",
+"ex": "El camarero es muy amable.",
+"exN": "Der Kellner ist sehr freundlich.",
+"g": "m"
+},
+{
+"t": "la carta",
+"n": "die Speisekarte",
+"pos": "n",
+"ex": "¿Nos trae la carta, por favor?",
+"exN": "Bringen Sie uns bitte die Speisekarte?",
+"g": "f"
+},
+{
+"t": "el pan",
+"n": "das Brot",
+"pos": "n",
+"ex": "El pan está recién hecho.",
+"exN": "Das Brot ist frisch gebacken.",
+"g": "m"
+},
+{
+"t": "el queso",
+"n": "der Käse",
+"pos": "n",
+"ex": "Me encanta el queso manchego.",
+"exN": "Ich liebe Manchego-Käse.",
+"g": "m"
+},
+{
+"t": "la carne",
+"n": "das Fleisch",
+"pos": "n",
+"ex": "No como carne.",
+"exN": "Ich esse kein Fleisch.",
+"g": "f"
+},
+{
+"t": "el pescado",
+"n": "der Fisch (als Essen)",
+"pos": "n",
+"ex": "El pescado está muy fresco.",
+"exN": "Der Fisch ist sehr frisch.",
+"g": "m"
+},
+{
+"t": "la verdura",
+"n": "das Gemüse",
+"pos": "n",
+"ex": "Como mucha verdura.",
+"exN": "Ich esse viel Gemüse.",
+"g": "f"
+},
+{
+"t": "la fruta",
+"n": "das Obst",
+"pos": "n",
+"ex": "La fruta del mercado es buenísima.",
+"exN": "Das Obst vom Markt ist super.",
+"g": "f"
+},
+{
+"t": "el huevo",
+"n": "das Ei",
+"pos": "n",
+"ex": "Quiero dos huevos fritos.",
+"exN": "Ich möchte zwei Spiegeleier.",
+"g": "m"
+},
+{
+"t": "la leche",
+"n": "die Milch",
+"pos": "n",
+"ex": "Un café con leche, por favor.",
+"exN": "Einen Milchkaffee, bitte.",
+"g": "f"
+},
+{
+"t": "el vino",
+"n": "der Wein",
+"pos": "n",
+"ex": "Una copa de vino tinto.",
+"exN": "Ein Glas Rotwein.",
+"g": "m"
+},
+{
+"t": "la cerveza",
+"n": "das Bier",
+"pos": "n",
+"ex": "Dos cervezas, por favor.",
+"exN": "Zwei Bier, bitte.",
+"g": "f"
+},
+{
+"t": "el azúcar",
+"n": "der Zucker",
+"pos": "n",
+"ex": "Sin azúcar, gracias.",
+"exN": "Ohne Zucker, danke.",
+"g": "m"
+},
+{
+"t": "rico / rica",
+"n": "lecker (m / f)",
+"pos": "adj",
+"ex": "¡Qué rico está!",
+"exN": "Wie lecker!"
+},
+{
+"t": "picante",
+"n": "scharf",
+"pos": "adj",
+"ex": "¿Es picante?",
+"exN": "Ist es scharf?"
+},
+{
+"t": "cocinar",
+"n": "kochen",
+"pos": "v",
+"ex": "Me gusta cocinar para mis amigos.",
+"exN": "Ich koche gern für meine Freunde."
+},
+{
+"t": "tener hambre",
+"n": "Hunger haben",
+"pos": "phr",
+"ex": "Tengo mucha hambre.",
+"exN": "Ich habe großen Hunger."
+},
 {
 "t": "la manzana",
 "n": "der Apfel",
@@ -10998,13 +11156,7 @@
 "pos": "adj",
 "ex": "Este plátano todavía no está maduro.",
 "exN": "Diese Banane ist noch nicht reif."
-}
-]
 },
-{
-"id": "essen-gemuese",
-"name": "Lebensmittel · Gemüse",
-"words": [
 {
 "t": "el tomate",
 "n": "die Tomate",
@@ -11268,13 +11420,7 @@
 "pos": "adj",
 "ex": "Las verduras están muy frescas.",
 "exN": "Das Gemüse ist sehr frisch."
-}
-]
 },
-{
-"id": "essen-gewuerze",
-"name": "Lebensmittel · Kräuter & Gewürze",
-"words": [
 {
 "t": "la sal",
 "n": "das Salz",
@@ -11466,13 +11612,7 @@
 "g": "f",
 "ex": "En el mercado venden especias de todo el mundo.",
 "exN": "Auf dem Markt gibt es Gewürze aus aller Welt."
-}
-]
 },
-{
-"id": "essen-fleisch",
-"name": "Lebensmittel · Fleisch & Wurst",
-"words": [
 {
 "t": "el pollo",
 "n": "das Hähnchen",
@@ -11650,13 +11790,7 @@
 "pos": "adj",
 "ex": "No comas la carne cruda.",
 "exN": "Iss das Fleisch nicht roh."
-}
-]
 },
-{
-"id": "essen-fisch",
-"name": "Lebensmittel · Fisch & Meeresfrüchte",
-"words": [
 {
 "t": "el atún",
 "n": "der Thunfisch",
@@ -11786,13 +11920,7 @@
 "g": "f",
 "ex": "Cuidado, el pescado tiene espinas.",
 "exN": "Vorsicht, der Fisch hat Gräten."
-}
-]
 },
-{
-"id": "essen-milch",
-"name": "Lebensmittel · Milchprodukte & Eier",
-"words": [
 {
 "t": "la mantequilla",
 "n": "die Butter",
@@ -11890,13 +12018,7 @@
 "g": "m",
 "ex": "Huevos revueltos para desayunar.",
 "exN": "Rührei zum Frühstück."
-}
-]
 },
-{
-"id": "essen-brot",
-"name": "Lebensmittel · Brot, Getreide & Hülsenfrüchte",
-"words": [
 {
 "t": "la barra de pan",
 "n": "das Baguette; das Weißbrot",
@@ -12047,13 +12169,7 @@
 "ex": "Dulce de cacahuate.",
 "exN": "Erdnusssüßigkeit.",
 "note": "Regional: Mex."
-}
-]
 },
-{
-"id": "essen-getraenke",
-"name": "Lebensmittel · Getränke",
-"words": [
 {
 "t": "el café",
 "n": "der Kaffee",
@@ -12193,13 +12309,7 @@
 "g": "m",
 "ex": "Con mucho hielo, por favor.",
 "exN": "Mit viel Eis, bitte."
-}
-]
 },
-{
-"id": "essen-suess",
-"name": "Lebensmittel · Süßes & Nachspeisen",
-"words": [
 {
 "t": "el postre",
 "n": "die Nachspeise",
@@ -12319,13 +12429,7 @@
 "pos": "adj",
 "ex": "Este postre es demasiado dulce.",
 "exN": "Diese Nachspeise ist zu süß."
-}
-]
 },
-{
-"id": "essen-kochen",
-"name": "Lebensmittel · Kochen & Küche",
-"words": [
 {
 "t": "freír",
 "n": "frittieren; braten",
@@ -12523,168 +12627,6 @@
 "g": "f",
 "ex": "Una lata de atún.",
 "exN": "Eine Dose Thunfisch."
-}
-]
-},
-{
-"id": "essen",
-"name": "Essen & Trinken",
-"words": [
-{
-"t": "el desayuno",
-"n": "das Frühstück",
-"pos": "n",
-"ex": "El desayuno está incluido.",
-"exN": "Das Frühstück ist inklusive.",
-"g": "m"
-},
-{
-"t": "la cena",
-"n": "das Abendessen",
-"pos": "n",
-"ex": "La cena es a las nueve.",
-"exN": "Das Abendessen ist um neun.",
-"g": "f"
-},
-{
-"t": "la cuenta",
-"n": "die Rechnung",
-"pos": "n",
-"ex": "La cuenta, por favor.",
-"exN": "Die Rechnung, bitte.",
-"g": "f"
-},
-{
-"t": "el camarero",
-"n": "der Kellner",
-"pos": "n",
-"ex": "El camarero es muy amable.",
-"exN": "Der Kellner ist sehr freundlich.",
-"g": "m"
-},
-{
-"t": "la carta",
-"n": "die Speisekarte",
-"pos": "n",
-"ex": "¿Nos trae la carta, por favor?",
-"exN": "Bringen Sie uns bitte die Speisekarte?",
-"g": "f"
-},
-{
-"t": "el pan",
-"n": "das Brot",
-"pos": "n",
-"ex": "El pan está recién hecho.",
-"exN": "Das Brot ist frisch gebacken.",
-"g": "m"
-},
-{
-"t": "el queso",
-"n": "der Käse",
-"pos": "n",
-"ex": "Me encanta el queso manchego.",
-"exN": "Ich liebe Manchego-Käse.",
-"g": "m"
-},
-{
-"t": "la carne",
-"n": "das Fleisch",
-"pos": "n",
-"ex": "No como carne.",
-"exN": "Ich esse kein Fleisch.",
-"g": "f"
-},
-{
-"t": "el pescado",
-"n": "der Fisch (als Essen)",
-"pos": "n",
-"ex": "El pescado está muy fresco.",
-"exN": "Der Fisch ist sehr frisch.",
-"g": "m"
-},
-{
-"t": "la verdura",
-"n": "das Gemüse",
-"pos": "n",
-"ex": "Como mucha verdura.",
-"exN": "Ich esse viel Gemüse.",
-"g": "f"
-},
-{
-"t": "la fruta",
-"n": "das Obst",
-"pos": "n",
-"ex": "La fruta del mercado es buenísima.",
-"exN": "Das Obst vom Markt ist super.",
-"g": "f"
-},
-{
-"t": "el huevo",
-"n": "das Ei",
-"pos": "n",
-"ex": "Quiero dos huevos fritos.",
-"exN": "Ich möchte zwei Spiegeleier.",
-"g": "m"
-},
-{
-"t": "la leche",
-"n": "die Milch",
-"pos": "n",
-"ex": "Un café con leche, por favor.",
-"exN": "Einen Milchkaffee, bitte.",
-"g": "f"
-},
-{
-"t": "el vino",
-"n": "der Wein",
-"pos": "n",
-"ex": "Una copa de vino tinto.",
-"exN": "Ein Glas Rotwein.",
-"g": "m"
-},
-{
-"t": "la cerveza",
-"n": "das Bier",
-"pos": "n",
-"ex": "Dos cervezas, por favor.",
-"exN": "Zwei Bier, bitte.",
-"g": "f"
-},
-{
-"t": "el azúcar",
-"n": "der Zucker",
-"pos": "n",
-"ex": "Sin azúcar, gracias.",
-"exN": "Ohne Zucker, danke.",
-"g": "m"
-},
-{
-"t": "rico / rica",
-"n": "lecker (m / f)",
-"pos": "adj",
-"ex": "¡Qué rico está!",
-"exN": "Wie lecker!"
-},
-{
-"t": "picante",
-"n": "scharf",
-"pos": "adj",
-"ex": "¿Es picante?",
-"exN": "Ist es scharf?"
-},
-{
-"t": "cocinar",
-"n": "kochen",
-"pos": "v",
-"ex": "Me gusta cocinar para mis amigos.",
-"exN": "Ich koche gern für meine Freunde."
-},
-{
-"t": "tener hambre",
-"n": "Hunger haben",
-"pos": "phr",
-"ex": "Tengo mucha hambre.",
-"exN": "Ich habe großen Hunger."
 }
 ]
 },
