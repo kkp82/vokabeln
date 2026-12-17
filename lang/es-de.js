@@ -27,6 +27,105 @@
     }
     return ["m", "", false];
   },
+  // Words added for Kai. They appear as new words in the next session, then follow the normal timing.
+  extra: [
+{
+"t": "el alcalde",
+"n": "der Bürgermeister",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el guion",
+"n": "das Drehbuch; das Skript",
+"pos": "n",
+"g": "m",
+"note": "Seit 2010 offiziell ohne Akzent (früher: guión)."
+},
+{
+"t": "ensayar",
+"n": "proben; üben",
+"pos": "v"
+},
+{
+"t": "el papel",
+"n": "die Rolle (eines Schauspielers)",
+"pos": "n",
+"g": "m",
+"note": "el papel de un actor. el papel heißt auch: das Papier."
+},
+{
+"t": "bloquear",
+"n": "blockieren; sperren",
+"pos": "v"
+},
+{
+"t": "prepotente",
+"n": "überheblich; arrogant",
+"pos": "adj"
+},
+{
+"t": "despectivo",
+"n": "abwertend; verächtlich",
+"pos": "adj"
+},
+{
+"t": "peyorativo",
+"n": "abwertend; pejorativ",
+"pos": "adj"
+},
+{
+"t": "irrespetuoso",
+"n": "respektlos",
+"pos": "adj"
+},
+{
+"t": "el abastecimiento de agua",
+"n": "die Wasserversorgung",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "el pozo",
+"n": "der Brunnen",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "grabar",
+"n": "aufnehmen; aufzeichnen",
+"pos": "v",
+"note": "grabar en vídeo = auf Video aufnehmen (in Lateinamerika: video, ohne Akzent)."
+},
+{
+"t": "escasos recursos",
+"n": "geringe Mittel",
+"pos": "phr",
+"note": "una familia de escasos recursos = eine einkommensschwache Familie."
+},
+{
+"t": "vigente",
+"n": "gültig; in Kraft",
+"pos": "adj"
+},
+{
+"t": "el anuncio",
+"n": "die Anzeige; die Ankündigung; die Werbung",
+"pos": "n",
+"g": "m"
+},
+{
+"t": "boicotear",
+"n": "boykottieren",
+"pos": "v"
+},
+{
+"t": "el baño de sangre",
+"n": "das Blutbad",
+"pos": "n",
+"g": "m"
+}
+],
   deck: [
 {
 "t": "de",

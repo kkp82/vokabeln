@@ -100,6 +100,10 @@
       const id = "d:" + d.t + "|" + d.n;
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", step: -1, due: null, created: Date.now() });
     });
+    (L.extra || []).forEach((d, i) => {
+      const id = "x:" + d.t + "|" + d.n;
+      if (!have.has(id)) cards.push({ id, src: "user", t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", step: -1, due: null, created: Date.now() + i });
+    });
     persist();
   }
   const persist = () => { localStorage.setItem(ck(), JSON.stringify(cards)); localStorage.setItem(lk(), JSON.stringify(log)); };
