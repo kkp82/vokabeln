@@ -215,6 +215,683 @@
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
   topics: [
 {
+"id": "azules",
+"name": "Las Azules (Serie)",
+"words": [
+{
+"t": "la policía",
+"n": "die Polizei; die Polizistin",
+"pos": "n",
+"ex": "Mi madre quiere ser policía.",
+"exN": "Meine Mutter will Polizistin werden.",
+"g": "f"
+},
+{
+"t": "el policía",
+"n": "der Polizist",
+"pos": "n",
+"ex": "El policía no la tomó en serio.",
+"exN": "Der Polizist hat sie nicht ernst genommen.",
+"g": "m"
+},
+{
+"t": "el uniforme",
+"n": "die Uniform",
+"pos": "n",
+"ex": "El uniforme azul le queda grande.",
+"exN": "Die blaue Uniform ist ihr zu groß.",
+"g": "m"
+},
+{
+"t": "la patrulla",
+"n": "die Streife; der Streifenwagen",
+"pos": "n",
+"ex": "Hoy salimos en la patrulla.",
+"exN": "Heute fahren wir Streife.",
+"g": "f"
+},
+{
+"t": "el comandante",
+"n": "der Kommandant",
+"pos": "n",
+"ex": "El comandante dio una orden.",
+"exN": "Der Kommandant gab einen Befehl.",
+"g": "m"
+},
+{
+"t": "el jefe",
+"n": "der Chef",
+"pos": "n",
+"ex": "El jefe no quiere mujeres en la calle.",
+"exN": "Der Chef will keine Frauen auf der Straße.",
+"g": "m"
+},
+{
+"t": "el agente",
+"n": "der Polizeibeamte; der Agent",
+"pos": "n",
+"ex": "La agente revisó el informe.",
+"exN": "Die Beamtin prüfte den Bericht.",
+"g": "m"
+},
+{
+"t": "la academia",
+"n": "die (Polizei-)Akademie",
+"pos": "n",
+"ex": "Entramos juntas a la academia.",
+"exN": "Wir sind zusammen auf die Akademie gekommen.",
+"g": "f"
+},
+{
+"t": "el entrenamiento",
+"n": "das Training; die Ausbildung",
+"pos": "n",
+"ex": "El entrenamiento empieza a las seis.",
+"exN": "Das Training beginnt um sechs.",
+"g": "m"
+},
+{
+"t": "la pistola",
+"n": "die Pistole",
+"pos": "n",
+"ex": "Todavía no nos dan pistola.",
+"exN": "Man gibt uns noch keine Pistole.",
+"g": "f"
+},
+{
+"t": "el arma",
+"n": "die Waffe",
+"pos": "n",
+"ex": "Baja el arma, por favor.",
+"exN": "Nimm bitte die Waffe runter.",
+"g": "m"
+},
+{
+"t": "disparar",
+"n": "schießen",
+"pos": "v",
+"ex": "Nunca he disparado un arma.",
+"exN": "Ich habe noch nie eine Waffe abgefeuert."
+},
+{
+"t": "detener",
+"n": "festnehmen; anhalten",
+"pos": "v",
+"ex": "Lo detuvieron anoche.",
+"exN": "Sie haben ihn gestern Nacht festgenommen."
+},
+{
+"t": "arrestar",
+"n": "verhaften",
+"pos": "v",
+"ex": "No puedes arrestarlo sin pruebas.",
+"exN": "Ohne Beweise kannst du ihn nicht verhaften."
+},
+{
+"t": "el informe",
+"n": "der Bericht",
+"pos": "n",
+"ex": "Tengo que escribir el informe.",
+"exN": "Ich muss den Bericht schreiben.",
+"g": "m"
+},
+{
+"t": "la comisaría",
+"n": "das Polizeirevier",
+"pos": "n",
+"ex": "Nos vemos en la comisaría.",
+"exN": "Wir sehen uns auf dem Revier.",
+"g": "f"
+},
+{
+"t": "la placa",
+"n": "die Dienstmarke",
+"pos": "n",
+"ex": "Por fin me dieron mi placa.",
+"exN": "Endlich habe ich meine Dienstmarke bekommen.",
+"g": "f"
+},
+{
+"t": "vigilar",
+"n": "überwachen; aufpassen",
+"pos": "v",
+"ex": "Alguien vigila la casa.",
+"exN": "Jemand beobachtet das Haus."
+},
+{
+"t": "la orden",
+"n": "der Befehl",
+"pos": "n",
+"ex": "Es una orden, no una pregunta.",
+"exN": "Das ist ein Befehl, keine Frage.",
+"g": "f"
+},
+{
+"t": "el oficial",
+"n": "der Beamte; der Offizier",
+"pos": "n",
+"ex": "El oficial nos mandó a casa.",
+"exN": "Der Beamte schickte uns nach Hause.",
+"g": "m"
+},
+{
+"t": "el crimen",
+"n": "das Verbrechen",
+"pos": "n",
+"ex": "Nadie quiere hablar del crimen.",
+"exN": "Niemand will über das Verbrechen reden.",
+"g": "m"
+},
+{
+"t": "el asesino",
+"n": "der Mörder",
+"pos": "n",
+"ex": "El asesino sigue suelto.",
+"exN": "Der Mörder ist noch auf freiem Fuß.",
+"g": "m"
+},
+{
+"t": "el asesinato",
+"n": "der Mord",
+"pos": "n",
+"ex": "Es el tercer asesinato este mes.",
+"exN": "Das ist der dritte Mord diesen Monat.",
+"g": "m"
+},
+{
+"t": "matar",
+"n": "töten",
+"pos": "v",
+"ex": "Él no la mató.",
+"exN": "Er hat sie nicht getötet."
+},
+{
+"t": "la víctima",
+"n": "das Opfer",
+"pos": "n",
+"ex": "La víctima tenía veinte años.",
+"exN": "Das Opfer war zwanzig Jahre alt.",
+"g": "f"
+},
+{
+"t": "el cadáver",
+"n": "die Leiche",
+"pos": "n",
+"ex": "Encontraron un cadáver en el parque.",
+"exN": "Im Park wurde eine Leiche gefunden.",
+"g": "m"
+},
+{
+"t": "el sospechoso",
+"n": "der Verdächtige",
+"pos": "n",
+"ex": "Tenemos un nuevo sospechoso.",
+"exN": "Wir haben einen neuen Verdächtigen.",
+"g": "m"
+},
+{
+"t": "la pista",
+"n": "die Spur; der Hinweis",
+"pos": "n",
+"ex": "Esta carta es una pista.",
+"exN": "Dieser Brief ist eine Spur.",
+"g": "f"
+},
+{
+"t": "la prueba",
+"n": "der Beweis",
+"pos": "n",
+"ex": "No hay pruebas contra él.",
+"exN": "Es gibt keine Beweise gegen ihn.",
+"g": "f"
+},
+{
+"t": "el testigo",
+"n": "der Zeuge",
+"pos": "n",
+"ex": "El testigo tiene miedo.",
+"exN": "Der Zeuge hat Angst.",
+"g": "m"
+},
+{
+"t": "la investigación",
+"n": "die Ermittlung",
+"pos": "n",
+"ex": "Nos sacaron de la investigación.",
+"exN": "Man hat uns von den Ermittlungen abgezogen.",
+"g": "f"
+},
+{
+"t": "el caso",
+"n": "der Fall",
+"pos": "n",
+"ex": "Este caso es nuestro.",
+"exN": "Dieser Fall gehört uns.",
+"g": "m"
+},
+{
+"t": "la denuncia",
+"n": "die Anzeige",
+"pos": "n",
+"ex": "Quiero poner una denuncia.",
+"exN": "Ich will Anzeige erstatten.",
+"g": "f"
+},
+{
+"t": "desaparecer",
+"n": "verschwinden",
+"pos": "v",
+"ex": "Su hermana desapareció hace una semana.",
+"exN": "Ihre Schwester ist vor einer Woche verschwunden."
+},
+{
+"t": "el peligro",
+"n": "die Gefahr",
+"pos": "n",
+"ex": "Estás en peligro.",
+"exN": "Du bist in Gefahr.",
+"g": "m"
+},
+{
+"t": "peligroso / peligrosa",
+"n": "gefährlich (m / f)",
+"pos": "adj",
+"ex": "Es un hombre muy peligroso.",
+"exN": "Er ist ein sehr gefährlicher Mann."
+},
+{
+"t": "la sangre",
+"n": "das Blut",
+"pos": "n",
+"ex": "Había sangre en la puerta.",
+"exN": "An der Tür war Blut.",
+"g": "f"
+},
+{
+"t": "el miedo",
+"n": "die Angst",
+"pos": "n",
+"ex": "No tengo miedo.",
+"exN": "Ich habe keine Angst.",
+"g": "m"
+},
+{
+"t": "la culpa",
+"n": "die Schuld",
+"pos": "n",
+"ex": "No fue tu culpa.",
+"exN": "Es war nicht deine Schuld.",
+"g": "f"
+},
+{
+"t": "la cárcel",
+"n": "das Gefängnis",
+"pos": "n",
+"ex": "Va a terminar en la cárcel.",
+"exN": "Er wird im Gefängnis landen.",
+"g": "f"
+},
+{
+"t": "el secreto",
+"n": "das Geheimnis",
+"pos": "n",
+"ex": "Guárdame el secreto.",
+"exN": "Behalt das Geheimnis für dich.",
+"g": "m"
+},
+{
+"t": "mentir",
+"n": "lügen",
+"pos": "v",
+"ex": "¿Por qué me mientes?",
+"exN": "Warum lügst du mich an?"
+},
+{
+"t": "el esposo",
+"n": "der Ehemann",
+"pos": "n",
+"ex": "Mi esposo no sabe nada.",
+"exN": "Mein Mann weiß nichts davon.",
+"g": "m"
+},
+{
+"t": "la esposa",
+"n": "die Ehefrau",
+"pos": "n",
+"ex": "Ya no quiero ser solo la esposa de alguien.",
+"exN": "Ich will nicht mehr nur die Ehefrau von jemandem sein.",
+"g": "f"
+},
+{
+"t": "el matrimonio",
+"n": "die Ehe",
+"pos": "n",
+"ex": "Su matrimonio tiene problemas.",
+"exN": "Ihre Ehe hat Probleme.",
+"g": "m"
+},
+{
+"t": "la hermana",
+"n": "die Schwester",
+"pos": "n",
+"ex": "Mi hermana me cuida a los niños.",
+"exN": "Meine Schwester passt auf die Kinder auf.",
+"g": "f"
+},
+{
+"t": "la suegra",
+"n": "die Schwiegermutter",
+"pos": "n",
+"ex": "Mi suegra vive con nosotros.",
+"exN": "Meine Schwiegermutter wohnt bei uns.",
+"g": "f"
+},
+{
+"t": "el ama de casa",
+"n": "die Hausfrau",
+"pos": "n",
+"ex": "Era ama de casa hasta ayer.",
+"exN": "Bis gestern war ich Hausfrau.",
+"g": "f"
+},
+{
+"t": "cuidar",
+"n": "sich kümmern; aufpassen",
+"pos": "v",
+"ex": "¿Quién va a cuidar a los niños?",
+"exN": "Wer kümmert sich um die Kinder?"
+},
+{
+"t": "la cocina",
+"n": "die Küche",
+"pos": "n",
+"ex": "No me quedo en la cocina.",
+"exN": "Ich bleibe nicht in der Küche.",
+"g": "f"
+},
+{
+"t": "el sueldo",
+"n": "das Gehalt",
+"pos": "n",
+"ex": "Con mi sueldo pagamos la renta.",
+"exN": "Mit meinem Gehalt zahlen wir die Miete.",
+"g": "m"
+},
+{
+"t": "la renta",
+"n": "die Miete (Mex.)",
+"pos": "n",
+"ex": "Este mes no alcanza para la renta.",
+"exN": "Diesen Monat reicht es nicht für die Miete.",
+"g": "f",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "el barrio",
+"n": "das Viertel",
+"pos": "n",
+"ex": "Todo el barrio habla de ella.",
+"exN": "Das ganze Viertel redet über sie.",
+"g": "m"
+},
+{
+"t": "la vecina",
+"n": "die Nachbarin",
+"pos": "n",
+"ex": "La vecina lo vio todo.",
+"exN": "Die Nachbarin hat alles gesehen.",
+"g": "f"
+},
+{
+"t": "preocuparse",
+"n": "sich Sorgen machen",
+"pos": "v",
+"ex": "No te preocupes por mí.",
+"exN": "Mach dir keine Sorgen um mich."
+},
+{
+"t": "el permiso",
+"n": "die Erlaubnis",
+"pos": "n",
+"ex": "No necesito tu permiso.",
+"exN": "Ich brauche deine Erlaubnis nicht.",
+"g": "m"
+},
+{
+"t": "la igualdad",
+"n": "die Gleichberechtigung",
+"pos": "n",
+"ex": "Queremos igualdad, nada más.",
+"exN": "Wir wollen Gleichberechtigung, mehr nicht.",
+"g": "f"
+},
+{
+"t": "el machismo",
+"n": "der Machismo; der Sexismus",
+"pos": "n",
+"ex": "El machismo está en todas partes.",
+"exN": "Machismo ist überall.",
+"g": "m"
+},
+{
+"t": "machista",
+"n": "machohaft; sexistisch",
+"pos": "adj",
+"ex": "Es un comentario muy machista.",
+"exN": "Das ist ein sehr sexistischer Kommentar."
+},
+{
+"t": "valiente",
+"n": "mutig",
+"pos": "adj",
+"ex": "Eres más valiente de lo que crees.",
+"exN": "Du bist mutiger, als du denkst."
+},
+{
+"t": "el respeto",
+"n": "der Respekt",
+"pos": "n",
+"ex": "Exigimos respeto.",
+"exN": "Wir verlangen Respekt.",
+"g": "m"
+},
+{
+"t": "demostrar",
+"n": "beweisen; zeigen",
+"pos": "v",
+"ex": "Vamos a demostrar que podemos.",
+"exN": "Wir werden zeigen, dass wir es können."
+},
+{
+"t": "atreverse",
+"n": "sich trauen",
+"pos": "v",
+"ex": "¿Te atreves a decírselo?",
+"exN": "Traust du dich, es ihm zu sagen?"
+},
+{
+"t": "la compañera",
+"n": "die Kollegin; die Gefährtin",
+"pos": "n",
+"ex": "Mis compañeras me apoyan.",
+"exN": "Meine Kolleginnen unterstützen mich.",
+"g": "f"
+},
+{
+"t": "la libertad",
+"n": "die Freiheit",
+"pos": "n",
+"ex": "Por primera vez siento libertad.",
+"exN": "Zum ersten Mal fühle ich mich frei.",
+"g": "f"
+},
+{
+"t": "el sueño",
+"n": "der Traum; der Schlaf",
+"pos": "n",
+"ex": "Ser policía era mi sueño.",
+"exN": "Polizistin zu sein war mein Traum.",
+"g": "m"
+},
+{
+"t": "callarse",
+"n": "schweigen; den Mund halten",
+"pos": "v",
+"ex": "No me voy a callar.",
+"exN": "Ich werde nicht schweigen."
+},
+{
+"t": "¿qué onda?",
+"n": "Was geht? (Mex.)",
+"pos": "phr",
+"ex": "¿Qué onda, cómo estás?",
+"exN": "Was geht, wie geht's dir?",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "¡órale!",
+"n": "Los!; Na gut!; Wow! (Mex.)",
+"pos": "phr",
+"ex": "¡Órale, vámonos!",
+"exN": "Los, gehen wir!",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "¡ándale!",
+"n": "Los, mach schon!; Genau! (Mex.)",
+"pos": "phr",
+"ex": "¡Ándale, que llegamos tarde!",
+"exN": "Mach schon, wir kommen zu spät!",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "ahorita",
+"n": "gleich; jetzt sofort (Mex.)",
+"pos": "adv",
+"ex": "Ahorita vengo.",
+"exN": "Ich komme gleich.",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "padre",
+"n": "toll, super (Mex., umgangssprachlich)",
+"pos": "adj",
+"ex": "¡Qué padre tu uniforme!",
+"exN": "Deine Uniform ist echt toll!",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "chido / chida",
+"n": "cool (Mex.) (m / f)",
+"pos": "adj",
+"ex": "Tu hermana es bien chida.",
+"exN": "Deine Schwester ist echt cool.",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "la lana",
+"n": "die Kohle, das Geld (Mex.)",
+"pos": "n",
+"ex": "No tenemos lana.",
+"exN": "Wir haben keine Kohle.",
+"g": "f",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "el chamaco",
+"n": "das Kind; der Junge (Mex.)",
+"pos": "n",
+"ex": "Los chamacos ya están dormidos.",
+"exN": "Die Kinder schlafen schon.",
+"g": "m",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "güey",
+"n": "Alter; Kumpel (Mex., derb)",
+"pos": "n",
+"ex": "No manches, güey.",
+"exN": "Komm schon, Alter.",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "¡no manches!",
+"n": "Echt jetzt?; Nicht dein Ernst! (Mex.)",
+"pos": "phr",
+"ex": "¡No manches! ¿Tú, policía?",
+"exN": "Nicht dein Ernst! Du, Polizistin?",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "el carro",
+"n": "das Auto (Lateinamerika)",
+"pos": "n",
+"ex": "Súbete al carro.",
+"exN": "Steig ins Auto.",
+"g": "m",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "platicar",
+"n": "plaudern; reden (Mex.)",
+"pos": "v",
+"ex": "Tenemos que platicar.",
+"exN": "Wir müssen reden.",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "el chisme",
+"n": "der Klatsch, das Gerede",
+"pos": "n",
+"ex": "No me gustan los chismes.",
+"exN": "Ich mag keinen Klatsch.",
+"g": "m"
+},
+{
+"t": "mande",
+"n": "Wie bitte?; Ja? (Mex., höflich)",
+"pos": "phr",
+"ex": "¿Mande? No te escuché.",
+"exN": "Wie bitte? Ich habe dich nicht gehört.",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "la chamba",
+"n": "die Arbeit, der Job (Mex.)",
+"pos": "n",
+"ex": "Conseguí chamba en la policía.",
+"exN": "Ich habe einen Job bei der Polizei gefunden.",
+"g": "f",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "el cuate",
+"n": "der Kumpel (Mex.)",
+"pos": "n",
+"ex": "Es un cuate del barrio.",
+"exN": "Er ist ein Kumpel aus dem Viertel.",
+"g": "m",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "aguas",
+"n": "Vorsicht!, Pass auf! (Mex.)",
+"pos": "phr",
+"ex": "¡Aguas! Viene el jefe.",
+"exN": "Pass auf! Der Chef kommt.",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "chingar",
+"n": "(vulgär) nerven; kaputtmachen (Mex.)",
+"pos": "v",
+"ex": "Ya deja de chingar.",
+"exN": "Hör endlich auf zu nerven.",
+"note": "Mexikanisch / lateinamerikanisch"
+}
+]
+},
+{
 "id": "reisen",
 "name": "Reisen",
 "words": [
