@@ -38,6 +38,7 @@
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
+      moreNew: (n) => `${n} weitere neue Wörter`, freePractice: "Freies Üben", freeHint: "Wiederholt gelernte Wörter, die schwächsten zuerst. Ändert deinen Lernplan nicht.",
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
     en: {
@@ -73,6 +74,7 @@
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
+      moreNew: (n) => `${n} more new words`, freePractice: "Free practice", freeHint: "Repeats words you have learned, weakest first. Does not change your schedule.",
       chSpell: (a, b) => `Spelling: ${a} → ${b}`, notFound: (w) => `“${w}” is not in the dictionary – please check`, spellGuess: "Correction suggested – please check",
     },
   };
@@ -194,9 +196,6 @@
     const due = dueCards().length, nw = newCards().length, tl = todayLog();
     const total = due + nw, mins = Math.max(1, Math.round(total * 0.25));
     const pct = Math.min(100, Math.round((tl.n / S.goal) * 100));
-    const pool = cards.filter((c) => !c.hidden && (c.pos === "n" || c.step >= 0));
-    const seed = [...dayKey()].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0;
-    const w = pool[seed % pool.length];
     const dirs = [["n2t", T.dirN2T(L.native.name, L.target.name)], ["t2n", T.dirN2T(L.target.name, L.native.name)], ["mix", T.dirMix]];
     $app.innerHTML = `
       <div class="row between"><h1>${esc(T.hello)}</h1><span class="pill streak">${icon.flame} ${T.days(streak())}</span></div>
@@ -209,7 +208,7 @@
         </div>
         <div class="bar"><div style="width:${pct}%"></div></div>
         <div class="small">${T.goal(S.goal, tl.n)}</div>
-        <button class="btn primary" id="start" ${total ? "" : "disabled"}>${total ? T.start : T.nothing}</button>
+        ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${T.nothing} ✓</div>${moreButtons()}`}
       </section>
       <div class="tiles">
         <button class="tile" data-go="add">${icon.plus}${T.addWord}</button>
@@ -225,13 +224,31 @@
         </div>
         <div class="chips">${dirs.map(([k, l]) => `<button class="chip" data-dir="${k}" aria-pressed="${S.dir === k}">${esc(l)}</button>`).join("")}</div>
       </div>
-      ${w ? `<button class="wotd" id="wotd" style="border:0;text-align:left;margin-top:auto"><span class="small" style="color:#1E3A8A;font-weight:600">${T.wotd}</span><span class="t">${fmtTarget(w)} <span style="font-weight:400;color:var(--muted)">· ${esc(w.n)}</span></span></button>` : ""}
     `;
-    document.getElementById("start").onclick = () => startSession();
+    const st = document.getElementById("start");
+    if (st) st.onclick = () => startSession();
+    bindMore();
     $app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { S.mode = b.dataset.mode; saveSettings(); renderHome(); }));
     $app.querySelectorAll("[data-dir]").forEach((b) => (b.onclick = () => { S.dir = b.dataset.dir; saveSettings(); renderHome(); }));
-    const wb = document.getElementById("wotd");
-    if (wb) wb.onclick = () => speak(w.t, L.target.tts);
+  }
+
+  // ---------- keep going after a session ----------
+  const MORE = 10;
+  function moreNew() { return cards.filter((c) => !c.hidden && c.step < 0).sort((a, b) => (a.src === "user" ? -1 : 0) - (b.src === "user" ? -1 : 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, MORE); }
+  function freePool() {
+    const learned = cards.filter((c) => !c.hidden && c.step >= 0);
+    // Weakest first: low step and many mistakes, then shuffle a little.
+    return learned.map((c) => [c, c.step - (c.lapses || 0) + Math.random() * 2]).sort((a, b) => a[1] - b[1]).slice(0, 20).map((x) => x[0]);
+  }
+  function moreButtons() {
+    const nn = moreNew().length, fp = freePool().length;
+    return `<div class="col">${nn ? `<button class="btn primary" id="morenew">${T.moreNew(nn)}</button>` : ""}
+      ${fp ? `<button class="btn" id="freeprac">${T.freePractice}</button><div class="small">${T.freeHint}</div>` : ""}</div>`;
+  }
+  function bindMore() {
+    const a = document.getElementById("morenew"), b = document.getElementById("freeprac");
+    if (a) a.onclick = () => startSession(moreNew().map((c) => c.id));
+    if (b) b.onclick = () => startSession(freePool().map((c) => c.id), "free");
   }
 
   // ---------- study session ----------
@@ -364,7 +381,8 @@
     const tl = todayLog();
     if (!sess.requeued[c.id]) { sess.answered++; if (g !== "again") sess.ok++; }
     tl.n++; if (g !== "again") tl.ok++;
-    if (!sess.practice || g === "again") {
+    // Free practice never changes the schedule; other practice only records mistakes.
+    if (sess.practice !== "free" && (!sess.practice || g === "again")) {
       if (c.step < 0 && c.src === "deck") tl.intro++;
       Object.assign(c, SRS.schedule(c, g));
     }
@@ -388,7 +406,9 @@
       <div class="big" style="font-size:40px">${wasPractice ? T.practiceDone : T.doneTitle}</div>
       <div style="font-size:17px;color:var(--muted)">${T.doneText(n, p)}</div>
       <span class="pill streak">${icon.flame} ${T.days(streak())}</span></div>
-      <button class="btn primary" data-go="home">${T.home}</button>`;
+      ${moreButtons()}
+      <button class="btn" data-go="home">${T.home}</button>`;
+    bindMore();
   }
 
   // ---------- offline spelling dictionary ----------
