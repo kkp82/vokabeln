@@ -1,6 +1,6 @@
 // Offline support: serve the app from the cache, refresh it in the background.
-const CACHE = "vocab-v12";
-const FILES = ["./", "index.html", "style.css", "app.js", "srs.js", "verbs.js", "lang/es-de.js", "lang/de-en.js", "lang/es-words.txt", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
+const CACHE = "vocab-v13";
+const FILES = ["./", "index.html", "style.css", "app.js", "srs.js", "verbs.js", "lang/es-de.js", "lang/de-en.js", "lang/es-words.txt", "lang/es-de-dict.tsv", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

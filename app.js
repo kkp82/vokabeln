@@ -26,7 +26,7 @@
       aiHint: "Tipp: Mit einem Anthropic-API-Schlüssel in den Einstellungen prüft die App auch Rechtschreibung und ergänzt Beispiele.",
       chAccent: (a, b) => `Schreibweise: ${a} → ${b}`, chArticle: (a, why) => `Artikel ergänzt: ${a}${why ? ` (nach Endung ${why})` : ""}`,
       chFromDeck: "Aus der Top-Liste übernommen", chNative: (a) => `Übersetzung ergänzt: ${a}`, guessed: "geraten – bitte prüfen",
-      exists: "Dieses Wort ist schon in deinen Karten.", needBoth: "Bitte das Wort und die Übersetzung eingeben.",
+      exists: "Dieses Wort ist schon in deinen Karten.", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
       learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", deckProgress: (d) => `${d}-Wörter`,
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", newShort: "Neu",
       last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!",
@@ -67,7 +67,7 @@
       aiHint: "Tip: with an Anthropic API key in Settings, the app also checks spelling and adds examples.",
       chAccent: (a, b) => `Spelling: ${a} → ${b}`, chArticle: (a, why) => `Article added: ${a}${why ? ` (from ending ${why})` : ""}`,
       chFromDeck: "Taken from the word list", chNative: (a) => `Translation added: ${a}`, guessed: "guessed – please check",
-      exists: "This word is already in your cards.", needBoth: "Please enter the word and its translation.",
+      exists: "This word is already in your cards.", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
       learned: "words learned", streak: "day streak", accuracy: "accuracy", deckProgress: (d) => `${d} words`,
       strength: "How well do you know your words?", perInterval: "Cards per review interval", newShort: "New",
       last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!",
@@ -480,6 +480,38 @@
   }
 
   // ---------- offline spelling dictionary ----------
+  // Bilingual word list: target word -> gender, part of speech, translations; plus the reverse index.
+  let bi = null, biFor = null;
+  async function loadBi() {
+    if (!L.biUrl || biFor === L.id) return;
+    biFor = L.id;
+    try {
+      const txt = await (await fetch(L.biUrl)).text();
+      const byT = new Map(), byBare = new Map(), rev = new Map();
+      const bareN = (s) => SRS.stripAccents(stripArt(s.toLowerCase(), L.native.articleWords)[1]);
+      for (const line of txt.split("\n")) {
+        if (!line) continue;
+        const [w, g, pos, de] = line.split("\t");
+        const e = { w, g, pos, tr: de ? de.split("|") : [] };
+        const k = w.toLowerCase();
+        if (!byT.has(k)) byT.set(k, e);
+        const b = SRS.stripAccents(k); if (!byBare.has(b)) byBare.set(b, e);
+        e.tr.forEach((d, i) => { const r = bareN(d); if (!rev.has(r)) rev.set(r, []); const l = rev.get(r); if (l.length < 12) l.push([i, e]); });
+      }
+      for (const l of rev.values()) l.sort((a, b) => a[0] - b[0]);
+      bi = { byT, byBare, rev, bareN };
+    } catch (e) { bi = null; biFor = null; }
+  }
+  const biLookup = (word) => bi && (bi.byT.get(word.toLowerCase()) || bi.byBare.get(SRS.stripAccents(word.toLowerCase())));
+  // Native word -> target words that translate it, e.g. "Schmetterling" -> la mariposa.
+  function biReverse(n) {
+    if (!bi || !n.trim()) return [];
+    const out = [], seen = new Set();
+    const hits = (bi.rev.get(bi.bareN(n.trim())) || []).map(([, e]) => e);
+    for (const d of L.deck) if (d.n.toLowerCase().split(/;\s*|\s*\/\s*/).map((x) => bi.bareN(x.replace(/\(.*?\)/g, "").trim())).includes(bi.bareN(n.trim()))) hits.unshift({ w: stripArt(d.t, L.target.articleWords)[1], g: d.g || "", tr: [d.n] });
+    for (const e of hits) { if (seen.has(e.w)) continue; seen.add(e.w); out.push(e); }
+    return out.slice(0, 8);
+  }
   let dict = null, dictFor = null;
   async function loadDict() {
     if (!L.wordsUrl || dictFor === L.id) return;
@@ -683,6 +715,16 @@
       });
       word = fixed.join(" ");
     }
+    let tr = [], fromBi = false;
+    const be = !hit && biLookup(word);
+    if (be) {
+      if (be.w !== word && SRS.stripAccents(be.w.toLowerCase()) === SRS.stripAccents(word.toLowerCase())) { changes.push(T.chSpell(word, be.w)); word = be.w; }
+      warn = ""; alts = [];
+      if (be.g && !art) { g = be.g; }
+      if (be.pos === "n" && be.g) pos = "n";
+      tr = be.tr;
+      if (!n && tr.length) { n = tr[0]; fromBi = true; }
+    }
     // Native side tells us it is a noun if it has an article (die Stadt) or, in German, a capital letter.
     const [nArt, nWord] = stripArt(n, L.native.articleWords);
     const looksNoun = pos === "n" || !!art || !!nArt || (L.native.code === "de" && /^[A-ZÄÖÜ]/.test(nWord) && !/\s/.test(nWord)) || (L.target.code === "de" && /^[A-ZÄÖÜ]/.test(word));
@@ -695,7 +737,7 @@
     // German translation: keep the noun capitalised.
     if (L.native.code === "de" && nWord && looksNoun) n = (nArt ? nArt.toLowerCase() + " " : "") + nWord.charAt(0).toUpperCase() + nWord.slice(1);
     const finalT = (g ? newArt + " " : art && !g ? art + " " : "") + word;
-    return { t: finalT.trim(), n, g, pos: pos || (looksNoun ? "n" : ""), guessed, warn, alts, changes, note: hit && hit.note ? hit.note : "", deckHit: !!hit };
+    return { t: finalT.trim(), n, g, pos: pos || (looksNoun ? "n" : ""), guessed, warn, alts, changes, note: hit && hit.note ? hit.note : "", deckHit: !!hit, tr, fromBi, noBi: !hit && !be && !n };
   }
 
   async function aiCheck(t, n) {
@@ -737,7 +779,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     $app.innerHTML = `
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.newWord}</h1></div>
       <form id="f" class="col" autocomplete="off">
-        <div class="field"><label for="t">${esc(L.target.name)}</label><input id="t" class="input" autocapitalize="off" spellcheck="false" lang="${L.target.code}"></div>
+        <div class="field"><label for="t">${esc(L.target.name)}</label><input id="t" class="input" autocapitalize="off" spellcheck="false" lang="${L.target.code}" placeholder="${esc(T.typeEither(L.target.name, L.native.name))}"></div>
         <div class="keys">${L.target.chars.map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>
         <div class="field"><label for="n">${esc(L.native.name)}</label><input id="n" class="input soft" lang="${L.native.code}"></div>
         <div class="field"><span class="small" style="font-weight:600">${T.gender}</span>
@@ -770,19 +812,47 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       return cleanup(ti.value, ni.value, gChoice, keepSpelling);
     };
     function showPreview() {
-      if (!ti.value.trim()) { pv.innerHTML = ""; return; }
+      ni.placeholder = "";
+      if (!ti.value.trim()) {
+        const back = biReverse(ni.value);
+        pv.innerHTML = back.length ? `<div class="panel" style="gap:10px"><div class="small" style="font-weight:600">${T.meant}</div>
+          <div class="chips">${back.map((e) => { const w = (e.g ? articleOf(e.g) + " " : "") + e.w; const nn = e.tr.find((d) => bi.bareN(d) === bi.bareN(ni.value)) || ni.value; return `<button type="button" class="chip" data-pick="${esc(w)}" data-n="${esc(nn)}">${esc(w)}</button>`; }).join("")}</div></div>` : "";
+        return;
+      }
       const r = current();
+      // A German word typed into the Spanish field: offer the Spanish words instead.
+      const [, tw] = stripArt(ti.value.trim(), L.target.articleWords);
+      const asNative = !ai && !r.deckHit && !biLookup(tw) && !(dict && dict.set.has(tw.toLowerCase())) && !ni.value.trim() ? biReverse(ti.value) : [];
+      if (asNative.length) {
+        pv.innerHTML = `<div class="panel" style="gap:10px"><div class="small" style="font-weight:600">${T.isNative(L.native.name)}</div>
+          <div class="chips">${asNative.map((e) => { const w = (e.g ? articleOf(e.g) + " " : "") + e.w; const nn = e.tr.find((d) => bi.bareN(d) === bi.bareN(ti.value)) || ti.value; return `<button type="button" class="chip" data-pick="${esc(w)}" data-n="${esc(nn)}">${esc(w)}</button>`; }).join("")}</div></div>`;
+        return;
+      }
+      if (r.fromBi) ni.placeholder = r.n;
+      const nParts = (ni.value || r.n).split(/;\s*/).map((x) => x.trim().toLowerCase());
       const card = { t: r.t, g: r.g };
       pv.innerHTML = `<div class="panel" style="gap:10px">
         <div class="${r.guessed || r.warn ? "warn-line" : "ok-line"}">${r.guessed || r.warn ? icon.alert : icon.check} ${esc(r.warn || (r.guessed ? T.guessed : T.checked))}</div>
         <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700">${fmtTarget(card)} <span style="font-family:Inter,sans-serif;font-size:16px;font-weight:400;color:var(--muted)">· ${esc(r.n)}</span></div>
         ${r.changes.length ? `<ul class="changes">${r.changes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${r.fromBi ? `<div class="small">${T.fromBi}</div>` : ""}${r.noBi ? `<div class="small">${T.noBi}</div>` : ""}
+        ${r.tr && r.tr.length > 1 ? `<div class="small" style="font-weight:600">${T.meanings}</div><div class="chips">${r.tr.map((d) => `<button type="button" class="chip" data-tr="${esc(d)}" aria-pressed="${nParts.includes(d.toLowerCase())}">${esc(d)}</button>`).join("")}</div>` : ""}
         ${r.alts && r.alts.length ? `<div class="chips">${r.alts.map((a) => `<button type="button" class="chip" data-alt="${esc(a)}">${esc(a)}</button>`).join("")}</div>` : ""}
         ${r.ex ? `<div class="small"><i>${esc(r.ex)}</i> – ${esc(r.exN)}</div>` : ""}
       </div>`;
     }
     ti.oninput = ni.oninput = () => { ai = null; showPreview(); };
     pv.onclick = (e) => {
+      const pk = e.target.closest("[data-pick]");
+      if (pk) { ti.value = pk.dataset.pick; ni.value = pk.dataset.n || ni.value; ai = null; showPreview(); return; }
+      const tb = e.target.closest("[data-tr]");
+      if (tb) {
+        // Toggle this meaning in the translation field.
+        const cur = ni.value.split(/;\s*/).map((x) => x.trim()).filter(Boolean);
+        const d = tb.dataset.tr, i = cur.findIndex((x) => x.toLowerCase() === d.toLowerCase());
+        if (i >= 0) cur.splice(i, 1); else cur.push(d);
+        ni.value = cur.join("; "); ai = null; showPreview(); return;
+      }
       const b = e.target.closest("[data-alt]"); if (!b) return;
       // Use the chosen spelling as typed; a word the learner insists on is kept as is.
       const [a] = stripArt(ti.value.trim(), L.target.articleWords);
@@ -825,7 +895,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       document.getElementById("t").focus();
     };
     setTimeout(() => ti.focus(), 50);
-    loadDict().then(showPreview);
+    Promise.all([loadDict(), loadBi()]).then(showPreview);
   }
 
   // ---------- word list ----------

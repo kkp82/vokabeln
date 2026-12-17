@@ -9,6 +9,7 @@
     chars: ["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"] },
   native: { code: "de", name: "Deutsch", articleWords: ["der", "die", "das"] },
   deckName: "Top 200",
+  biUrl: "lang/es-de-dict.tsv", // Spanish -> German word list (FreeDict: Ding es-de + Wiktionary, see es-de-dict.LICENSE.txt)
   wordsUrl: "lang/es-words.txt", // offline spelling list (from the LibreOffice Spanish dictionary, MPL 1.1)
   // Guess the gender of a Spanish noun from its ending. Returns [gender, reason, reliable].
   guessGender(word) {

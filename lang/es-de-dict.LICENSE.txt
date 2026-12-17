@@ -1,0 +1,13 @@
+es-de-dict.tsv is built from two FreeDict dictionaries (https://freedict.org):
+
+1. freedict-spa-deu 0.1 – the "Ding" Spanish-German dictionary,
+   (c) 2003-2012 Zeno Gantner, Matthias Buchmeier and others.
+   GNU General Public License v2 or later; alternatively GNU FDL 1.2+ or CC BY-SA 1.0.
+
+2. freedict-deu-spa 2017-11-24 – all entries from Wiktionary.org via DBnary.
+   Creative Commons Attribution-ShareAlike 3.0 Unported
+   (https://creativecommons.org/licenses/by-sa/3.0/legalcode).
+
+Changes: merged into one Spanish -> German list (word, gender, part of speech,
+up to 8 German translations with article), the Wiktionary part inverted.
+This file is distributed under CC BY-SA 3.0 / GPL v2+ like its sources.

@@ -29,3 +29,10 @@ The language is chosen in Settings; each pair keeps its own cards.
   word ending, and the Top-200 list.
 - Optional: an Anthropic API key in Settings adds a full AI check (spelling, gender, plural, example
   sentence). The key stays on the device.
+
+## Wörterbuch / Dictionary
+
+`lang/es-de-dict.tsv` (about 32,000 Spanish words with German translations) is built from FreeDict's
+`spa-deu` (Ding es-de, GPL v2+) and `deu-spa` (Wiktionary via DBnary, CC BY-SA 3.0).
+See `lang/es-de-dict.LICENSE.txt`. It suggests translations and articles when you add a word,
+in both directions, and works offline.
