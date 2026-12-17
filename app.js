@@ -40,7 +40,7 @@
       examples: "Beispiel", plural: "Plural",
       topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen",
       topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
-      tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)",
+      tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)", exField: "Beispielsatz (Spanisch)", exNField: "Beispielsatz (Deutsch)",
       verbs: "Verben üben", verbsSub: "Zeit und Person zufällig", verbForm: "Verbform", tenses: "Zeiten", vos: "mit vosotros",
       verbDone: (n, k) => `${k} von ${n} richtig.`, again2: "Noch eine Runde", allForms: "Alle Formen",
       moreNew: (n) => `${n} weitere neue Wörter`, freePractice: "Freies Üben", freeHint: "Wiederholt gelernte Wörter, die schwächsten zuerst. Ändert deinen Lernplan nicht.",
@@ -81,7 +81,7 @@
       examples: "Example", plural: "Plural",
       topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics",
       topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
-      tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)",
+      tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)", exField: "Example sentence", exNField: "Example translation",
       verbs: "Practise verbs", verbsSub: "Random tense and person", verbForm: "Verb form", tenses: "Tenses", vos: "with vosotros",
       verbDone: (n, k) => `${k} of ${n} correct.`, again2: "Another round", allForms: "All forms",
       moreNew: (n) => `${n} more new words`, freePractice: "Free practice", freeHint: "Repeats words you have learned, weakest first. Does not change your schedule.",
@@ -122,7 +122,7 @@
       if (!have.has(id) && old && first(old.t) === first(d.t)) { Object.assign(old, { id, t: d.t, n: d.n, note: d.note || "", pos: d.pos, g: d.g || "" }); have.add(id); return; }
       // Fill in example sentences added later, without touching your own edits.
       const mine = cards.find((c) => c.id === id);
-      if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
+      if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
     (L.topics || []).forEach((tp) => tp.words.forEach((d, i) => {
@@ -134,7 +134,7 @@
       const id = "x:" + d.t + "|" + d.n;
       renamed("x:", d, id);
       const mine = cards.find((c) => c.id === id);
-      if (mine && d.ex && !mine.ex) Object.assign(mine, { ex: d.ex, exN: d.exN });
+      if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (mine && d.tags && !mine.tags) mine.tags = d.tags;
       if (!have.has(id)) cards.push({ id, src: "user", tags: d.tags || [], t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() + i });
     });
@@ -982,13 +982,15 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     box.innerHTML = `<div class="field"><label>${esc(L.target.name)}</label><input class="input soft" name="t" value="${esc(c.t)}"></div>
       <div class="field"><label>${esc(L.native.name)}</label><input class="input soft" name="n" value="${esc(c.n)}"></div>
       <div class="field"><label>${T.noteTitle}</label><input class="input soft" name="note" value="${esc(c.note || "")}"></div>
+      <div class="field"><label>${T.exField}</label><input class="input soft" name="ex" lang="${L.target.code}" value="${esc(c.ex || "")}"></div>
+      <div class="field"><label>${T.exNField}</label><input class="input soft" name="exN" value="${esc(c.exN || "")}"></div>
       <div class="field"><label>${T.tagsField}</label><input class="input soft" name="tags" value="${esc((c.tags || []).map((t) => allTags().get(t) || t).join(", "))}"></div>
       <div class="row"><button type="button" class="btn small" data-a="del">${T.del}</button><button type="button" class="btn small" data-a="reset">${T.reset}</button><span class="grow"></span><button class="btn small primary">${T.save}</button></div>`;
     el.replaceWith(box);
     box.onsubmit = (e) => {
       e.preventDefault();
       const f = new FormData(box);
-      c.t = f.get("t").trim(); c.n = f.get("n").trim(); c.note = f.get("note").trim();
+      c.t = f.get("t").trim(); c.n = f.get("n").trim(); c.note = f.get("note").trim(); c.ex = f.get("ex").trim(); c.exN = f.get("exN").trim(); c.exMine = true;
       c.tags = [...new Set(f.get("tags").split(",").map((x) => x.trim()).filter(Boolean).map(tagId))];
       if (c.deck && c.deck !== "top200" && !c.tags.includes(c.deck)) c.tags.unshift(c.deck);
       const [a] = stripArt(c.t, L.target.articleWords);

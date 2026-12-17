@@ -221,6 +221,1491 @@
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
   topics: [
 {
+"id": "harrypotter",
+"name": "Harry Potter 1 (Buch)",
+"words": [
+{
+"t": "el mago",
+"n": "der Zauberer",
+"pos": "n",
+"ex": "Harry no sabía que era un mago.",
+"exN": "Harry wusste nicht, dass er ein Zauberer war.",
+"g": "m"
+},
+{
+"t": "la bruja",
+"n": "die Hexe",
+"pos": "n",
+"ex": "Hermione es la bruja más lista del curso.",
+"exN": "Hermine ist die klügste Hexe des Jahrgangs.",
+"g": "f"
+},
+{
+"t": "la magia",
+"n": "die Magie",
+"pos": "n",
+"ex": "Los Dursley odiaban todo lo relacionado con la magia.",
+"exN": "Die Dursleys hassten alles, was mit Magie zu tun hatte.",
+"g": "f"
+},
+{
+"t": "mágico / mágica",
+"n": "magisch; Zauber- (m / f)",
+"pos": "adj",
+"ex": "El callejón Diagon está lleno de tiendas mágicas.",
+"exN": "Die Winkelgasse ist voller Zauberläden."
+},
+{
+"t": "el muggle",
+"n": "der Muggel",
+"pos": "n",
+"ex": "Los tíos de Harry son muggles.",
+"exN": "Harrys Onkel und Tante sind Muggel.",
+"g": "m"
+},
+{
+"t": "los tíos",
+"n": "Onkel und Tante",
+"pos": "n",
+"ex": "Harry vivía con sus tíos.",
+"exN": "Harry wohnte bei seinem Onkel und seiner Tante.",
+"g": "m"
+},
+{
+"t": "el primo",
+"n": "der Cousin",
+"pos": "n",
+"ex": "Su primo Dudley recibió muchos regalos.",
+"exN": "Sein Cousin Dudley bekam viele Geschenke.",
+"g": "m"
+},
+{
+"t": "la alacena",
+"n": "die Abstellkammer; der Schrank",
+"pos": "n",
+"ex": "Harry dormía en la alacena debajo de la escalera.",
+"exN": "Harry schlief im Schrank unter der Treppe.",
+"g": "f"
+},
+{
+"t": "la escalera",
+"n": "die Treppe",
+"pos": "n",
+"ex": "Las escaleras del castillo cambian de lugar.",
+"exN": "Die Treppen im Schloss bewegen sich.",
+"g": "f"
+},
+{
+"t": "el cumpleaños",
+"n": "der Geburtstag",
+"pos": "n",
+"ex": "Hagrid le trajo una tarta por su cumpleaños.",
+"exN": "Hagrid brachte ihm zum Geburtstag einen Kuchen.",
+"g": "m"
+},
+{
+"t": "la tarta",
+"n": "der Kuchen; die Torte",
+"pos": "n",
+"ex": "La tarta decía «Feliz cumpleaños, Harry».",
+"exN": "Auf dem Kuchen stand „Alles Gute zum Geburtstag, Harry“.",
+"g": "f"
+},
+{
+"t": "la carta",
+"n": "der Brief",
+"pos": "n",
+"ex": "Llegaron cientos de cartas para Harry.",
+"exN": "Es kamen Hunderte Briefe für Harry.",
+"g": "f"
+},
+{
+"t": "el sobre",
+"n": "der Umschlag",
+"pos": "n",
+"ex": "El sobre tenía tinta verde.",
+"exN": "Der Umschlag war mit grüner Tinte beschriftet.",
+"g": "m"
+},
+{
+"t": "la cicatriz",
+"n": "die Narbe",
+"pos": "n",
+"ex": "Tiene una cicatriz en forma de rayo.",
+"exN": "Er hat eine blitzförmige Narbe.",
+"g": "f"
+},
+{
+"t": "el rayo",
+"n": "der Blitz",
+"pos": "n",
+"ex": "La cicatriz tiene forma de rayo.",
+"exN": "Die Narbe hat die Form eines Blitzes.",
+"g": "m"
+},
+{
+"t": "las gafas",
+"n": "die Brille",
+"pos": "n",
+"ex": "Harry lleva gafas redondas.",
+"exN": "Harry trägt eine runde Brille.",
+"g": "f"
+},
+{
+"t": "el huérfano",
+"n": "der Waise",
+"pos": "n",
+"ex": "Harry es huérfano desde bebé.",
+"exN": "Harry ist seit seiner Babyzeit Waise.",
+"g": "m"
+},
+{
+"t": "el zoológico",
+"n": "der Zoo",
+"pos": "n",
+"ex": "En el zoológico Harry habló con una serpiente.",
+"exN": "Im Zoo sprach Harry mit einer Schlange.",
+"g": "m"
+},
+{
+"t": "la serpiente",
+"n": "die Schlange",
+"pos": "n",
+"ex": "La serpiente le guiñó un ojo.",
+"exN": "Die Schlange zwinkerte ihm zu.",
+"g": "f"
+},
+{
+"t": "el gigante",
+"n": "der Riese",
+"pos": "n",
+"ex": "Hagrid es medio gigante.",
+"exN": "Hagrid ist ein Halbriese.",
+"g": "m"
+},
+{
+"t": "el guardabosques",
+"n": "der Wildhüter",
+"pos": "n",
+"ex": "Hagrid es el guardabosques de Hogwarts.",
+"exN": "Hagrid ist der Wildhüter von Hogwarts.",
+"g": "m"
+},
+{
+"t": "el callejón",
+"n": "die Gasse",
+"pos": "n",
+"ex": "Compraron todo en el callejón Diagon.",
+"exN": "Sie kauften alles in der Winkelgasse.",
+"g": "m"
+},
+{
+"t": "la varita",
+"n": "der Zauberstab",
+"pos": "n",
+"ex": "La varita elige al mago.",
+"exN": "Der Zauberstab sucht sich den Zauberer aus.",
+"g": "f"
+},
+{
+"t": "la escoba",
+"n": "der Besen",
+"pos": "n",
+"ex": "Harry voló en su escoba por primera vez.",
+"exN": "Harry flog zum ersten Mal auf seinem Besen.",
+"g": "f"
+},
+{
+"t": "la lechuza",
+"n": "die Eule",
+"pos": "n",
+"ex": "Hedwig es una lechuza blanca.",
+"exN": "Hedwig ist eine weiße Schneeeule.",
+"g": "f"
+},
+{
+"t": "el búho",
+"n": "die Eule; der Uhu",
+"pos": "n",
+"ex": "Los búhos traen el correo cada mañana.",
+"exN": "Die Eulen bringen jeden Morgen die Post.",
+"g": "m"
+},
+{
+"t": "la túnica",
+"n": "der Umhang; die Robe",
+"pos": "n",
+"ex": "Todos los alumnos llevan túnica negra.",
+"exN": "Alle Schüler tragen einen schwarzen Umhang.",
+"g": "f"
+},
+{
+"t": "el caldero",
+"n": "der Kessel",
+"pos": "n",
+"ex": "Necesitas un caldero de peltre.",
+"exN": "Du brauchst einen Zinnkessel.",
+"g": "m"
+},
+{
+"t": "el banco",
+"n": "die Bank",
+"pos": "n",
+"ex": "Gringotts es el banco de los magos.",
+"exN": "Gringotts ist die Bank der Zauberer.",
+"g": "m"
+},
+{
+"t": "el duende",
+"n": "der Kobold",
+"pos": "n",
+"ex": "Los duendes trabajan en el banco.",
+"exN": "Die Kobolde arbeiten in der Bank.",
+"g": "m"
+},
+{
+"t": "la cámara",
+"n": "das Verlies; die Kammer",
+"pos": "n",
+"ex": "Hagrid sacó un paquete de la cámara 713.",
+"exN": "Hagrid holte ein Päckchen aus Verlies 713.",
+"g": "f"
+},
+{
+"t": "el andén",
+"n": "der Bahnsteig",
+"pos": "n",
+"ex": "El tren sale del andén nueve y tres cuartos.",
+"exN": "Der Zug fährt von Gleis neundreiviertel ab.",
+"g": "m"
+},
+{
+"t": "el baúl",
+"n": "der Koffer; die Truhe",
+"pos": "n",
+"ex": "Su baúl pesaba muchísimo.",
+"exN": "Sein Koffer war unglaublich schwer.",
+"g": "m"
+},
+{
+"t": "las grageas",
+"n": "die Bohnen (Süßigkeit)",
+"pos": "n",
+"ex": "Las grageas tienen todos los sabores.",
+"exN": "Die Bohnen gibt es in allen Geschmacksrichtungen.",
+"g": "f"
+},
+{
+"t": "la rana de chocolate",
+"n": "der Schokofrosch",
+"pos": "n",
+"ex": "Ron colecciona cromos de ranas de chocolate.",
+"exN": "Ron sammelt Schokofroschkarten.",
+"g": "f"
+},
+{
+"t": "el cromo",
+"n": "das Sammelbild; die Sammelkarte",
+"pos": "n",
+"ex": "En el cromo aparecía Dumbledore.",
+"exN": "Auf der Karte war Dumbledore abgebildet.",
+"g": "m"
+},
+{
+"t": "el colegio",
+"n": "die Schule; das Internat",
+"pos": "n",
+"ex": "Hogwarts es un colegio de magia.",
+"exN": "Hogwarts ist eine Zauberschule.",
+"g": "m"
+},
+{
+"t": "el castillo",
+"n": "das Schloss",
+"pos": "n",
+"ex": "El castillo tiene cientos de pasillos.",
+"exN": "Das Schloss hat Hunderte von Gängen.",
+"g": "m"
+},
+{
+"t": "el alumno",
+"n": "der Schüler",
+"pos": "n",
+"ex": "Los alumnos de primero cruzan el lago en barca.",
+"exN": "Die Erstklässler überqueren den See im Boot.",
+"g": "m"
+},
+{
+"t": "el profesor",
+"n": "der Lehrer; der Professor",
+"pos": "n",
+"ex": "El profesor Snape no soporta a Harry.",
+"exN": "Professor Snape kann Harry nicht ausstehen.",
+"g": "m"
+},
+{
+"t": "el director",
+"n": "der Schulleiter",
+"pos": "n",
+"ex": "Dumbledore es el director del colegio.",
+"exN": "Dumbledore ist der Schulleiter.",
+"g": "m"
+},
+{
+"t": "la casa",
+"n": "das Haus (in Hogwarts)",
+"pos": "n",
+"ex": "Harry quiere estar en la casa Gryffindor.",
+"exN": "Harry will ins Haus Gryffindor.",
+"g": "f"
+},
+{
+"t": "el sombrero seleccionador",
+"n": "der Sprechende Hut",
+"pos": "n",
+"ex": "El sombrero seleccionador decide tu casa.",
+"exN": "Der Sprechende Hut entscheidet über dein Haus.",
+"g": "m"
+},
+{
+"t": "el prefecto",
+"n": "der Vertrauensschüler",
+"pos": "n",
+"ex": "Percy es prefecto y está muy orgulloso.",
+"exN": "Percy ist Vertrauensschüler und sehr stolz.",
+"g": "m"
+},
+{
+"t": "la clase",
+"n": "der Unterricht; die Klasse",
+"pos": "n",
+"ex": "La primera clase es de pociones.",
+"exN": "Die erste Stunde ist Zaubertränke.",
+"g": "f"
+},
+{
+"t": "la asignatura",
+"n": "das Schulfach",
+"pos": "n",
+"ex": "Herbología es su asignatura favorita.",
+"exN": "Kräuterkunde ist sein Lieblingsfach.",
+"g": "f"
+},
+{
+"t": "la poción",
+"n": "der Zaubertrank",
+"pos": "n",
+"ex": "Neville estropeó la poción otra vez.",
+"exN": "Neville hat den Zaubertrank schon wieder verdorben.",
+"g": "f"
+},
+{
+"t": "el hechizo",
+"n": "der Zauberspruch; der Zauber",
+"pos": "n",
+"ex": "Hermione domina el hechizo a la primera.",
+"exN": "Hermine beherrscht den Zauber auf Anhieb.",
+"g": "m"
+},
+{
+"t": "el encantamiento",
+"n": "die Verzauberung; der Zauber",
+"pos": "n",
+"ex": "Practicaron un encantamiento para hacer volar plumas.",
+"exN": "Sie übten einen Zauber, um Federn fliegen zu lassen.",
+"g": "m"
+},
+{
+"t": "la pluma",
+"n": "die Feder",
+"pos": "n",
+"ex": "La pluma flotó en el aire.",
+"exN": "Die Feder schwebte in der Luft.",
+"g": "f"
+},
+{
+"t": "el pergamino",
+"n": "das Pergament",
+"pos": "n",
+"ex": "Escribe la respuesta en el pergamino.",
+"exN": "Schreib die Antwort aufs Pergament.",
+"g": "m"
+},
+{
+"t": "el examen",
+"n": "die Prüfung",
+"pos": "n",
+"ex": "Hermione estudia semanas antes del examen.",
+"exN": "Hermine lernt Wochen vor der Prüfung.",
+"g": "m"
+},
+{
+"t": "los puntos",
+"n": "die Punkte",
+"pos": "n",
+"ex": "Gryffindor perdió cincuenta puntos.",
+"exN": "Gryffindor verlor fünfzig Punkte.",
+"g": "m"
+},
+{
+"t": "el castigo",
+"n": "die Strafarbeit; die Strafe",
+"pos": "n",
+"ex": "Su castigo fue entrar en el bosque de noche.",
+"exN": "Ihre Strafarbeit war, nachts in den Wald zu gehen.",
+"g": "m"
+},
+{
+"t": "el comedor",
+"n": "der Speisesaal",
+"pos": "n",
+"ex": "Las velas flotan sobre el gran comedor.",
+"exN": "Die Kerzen schweben über der Großen Halle.",
+"g": "m"
+},
+{
+"t": "el banquete",
+"n": "das Festessen",
+"pos": "n",
+"ex": "El banquete de bienvenida fue enorme.",
+"exN": "Das Begrüßungsfestessen war riesig.",
+"g": "m"
+},
+{
+"t": "el dormitorio",
+"n": "der Schlafsaal",
+"pos": "n",
+"ex": "Harry y Ron comparten dormitorio.",
+"exN": "Harry und Ron teilen sich einen Schlafsaal.",
+"g": "m"
+},
+{
+"t": "la sala común",
+"n": "der Gemeinschaftsraum",
+"pos": "n",
+"ex": "La sala común de Gryffindor está en una torre.",
+"exN": "Der Gryffindor-Gemeinschaftsraum liegt in einem Turm.",
+"g": "f"
+},
+{
+"t": "la contraseña",
+"n": "das Passwort",
+"pos": "n",
+"ex": "Sin contraseña no puedes entrar.",
+"exN": "Ohne Passwort kommst du nicht hinein.",
+"g": "f"
+},
+{
+"t": "el retrato",
+"n": "das Porträt; das Bild",
+"pos": "n",
+"ex": "La señora gorda del retrato pide la contraseña.",
+"exN": "Die fette Dame im Porträt fragt nach dem Passwort.",
+"g": "m"
+},
+{
+"t": "el pasillo",
+"n": "der Gang; der Flur",
+"pos": "n",
+"ex": "El pasillo del tercer piso está prohibido.",
+"exN": "Der Korridor im dritten Stock ist verboten.",
+"g": "m"
+},
+{
+"t": "prohibido / prohibida",
+"n": "verboten (m / f)",
+"pos": "adj",
+"ex": "El bosque está prohibido para los alumnos.",
+"exN": "Der Wald ist für Schüler verboten."
+},
+{
+"t": "la biblioteca",
+"n": "die Bibliothek",
+"pos": "n",
+"ex": "Buscaron a Flamel en la biblioteca.",
+"exN": "Sie suchten in der Bibliothek nach Flamel.",
+"g": "f"
+},
+{
+"t": "el partido",
+"n": "das Spiel",
+"pos": "n",
+"ex": "Harry ganó su primer partido de quidditch.",
+"exN": "Harry gewann sein erstes Quidditchspiel.",
+"g": "m"
+},
+{
+"t": "el buscador",
+"n": "der Sucher",
+"pos": "n",
+"ex": "Harry es el buscador más joven en un siglo.",
+"exN": "Harry ist der jüngste Sucher seit einem Jahrhundert.",
+"g": "m"
+},
+{
+"t": "el equipo",
+"n": "die Mannschaft",
+"pos": "n",
+"ex": "Oliver Wood es el capitán del equipo.",
+"exN": "Oliver Wood ist der Kapitän der Mannschaft.",
+"g": "m"
+},
+{
+"t": "volar",
+"n": "fliegen",
+"pos": "v",
+"ex": "Harry nació para volar.",
+"exN": "Harry ist zum Fliegen geboren."
+},
+{
+"t": "atrapar",
+"n": "fangen",
+"pos": "v",
+"ex": "Harry atrapó la snitch con la boca.",
+"exN": "Harry fing den Schnatz mit dem Mund."
+},
+{
+"t": "caerse",
+"n": "herunterfallen",
+"pos": "v",
+"ex": "Neville se cayó de la escoba.",
+"exN": "Neville fiel vom Besen."
+},
+{
+"t": "el fantasma",
+"n": "das Gespenst",
+"pos": "n",
+"ex": "Nick Casi Decapitado es el fantasma de Gryffindor.",
+"exN": "Der Fast Kopflose Nick ist das Gespenst von Gryffindor.",
+"g": "m"
+},
+{
+"t": "el dragón",
+"n": "der Drache",
+"pos": "n",
+"ex": "Hagrid crió un dragón en su cabaña.",
+"exN": "Hagrid zog in seiner Hütte einen Drachen auf.",
+"g": "m"
+},
+{
+"t": "el huevo",
+"n": "das Ei",
+"pos": "n",
+"ex": "Hagrid ganó un huevo de dragón jugando a las cartas.",
+"exN": "Hagrid gewann beim Kartenspiel ein Drachenei.",
+"g": "m"
+},
+{
+"t": "el perro",
+"n": "der Hund",
+"pos": "n",
+"ex": "Un perro de tres cabezas vigila la trampilla.",
+"exN": "Ein dreiköpfiger Hund bewacht die Falltür.",
+"g": "m"
+},
+{
+"t": "la trampilla",
+"n": "die Falltür",
+"pos": "n",
+"ex": "Debajo de la trampilla había una planta.",
+"exN": "Unter der Falltür war eine Pflanze.",
+"g": "f"
+},
+{
+"t": "el unicornio",
+"n": "das Einhorn",
+"pos": "n",
+"ex": "Alguien está matando unicornios en el bosque.",
+"exN": "Jemand tötet Einhörner im Wald.",
+"g": "m"
+},
+{
+"t": "el centauro",
+"n": "der Zentaur",
+"pos": "n",
+"ex": "Un centauro salvó a Harry en el bosque.",
+"exN": "Ein Zentaur rettete Harry im Wald.",
+"g": "m"
+},
+{
+"t": "el bosque",
+"n": "der Wald",
+"pos": "n",
+"ex": "El bosque prohibido da mucho miedo.",
+"exN": "Der Verbotene Wald ist unheimlich.",
+"g": "m"
+},
+{
+"t": "la capa invisible",
+"n": "der Tarnumhang",
+"pos": "n",
+"ex": "Con la capa invisible nadie lo ve.",
+"exN": "Mit dem Tarnumhang sieht ihn niemand.",
+"g": "f"
+},
+{
+"t": "invisible",
+"n": "unsichtbar",
+"pos": "adj",
+"ex": "Harry se volvió invisible.",
+"exN": "Harry wurde unsichtbar."
+},
+{
+"t": "el espejo",
+"n": "der Spiegel",
+"pos": "n",
+"ex": "En el espejo Harry ve a sus padres.",
+"exN": "Im Spiegel sieht Harry seine Eltern.",
+"g": "m"
+},
+{
+"t": "el deseo",
+"n": "der Wunsch",
+"pos": "n",
+"ex": "El espejo muestra tu deseo más profundo.",
+"exN": "Der Spiegel zeigt deinen tiefsten Wunsch.",
+"g": "m"
+},
+{
+"t": "la piedra filosofal",
+"n": "der Stein der Weisen",
+"pos": "n",
+"ex": "Alguien quiere robar la piedra filosofal.",
+"exN": "Jemand will den Stein der Weisen stehlen.",
+"g": "f"
+},
+{
+"t": "el ajedrez",
+"n": "das Schach",
+"pos": "n",
+"ex": "Ron ganó la partida de ajedrez gigante.",
+"exN": "Ron gewann die Partie Zauberschach.",
+"g": "m"
+},
+{
+"t": "la llave",
+"n": "der Schlüssel",
+"pos": "n",
+"ex": "Las llaves volaban como pájaros.",
+"exN": "Die Schlüssel flogen wie Vögel.",
+"g": "f"
+},
+{
+"t": "el enemigo",
+"n": "der Feind",
+"pos": "n",
+"ex": "Voldemort es el peor enemigo de Harry.",
+"exN": "Voldemort ist Harrys schlimmster Feind.",
+"g": "m"
+},
+{
+"t": "el valor",
+"n": "der Mut",
+"pos": "n",
+"ex": "Neville demostró mucho valor.",
+"exN": "Neville bewies viel Mut.",
+"g": "m"
+},
+{
+"t": "valiente",
+"n": "mutig",
+"pos": "adj",
+"ex": "Los de Gryffindor son valientes.",
+"exN": "Gryffindors sind mutig."
+},
+{
+"t": "sospechar",
+"n": "verdächtigen; ahnen",
+"pos": "v",
+"ex": "Harry sospecha de Snape.",
+"exN": "Harry verdächtigt Snape."
+},
+{
+"t": "esconder",
+"n": "verstecken",
+"pos": "v",
+"ex": "Dumbledore escondió la piedra en el castillo.",
+"exN": "Dumbledore versteckte den Stein im Schloss."
+},
+{
+"t": "proteger",
+"n": "schützen",
+"pos": "v",
+"ex": "El amor de su madre lo protege.",
+"exN": "Die Liebe seiner Mutter beschützt ihn."
+},
+{
+"t": "el trol",
+"n": "der Troll",
+"pos": "n",
+"ex": "Un trol entró en el baño de las chicas.",
+"exN": "Ein Troll kam in die Mädchentoilette.",
+"g": "m"
+}
+]
+},
+{
+"id": "alquimista",
+"name": "El alquimista (Buch)",
+"words": [
+{
+"t": "el pastor",
+"n": "der Hirte",
+"pos": "n",
+"ex": "Santiago conocía a cada una de sus ovejas.",
+"exN": "Santiago kannte jedes seiner Schafe.",
+"g": "m"
+},
+{
+"t": "la oveja",
+"n": "das Schaf",
+"pos": "n",
+"ex": "Las ovejas solo piensan en agua y comida.",
+"exN": "Die Schafe denken nur an Wasser und Futter.",
+"g": "f"
+},
+{
+"t": "el rebaño",
+"n": "die Herde",
+"pos": "n",
+"ex": "Santiago vendió su rebaño para poder viajar.",
+"exN": "Santiago verkaufte seine Herde, um reisen zu können.",
+"g": "m"
+},
+{
+"t": "la lana",
+"n": "die Wolle",
+"pos": "n",
+"ex": "Cada año vende la lana en el pueblo.",
+"exN": "Jedes Jahr verkauft er die Wolle im Dorf.",
+"g": "f"
+},
+{
+"t": "el pasto",
+"n": "die Weide; das Gras",
+"pos": "n",
+"ex": "Buscamos un buen pasto para los animales.",
+"exN": "Wir suchen eine gute Weide für die Tiere.",
+"g": "m"
+},
+{
+"t": "el campo",
+"n": "das Land; das Feld",
+"pos": "n",
+"ex": "Pasó su juventud en el campo.",
+"exN": "Er verbrachte seine Jugend auf dem Land.",
+"g": "m"
+},
+{
+"t": "la iglesia",
+"n": "die Kirche",
+"pos": "n",
+"ex": "Durmió en una vieja iglesia abandonada.",
+"exN": "Er schlief in einer alten, verlassenen Kirche.",
+"g": "f"
+},
+{
+"t": "el sicómoro",
+"n": "die Sykomore (Baum)",
+"pos": "n",
+"ex": "Un sicómoro crecía donde antes estaba el altar.",
+"exN": "Wo früher der Altar stand, wuchs eine Sykomore.",
+"g": "m"
+},
+{
+"t": "el sueño",
+"n": "der Traum",
+"pos": "n",
+"ex": "Santiago tuvo el mismo sueño dos veces.",
+"exN": "Santiago hatte zweimal denselben Traum.",
+"g": "m"
+},
+{
+"t": "soñar",
+"n": "träumen",
+"pos": "v",
+"ex": "Soñé con un tesoro escondido.",
+"exN": "Ich habe von einem versteckten Schatz geträumt."
+},
+{
+"t": "la gitana",
+"n": "die Wahrsagerin; die Roma-Frau",
+"pos": "n",
+"ex": "La gitana le leyó la mano.",
+"exN": "Die Wahrsagerin las ihm aus der Hand.",
+"g": "f"
+},
+{
+"t": "interpretar",
+"n": "deuten; auslegen",
+"pos": "v",
+"ex": "¿Puedes interpretar mi sueño?",
+"exN": "Kannst du meinen Traum deuten?"
+},
+{
+"t": "el viajero",
+"n": "der Reisende",
+"pos": "n",
+"ex": "El viajero llegó al puerto al amanecer.",
+"exN": "Der Reisende kam im Morgengrauen am Hafen an.",
+"g": "m"
+},
+{
+"t": "viajar",
+"n": "reisen",
+"pos": "v",
+"ex": "Siempre quiso viajar por el mundo.",
+"exN": "Er wollte immer durch die Welt reisen."
+},
+{
+"t": "el puerto",
+"n": "der Hafen",
+"pos": "n",
+"ex": "Desde el puerto se ve África.",
+"exN": "Vom Hafen aus sieht man Afrika.",
+"g": "m"
+},
+{
+"t": "el barco",
+"n": "das Schiff",
+"pos": "n",
+"ex": "Tomó un barco para cruzar el estrecho.",
+"exN": "Er nahm ein Schiff, um die Meerenge zu überqueren.",
+"g": "m"
+},
+{
+"t": "cruzar",
+"n": "überqueren",
+"pos": "v",
+"ex": "Hay que cruzar el desierto.",
+"exN": "Man muss die Wüste durchqueren."
+},
+{
+"t": "la caravana",
+"n": "die Karawane",
+"pos": "n",
+"ex": "La caravana salió antes del amanecer.",
+"exN": "Die Karawane brach vor dem Morgengrauen auf.",
+"g": "f"
+},
+{
+"t": "el camello",
+"n": "das Kamel",
+"pos": "n",
+"ex": "Los camellos pueden andar días sin agua.",
+"exN": "Kamele können tagelang ohne Wasser laufen.",
+"g": "m"
+},
+{
+"t": "el camellero",
+"n": "der Kameltreiber",
+"pos": "n",
+"ex": "El camellero le contó a Santiago su historia.",
+"exN": "Der Kameltreiber erzählte Santiago seine Geschichte.",
+"g": "m"
+},
+{
+"t": "el guía",
+"n": "der Führer (Person)",
+"pos": "n",
+"ex": "Sin guía nadie cruza el desierto.",
+"exN": "Ohne Führer durchquert niemand die Wüste.",
+"g": "m"
+},
+{
+"t": "el rumbo",
+"n": "die Richtung; der Kurs",
+"pos": "n",
+"ex": "Perdimos el rumbo durante la tormenta.",
+"exN": "Während des Sturms haben wir die Richtung verloren.",
+"g": "m"
+},
+{
+"t": "el horizonte",
+"n": "der Horizont",
+"pos": "n",
+"ex": "Solo se veía arena hasta el horizonte.",
+"exN": "Bis zum Horizont sah man nur Sand.",
+"g": "m"
+},
+{
+"t": "la meta",
+"n": "das Ziel",
+"pos": "n",
+"ex": "Cada paso lo acerca a su meta.",
+"exN": "Jeder Schritt bringt ihn seinem Ziel näher.",
+"g": "f"
+},
+{
+"t": "regresar",
+"n": "zurückkehren",
+"pos": "v",
+"ex": "Prometió regresar algún día.",
+"exN": "Er versprach, eines Tages zurückzukehren."
+},
+{
+"t": "el ladrón",
+"n": "der Dieb",
+"pos": "n",
+"ex": "En Tánger, un ladrón le robó todo su dinero a Santiago.",
+"exN": "In Tanger stahl ein Dieb Santiago sein ganzes Geld.",
+"g": "m"
+},
+{
+"t": "robar",
+"n": "stehlen; bestehlen",
+"pos": "v",
+"ex": "Me robaron en el mercado.",
+"exN": "Ich wurde auf dem Markt bestohlen."
+},
+{
+"t": "confiar",
+"n": "vertrauen",
+"pos": "v",
+"ex": "No sabía en quién confiar.",
+"exN": "Er wusste nicht, wem er vertrauen sollte."
+},
+{
+"t": "el desierto",
+"n": "die Wüste",
+"pos": "n",
+"ex": "El desierto parece vacío, pero está lleno de vida.",
+"exN": "Die Wüste wirkt leer, ist aber voller Leben.",
+"g": "m"
+},
+{
+"t": "la arena",
+"n": "der Sand",
+"pos": "n",
+"ex": "El viento mueve la arena sin parar.",
+"exN": "Der Wind bewegt den Sand ohne Pause.",
+"g": "f"
+},
+{
+"t": "el oasis",
+"n": "die Oase",
+"pos": "n",
+"ex": "Por fin llegaron al oasis.",
+"exN": "Endlich erreichten sie die Oase.",
+"g": "m"
+},
+{
+"t": "la palmera",
+"n": "die Palme",
+"pos": "n",
+"ex": "Vio palmeras en el horizonte.",
+"exN": "Er sah Palmen am Horizont.",
+"g": "f"
+},
+{
+"t": "la duna",
+"n": "die Düne",
+"pos": "n",
+"ex": "Subió a la duna más alta.",
+"exN": "Er stieg auf die höchste Düne.",
+"g": "f"
+},
+{
+"t": "el viento",
+"n": "der Wind",
+"pos": "n",
+"ex": "Santiago habló con el viento.",
+"exN": "Santiago sprach mit dem Wind.",
+"g": "m"
+},
+{
+"t": "el sol",
+"n": "die Sonne",
+"pos": "n",
+"ex": "El sol quemaba la arena.",
+"exN": "Die Sonne brannte auf den Sand.",
+"g": "m"
+},
+{
+"t": "la estrella",
+"n": "der Stern",
+"pos": "n",
+"ex": "Por la noche se guiaban por las estrellas.",
+"exN": "Nachts orientierten sie sich an den Sternen.",
+"g": "f"
+},
+{
+"t": "el silencio",
+"n": "die Stille",
+"pos": "n",
+"ex": "El silencio del desierto le daba paz.",
+"exN": "Die Stille der Wüste gab ihm Frieden.",
+"g": "m"
+},
+{
+"t": "el halcón",
+"n": "der Falke",
+"pos": "n",
+"ex": "Dos halcones volaban sobre el oasis.",
+"exN": "Zwei Falken flogen über der Oase.",
+"g": "m"
+},
+{
+"t": "la tormenta",
+"n": "der Sturm",
+"pos": "n",
+"ex": "Una tormenta de arena se acercaba.",
+"exN": "Ein Sandsturm zog auf.",
+"g": "f"
+},
+{
+"t": "el pozo",
+"n": "der Brunnen",
+"pos": "n",
+"ex": "Las mujeres sacan agua del pozo.",
+"exN": "Die Frauen holen Wasser aus dem Brunnen.",
+"g": "m"
+},
+{
+"t": "la tribu",
+"n": "der Stamm",
+"pos": "n",
+"ex": "Las tribus del desierto estaban en guerra.",
+"exN": "Die Wüstenstämme führten Krieg.",
+"g": "f"
+},
+{
+"t": "el jefe de la tribu",
+"n": "der Stammesführer",
+"pos": "n",
+"ex": "El jefe de la tribu escuchó al joven.",
+"exN": "Der Stammesführer hörte dem jungen Mann zu.",
+"g": "m"
+},
+{
+"t": "el guerrero",
+"n": "der Krieger",
+"pos": "n",
+"ex": "Un guerrero en un caballo blanco detuvo a Santiago.",
+"exN": "Ein Krieger auf einem weißen Pferd hielt Santiago an.",
+"g": "m"
+},
+{
+"t": "el caballo",
+"n": "das Pferd",
+"pos": "n",
+"ex": "El caballo se detuvo frente a él.",
+"exN": "Das Pferd blieb vor ihm stehen.",
+"g": "m"
+},
+{
+"t": "la tienda",
+"n": "das Zelt; der Laden",
+"pos": "n",
+"ex": "Pasaron la noche en una tienda.",
+"exN": "Sie verbrachten die Nacht in einem Zelt.",
+"g": "f"
+},
+{
+"t": "el mercader",
+"n": "der Händler",
+"pos": "n",
+"ex": "El mercader de cristales le dio trabajo a Santiago.",
+"exN": "Der Kristallwarenhändler gab Santiago Arbeit.",
+"g": "m"
+},
+{
+"t": "el comerciante",
+"n": "der Kaufmann",
+"pos": "n",
+"ex": "El comerciante soñaba con ir a La Meca, pero tenía miedo.",
+"exN": "Der Kaufmann träumte von Mekka, hatte aber Angst.",
+"g": "m"
+},
+{
+"t": "el cristal",
+"n": "das Kristall; das Glas",
+"pos": "n",
+"ex": "Limpió todos los cristales de la tienda.",
+"exN": "Er putzte alle Kristallgläser im Laden.",
+"g": "m"
+},
+{
+"t": "vender",
+"n": "verkaufen",
+"pos": "v",
+"ex": "Hoy vendimos más que en todo el mes.",
+"exN": "Heute haben wir mehr verkauft als im ganzen Monat."
+},
+{
+"t": "ganar",
+"n": "verdienen; gewinnen",
+"pos": "v",
+"ex": "Trabajó un año para ganar dinero.",
+"exN": "Er arbeitete ein Jahr, um Geld zu verdienen."
+},
+{
+"t": "la moneda",
+"n": "die Münze",
+"pos": "n",
+"ex": "Le dio dos monedas de oro.",
+"exN": "Er gab ihm zwei Goldmünzen.",
+"g": "f"
+},
+{
+"t": "el oro",
+"n": "das Gold",
+"pos": "n",
+"ex": "El alquimista convirtió el plomo en oro.",
+"exN": "Der Alchemist verwandelte Blei in Gold.",
+"g": "m"
+},
+{
+"t": "el té",
+"n": "der Tee",
+"pos": "n",
+"ex": "Santiago propuso vender té en vasos de cristal.",
+"exN": "Santiago schlug vor, Tee in Kristallgläsern zu verkaufen.",
+"g": "m"
+},
+{
+"t": "el cliente",
+"n": "der Kunde",
+"pos": "n",
+"ex": "Cada día llegaban más clientes.",
+"exN": "Jeden Tag kamen mehr Kunden.",
+"g": "m"
+},
+{
+"t": "ahorrar",
+"n": "sparen",
+"pos": "v",
+"ex": "Ahorró todo lo que ganaba.",
+"exN": "Er sparte alles, was er verdiente."
+},
+{
+"t": "el idioma",
+"n": "die Sprache",
+"pos": "n",
+"ex": "No hablaba el idioma del país.",
+"exN": "Er sprach die Sprache des Landes nicht.",
+"g": "m"
+},
+{
+"t": "el árabe",
+"n": "das Arabisch",
+"pos": "n",
+"ex": "Aprendió algo de árabe en el mercado.",
+"exN": "Auf dem Markt lernte er etwas Arabisch.",
+"g": "m"
+},
+{
+"t": "el alquimista",
+"n": "der Alchemist",
+"pos": "n",
+"ex": "El alquimista vivía solo en el oasis.",
+"exN": "Der Alchemist lebte allein in der Oase.",
+"g": "m"
+},
+{
+"t": "la alquimia",
+"n": "die Alchemie",
+"pos": "n",
+"ex": "La alquimia no se aprende solo en los libros.",
+"exN": "Alchemie lernt man nicht nur aus Büchern.",
+"g": "f"
+},
+{
+"t": "la piedra filosofal",
+"n": "der Stein der Weisen",
+"pos": "n",
+"ex": "Buscaba la piedra filosofal.",
+"exN": "Er suchte den Stein der Weisen.",
+"g": "f"
+},
+{
+"t": "el elixir",
+"n": "das Elixier",
+"pos": "n",
+"ex": "El elixir de la larga vida es un secreto.",
+"exN": "Das Elixier des langen Lebens ist ein Geheimnis.",
+"g": "m"
+},
+{
+"t": "el plomo",
+"n": "das Blei",
+"pos": "n",
+"ex": "Puso el plomo en el fuego.",
+"exN": "Er legte das Blei ins Feuer.",
+"g": "m"
+},
+{
+"t": "el metal",
+"n": "das Metall",
+"pos": "n",
+"ex": "Todo metal puede transformarse.",
+"exN": "Jedes Metall kann sich verwandeln.",
+"g": "m"
+},
+{
+"t": "transformar",
+"n": "verwandeln",
+"pos": "v",
+"ex": "El amor transforma a las personas.",
+"exN": "Liebe verwandelt Menschen."
+},
+{
+"t": "convertirse en",
+"n": "werden zu; sich verwandeln in",
+"pos": "v",
+"ex": "¿Puedes convertirte en viento?",
+"exN": "Kannst du dich in Wind verwandeln?"
+},
+{
+"t": "el laboratorio",
+"n": "das Labor",
+"pos": "n",
+"ex": "Tenía un pequeño laboratorio en su tienda.",
+"exN": "Er hatte ein kleines Labor in seinem Zelt.",
+"g": "m"
+},
+{
+"t": "el sabio",
+"n": "der Weise",
+"pos": "n",
+"ex": "Fue a ver a un viejo sabio.",
+"exN": "Er ging zu einem alten Weisen.",
+"g": "m"
+},
+{
+"t": "la sabiduría",
+"n": "die Weisheit",
+"pos": "n",
+"ex": "La sabiduría está en las cosas simples.",
+"exN": "Weisheit liegt in den einfachen Dingen.",
+"g": "f"
+},
+{
+"t": "el rey",
+"n": "der König",
+"pos": "n",
+"ex": "Un viejo rey le habló a Santiago en la plaza.",
+"exN": "Ein alter König sprach Santiago auf dem Platz an.",
+"g": "m"
+},
+{
+"t": "el destino",
+"n": "das Schicksal; das Ziel",
+"pos": "n",
+"ex": "Nadie puede escapar de su destino.",
+"exN": "Niemand kann seinem Schicksal entkommen.",
+"g": "m"
+},
+{
+"t": "la leyenda personal",
+"n": "der persönliche Lebenstraum (im Buch)",
+"pos": "n",
+"ex": "Cada persona tiene una leyenda personal.",
+"exN": "Jeder Mensch hat seinen eigenen Lebenstraum.",
+"g": "f"
+},
+{
+"t": "el presagio",
+"n": "das Omen; das Vorzeichen",
+"pos": "n",
+"ex": "Para Santiago, los halcones eran un presagio de guerra.",
+"exN": "Für Santiago waren die Falken ein Vorzeichen für Krieg.",
+"g": "m"
+},
+{
+"t": "la señal",
+"n": "das Zeichen",
+"pos": "n",
+"ex": "Aprende a leer las señales.",
+"exN": "Lerne, die Zeichen zu lesen.",
+"g": "f"
+},
+{
+"t": "el tesoro",
+"n": "der Schatz",
+"pos": "n",
+"ex": "El tesoro estaba más cerca de lo que pensaba.",
+"exN": "Der Schatz war näher, als er dachte.",
+"g": "m"
+},
+{
+"t": "las pirámides",
+"n": "die Pyramiden",
+"pos": "n",
+"ex": "Santiago quería ver las pirámides de Egipto.",
+"exN": "Santiago wollte die Pyramiden von Ägypten sehen.",
+"g": "f"
+},
+{
+"t": "el alma",
+"n": "die Seele",
+"pos": "n",
+"ex": "El alma del mundo nos habla.",
+"exN": "Die Weltseele spricht zu uns.",
+"g": "f"
+},
+{
+"t": "el alma del mundo",
+"n": "die Weltseele (im Buch)",
+"pos": "n",
+"ex": "Todo forma parte del alma del mundo.",
+"exN": "Alles ist Teil der Weltseele.",
+"g": "f"
+},
+{
+"t": "el lenguaje",
+"n": "die Sprache (Ausdrucksweise)",
+"pos": "n",
+"ex": "Existe un lenguaje que todos entienden.",
+"exN": "Es gibt eine Sprache, die alle verstehen.",
+"g": "m"
+},
+{
+"t": "el universo",
+"n": "das Universum",
+"pos": "n",
+"ex": "Todo el universo te ayuda.",
+"exN": "Das ganze Universum hilft dir.",
+"g": "m"
+},
+{
+"t": "conspirar",
+"n": "sich verschwören; zusammenwirken",
+"pos": "v",
+"ex": "El universo conspira a tu favor.",
+"exN": "Das Universum wirkt zu deinen Gunsten zusammen."
+},
+{
+"t": "el corazón",
+"n": "das Herz",
+"pos": "n",
+"ex": "Escucha a tu corazón.",
+"exN": "Hör auf dein Herz.",
+"g": "m"
+},
+{
+"t": "escuchar",
+"n": "zuhören; hören auf",
+"pos": "v",
+"ex": "Aprendió a escuchar al desierto.",
+"exN": "Er lernte, der Wüste zuzuhören."
+},
+{
+"t": "el valor",
+"n": "der Mut; der Wert",
+"pos": "n",
+"ex": "Hace falta valor para seguir un sueño.",
+"exN": "Es braucht Mut, einem Traum zu folgen.",
+"g": "m"
+},
+{
+"t": "el miedo",
+"n": "die Angst",
+"pos": "n",
+"ex": "El miedo a fracasar lo paralizaba.",
+"exN": "Die Angst zu scheitern lähmte ihn.",
+"g": "m"
+},
+{
+"t": "fracasar",
+"n": "scheitern",
+"pos": "v",
+"ex": "No tengas miedo de fracasar.",
+"exN": "Hab keine Angst zu scheitern."
+},
+{
+"t": "arriesgar",
+"n": "riskieren",
+"pos": "v",
+"ex": "Lo arriesgó todo por su sueño.",
+"exN": "Er riskierte alles für seinen Traum."
+},
+{
+"t": "la suerte",
+"n": "das Glück",
+"pos": "n",
+"ex": "La suerte del principiante es real.",
+"exN": "Anfängerglück gibt es wirklich.",
+"g": "f"
+},
+{
+"t": "el principiante",
+"n": "der Anfänger",
+"pos": "n",
+"ex": "Tuvo suerte de principiante.",
+"exN": "Er hatte Anfängerglück.",
+"g": "m"
+},
+{
+"t": "la fe",
+"n": "der Glaube",
+"pos": "n",
+"ex": "Sin fe no hay camino.",
+"exN": "Ohne Glauben gibt es keinen Weg.",
+"g": "f"
+},
+{
+"t": "el amor",
+"n": "die Liebe",
+"pos": "n",
+"ex": "El amor no impide seguir un sueño.",
+"exN": "Liebe hindert nicht daran, einem Traum zu folgen.",
+"g": "m"
+},
+{
+"t": "enamorarse",
+"n": "sich verlieben",
+"pos": "v",
+"ex": "Santiago se enamoró de Fátima en el oasis.",
+"exN": "Santiago verliebte sich in der Oase in Fátima."
+},
+{
+"t": "aprender",
+"n": "lernen",
+"pos": "v",
+"ex": "Cada día aprendía algo nuevo.",
+"exN": "Jeden Tag lernte er etwas Neues."
+},
+{
+"t": "la paciencia",
+"n": "die Geduld",
+"pos": "n",
+"ex": "El desierto enseña paciencia.",
+"exN": "Die Wüste lehrt Geduld.",
+"g": "f"
+},
+{
+"t": "descubrir",
+"n": "entdecken",
+"pos": "v",
+"ex": "Santiago descubrió que el tesoro estaba en España.",
+"exN": "Santiago entdeckte, dass der Schatz in Spanien lag."
+},
+{
+"t": "cavar",
+"n": "graben",
+"pos": "v",
+"ex": "Empezó a cavar bajo el árbol.",
+"exN": "Er begann, unter dem Baum zu graben."
+},
+{
+"t": "escondido / escondida",
+"n": "versteckt (m / f)",
+"pos": "adj",
+"ex": "Hay un tesoro escondido cerca de aquí.",
+"exN": "Hier in der Nähe ist ein Schatz versteckt."
+},
+{
+"t": "el instante",
+"n": "der Augenblick",
+"pos": "n",
+"ex": "En ese instante lo entendió todo.",
+"exN": "In diesem Augenblick verstand er alles.",
+"g": "m"
+}
+]
+},
+{
 "id": "azules",
 "name": "Las Azules (Serie)",
 "words": [
