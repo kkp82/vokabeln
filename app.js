@@ -195,6 +195,27 @@
   }
   function dueCards() { return cards.filter((c) => !c.hidden && SRS.isDue(c)).sort((a, b) => a.due - b.due); }
   const deckOn = (c) => S.decks.includes(c.deck || "top200");
+  // Phones: while the answer field has the keyboard open, fit the screen into the visible area
+  // above the keyboard, so the question stays in view instead of scrolling away.
+  (function keepQuestionVisible() {
+    const vv = window.visualViewport; if (!vv) return;
+    const root = document.documentElement;
+    function update() {
+      const a = document.activeElement;
+      const typing = !!a && (a.id === "ans" || a.id === "vans");
+      const kb = typing && vv.height < root.clientHeight - 80;
+      root.classList.toggle("kb", kb);
+      if (kb) {
+        root.style.setProperty("--vvh", vv.height + "px");
+        root.style.setProperty("--vvtop", vv.offsetTop + "px");
+        if (window.scrollY) window.scrollTo(0, 0);
+      }
+    }
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    document.addEventListener("focusin", () => setTimeout(update, 60));
+    document.addEventListener("focusout", () => setTimeout(update, 60));
+  })();
   let lastTags = [], wordTag = "";
   // A typed tag name becomes the id of the theme deck with that name, otherwise the name itself.
   function tagId(name) {
