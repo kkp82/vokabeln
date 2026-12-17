@@ -112,7 +112,7 @@
     const first = (t) => t.split(" / ")[0].trim();
     const renamed = (prefix, d, id) => {
       const old = cards.find((c) => c.id.startsWith(prefix) && c.id !== id && first(c.t) === first(d.t) && !have.has(id));
-      if (old) { Object.assign(old, { id, t: d.t, n: d.n }); have.add(id); }
+      if (old) { Object.assign(old, { id, t: d.t, n: d.n, note: d.note || old.note || "" }); have.add(id); }
     };
     const byOrder = new Map(cards.filter((c) => c.src === "deck" && (c.deck || "top200") === "top200").map((c) => [c.order, c]));
     L.deck.forEach((d, i) => {

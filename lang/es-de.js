@@ -226,7 +226,8 @@
 "words": [
 {
 "t": "dejar",
-"n": "lassen; verlassen; aufhören (dejar de)",
+"n": "lassen; verlassen; aufhören (mit etw.)",
+"note": "dejar de + Infinitiv = aufhören zu …",
 "ex": "Deja de mirar el móvil.",
 "exN": "Hör auf, aufs Handy zu schauen.",
 "pos": "v"
@@ -297,7 +298,8 @@
 },
 {
 "t": "el acuerdo",
-"n": "die Vereinbarung; einverstanden (de acuerdo)",
+"n": "die Vereinbarung; das Einverständnis",
+"note": "de acuerdo = einverstanden",
 "ex": "Estoy de acuerdo contigo.",
 "exN": "Ich bin mit dir einverstanden.",
 "pos": "n",
@@ -312,7 +314,8 @@
 },
 {
 "t": "tal",
-"n": "solch; so (¿qué tal?)",
+"n": "solch; so",
+"note": "¿qué tal? = wie geht's?",
 "ex": "¿Qué tal estás?",
 "exN": "Wie geht's dir?",
 "pos": "other"
@@ -362,7 +365,8 @@
 },
 {
 "t": "acabar",
-"n": "beenden; gerade getan haben (acabar de)",
+"n": "beenden; gerade etw. getan haben",
+"note": "acabar de + Infinitiv = gerade etw. getan haben",
 "ex": "Acabo de llegar.",
 "exN": "Ich bin gerade angekommen.",
 "pos": "v"
@@ -391,7 +395,8 @@
 },
 {
 "t": "tratar",
-"n": "behandeln; versuchen (tratar de)",
+"n": "behandeln; versuchen",
+"note": "tratar de + Infinitiv = versuchen zu …",
 "ex": "Trata de llegar a tiempo.",
 "exN": "Versuch, pünktlich zu kommen.",
 "pos": "v"
@@ -463,7 +468,8 @@
 },
 {
 "t": "preocupar",
-"n": "Sorgen machen (me preocupa)",
+"n": "Sorgen machen",
+"note": "me preocupa = es macht mir Sorgen",
 "ex": "Me preocupa tu salud.",
 "exN": "Deine Gesundheit macht mir Sorgen.",
 "pos": "v"
@@ -731,7 +737,8 @@
 },
 {
 "t": "encantar",
-"n": "sehr gefallen (me encanta)",
+"n": "sehr gefallen",
+"note": "me encanta = ich liebe es",
 "ex": "Me encanta esta canción.",
 "exN": "Ich liebe dieses Lied.",
 "pos": "v"
@@ -766,7 +773,8 @@
 },
 {
 "t": "dentro",
-"n": "drinnen; innerhalb (dentro de)",
+"n": "drinnen; innerhalb",
+"note": "dentro de = innerhalb von",
 "ex": "Te espero dentro.",
 "exN": "Ich warte drinnen auf dich.",
 "pos": "other"
@@ -935,7 +943,8 @@
 },
 {
 "t": "echar",
-"n": "werfen; (echar de menos) vermissen",
+"n": "werfen; vermissen (mit „de menos“)",
+"note": "echar de menos = vermissen",
 "ex": "Te echo de menos.",
 "exN": "Ich vermisse dich.",
 "pos": "v"
@@ -1934,7 +1943,8 @@
 },
 {
 "t": "detrás",
-"n": "hinten; hinter (detrás de)",
+"n": "hinten; hinter",
+"note": "detrás de = hinter",
 "ex": "El parque está detrás del hotel.",
 "exN": "Der Park ist hinter dem Hotel.",
 "pos": "other"
@@ -2075,7 +2085,8 @@
 },
 {
 "t": "el frente",
-"n": "die Front; gegenüber (frente a)",
+"n": "die Front; gegenüber",
+"note": "frente a = gegenüber",
 "ex": "El hotel está frente al mar.",
 "exN": "Das Hotel liegt gegenüber dem Meer.",
 "pos": "n",
@@ -2143,7 +2154,8 @@
 },
 {
 "t": "la pena",
-"n": "die Strafe; der Kummer (¡qué pena!)",
+"n": "die Strafe; der Kummer",
+"note": "¡qué pena! = wie schade!",
 "ex": "¡Qué pena que no vengas!",
 "exN": "Schade, dass du nicht kommst!",
 "pos": "n",
@@ -2181,7 +2193,8 @@
 },
 {
 "t": "encima",
-"n": "oben drauf; auf (encima de)",
+"n": "oben drauf; auf",
+"note": "encima de = auf",
 "ex": "El libro está encima de la mesa.",
 "exN": "Das Buch liegt auf dem Tisch.",
 "pos": "other"
@@ -2369,7 +2382,8 @@
 },
 {
 "t": "lamentar",
-"n": "bedauern (lo lamento)",
+"n": "bedauern",
+"note": "lo lamento = es tut mir leid",
 "ex": "Lo lamento mucho.",
 "exN": "Es tut mir sehr leid.",
 "pos": "v"
@@ -2496,7 +2510,8 @@
 },
 {
 "t": "las ganas",
-"n": "die Lust (tener ganas de)",
+"n": "die Lust",
+"note": "tener ganas de = Lust haben auf",
 "ex": "Tengo ganas de ir a la playa.",
 "exN": "Ich habe Lust, an den Strand zu gehen.",
 "pos": "n",
@@ -3260,7 +3275,8 @@
 },
 {
 "t": "delante",
-"n": "vorne; vor (delante de)",
+"n": "vorne; vor",
+"note": "delante de = vor",
 "ex": "Te espero delante del cine.",
 "exN": "Ich warte vor dem Kino auf dich.",
 "pos": "other"
@@ -3420,7 +3436,8 @@
 },
 {
 "t": "acordarse",
-"n": "sich erinnern (acordarse de)",
+"n": "sich erinnern (an)",
+"note": "acordarse de = sich erinnern an",
 "ex": "¿Te acuerdas de mí?",
 "exN": "Erinnerst du dich an mich?",
 "pos": "v"
@@ -3682,7 +3699,8 @@
 },
 {
 "t": "interesar",
-"n": "interessieren (me interesa)",
+"n": "interessieren",
+"note": "me interesa = es interessiert mich",
 "ex": "Me interesa mucho la historia.",
 "exN": "Geschichte interessiert mich sehr.",
 "pos": "v"
@@ -4056,7 +4074,8 @@
 },
 {
 "t": "pesar",
-"n": "wiegen; (a pesar de) trotz",
+"n": "wiegen; trotz (mit „a … de“)",
+"note": "a pesar de = trotz",
 "ex": "A pesar de la lluvia, salimos.",
 "exN": "Trotz des Regens gingen wir raus.",
 "pos": "v"
@@ -4317,7 +4336,8 @@
 },
 {
 "t": "respecto",
-"n": "bezüglich (respecto a)",
+"n": "bezüglich",
+"note": "respecto a = bezüglich",
 "ex": "Respecto a tu pregunta, no sé.",
 "exN": "Was deine Frage angeht, weiß ich es nicht.",
 "pos": "other"
@@ -4332,7 +4352,8 @@
 },
 {
 "t": "partir",
-"n": "teilen; abreisen (a partir de = ab)",
+"n": "teilen; abreisen; ab (zeitlich)",
+"note": "a partir de = ab",
 "ex": "A partir de mañana, no fumo.",
 "exN": "Ab morgen rauche ich nicht mehr.",
 "pos": "v"
@@ -4362,7 +4383,8 @@
 },
 {
 "t": "debajo",
-"n": "unten; unter (debajo de)",
+"n": "unten; unter",
+"note": "debajo de = unter",
 "ex": "El gato está debajo de la cama.",
 "exN": "Die Katze ist unter dem Bett.",
 "pos": "other"
@@ -4472,7 +4494,8 @@
 },
 {
 "t": "el vistazo",
-"n": "der Blick (echar un vistazo)",
+"n": "der Blick",
+"note": "echar un vistazo = einen Blick werfen",
 "ex": "Échale un vistazo a esto.",
 "exN": "Wirf einen Blick darauf.",
 "pos": "n",
@@ -4651,7 +4674,8 @@
 },
 {
 "t": "la trampa",
-"n": "die Falle; der Betrug (hacer trampa)",
+"n": "die Falle; der Betrug",
+"note": "hacer trampa = schummeln",
 "ex": "¡No hagas trampa!",
 "exN": "Schummle nicht!",
 "pos": "n",
@@ -4659,7 +4683,8 @@
 },
 {
 "t": "absoluto / absoluta",
-"n": "absolut (en absoluto = überhaupt nicht) (m / f)",
+"n": "absolut (m / f)",
+"note": "en absoluto = überhaupt nicht",
 "ex": "—¿Te molesta? —En absoluto.",
 "exN": "„Stört es dich?“ – „Überhaupt nicht.“",
 "pos": "adj"
@@ -4695,7 +4720,8 @@
 },
 {
 "t": "ciento",
-"n": "hundert (in Zahlen: ciento uno)",
+"n": "hundert (vor weiteren Zahlen)",
+"note": "ciento uno = 101; vor Nomen: cien",
 "ex": "Cuesta ciento veinte euros.",
 "exN": "Es kostet hundertzwanzig Euro.",
 "pos": "other"
@@ -5309,7 +5335,8 @@
 },
 {
 "t": "al cabo",
-"n": "schließlich (al fin y al cabo)",
+"n": "schließlich",
+"note": "al fin y al cabo = letzten Endes",
 "ex": "Al fin y al cabo, es tu decisión.",
 "exN": "Letztendlich ist es deine Entscheidung.",
 "pos": "other"
@@ -5456,7 +5483,8 @@
 },
 {
 "t": "contrario / contraria",
-"n": "gegenteilig (al contrario) (m / f)",
+"n": "gegenteilig (m / f)",
+"note": "al contrario = im Gegenteil",
 "ex": "Al contrario, me encanta.",
 "exN": "Im Gegenteil, ich liebe es.",
 "pos": "adj"
@@ -5807,7 +5835,8 @@
 },
 {
 "t": "inmediato / inmediata",
-"n": "sofortig (de inmediato) (m / f)",
+"n": "sofortig (m / f)",
+"note": "de inmediato = sofort",
 "ex": "Llámame de inmediato.",
 "exN": "Ruf mich sofort an.",
 "pos": "adj"
