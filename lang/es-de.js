@@ -221,6 +221,1270 @@
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
   topics: [
 {
+"id": "marina",
+"name": "Marina (Buch)",
+"words": [
+{
+"t": "el internado",
+"n": "das Internat",
+"pos": "n",
+"ex": "Óscar vive en un internado en Sarriá.",
+"exN": "Óscar lebt in einem Internat in Sarrià.",
+"g": "m"
+},
+{
+"t": "escaparse",
+"n": "sich davonschleichen; abhauen",
+"pos": "v",
+"ex": "Óscar se escapaba del internado cada tarde.",
+"exN": "Óscar schlich sich jeden Nachmittag aus dem Internat."
+},
+{
+"t": "el reloj",
+"n": "die Uhr",
+"pos": "n",
+"ex": "Óscar se llevó un reloj de bolsillo sin querer.",
+"exN": "Óscar nahm aus Versehen eine Taschenuhr mit.",
+"g": "m"
+},
+{
+"t": "devolver",
+"n": "zurückgeben",
+"pos": "v",
+"ex": "Volvió a la casa para devolver el reloj.",
+"exN": "Er kehrte zum Haus zurück, um die Uhr zurückzugeben."
+},
+{
+"t": "la mansión",
+"n": "die Villa; das Herrenhaus",
+"pos": "n",
+"ex": "La mansión parecía abandonada.",
+"exN": "Die Villa wirkte verlassen.",
+"g": "f"
+},
+{
+"t": "abandonado / abandonada",
+"n": "verlassen (m / f)",
+"pos": "adj",
+"ex": "Entraron en una fábrica abandonada.",
+"exN": "Sie betraten eine verlassene Fabrik."
+},
+{
+"t": "el jardín",
+"n": "der Garten",
+"pos": "n",
+"ex": "El jardín estaba lleno de maleza.",
+"exN": "Der Garten war voller Gestrüpp.",
+"g": "m"
+},
+{
+"t": "el gato",
+"n": "die Katze; der Kater",
+"pos": "n",
+"ex": "Un gato gris lo siguió hasta la puerta.",
+"exN": "Ein grauer Kater folgte ihm bis zur Tür.",
+"g": "m"
+},
+{
+"t": "el pintor",
+"n": "der Maler",
+"pos": "n",
+"ex": "Germán había sido un pintor famoso.",
+"exN": "Germán war einmal ein berühmter Maler gewesen.",
+"g": "m"
+},
+{
+"t": "el retrato",
+"n": "das Porträt",
+"pos": "n",
+"ex": "En la casa había retratos de una mujer.",
+"exN": "Im Haus hingen Porträts einer Frau.",
+"g": "m"
+},
+{
+"t": "el cuadro",
+"n": "das Gemälde",
+"pos": "n",
+"ex": "Los cuadros estaban cubiertos de polvo.",
+"exN": "Die Gemälde waren mit Staub bedeckt.",
+"g": "m"
+},
+{
+"t": "el polvo",
+"n": "der Staub",
+"pos": "n",
+"ex": "Todo olía a polvo y a velas.",
+"exN": "Alles roch nach Staub und Kerzen.",
+"g": "m"
+},
+{
+"t": "la vela",
+"n": "die Kerze",
+"pos": "n",
+"ex": "Cenaban a la luz de las velas.",
+"exN": "Sie aßen bei Kerzenlicht zu Abend.",
+"g": "f"
+},
+{
+"t": "el cementerio",
+"n": "der Friedhof",
+"pos": "n",
+"ex": "Marina lo llevó al cementerio de Sarriá.",
+"exN": "Marina nahm ihn mit auf den Friedhof von Sarrià.",
+"g": "m"
+},
+{
+"t": "la tumba",
+"n": "das Grab",
+"pos": "n",
+"ex": "La tumba no tenía nombre.",
+"exN": "Das Grab trug keinen Namen.",
+"g": "f"
+},
+{
+"t": "la lápida",
+"n": "der Grabstein",
+"pos": "n",
+"ex": "En la lápida solo había un símbolo.",
+"exN": "Auf dem Grabstein war nur ein Symbol.",
+"g": "f"
+},
+{
+"t": "la mariposa",
+"n": "der Schmetterling",
+"pos": "n",
+"ex": "El símbolo era una mariposa negra.",
+"exN": "Das Symbol war ein schwarzer Schmetterling.",
+"g": "f"
+},
+{
+"t": "el símbolo",
+"n": "das Symbol",
+"pos": "n",
+"ex": "El mismo símbolo aparecía por toda la ciudad.",
+"exN": "Dasselbe Symbol tauchte überall in der Stadt auf.",
+"g": "m"
+},
+{
+"t": "la dama",
+"n": "die Dame",
+"pos": "n",
+"ex": "Una dama vestida de negro visitaba la tumba.",
+"exN": "Eine schwarz gekleidete Dame besuchte das Grab.",
+"g": "f"
+},
+{
+"t": "el velo",
+"n": "der Schleier",
+"pos": "n",
+"ex": "Llevaba un velo que le cubría la cara.",
+"exN": "Sie trug einen Schleier vor dem Gesicht.",
+"g": "m"
+},
+{
+"t": "seguir",
+"n": "folgen",
+"pos": "v",
+"ex": "Decidieron seguir a la mujer.",
+"exN": "Sie beschlossen, der Frau zu folgen."
+},
+{
+"t": "el carruaje",
+"n": "die Kutsche",
+"pos": "n",
+"ex": "Un carruaje negro la esperaba en la calle.",
+"exN": "Eine schwarze Kutsche wartete auf der Straße auf sie.",
+"g": "m"
+},
+{
+"t": "el invernadero",
+"n": "das Gewächshaus",
+"pos": "n",
+"ex": "En el invernadero colgaban figuras extrañas.",
+"exN": "Im Gewächshaus hingen seltsame Figuren.",
+"g": "m"
+},
+{
+"t": "el maniquí",
+"n": "die Schaufensterpuppe",
+"pos": "n",
+"ex": "Los maniquíes parecían moverse.",
+"exN": "Die Puppen schienen sich zu bewegen.",
+"g": "m"
+},
+{
+"t": "el muñeco",
+"n": "die Puppe",
+"pos": "n",
+"ex": "Encontraron un muñeco de madera roto.",
+"exN": "Sie fanden eine kaputte Holzpuppe.",
+"g": "m"
+},
+{
+"t": "la madera",
+"n": "das Holz",
+"pos": "n",
+"ex": "Las figuras eran de madera y metal.",
+"exN": "Die Figuren waren aus Holz und Metall.",
+"g": "f"
+},
+{
+"t": "el álbum",
+"n": "das Album",
+"pos": "n",
+"ex": "El álbum estaba lleno de fotos antiguas.",
+"exN": "Das Album war voller alter Fotos.",
+"g": "m"
+},
+{
+"t": "la fotografía",
+"n": "die Fotografie; das Foto",
+"pos": "n",
+"ex": "Las fotografías mostraban personas deformes.",
+"exN": "Die Fotos zeigten entstellte Menschen.",
+"g": "f"
+},
+{
+"t": "la fábrica",
+"n": "die Fabrik",
+"pos": "n",
+"ex": "La fábrica Velo-Granell estaba en ruinas.",
+"exN": "Die Fabrik Velo-Granell lag in Trümmern.",
+"g": "f"
+},
+{
+"t": "la prótesis",
+"n": "die Prothese",
+"pos": "n",
+"ex": "La empresa fabricaba prótesis.",
+"exN": "Die Firma stellte Prothesen her.",
+"g": "f"
+},
+{
+"t": "el inventor",
+"n": "der Erfinder",
+"pos": "n",
+"ex": "Kolvenik era un inventor genial.",
+"exN": "Kolvenik war ein genialer Erfinder.",
+"g": "m"
+},
+{
+"t": "la empresa",
+"n": "das Unternehmen",
+"pos": "n",
+"ex": "La empresa se hizo rica muy rápido.",
+"exN": "Das Unternehmen wurde sehr schnell reich.",
+"g": "f"
+},
+{
+"t": "el escándalo",
+"n": "der Skandal",
+"pos": "n",
+"ex": "El escándalo llenó los periódicos.",
+"exN": "Der Skandal füllte die Zeitungen.",
+"g": "m"
+},
+{
+"t": "la policía",
+"n": "die Polizei",
+"pos": "n",
+"ex": "El inspector de policía recordaba el caso.",
+"exN": "Der Polizeiinspektor erinnerte sich an den Fall.",
+"g": "f"
+},
+{
+"t": "el inspector",
+"n": "der Inspektor",
+"pos": "n",
+"ex": "El inspector les contó lo que sabía.",
+"exN": "Der Inspektor erzählte ihnen, was er wusste.",
+"g": "m"
+},
+{
+"t": "la cloaca",
+"n": "die Kanalisation",
+"pos": "n",
+"ex": "Bajo la ciudad hay una red de cloacas.",
+"exN": "Unter der Stadt gibt es ein Netz aus Abwasserkanälen.",
+"g": "f"
+},
+{
+"t": "el túnel",
+"n": "der Tunnel",
+"pos": "n",
+"ex": "El túnel llevaba debajo del teatro.",
+"exN": "Der Tunnel führte unter das Theater.",
+"g": "m"
+},
+{
+"t": "el teatro",
+"n": "das Theater",
+"pos": "n",
+"ex": "El Gran Teatro Real estaba cerrado desde hacía años.",
+"exN": "Das Gran Teatro Real war seit Jahren geschlossen.",
+"g": "m"
+},
+{
+"t": "la actriz",
+"n": "die Schauspielerin",
+"pos": "n",
+"ex": "Eva era una actriz y bailarina rusa.",
+"exN": "Eva war eine russische Schauspielerin und Tänzerin.",
+"g": "f"
+},
+{
+"t": "la boda",
+"n": "die Hochzeit",
+"pos": "n",
+"ex": "La boda fue el evento del año.",
+"exN": "Die Hochzeit war das Ereignis des Jahres.",
+"g": "f"
+},
+{
+"t": "la oscuridad",
+"n": "die Dunkelheit",
+"pos": "n",
+"ex": "Algo se movía en la oscuridad.",
+"exN": "Etwas bewegte sich in der Dunkelheit.",
+"g": "f"
+},
+{
+"t": "la sombra",
+"n": "der Schatten",
+"pos": "n",
+"ex": "Una sombra pasó por la ventana.",
+"exN": "Ein Schatten huschte am Fenster vorbei.",
+"g": "f"
+},
+{
+"t": "el olor",
+"n": "der Geruch",
+"pos": "n",
+"ex": "Un olor a podrido llenaba el túnel.",
+"exN": "Ein fauliger Geruch erfüllte den Tunnel.",
+"g": "m"
+},
+{
+"t": "el grito",
+"n": "der Schrei",
+"pos": "n",
+"ex": "Un grito rompió el silencio.",
+"exN": "Ein Schrei durchbrach die Stille.",
+"g": "m"
+},
+{
+"t": "escapar",
+"n": "entkommen; fliehen",
+"pos": "v",
+"ex": "Escaparon por los tejados.",
+"exN": "Sie flohen über die Dächer."
+},
+{
+"t": "el tejado",
+"n": "das Dach",
+"pos": "n",
+"ex": "Corrieron por el tejado bajo la lluvia.",
+"exN": "Sie rannten im Regen über das Dach.",
+"g": "m"
+},
+{
+"t": "la lluvia",
+"n": "der Regen",
+"pos": "n",
+"ex": "La lluvia no paraba sobre Barcelona.",
+"exN": "Der Regen über Barcelona hörte nicht auf.",
+"g": "f"
+},
+{
+"t": "la niebla",
+"n": "der Nebel",
+"pos": "n",
+"ex": "La niebla cubría las calles de Sarriá.",
+"exN": "Nebel lag über den Straßen von Sarrià.",
+"g": "f"
+},
+{
+"t": "el monstruo",
+"n": "das Monster",
+"pos": "n",
+"ex": "¿Era Kolvenik un genio o un monstruo?",
+"exN": "War Kolvenik ein Genie oder ein Monster?",
+"g": "m"
+},
+{
+"t": "la muerte",
+"n": "der Tod",
+"pos": "n",
+"ex": "Kolvenik tenía miedo a la muerte.",
+"exN": "Kolvenik hatte Angst vor dem Tod.",
+"g": "f"
+},
+{
+"t": "vencer",
+"n": "besiegen",
+"pos": "v",
+"ex": "Quería vencer a la muerte.",
+"exN": "Er wollte den Tod besiegen."
+},
+{
+"t": "la enfermedad",
+"n": "die Krankheit",
+"pos": "n",
+"ex": "Marina escondía su enfermedad.",
+"exN": "Marina verheimlichte ihre Krankheit.",
+"g": "f"
+},
+{
+"t": "el hospital",
+"n": "das Krankenhaus",
+"pos": "n",
+"ex": "Óscar la visitaba cada día en el hospital.",
+"exN": "Óscar besuchte sie jeden Tag im Krankenhaus.",
+"g": "m"
+},
+{
+"t": "el médico",
+"n": "der Arzt",
+"pos": "n",
+"ex": "El médico no les dio esperanza.",
+"exN": "Der Arzt machte ihnen keine Hoffnung.",
+"g": "m"
+},
+{
+"t": "la esperanza",
+"n": "die Hoffnung",
+"pos": "n",
+"ex": "Germán nunca perdió la esperanza.",
+"exN": "Germán verlor nie die Hoffnung.",
+"g": "f"
+},
+{
+"t": "el recuerdo",
+"n": "die Erinnerung",
+"pos": "n",
+"ex": "Le quedan los recuerdos de aquel año.",
+"exN": "Ihm bleiben die Erinnerungen an jenes Jahr.",
+"g": "m"
+},
+{
+"t": "olvidar",
+"n": "vergessen",
+"pos": "v",
+"ex": "Nunca podrá olvidarla.",
+"exN": "Er wird sie nie vergessen können."
+},
+{
+"t": "la promesa",
+"n": "das Versprechen",
+"pos": "n",
+"ex": "Óscar le hizo una promesa.",
+"exN": "Óscar gab ihr ein Versprechen.",
+"g": "f"
+},
+{
+"t": "el diario",
+"n": "das Tagebuch",
+"pos": "n",
+"ex": "Marina escribía en un cuaderno secreto.",
+"exN": "Marina schrieb in ein geheimes Heft.",
+"g": "m"
+},
+{
+"t": "el cuaderno",
+"n": "das Heft",
+"pos": "n",
+"ex": "El cuaderno contaba toda la historia.",
+"exN": "Das Heft erzählte die ganze Geschichte.",
+"g": "m"
+},
+{
+"t": "la catedral",
+"n": "die Kathedrale",
+"pos": "n",
+"ex": "Óscar quería construir catedrales de palabras.",
+"exN": "Óscar wollte Kathedralen aus Worten bauen.",
+"g": "f"
+},
+{
+"t": "la bicicleta",
+"n": "das Fahrrad",
+"pos": "n",
+"ex": "Marina iba en bicicleta por el barrio.",
+"exN": "Marina fuhr mit dem Fahrrad durchs Viertel.",
+"g": "f"
+},
+{
+"t": "el compañero",
+"n": "der Mitschüler; der Kamerad",
+"pos": "n",
+"ex": "Su compañero JF le guardaba el secreto.",
+"exN": "Sein Mitschüler JF hütete sein Geheimnis.",
+"g": "m"
+},
+{
+"t": "el mayordomo",
+"n": "der Butler",
+"pos": "n",
+"ex": "El viejo mayordomo abrió la puerta.",
+"exN": "Der alte Butler öffnete die Tür.",
+"g": "m"
+},
+{
+"t": "la cicatriz",
+"n": "die Narbe",
+"pos": "n",
+"ex": "Tenía el rostro lleno de cicatrices.",
+"exN": "Sein Gesicht war voller Narben.",
+"g": "f"
+},
+{
+"t": "el rostro",
+"n": "das Gesicht",
+"pos": "n",
+"ex": "Nunca vieron su rostro.",
+"exN": "Sie sahen nie ihr Gesicht.",
+"g": "m"
+},
+{
+"t": "extraño / extraña",
+"n": "seltsam; fremd (m / f)",
+"pos": "adj",
+"ex": "Pasaban cosas extrañas en el barrio.",
+"exN": "Im Viertel geschahen seltsame Dinge."
+},
+{
+"t": "misterioso / misteriosa",
+"n": "geheimnisvoll (m / f)",
+"pos": "adj",
+"ex": "La mujer misteriosa desapareció.",
+"exN": "Die geheimnisvolle Frau verschwand."
+},
+{
+"t": "el misterio",
+"n": "das Rätsel; das Geheimnis",
+"pos": "n",
+"ex": "Juntos resolvieron el misterio.",
+"exN": "Gemeinsam lösten sie das Rätsel.",
+"g": "m"
+},
+{
+"t": "temblar",
+"n": "zittern",
+"pos": "v",
+"ex": "Le temblaban las manos.",
+"exN": "Ihm zitterten die Hände."
+},
+{
+"t": "asustar",
+"n": "erschrecken",
+"pos": "v",
+"ex": "El ruido los asustó.",
+"exN": "Das Geräusch erschreckte sie."
+},
+{
+"t": "el ruido",
+"n": "das Geräusch; der Lärm",
+"pos": "n",
+"ex": "Oyeron un ruido en el piso de arriba.",
+"exN": "Sie hörten ein Geräusch im oberen Stock.",
+"g": "m"
+},
+{
+"t": "el otoño",
+"n": "der Herbst",
+"pos": "n",
+"ex": "Todo empezó un día de otoño.",
+"exN": "Alles begann an einem Herbsttag.",
+"g": "m"
+},
+{
+"t": "el invierno",
+"n": "der Winter",
+"pos": "n",
+"ex": "El invierno llegó frío y gris.",
+"exN": "Der Winter kam kalt und grau.",
+"g": "m"
+},
+{
+"t": "la playa",
+"n": "der Strand",
+"pos": "n",
+"ex": "Pasearon por la playa en invierno.",
+"exN": "Im Winter gingen sie am Strand spazieren.",
+"g": "f"
+},
+{
+"t": "el secreto",
+"n": "das Geheimnis",
+"pos": "n",
+"ex": "Germán guardaba un secreto terrible.",
+"exN": "Germán hütete ein schreckliches Geheimnis.",
+"g": "m"
+},
+{
+"t": "la leyenda",
+"n": "die Legende",
+"pos": "n",
+"ex": "En el barrio corría una vieja leyenda.",
+"exN": "Im Viertel kursierte eine alte Legende.",
+"g": "f"
+},
+{
+"t": "el fantasma",
+"n": "das Gespenst",
+"pos": "n",
+"ex": "Óscar pensó que había visto un fantasma.",
+"exN": "Óscar dachte, er hätte ein Gespenst gesehen.",
+"g": "m"
+},
+{
+"t": "el destino",
+"n": "das Schicksal",
+"pos": "n",
+"ex": "Nadie puede cambiar su destino.",
+"exN": "Niemand kann sein Schicksal ändern.",
+"g": "m"
+},
+{
+"t": "el tranvía",
+"n": "die Straßenbahn",
+"pos": "n",
+"ex": "Tomaron el tranvía azul.",
+"exN": "Sie nahmen die blaue Straßenbahn.",
+"g": "m"
+}
+]
+},
+{
+"id": "mango",
+"name": "La casa en Mango Street (Buch)",
+"words": [
+{
+"t": "propio / propia",
+"n": "eigen (m / f)",
+"pos": "adj",
+"ex": "Esperanza sueña con una casa propia.",
+"exN": "Esperanza träumt von einem eigenen Haus."
+},
+{
+"t": "mudarse",
+"n": "umziehen",
+"pos": "v",
+"ex": "Se mudaron muchas veces antes de Mango Street.",
+"exN": "Vor der Mango Street sind sie oft umgezogen."
+},
+{
+"t": "el barrio",
+"n": "das Viertel",
+"pos": "n",
+"ex": "En el barrio todos se conocen.",
+"exN": "Im Viertel kennen sich alle.",
+"g": "m"
+},
+{
+"t": "el vecino",
+"n": "der Nachbar",
+"pos": "n",
+"ex": "Los vecinos se sientan en los escalones.",
+"exN": "Die Nachbarn sitzen auf den Treppenstufen.",
+"g": "m"
+},
+{
+"t": "el escalón",
+"n": "die Stufe",
+"pos": "n",
+"ex": "Las niñas se sientan en el escalón de la entrada.",
+"exN": "Die Mädchen sitzen auf der Eingangsstufe.",
+"g": "m"
+},
+{
+"t": "la ventana",
+"n": "das Fenster",
+"pos": "n",
+"ex": "Muchas mujeres miran por la ventana.",
+"exN": "Viele Frauen schauen aus dem Fenster.",
+"g": "f"
+},
+{
+"t": "el ladrillo",
+"n": "der Ziegel",
+"pos": "n",
+"ex": "La casa es de ladrillo rojo.",
+"exN": "Das Haus ist aus rotem Backstein.",
+"g": "m"
+},
+{
+"t": "el patio",
+"n": "der Hof",
+"pos": "n",
+"ex": "El patio es muy pequeño.",
+"exN": "Der Hof ist sehr klein.",
+"g": "m"
+},
+{
+"t": "el techo",
+"n": "das Dach; die Decke",
+"pos": "n",
+"ex": "Desde el techo se ve todo el barrio.",
+"exN": "Vom Dach aus sieht man das ganze Viertel.",
+"g": "m"
+},
+{
+"t": "triste",
+"n": "traurig",
+"pos": "adj",
+"ex": "La casa es pequeña y triste.",
+"exN": "Das Haus ist klein und traurig."
+},
+{
+"t": "la vergüenza",
+"n": "die Scham",
+"pos": "n",
+"ex": "Esperanza sintió vergüenza de su casa.",
+"exN": "Esperanza schämte sich für ihr Haus.",
+"g": "f"
+},
+{
+"t": "señalar",
+"n": "zeigen auf",
+"pos": "v",
+"ex": "La monja señaló su ventana.",
+"exN": "Die Nonne zeigte auf ihr Fenster."
+},
+{
+"t": "la monja",
+"n": "die Nonne",
+"pos": "n",
+"ex": "Una monja de la escuela pasó por la calle.",
+"exN": "Eine Nonne aus der Schule kam die Straße entlang.",
+"g": "f"
+},
+{
+"t": "significar",
+"n": "bedeuten",
+"pos": "v",
+"ex": "En inglés su nombre significa esperanza.",
+"exN": "Auf Englisch bedeutet ihr Name Hoffnung."
+},
+{
+"t": "la bisabuela",
+"n": "die Urgroßmutter",
+"pos": "n",
+"ex": "Lleva el nombre de su bisabuela.",
+"exN": "Sie trägt den Namen ihrer Urgroßmutter.",
+"g": "f"
+},
+{
+"t": "el pelo",
+"n": "das Haar",
+"pos": "n",
+"ex": "Cada persona de la familia tiene un pelo distinto.",
+"exN": "Jeder in der Familie hat andere Haare.",
+"g": "m"
+},
+{
+"t": "rizado / rizada",
+"n": "lockig (m / f)",
+"pos": "adj",
+"ex": "Mamá tiene el pelo rizado.",
+"exN": "Mama hat lockiges Haar."
+},
+{
+"t": "la hermana",
+"n": "die Schwester",
+"pos": "n",
+"ex": "Nenny es su hermana pequeña.",
+"exN": "Nenny ist ihre kleine Schwester.",
+"g": "f"
+},
+{
+"t": "el hermano",
+"n": "der Bruder",
+"pos": "n",
+"ex": "Sus hermanos no hablan con las niñas en la calle.",
+"exN": "Ihre Brüder reden auf der Straße nicht mit den Mädchen.",
+"g": "m"
+},
+{
+"t": "la amiga",
+"n": "die Freundin",
+"pos": "n",
+"ex": "Lucy y Rachel son sus nuevas amigas.",
+"exN": "Lucy und Rachel sind ihre neuen Freundinnen.",
+"g": "f"
+},
+{
+"t": "la bicicleta",
+"n": "das Fahrrad",
+"pos": "n",
+"ex": "Las amigas compraron juntas una bicicleta.",
+"exN": "Die Freundinnen kauften zusammen ein Fahrrad.",
+"g": "f"
+},
+{
+"t": "los zapatos",
+"n": "die Schuhe",
+"pos": "n",
+"ex": "Encontraron unos zapatos de tacón.",
+"exN": "Sie fanden ein Paar Stöckelschuhe.",
+"g": "m"
+},
+{
+"t": "el tacón",
+"n": "der Absatz",
+"pos": "n",
+"ex": "Caminaron por la calle con tacones altos.",
+"exN": "Sie liefen mit hohen Absätzen die Straße entlang.",
+"g": "m"
+},
+{
+"t": "la tienda",
+"n": "der Laden",
+"pos": "n",
+"ex": "En la tienda de segunda mano todo es viejo.",
+"exN": "Im Secondhandladen ist alles alt.",
+"g": "f"
+},
+{
+"t": "de segunda mano",
+"n": "gebraucht; aus zweiter Hand",
+"pos": "phr",
+"ex": "Su ropa es de segunda mano.",
+"exN": "Ihre Kleidung ist aus zweiter Hand."
+},
+{
+"t": "la ropa",
+"n": "die Kleidung",
+"pos": "n",
+"ex": "No le gusta su ropa vieja.",
+"exN": "Sie mag ihre alte Kleidung nicht.",
+"g": "f"
+},
+{
+"t": "el vestido",
+"n": "das Kleid",
+"pos": "n",
+"ex": "Su tía le compró un vestido nuevo.",
+"exN": "Ihre Tante kaufte ihr ein neues Kleid.",
+"g": "m"
+},
+{
+"t": "la fiesta",
+"n": "das Fest; die Party",
+"pos": "n",
+"ex": "En la fiesta del bautizo Esperanza no quiso bailar.",
+"exN": "Auf der Tauffeier wollte Esperanza nicht tanzen.",
+"g": "f"
+},
+{
+"t": "bailar",
+"n": "tanzen",
+"pos": "v",
+"ex": "Su tío baila con ella.",
+"exN": "Ihr Onkel tanzt mit ihr."
+},
+{
+"t": "la tía",
+"n": "die Tante",
+"pos": "n",
+"ex": "Su tía Lupe estaba enferma.",
+"exN": "Ihre Tante Lupe war krank.",
+"g": "f"
+},
+{
+"t": "enfermo / enferma",
+"n": "krank (m / f)",
+"pos": "adj",
+"ex": "La tía estaba enferma desde hacía años.",
+"exN": "Die Tante war seit Jahren krank."
+},
+{
+"t": "la abuela",
+"n": "die Großmutter",
+"pos": "n",
+"ex": "La abuela vivía en México.",
+"exN": "Die Großmutter lebte in Mexiko.",
+"g": "f"
+},
+{
+"t": "el abuelo",
+"n": "der Großvater",
+"pos": "n",
+"ex": "Su padre lloró por el abuelo.",
+"exN": "Ihr Vater weinte um den Großvater.",
+"g": "m"
+},
+{
+"t": "llorar",
+"n": "weinen",
+"pos": "v",
+"ex": "Nunca había visto llorar a su padre.",
+"exN": "Sie hatte ihren Vater nie weinen sehen."
+},
+{
+"t": "el almuerzo",
+"n": "das Mittagessen",
+"pos": "n",
+"ex": "Quería comer el almuerzo en la escuela.",
+"exN": "Sie wollte in der Schule zu Mittag essen.",
+"g": "m"
+},
+{
+"t": "el sándwich",
+"n": "das Sandwich",
+"pos": "n",
+"ex": "Su mamá le preparó un sándwich de arroz.",
+"exN": "Ihre Mutter machte ihr ein Sandwich mit Reis.",
+"g": "m"
+},
+{
+"t": "el arroz",
+"n": "der Reis",
+"pos": "n",
+"ex": "Comía arroz casi todos los días.",
+"exN": "Sie aß fast jeden Tag Reis.",
+"g": "m"
+},
+{
+"t": "ganar",
+"n": "verdienen",
+"pos": "v",
+"ex": "Gana poco dinero, pero ayuda en casa.",
+"exN": "Sie verdient wenig, hilft aber zu Hause."
+},
+{
+"t": "pobre",
+"n": "arm",
+"pos": "adj",
+"ex": "La familia es pobre, pero tiene sueños.",
+"exN": "Die Familie ist arm, hat aber Träume."
+},
+{
+"t": "los ricos",
+"n": "die Reichen",
+"pos": "n",
+"ex": "Los domingos miraban las casas de los ricos.",
+"exN": "Sonntags schauten sie sich die Häuser der Reichen an.",
+"g": "m"
+},
+{
+"t": "soñar",
+"n": "träumen",
+"pos": "v",
+"ex": "Esperanza sueña con otra vida.",
+"exN": "Esperanza träumt von einem anderen Leben."
+},
+{
+"t": "el sueño",
+"n": "der Traum",
+"pos": "n",
+"ex": "Su sueño es tener una casa blanca.",
+"exN": "Ihr Traum ist ein weißes Haus.",
+"g": "m"
+},
+{
+"t": "el poema",
+"n": "das Gedicht",
+"pos": "n",
+"ex": "Le leyó un poema a su tía.",
+"exN": "Sie las ihrer Tante ein Gedicht vor.",
+"g": "m"
+},
+{
+"t": "el cuento",
+"n": "die Geschichte; die Erzählung",
+"pos": "n",
+"ex": "Cada capítulo es un cuento corto.",
+"exN": "Jedes Kapitel ist eine kurze Geschichte.",
+"g": "m"
+},
+{
+"t": "la libertad",
+"n": "die Freiheit",
+"pos": "n",
+"ex": "Esperanza quiere libertad.",
+"exN": "Esperanza will Freiheit.",
+"g": "f"
+},
+{
+"t": "irse",
+"n": "weggehen",
+"pos": "v",
+"ex": "Algún día se irá de Mango Street.",
+"exN": "Eines Tages wird sie die Mango Street verlassen."
+},
+{
+"t": "pertenecer",
+"n": "gehören; dazugehören",
+"pos": "v",
+"ex": "Siente que no pertenece a ese lugar.",
+"exN": "Sie hat das Gefühl, nicht dorthin zu gehören."
+},
+{
+"t": "el marido",
+"n": "der Ehemann",
+"pos": "n",
+"ex": "El marido de Sally no la deja salir.",
+"exN": "Sallys Mann lässt sie nicht hinaus.",
+"g": "m"
+},
+{
+"t": "casarse",
+"n": "heiraten",
+"pos": "v",
+"ex": "Sally se casó muy joven.",
+"exN": "Sally hat sehr jung geheiratet."
+},
+{
+"t": "encerrado / encerrada",
+"n": "eingesperrt (m / f)",
+"pos": "adj",
+"ex": "Muchas mujeres viven encerradas en casa.",
+"exN": "Viele Frauen leben eingesperrt zu Hause."
+},
+{
+"t": "guapo / guapa",
+"n": "hübsch (m / f)",
+"pos": "adj",
+"ex": "Sally es muy guapa.",
+"exN": "Sally ist sehr hübsch."
+},
+{
+"t": "el chico",
+"n": "der Junge",
+"pos": "n",
+"ex": "Marin espera a que un chico la saque de allí.",
+"exN": "Marin wartet darauf, dass ein Junge sie dort herausholt.",
+"g": "m"
+},
+{
+"t": "la esquina",
+"n": "die Ecke",
+"pos": "n",
+"ex": "Los chicos se juntan en la esquina.",
+"exN": "Die Jungen treffen sich an der Ecke.",
+"g": "f"
+},
+{
+"t": "el árbol",
+"n": "der Baum",
+"pos": "n",
+"ex": "Los cuatro árboles crecen a pesar de todo.",
+"exN": "Die vier Bäume wachsen trotz allem.",
+"g": "m"
+},
+{
+"t": "crecer",
+"n": "wachsen; aufwachsen",
+"pos": "v",
+"ex": "Esperanza crece entre dos culturas.",
+"exN": "Esperanza wächst zwischen zwei Kulturen auf."
+},
+{
+"t": "la nube",
+"n": "die Wolke",
+"pos": "n",
+"ex": "Las niñas inventan nombres para las nubes.",
+"exN": "Die Mädchen erfinden Namen für die Wolken.",
+"g": "f"
+},
+{
+"t": "el cielo",
+"n": "der Himmel",
+"pos": "n",
+"ex": "Miraban el cielo desde el tejado.",
+"exN": "Sie schauten vom Dach aus in den Himmel.",
+"g": "m"
+},
+{
+"t": "el carro",
+"n": "das Auto (Mex.)",
+"pos": "n",
+"ex": "Un carro pasó muy rápido por la calle.",
+"exN": "Ein Auto fuhr sehr schnell durch die Straße.",
+"g": "m",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "la rata",
+"n": "die Ratte",
+"pos": "n",
+"ex": "En el sótano había ratas.",
+"exN": "Im Keller gab es Ratten.",
+"g": "f"
+},
+{
+"t": "el sótano",
+"n": "der Keller",
+"pos": "n",
+"ex": "Nadie quería bajar al sótano.",
+"exN": "Niemand wollte in den Keller gehen.",
+"g": "m"
+},
+{
+"t": "la llave",
+"n": "der Schlüssel",
+"pos": "n",
+"ex": "Su madre guardaba la llave de la casa.",
+"exN": "Ihre Mutter bewahrte den Hausschlüssel auf.",
+"g": "f"
+},
+{
+"t": "el miedo",
+"n": "die Angst",
+"pos": "n",
+"ex": "Las niñas tenían miedo del barrio de noche.",
+"exN": "Die Mädchen hatten nachts Angst im Viertel.",
+"g": "m"
+},
+{
+"t": "la mentira",
+"n": "die Lüge",
+"pos": "n",
+"ex": "Sally contó una mentira para salir.",
+"exN": "Sally erzählte eine Lüge, um rauszukommen.",
+"g": "f"
+},
+{
+"t": "el piso",
+"n": "der Stock; der Fußboden",
+"pos": "n",
+"ex": "Antes vivían en el tercer piso.",
+"exN": "Früher wohnten sie im dritten Stock.",
+"g": "m"
+},
+{
+"t": "la renta",
+"n": "die Miete (Mex.)",
+"pos": "n",
+"ex": "Ya no tienen que pagar renta.",
+"exN": "Sie müssen keine Miete mehr zahlen.",
+"g": "f",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "el dueño",
+"n": "der Besitzer; der Vermieter",
+"pos": "n",
+"ex": "El dueño no arreglaba nada.",
+"exN": "Der Vermieter reparierte nichts.",
+"g": "m"
+},
+{
+"t": "inglés",
+"n": "Englisch",
+"pos": "n",
+"ex": "Su papá aprendió poco inglés.",
+"exN": "Ihr Vater lernte wenig Englisch.",
+"g": "m"
+},
+{
+"t": "extrañar",
+"n": "vermissen (Lateinamerika)",
+"pos": "v",
+"ex": "Mamacita extraña su casa en México.",
+"exN": "Mamacita vermisst ihr Zuhause in Mexiko.",
+"note": "Mexikanisch / lateinamerikanisch"
+},
+{
+"t": "la tristeza",
+"n": "die Traurigkeit",
+"pos": "n",
+"ex": "Su canción estaba llena de tristeza.",
+"exN": "Ihr Lied war voller Traurigkeit.",
+"g": "f"
+},
+{
+"t": "la canción",
+"n": "das Lied",
+"pos": "n",
+"ex": "Mamacita canta canciones en español.",
+"exN": "Mamacita singt Lieder auf Spanisch.",
+"g": "f"
+},
+{
+"t": "la bruja",
+"n": "die Hexe; die Wahrsagerin",
+"pos": "n",
+"ex": "Una bruja le leyó el futuro.",
+"exN": "Eine Wahrsagerin las ihr die Zukunft.",
+"g": "f"
+},
+{
+"t": "la identidad",
+"n": "die Identität",
+"pos": "n",
+"ex": "Esperanza busca su identidad.",
+"exN": "Esperanza sucht ihre Identität.",
+"g": "f"
+},
+{
+"t": "el español",
+"n": "Spanisch (Sprache)",
+"pos": "n",
+"ex": "En casa hablan español.",
+"exN": "Zu Hause sprechen sie Spanisch.",
+"g": "m"
+},
+{
+"t": "la cultura",
+"n": "die Kultur",
+"pos": "n",
+"ex": "Vive entre dos culturas.",
+"exN": "Sie lebt zwischen zwei Kulturen.",
+"g": "f"
+},
+{
+"t": "el capítulo",
+"n": "das Kapitel",
+"pos": "n",
+"ex": "Los capítulos son muy cortos.",
+"exN": "Die Kapitel sind sehr kurz.",
+"g": "m"
+},
+{
+"t": "la acera",
+"n": "der Gehweg",
+"pos": "n",
+"ex": "Los niños juegan en la acera.",
+"exN": "Die Kinder spielen auf dem Gehweg.",
+"g": "f"
+},
+{
+"t": "el columpio",
+"n": "die Schaukel",
+"pos": "n",
+"ex": "En el parque hay un columpio roto.",
+"exN": "Im Park gibt es eine kaputte Schaukel.",
+"g": "m"
+},
+{
+"t": "el bautizo",
+"n": "die Taufe",
+"pos": "n",
+"ex": "Toda la familia fue al bautizo del primo.",
+"exN": "Die ganze Familie ging zur Taufe des Cousins.",
+"g": "m"
+},
+{
+"t": "la mudanza",
+"n": "der Umzug",
+"pos": "n",
+"ex": "Después de la mudanza todo era nuevo.",
+"exN": "Nach dem Umzug war alles neu.",
+"g": "f"
+},
+{
+"t": "el futuro",
+"n": "die Zukunft",
+"pos": "n",
+"ex": "Esperanza quiere decidir su futuro.",
+"exN": "Esperanza will ihre Zukunft selbst bestimmen.",
+"g": "m"
+}
+]
+},
+{
 "id": "harrypotter",
 "name": "Harry Potter 1 (Buch)",
 "words": [
