@@ -224,6 +224,18 @@
     document.addEventListener("focusin", () => setTimeout(update, 60));
     document.addEventListener("focusout", () => setTimeout(update, 60));
   })();
+  // Nouns with one clear gender get a light tint (blue = el, red = la). Words that can be
+  // both (el/la estudiante, el/la policía, -ista) stay neutral.
+  const COMMON = new Set(["estudiante", "artista", "periodista", "policía", "guía", "joven", "testigo", "agente", "cantante", "paciente", "turista", "colega",
+    "modelo", "líder", "intérprete", "representante", "atleta", "pianista", "dentista", "taxista", "deportista", "adolescente", "cónyuge", "pariente", "huésped", "cómplice", "rehén", "mártir", "astronauta", "guardia", "detective", "chef", "bebé", "criminal", "habitante", "residente", "comerciante", "asistente", "gerente", "estudiante", "aspirante", "compatriota", "homicida", "suicida", "radical"]);
+  function gClass(c) {
+    if (c.pos !== "n" || !["m", "f"].includes(c.g) || c.t.includes("/")) return "";
+    const [, w] = stripArt(c.t, L.target.articleWords);
+    const head = w.split(" ")[0].toLowerCase();
+    if (COMMON.has(head) || /ista$/.test(head)) return "";
+    if (cards.some((o) => o !== c && o.pos === "n" && o.g && o.g !== c.g && stripArt(o.t, L.target.articleWords)[1].toLowerCase() === w.toLowerCase())) return "";
+    return "tint-" + c.g;
+  }
   let lastTags = [], wordTag = "";
   // A typed tag name becomes the id of the theme deck with that name, otherwise the name itself.
   function tagId(name) {
@@ -363,7 +375,7 @@
     const src = c.src === "deck" ? `<span class="corner-r">${esc(c.deck && c.deck !== "top200" ? allTags().get(c.deck) || c.deck : L.deckName + " · #" + (c.order + 1))}</span>` : "";
     if (S.mode === "flip") {
       $app.innerHTML = `${topbar()}
-        <button class="flash" id="card">${badge}${src}<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>
+        <button class="flash ${dir === "t2n" ? gClass(c) : ""}" id="card">${badge}${src}<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>
           <span class="hint">${icon.flip} ${T.tapToFlip}</span></button>
         <button class="btn primary" id="flipbtn">${T.flip}</button>`;
       const flip = () => renderBack(c, dir, null);
@@ -373,7 +385,7 @@
       const needArt = dir === "n2t" && c.pos === "n" && c.g;
       const chars = dir === "n2t" ? L.target.chars : [];
       $app.innerHTML = `${topbar()}
-        <div class="flash" style="min-height:240px">${badge}${src}<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>
+        <div class="flash ${dir === "t2n" ? gClass(c) : ""}" style="min-height:240px">${badge}${src}<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>
           ${dir === "t2n" ? `<button class="icon-btn" id="say" aria-label="${T.listen}" style="border:1px solid var(--line2);border-radius:999px">${icon.speaker}</button>` : ""}</div>
         <form id="f" class="col" autocomplete="off">
           <label for="ans" class="small" style="font-weight:600">${esc(T.answerIn(toName))}${needArt ? T.withArticle : ""}</label>
@@ -426,7 +438,7 @@
       c.ex ? `<div class="col" style="gap:4px"><div class="label">${T.examples}</div><div style="font-size:17px">${esc(c.ex)}</div><div class="small">${esc(c.exN || "")}</div></div>` : "",
       c.note ? `<div class="col" style="gap:4px"><div class="label">${T.noteTitle}</div><div class="note">${esc(c.note)}</div></div>` : ""].join("");
     $app.innerHTML = `${topbar()}
-      <div class="back">
+      <div class="back ${gClass(c)}">
         <div class="head">
           <div class="small" style="font-size:15px">${esc(c.n)}</div>
           <div class="row" style="justify-content:center;flex-wrap:wrap"><span class="answer">${fmtTarget(c)}</span>
@@ -969,7 +981,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const s = SRS.stripAccents(qi.value.toLowerCase());
       const list = cards.filter((c) => !c.hidden && (!wordTag || hasTag(c, wordTag))).filter((c) => !s || SRS.stripAccents((c.t + " " + c.n).toLowerCase()).includes(s))
         .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
-      wl.innerHTML = list.map((c) => `<button class="item" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${status(c)}</span></button>`).join("") || `<div class="empty">–</div>`;
+      wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${status(c)}</span></button>`).join("") || `<div class="empty">–</div>`;
       wl.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => editCard(b.dataset.id, b)));
     }
     qi.oninput = fill;

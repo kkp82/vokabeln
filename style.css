@@ -176,3 +176,11 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 .kb #f, .kb #vf { gap: 8px; }
 .kb .btn { min-height: 44px; }
 .kb .keys button { height: 38px; }
+
+/* Light gender tint for nouns with one clear gender */
+:root { --m-tint: #EEF4FC; --f-tint: #FCF0F3; }
+:root[data-theme="garden"] { --m-tint: #263445; --f-tint: #3A2A30; }
+.flash.tint-m, .back.tint-m { background: var(--m-tint); border-color: var(--m-soft); }
+.flash.tint-f, .back.tint-f { background: var(--f-tint); border-color: var(--f-soft); }
+.item.tint-m { background: var(--m-tint); box-shadow: inset 4px 0 0 var(--m); }
+.item.tint-f { background: var(--f-tint); box-shadow: inset 4px 0 0 var(--f); }
