@@ -7,7 +7,7 @@
   const TEXT = {
     de: {
       hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
-      goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute",
+      goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Gemischt", wotd: "Wort des Tages", days: (n) => `${n} ${n === 1 ? "Tag" : "Tage"}`,
@@ -48,7 +48,7 @@
     },
     en: {
       hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
-      goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today",
+      goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Mixed", wotd: "Word of the day", days: (n) => `${n} ${n === 1 ? "day" : "days"}`,
@@ -338,7 +338,7 @@
         </div>
         <div class="bar"><div style="width:${pct}%"></div></div>
         <div class="small">${T.goal(S.goal, tl.n)}</div>
-        ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${T.nothing} ✓</div>${moreButtons()}`}
+        ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${T.nothing} ✓</div>${doneHint()}${moreButtons()}`}
       </section>
       <div class="tiles">
         ${window.VERBS && L.target.code === "es" ? `<button class="tile" data-go="verbs" style="grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px">${icon.verb}<span class="col" style="gap:2px">${T.verbs}<span class="small" style="font-weight:400">${T.verbsSub}</span></span></button>` : ""}
@@ -371,6 +371,19 @@
     const learned = cards.filter((c) => !c.hidden && !c.arch && c.step >= 0);
     // Weakest first: low step and many mistakes, then shuffle a little.
     return learned.map((c) => [c, c.step - (c.lapses || 0) + Math.random() * 2]).sort((a, b) => a[1] - b[1]).slice(0, 20).map((x) => x[0]);
+  }
+  // Why there is nothing today, and what tomorrow brings.
+  function doneHint() {
+    const [head, tail] = newQueue(), plan = planIds().filter((d) => d !== OWN);
+    if (!head.length && !tail.length) {
+      const msg = plan.length ? T.planDone : T.noPlan;
+      return `<div class="small">${msg}</div><button class="btn small" data-go="topics">${T.topics}</button>`;
+    }
+    const end = new Date(); end.setHours(0, 0, 0, 0); end.setDate(end.getDate() + 2);
+    const dueTmrw = cards.filter((c) => !c.hidden && !c.arch && c.step >= 0 && c.due && c.due < end.getTime()).length;
+    const newTmrw = head.length + Math.min(S.newPerDay, tail.length);
+    const intro = todayLog().intro;
+    return `<div class="small">${intro && tail.length ? T.limitHit(intro) + " " : ""}${T.tomorrow(newTmrw, dueTmrw)}</div>`;
   }
   function moreButtons() {
     const nn = moreNew().length, fp = freePool().length;
