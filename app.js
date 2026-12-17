@@ -174,8 +174,9 @@
   }
 
   // ---------- router ----------
-  let view = "home";
-  function go(v, arg) { document.querySelectorAll(".toast").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
+  let view = "home", updatePending = false;
+  function go(v, arg) {
+    if (updatePending && v === "home") return location.reload(); document.querySelectorAll(".toast").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
     ({ home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
@@ -739,7 +740,13 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   render();
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch(() => {});
+    // A new version was installed: reload once you are back on the home screen.
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController) return;
+      if (view === "home") location.reload(); else updatePending = true;
+    });
   }
   window.__vocab = { get cards() { return cards; }, get settings() { return S; } };
 })();
