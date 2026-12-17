@@ -26,7 +26,7 @@
       aiHint: "Tipp: Mit einem Anthropic-API-Schlüssel in den Einstellungen prüft die App auch Rechtschreibung und ergänzt Beispiele.",
       chAccent: (a, b) => `Schreibweise: ${a} → ${b}`, chArticle: (a, why) => `Artikel ergänzt: ${a}${why ? ` (nach Endung ${why})` : ""}`,
       chFromDeck: "Aus der Top-Liste übernommen", chNative: (a) => `Übersetzung ergänzt: ${a}`, guessed: "geraten – bitte prüfen",
-      exists: "Dieses Wort ist schon in deinen Karten.", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
+      exists: "Dieses Wort ist schon in deinen Karten.", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
       learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", deckProgress: (d) => `${d}-Wörter`,
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", newShort: "Neu",
       last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!",
@@ -67,7 +67,7 @@
       aiHint: "Tip: with an Anthropic API key in Settings, the app also checks spelling and adds examples.",
       chAccent: (a, b) => `Spelling: ${a} → ${b}`, chArticle: (a, why) => `Article added: ${a}${why ? ` (from ending ${why})` : ""}`,
       chFromDeck: "Taken from the word list", chNative: (a) => `Translation added: ${a}`, guessed: "guessed – please check",
-      exists: "This word is already in your cards.", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
+      exists: "This word is already in your cards.", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
       learned: "words learned", streak: "day streak", accuracy: "accuracy", deckProgress: (d) => `${d} words`,
       strength: "How well do you know your words?", perInterval: "Cards per review interval", newShort: "New",
       last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!",
@@ -91,7 +91,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5" };
+  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "" };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
   const saveSettings = () => localStorage.setItem(SKEY, JSON.stringify(S));
@@ -491,8 +491,9 @@
       const bareN = (s) => SRS.stripAccents(stripArt(s.toLowerCase(), L.native.articleWords)[1]);
       for (const line of txt.split("\n")) {
         if (!line) continue;
-        const [w, g, pos, de] = line.split("\t");
-        const e = { w, g, pos, tr: de ? de.split("|") : [] };
+        const [w, g, pos, de, rank] = line.split("\t");
+        const parts = de ? de.split("|").map((x) => x.split("~")) : [];
+        const e = { w, g, pos, tr: parts.map((x) => x[0]), labs: parts.map((x) => (x[1] ? x[1].split(",") : [])), rank: +rank || 99999 };
         const k = w.toLowerCase();
         if (!byT.has(k)) byT.set(k, e);
         const b = SRS.stripAccents(k); if (!byBare.has(b)) byBare.set(b, e);
@@ -504,13 +505,64 @@
   }
   const biLookup = (word) => bi && (bi.byT.get(word.toLowerCase()) || bi.byBare.get(SRS.stripAccents(word.toLowerCase())));
   // Native word -> target words that translate it, e.g. "Schmetterling" -> la mariposa.
+  // Region labels in the word list and what they mean for the learner's chosen variety of Spanish.
+  const LAB = { "Esp.": "Spanien", "Am.": "Lateinamerika", "Méx.": "Mexiko", Chile: "Chile", "Arg.": "Argentinien", "Perú": "Peru", Cuba: "Kuba", "Bol.": "Bolivien",
+    "coloq.": "umgangssprachlich", "ugs.": "umgangssprachlich", "fam.": "umgangssprachlich", "vulg.": "vulgär", "pey.": "abwertend", abwertend: "abwertend", "fig.": "übertragen" };
+  const LATAM = ["Am.", "Méx.", "Chile", "Arg.", "Perú", "Cuba", "Bol."];
+  function labPenalty(labs) {
+    let p = 0;
+    for (const l of labs) {
+      if (l === "vulg.") p += 40000;
+      else if (["coloq.", "ugs.", "fam.", "pey.", "abwertend"].includes(l)) p += 6000;
+      else if (l === "Esp.") p += S.region === "es" ? -500 : S.region ? 30000 : 3000;
+      else if (LATAM.includes(l)) {
+        const ok = S.region === "latam" ? true : S.region === "mx" ? l === "Méx." || l === "Am." : false;
+        p += ok ? (l === "Méx." && S.region === "mx" ? -800 : -300) : S.region === "es" ? 30000 : S.region ? 15000 : l === "Am." || l === "Méx." ? 3000 : 8000;
+      }
+    }
+    return p;
+  }
+  // Native word -> target words that translate it, best first, each with a short note.
   function biReverse(n) {
     if (!bi || !n.trim()) return [];
-    const out = [], seen = new Set();
-    const hits = (bi.rev.get(bi.bareN(n.trim())) || []).map(([, e]) => e);
-    for (const d of L.deck) if (d.n.toLowerCase().split(/;\s*|\s*\/\s*/).map((x) => bi.bareN(x.replace(/\(.*?\)/g, "").trim())).includes(bi.bareN(n.trim()))) hits.unshift({ w: stripArt(d.t, L.target.articleWords)[1], g: d.g || "", tr: [d.n] });
-    for (const e of hits) { if (seen.has(e.w)) continue; seen.add(e.w); out.push(e); }
-    return out.slice(0, 8);
+    const q = bi.bareN(n.trim()), out = [], seen = new Set();
+    const hits = [];
+    for (const d of L.deck.concat(...(L.topics || []).map((t) => t.words))) {
+      const ns = d.n.split(/;\s*/).map((x) => x.replace(/\(.*?\)/g, "").trim());
+      if (ns.some((x) => bi.bareN(x) === q)) {
+        const [, w] = stripArt(d.t.split(" / ")[0], L.target.articleWords);
+        const be = biLookup(w), other = ns.filter((x) => bi.bareN(x) !== q);
+        const extra = be ? be.tr.filter((x) => bi.bareN(x) !== q && bi.bareN(x) !== q + "in" && !other.includes(x)) : [];
+        const o = [...other, ...extra].slice(0, 3);
+        hits.push({ w, g: d.g || "", score: -1, nat: ns.find((x) => bi.bareN(x) === q), note: o.length ? T.alsoMeans + " " + o.join(", ") : "" });
+      }
+    }
+    for (const [i, e] of bi.rev.get(q) || []) {
+      const reg = (L.regional || {})[e.w];
+      const labs = [...(e.labs[i] || []), ...(reg ? [reg] : [])];
+      // Person nouns like "policía": "der Polizist" means el policía, "die Polizei" la policía.
+      const mine = e.tr[i];
+      let g = e.g;
+      if (g === "f" && /^der /i.test(mine) && /a$/.test(e.w) && e.tr.some((x) => bi.bareN(x) === q + "in")) g = "m";
+      const others = e.tr.filter((x) => bi.bareN(x) !== q && bi.bareN(x) !== q + "in").slice(0, 3);
+      const note = [...new Set(labs.map((l) => LAB[l] || l))].join(", ") + (others.length ? (labs.length ? " · " : "") + T.alsoMeans + " " + others.join(", ") : "");
+      hits.push({ w: e.w, g, nat: mine, score: e.rank + i * 400 + labPenalty(labs), note, rare: e.rank > 20000 || labPenalty(labs) >= 6000 });
+    }
+    hits.sort((a, b) => a.score - b.score);
+    for (const h of hits) { if (seen.has(h.w)) continue; seen.add(h.w); out.push(h); }
+    return out.slice(0, 12);
+  }
+  // List of target-word suggestions: the best one recommended, a few more, the rare ones folded away.
+  function pickList(list, nativeWord) {
+    const row = (e, rec) => {
+      const w = (e.g ? articleOf(e.g) + " " : "") + e.w;
+      return `<button type="button" class="item" data-pick="${esc(w)}" data-n="${esc(nativeWord(e))}" style="align-items:center">
+        <span><b style="font-size:17px">${esc(w)}</b>${e.note ? `<br><span class="small">${esc(e.note)}</span>` : ""}</span>${rec ? `<span class="tag new">${T.recommended}</span>` : ""}</button>`;
+    };
+    const main = [list[0], ...list.slice(1).filter((e) => !e.rare).slice(0, 2)];
+    const more = list.slice(1).filter((e) => !main.includes(e));
+    return `<div class="list">${main.map((e, i) => row(e, i === 0)).join("")}</div>
+      ${more.length ? `<details><summary class="small" style="font-weight:600;cursor:pointer;min-height:32px">${T.more(more.length)}</summary><div class="list" style="margin-top:6px">${more.map((e) => row(e, false)).join("")}</div></details>` : ""}`;
   }
   let dict = null, dictFor = null;
   async function loadDict() {
@@ -782,19 +834,19 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="field"><label for="t">${esc(L.target.name)}</label><input id="t" class="input" autocapitalize="off" spellcheck="false" lang="${L.target.code}" placeholder="${esc(T.typeEither(L.target.name, L.native.name))}"></div>
         <div class="keys">${L.target.chars.map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>
         <div class="field"><label for="n">${esc(L.native.name)}</label><input id="n" class="input soft" lang="${L.native.code}"></div>
+        <div id="preview"></div>
         <div class="field"><span class="small" style="font-weight:600">${T.gender}</span>
           <div class="chips" role="group" aria-label="${T.gender}">${gOpts.map(([g, l]) => `<button type="button" class="chip" data-g="${g}" aria-pressed="${g === ""}">${esc(l)}</button>`).join("")}</div></div>
         <div class="field"><span class="small" style="font-weight:600">${T.tagLabel}</span>
           <div class="chips" id="tagchips"></div>
           <input id="newtag" class="input soft" placeholder="${T.newTag}" style="min-height:44px;font-size:15px"></div>
-        <div id="preview"></div>
         <div class="row">${S.apiKey ? `<button type="button" class="btn" id="aibtn" style="flex:1">${T.aiCheck}</button>` : ""}<button class="btn primary" style="flex:2">${T.save}</button></div>
         ${S.apiKey ? "" : `<div class="small">${T.aiHint}</div>`}
       </form>
       <div class="col"><div class="label">${T.waiting}</div>
         <div class="list">${waiting.length ? waiting.slice(0, 30).map((c) => `<div class="item"><span>${fmtTarget(c)}</span><span class="r">${esc(c.n)}</span></div>`).join("") : `<div class="empty">–</div>`}</div></div>`;
     const ti = document.getElementById("t"), ni = document.getElementById("n"), pv = document.getElementById("preview");
-    let gChoice = "", keepSpelling = "";
+    let gChoice = "", keepSpelling = "", pending = null; // pending: recommended [target, native] while choosing
     const chosen = new Set(lastTags);
     const tc = document.getElementById("tagchips"), nt = document.getElementById("newtag");
     function drawTags() {
@@ -812,11 +864,12 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       return cleanup(ti.value, ni.value, gChoice, keepSpelling);
     };
     function showPreview() {
-      ni.placeholder = "";
+      ni.placeholder = ""; pending = null;
       if (!ti.value.trim()) {
         const back = biReverse(ni.value);
         pv.innerHTML = back.length ? `<div class="panel" style="gap:10px"><div class="small" style="font-weight:600">${T.meant}</div>
-          <div class="chips">${back.map((e) => { const w = (e.g ? articleOf(e.g) + " " : "") + e.w; const nn = e.tr.find((d) => bi.bareN(d) === bi.bareN(ni.value)) || ni.value; return `<button type="button" class="chip" data-pick="${esc(w)}" data-n="${esc(nn)}">${esc(w)}</button>`; }).join("")}</div></div>` : "";
+          ${pickList(back, (e) => e.nat || ni.value)}</div>` : "";
+        pending = back[0] ? [(back[0].g ? articleOf(back[0].g) + " " : "") + back[0].w, back[0].nat || ni.value] : null;
         return;
       }
       const r = current();
@@ -825,7 +878,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const asNative = !ai && !r.deckHit && !biLookup(tw) && !(dict && dict.set.has(tw.toLowerCase())) && !ni.value.trim() ? biReverse(ti.value) : [];
       if (asNative.length) {
         pv.innerHTML = `<div class="panel" style="gap:10px"><div class="small" style="font-weight:600">${T.isNative(L.native.name)}</div>
-          <div class="chips">${asNative.map((e) => { const w = (e.g ? articleOf(e.g) + " " : "") + e.w; const nn = e.tr.find((d) => bi.bareN(d) === bi.bareN(ti.value)) || ti.value; return `<button type="button" class="chip" data-pick="${esc(w)}" data-n="${esc(nn)}">${esc(w)}</button>`; }).join("")}</div></div>`;
+          ${pickList(asNative, (e) => e.nat || ti.value)}</div>`;
+        pending = [(asNative[0].g ? articleOf(asNative[0].g) + " " : "") + asNative[0].w, asNative[0].nat || ti.value];
         return;
       }
       if (r.fromBi) ni.placeholder = r.n;
@@ -836,7 +890,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700">${fmtTarget(card)} <span style="font-family:Inter,sans-serif;font-size:16px;font-weight:400;color:var(--muted)">· ${esc(r.n)}</span></div>
         ${r.changes.length ? `<ul class="changes">${r.changes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${r.fromBi ? `<div class="small">${T.fromBi}</div>` : ""}${r.noBi ? `<div class="small">${T.noBi}</div>` : ""}
-        ${r.tr && r.tr.length > 1 ? `<div class="small" style="font-weight:600">${T.meanings}</div><div class="chips">${r.tr.map((d) => `<button type="button" class="chip" data-tr="${esc(d)}" aria-pressed="${nParts.includes(d.toLowerCase())}">${esc(d)}</button>`).join("")}</div>` : ""}
+        ${r.tr && r.tr.length > 1 ? `<div class="small" style="font-weight:600">${T.meanings}</div>${(() => { const chip = (d) => `<button type="button" class="chip" data-tr="${esc(d)}" aria-pressed="${nParts.includes(d.toLowerCase())}">${esc(d)}</button>`;
+          return `<div class="chips">${r.tr.slice(0, 4).map(chip).join("")}</div>${r.tr.length > 4 ? `<details><summary class="small" style="font-weight:600;cursor:pointer;min-height:32px">${T.more(r.tr.length - 4)}</summary><div class="chips" style="margin-top:6px">${r.tr.slice(4).map(chip).join("")}</div></details>` : ""}`; })()}` : ""}
         ${r.alts && r.alts.length ? `<div class="chips">${r.alts.map((a) => `<button type="button" class="chip" data-alt="${esc(a)}">${esc(a)}</button>`).join("")}</div>` : ""}
         ${r.ex ? `<div class="small"><i>${esc(r.ex)}</i> – ${esc(r.exN)}</div>` : ""}
       </div>`;
@@ -882,6 +937,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     };
     document.getElementById("f").onsubmit = (e) => {
       e.preventDefault();
+      if (pending) { ti.value = pending[0]; ni.value = pending[1]; pending = null; ai = null; }
       const r = current();
       if (!r.t || !r.n) return toast(T.needBoth);
       const key = SRS.stripAccents(r.t.toLowerCase());
@@ -992,6 +1048,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.settings}</h1></div>
       <section class="panel">
         <div class="field"><label for="lang">${T.lang}</label><select id="lang" class="input">${langs.map((l) => `<option value="${l.id}" ${l.id === S.lang ? "selected" : ""}>${esc(l.title)} (${esc(l.target.name)} · ${esc(l.native.name)})</option>`).join("")}</select></div>
+        <div class="field"><label for="region">${T.region}</label><select id="region" class="input">${Object.entries(T.regions).map(([k, v]) => `<option value="${k}" ${k === S.region ? "selected" : ""}>${esc(v)}</option>`).join("")}</select><span class="small">${T.regionHelp}</span></div>
         <div class="field"><label for="npd">${T.newPerDay}</label><input id="npd" class="input soft" type="number" min="0" max="50" inputmode="numeric" value="${S.newPerDay}"></div>
         <div class="field"><label for="goal">${T.dailyGoal}</label><input id="goal" class="input soft" type="number" min="5" max="200" inputmode="numeric" value="${S.goal}"></div>
       </section>
@@ -1009,6 +1066,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <p class="small">${T.install} ${T.offline}</p>`;
     const num = (id, lo, hi) => Math.max(lo, Math.min(hi, parseInt(document.getElementById(id).value, 10) || lo));
     document.getElementById("lang").onchange = (e) => { S.lang = e.target.value; saveSettings(); load(); renderSettings(); };
+    document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
     document.getElementById("npd").onchange = () => { S.newPerDay = num("npd", 0, 50); saveSettings(); };
     document.getElementById("goal").onchange = () => { S.goal = num("goal", 5, 200); saveSettings(); };
     document.getElementById("key").onchange = (e) => { S.apiKey = e.target.value.trim(); saveSettings(); };

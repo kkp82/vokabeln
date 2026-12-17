@@ -9,6 +9,12 @@
     chars: ["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"] },
   native: { code: "de", name: "Deutsch", articleWords: ["der", "die", "das"] },
   deckName: "Top 200",
+  // Common Spain / Latin America pairs, so the dictionary can rank by the chosen variety (settings).
+  regional: { nevera: "Esp.", frigorífico: "Esp.", refrigerador: "Am.", heladera: "Arg.", refri: "Méx.", coche: "Esp.", carro: "Am.", ordenador: "Esp.", computadora: "Am.",
+    "móvil": "Esp.", celular: "Am.", zumo: "Esp.", jugo: "Am.", patata: "Esp.", papa: "Am.", conducir: "Esp.", manejar: "Am.", "billete": "Esp.", boleto: "Am.",
+    gafas: "Esp.", lentes: "Am.", piso: "Esp.", departamento: "Am.", coger: "Esp.", agarrar: "Am.", vale: "Esp.", "ómnibus": "Am.", "camión": "Méx.", guagua: "Cuba",
+    chaqueta: "Esp.", chamarra: "Méx.", bolígrafo: "Esp.", pluma: "Méx.", "plátano": "Esp.", banana: "Am.", melocotón: "Esp.", durazno: "Am.", aguacate: "Esp.", palta: "Chile",
+    frijol: "Am.", judía: "Esp.", chamba: "Méx.", lana: "Méx.", chamaco: "Méx.", platicar: "Méx.", tío: "Esp.", güey: "Méx.", madero: "Esp.", poli: "Esp." },
   biUrl: "lang/es-de-dict.tsv", // Spanish -> German word list (FreeDict: Ding es-de + Wiktionary, see es-de-dict.LICENSE.txt)
   wordsUrl: "lang/es-words.txt", // offline spelling list (from the LibreOffice Spanish dictionary, MPL 1.1)
   // Guess the gender of a Spanish noun from its ending. Returns [gender, reason, reliable].

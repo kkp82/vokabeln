@@ -10,4 +10,7 @@ es-de-dict.tsv is built from two FreeDict dictionaries (https://freedict.org):
 
 Changes: merged into one Spanish -> German list (word, gender, part of speech,
 up to 8 German translations with article), the Wiktionary part inverted.
+Word frequencies for ranking: FrequencyWords by Hermit Dave (OpenSubtitles 2018), CC BY-SA 4.0,
+https://github.com/hermitdave/FrequencyWords
+
 This file is distributed under CC BY-SA 3.0 / GPL v2+ like its sources.
