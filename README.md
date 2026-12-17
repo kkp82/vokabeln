@@ -1,0 +1,31 @@
+# Vokabeln – flashcard app
+
+A small installable web app (PWA). No server, no account: cards and progress live on the device
+(browser storage). Works offline after the first visit.
+
+## Use it
+1. Put this folder on any static web host with HTTPS (e.g. GitHub Pages or Netlify).
+2. Open the address on the phone or laptop.
+   - iPhone (Safari): Share → "Zum Home-Bildschirm".
+   - Android / Chrome / Edge: menu → "App installieren".
+3. To move cards between devices: Settings → Export on one, Import on the other.
+
+To try it locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
+
+## Review timing
+New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 → 120 days.
+"Again" restarts at 1 day and repeats the card at the end of the session. "Hard" keeps the gap,
+"Easy" skips a step. Logic is in `srs.js`.
+
+## Languages
+Each language pair is one file in `lang/` (word list, articles, special letters, gender rules).
+`es-de.js` = Spanish for German speakers (Top 200). `de-en.js` = German for English speakers (starter deck).
+Add a pair by copying a file, adding a `<script>` line in `index.html` and listing it in `sw.js`.
+The language is chosen in Settings; each pair keeps its own cards.
+
+## Checking new words
+- Offline: spelling and accents from a Spanish word list (`lang/es-words.txt`, built from the
+  LibreOffice Spanish dictionary, MPL 1.1 – see `lang/es-words-LICENSE.txt`), the article from the
+  word ending, and the Top-200 list.
+- Optional: an Anthropic API key in Settings adds a full AI check (spelling, gender, plural, example
+  sentence). The key stays on the device.
