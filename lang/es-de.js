@@ -134,9 +134,9 @@
 },
 {
 "t": "que",
-"n": "dass",
+"n": "dass; der/die/das (Relativ)",
 "pos": "conj",
-"note": "Auch Relativpronomen: der/die/das."
+"note": "Fragewort „was“ = qué."
 },
 {
 "t": "y",
@@ -160,9 +160,9 @@
 },
 {
 "t": "ser",
-"n": "sein",
+"n": "sein (Wesen, dauerhaft)",
 "pos": "v",
-"note": "Für dauerhafte Eigenschaften: Soy alemán."
+"note": "Wer/was jemand ist: Soy alemán. Soy alto."
 },
 {
 "t": "no",
@@ -171,14 +171,15 @@
 },
 {
 "t": "haber",
-"n": "haben",
+"n": "haben / es gibt",
 "pos": "v",
-"note": "Hilfsverb. hay = es gibt."
+"note": "Hilfsverb: he comido = ich habe gegessen. hay = es gibt. Besitzen = tener."
 },
 {
 "t": "por",
-"n": "durch; wegen; für",
-"pos": "prep"
+"n": "durch; wegen; für (Grund)",
+"pos": "prep",
+"note": "Grund, Weg, Austausch: gracias por todo. Zweck/Empfänger = para."
 },
 {
 "t": "con",
@@ -187,24 +188,27 @@
 },
 {
 "t": "para",
-"n": "für; um zu",
-"pos": "prep"
+"n": "für (Zweck, Empfänger); um zu",
+"pos": "prep",
+"note": "Es para ti. Grund = por."
 },
 {
 "t": "como",
-"n": "wie",
-"pos": "conj"
+"n": "wie (Vergleich)",
+"pos": "conj",
+"note": "Ohne Akzent. Fragewort = cómo."
 },
 {
 "t": "estar",
-"n": "sein",
+"n": "sein (Zustand, Ort)",
 "pos": "v",
-"note": "Für Zustand und Ort: Estoy cansado."
+"note": "Wie/wo jemand ist: Estoy cansado. Estoy en casa."
 },
 {
 "t": "tener",
-"n": "haben",
-"pos": "v"
+"n": "haben (besitzen)",
+"pos": "v",
+"note": "Tengo un perro = Ich habe einen Hund. Hilfsverb ist haber."
 },
 {
 "t": "todo",
@@ -234,8 +238,9 @@
 },
 {
 "t": "poder",
-"n": "können",
-"pos": "v"
+"n": "können (fähig sein, dürfen)",
+"pos": "v",
+"note": "¿Puedo entrar? Gelernt können (z. B. schwimmen) = saber."
 },
 {
 "t": "decir",
@@ -249,7 +254,7 @@
 },
 {
 "t": "ir",
-"n": "gehen; fahren",
+"n": "gehen; fahren (hin)",
 "pos": "v"
 },
 {
@@ -260,9 +265,9 @@
 },
 {
 "t": "si",
-"n": "wenn; ob",
+"n": "wenn (Bedingung); ob",
 "pos": "conj",
-"note": "Ohne Akzent. sí = ja."
+"note": "Ohne Akzent. sí = ja. Zeitlich „wenn“ = cuando."
 },
 {
 "t": "ya",
@@ -287,8 +292,9 @@
 },
 {
 "t": "cuando",
-"n": "wenn; als",
-"pos": "conj"
+"n": "wenn (zeitlich); als",
+"pos": "conj",
+"note": "Bedingung „wenn“ = si."
 },
 {
 "t": "él",
@@ -320,13 +326,15 @@
 },
 {
 "t": "saber",
-"n": "wissen",
-"pos": "v"
+"n": "wissen; können (gelernt)",
+"pos": "v",
+"note": "Fakten wissen oder etwas gelernt haben: Sé nadar. Personen/Orte kennen = conocer."
 },
 {
 "t": "qué",
-"n": "was",
-"pos": "pron"
+"n": "was (Frage)",
+"pos": "pron",
+"note": "Mit Akzent. que = dass."
 },
 {
 "t": "sobre",
@@ -378,8 +386,9 @@
 },
 {
 "t": "así",
-"n": "so",
-"pos": "adv"
+"n": "so (auf diese Weise)",
+"pos": "adv",
+"note": "Así es. Vor Adjektiv = tan."
 },
 {
 "t": "primero",
@@ -393,8 +402,9 @@
 },
 {
 "t": "grande",
-"n": "groß",
-"pos": "adj"
+"n": "groß (Größe)",
+"pos": "adj",
+"note": "Körpergröße = alto."
 },
 {
 "t": "llegar",
@@ -414,7 +424,7 @@
 },
 {
 "t": "ella",
-"n": "sie",
+"n": "sie (Einzahl)",
 "pos": "pron",
 "note": "Einzahl: sie (eine Frau)."
 },
@@ -433,9 +443,9 @@
 },
 {
 "t": "bien",
-"n": "gut",
+"n": "gut (Adverb)",
 "pos": "adv",
-"note": "Adverb: Estoy bien."
+"note": "Estoy bien. Adjektiv = bueno."
 },
 {
 "t": "poco",
@@ -449,7 +459,7 @@
 },
 {
 "t": "entonces",
-"n": "dann; also",
+"n": "dann (in dem Fall); also",
 "pos": "adv"
 },
 {
@@ -476,15 +486,15 @@
 },
 {
 "t": "tan",
-"n": "so",
+"n": "so (+ Adjektiv)",
 "pos": "adv",
-"note": "tan grande = so groß."
+"note": "tan grande = so groß. „auf diese Weise“ = así."
 },
 {
 "t": "donde",
-"n": "wo",
+"n": "wo (im Relativsatz)",
 "pos": "adv",
-"note": "Ohne Akzent im Relativsatz."
+"note": "la casa donde vivo. Fragewort = dónde."
 },
 {
 "t": "ahora",
@@ -519,7 +529,7 @@
 },
 {
 "t": "llevar",
-"n": "tragen; bringen",
+"n": "tragen; (mit)bringen",
 "pos": "v"
 },
 {
@@ -576,10 +586,10 @@
 },
 {
 "t": "el país",
-"n": "das Land",
+"n": "das Land (Staat)",
 "pos": "n",
 "g": "m",
-"note": "Mit Akzent auf dem í."
+"note": "Mit Akzent auf dem í. Boden/Erde = la tierra."
 },
 {
 "t": "tres",
@@ -598,13 +608,15 @@
 },
 {
 "t": "tomar",
-"n": "nehmen; trinken",
-"pos": "v"
+"n": "nehmen; (etwas) trinken",
+"pos": "v",
+"note": "¿Qué quieres tomar? = Was möchtest du trinken?"
 },
 {
 "t": "conocer",
-"n": "kennen; kennenlernen",
-"pos": "v"
+"n": "kennen (Person, Ort); kennenlernen",
+"pos": "v",
+"note": "Conozco Madrid. Wissen (Fakten) = saber."
 },
 {
 "t": "vivir",
@@ -718,8 +730,9 @@
 },
 {
 "t": "venir",
-"n": "kommen",
-"pos": "v"
+"n": "kommen (hierher)",
+"pos": "v",
+"note": "Weggehen/hingehen = ir."
 },
 {
 "t": "gustar",
@@ -784,7 +797,7 @@
 },
 {
 "t": "la noche",
-"n": "die Nacht; der Abend",
+"n": "die Nacht; der (späte) Abend",
 "pos": "n",
 "g": "f"
 },
@@ -927,7 +940,7 @@
 },
 {
 "t": "la tierra",
-"n": "die Erde; das Land",
+"n": "die Erde; das Land (Boden)",
 "pos": "n",
 "g": "f"
 },
@@ -946,13 +959,13 @@
 },
 {
 "t": "la mañana",
-"n": "der Morgen; der Vormittag",
+"n": "der Morgen (Tageszeit)",
 "pos": "n",
 "g": "f"
 },
 {
 "t": "la tarde",
-"n": "der Nachmittag",
+"n": "der Nachmittag; der frühe Abend",
 "pos": "n",
 "g": "f",
 "note": "Als Adverb: tarde = spät."
@@ -977,16 +990,16 @@
 },
 {
 "t": "el niño",
-"n": "das Kind",
+"n": "das Kind (Junge)",
 "pos": "n",
 "g": "m",
 "note": "la niña = das Mädchen."
 },
 {
 "t": "bueno",
-"n": "gut",
+"n": "gut (Adjektiv)",
 "pos": "adj",
-"note": "Vor männl. Substantiv: buen."
+"note": "Vor männl. Substantiv: buen. Adverb = bien."
 },
 {
 "t": "mejor",
@@ -1026,7 +1039,7 @@
 },
 {
 "t": "alto",
-"n": "hoch; groß",
+"n": "hoch; groß (Körpergröße)",
 "pos": "adj"
 },
 {
@@ -1082,7 +1095,7 @@
 },
 {
 "t": "mañana",
-"n": "morgen",
+"n": "morgen (Zeitangabe)",
 "pos": "adv",
 "note": "Ohne Artikel = morgen. la mañana = der Morgen."
 },
@@ -1093,8 +1106,9 @@
 },
 {
 "t": "mientras",
-"n": "während",
-"pos": "conj"
+"n": "während (+ Satz)",
+"pos": "conj",
+"note": "mientras como = während ich esse. Vor Nomen = durante."
 },
 {
 "t": "aunque",
@@ -1108,8 +1122,9 @@
 },
 {
 "t": "durante",
-"n": "während",
-"pos": "prep"
+"n": "während (+ Nomen)",
+"pos": "prep",
+"note": "durante la cena. Vor Satz = mientras."
 },
 {
 "t": "antes",
@@ -1118,7 +1133,7 @@
 },
 {
 "t": "luego",
-"n": "später; dann",
+"n": "dann (danach); später",
 "pos": "adv"
 },
 {
@@ -1138,13 +1153,13 @@
 },
 {
 "t": "cómo",
-"n": "wie",
+"n": "wie (Frage)",
 "pos": "adv",
 "note": "Fragewort: ¿Cómo estás?"
 },
 {
 "t": "dónde",
-"n": "wo",
+"n": "wo (Frage)",
 "pos": "adv",
 "note": "Fragewort: ¿Dónde está?"
 },
@@ -1172,13 +1187,13 @@
 },
 {
 "t": "usted",
-"n": "Sie",
+"n": "Sie (höflich)",
 "pos": "pron",
 "note": "Höfliche Anrede."
 },
 {
 "t": "ellos",
-"n": "sie",
+"n": "sie (Mehrzahl)",
 "pos": "pron",
 "note": "Mehrzahl."
 },

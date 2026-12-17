@@ -96,8 +96,12 @@
     log = JSON.parse(localStorage.getItem(lk()) || "{}");
     // Add deck words that are not yet in the store (keeps progress on existing ones).
     const have = new Set(cards.map((c) => c.id));
+    const byOrder = new Map(cards.filter((c) => c.src === "deck").map((c) => [c.order, c]));
     L.deck.forEach((d, i) => {
       const id = "d:" + d.t + "|" + d.n;
+      // Word list updated (e.g. clearer translation): keep the progress, take the new text.
+      const old = byOrder.get(i);
+      if (!have.has(id) && old && old.t === d.t) { Object.assign(old, { id, n: d.n, note: d.note || "", pos: d.pos, g: d.g || "" }); have.add(id); return; }
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", step: -1, due: null, created: Date.now() });
     });
     (L.extra || []).forEach((d, i) => {
