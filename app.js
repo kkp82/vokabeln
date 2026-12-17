@@ -6,7 +6,7 @@
   // ---------- UI text ----------
   const TEXT = {
     de: {
-      hello: "¡Hola!", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
+      hello: "¡Hola!", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
       goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
@@ -47,7 +47,7 @@
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
     en: {
-      hello: "Hallo!", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
+      hello: "Hallo!", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
       goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
@@ -91,7 +91,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "" };
+  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
   const saveSettings = () => localStorage.setItem(SKEY, JSON.stringify(S));
@@ -155,6 +155,7 @@
     list: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--m)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
     gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     flip: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>',
+    muted: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM16 9l6 6M22 9l-6 6"/></svg>',
     speaker: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
     verb: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/></svg>',
     tag: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
@@ -175,9 +176,20 @@
     return esc(c.t);
   }
   function genderTag(g) { return g ? `<span class="tag ${g}">${{ m: T.masc, f: T.fem, n: T.neut }[g]}</span>` : ""; }
+  // Sound on/off button (shown on home, in study and in the verb trainer); remembered.
+  const muteBtn = () => `<button class="icon-btn mute-btn" aria-pressed="${!!S.mute}" aria-label="${S.mute ? T.soundOn : T.soundOff}" title="${S.mute ? T.soundOn : T.soundOff}">${S.mute ? icon.muted : icon.speaker}</button>`;
+  document.documentElement.classList.toggle("muted", !!S.mute);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".mute-btn"); if (!b) return;
+    S.mute = !S.mute; saveSettings();
+    if (S.mute && "speechSynthesis" in window) speechSynthesis.cancel();
+    document.documentElement.classList.toggle("muted", !!S.mute);
+    document.querySelectorAll(".mute-btn").forEach((x) => (x.outerHTML = muteBtn()));
+    toast(S.mute ? T.mutedToast : T.soundToast);
+  });
   function speak(text, lang) {
     try {
-      if (!("speechSynthesis" in window)) return;
+      if (S.mute || !("speechSynthesis" in window)) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang; u.rate = 0.9;
@@ -276,7 +288,7 @@
     const pct = Math.min(100, Math.round((tl.n / S.goal) * 100));
     const dirs = [["n2t", T.dirN2T(L.native.name, L.target.name)], ["t2n", T.dirN2T(L.target.name, L.native.name)], ["mix", T.dirMix]];
     $app.innerHTML = `
-      <div class="row between"><h1>${esc(T.hello)}</h1><span class="pill streak">${icon.flame} ${T.days(streak())}</span></div>
+      <div class="row between"><h1>${esc(T.hello)}</h1><span class="row" style="gap:6px">${muteBtn()}<span class="pill streak">${icon.flame} ${T.days(streak())}</span></span></div>
       <section class="panel" aria-label="${T.today}">
         <div class="label">${T.today}</div>
         <div class="stats3">
@@ -359,7 +371,7 @@
   function topbar() {
     const pct = Math.round((sess.done / sess.total) * 100);
     return `<div class="topbar"><button class="icon-btn" id="quit" aria-label="${T.close}">${icon.x}</button>
-      <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(sess.done + 1, sess.total)}/${sess.total}</span></div>`;
+      <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(sess.done + 1, sess.total)}/${sess.total}</span>${muteBtn()}</div>`;
   }
 
   function renderStudy() {
@@ -694,7 +706,7 @@
       bottom = verdict + table + `<button class="btn primary" id="vnext">${T.next}</button>`;
     }
     $app.innerHTML = `<div class="topbar"><button class="icon-btn" id="vquit" aria-label="${T.close}">${icon.x}</button>
-        <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(vs.done + 1, vs.total)}/${vs.total}</span></div>
+        <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(vs.done + 1, vs.total)}/${vs.total}</span>${muteBtn()}</div>
       <details ${vs.done === 0 && !vs.res ? "open" : ""}><summary class="small" style="font-weight:600;cursor:pointer;min-height:32px">${T.tenses}</summary>
         <div class="chips" style="margin-top:8px">${tchips}<button class="chip" id="vvos" aria-pressed="${S.vVos}">${T.vos}</button></div></details>
       <div class="flash" style="min-height:200px;flex:0 0 auto;padding:28px 22px">

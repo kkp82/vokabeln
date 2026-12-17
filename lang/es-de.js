@@ -3809,6 +3809,56 @@
 ]
 },
 {
+"id": "essen-obst",
+"name": "Lebensmittel · Obst",
+"words": []
+},
+{
+"id": "essen-gemuese",
+"name": "Lebensmittel · Gemüse",
+"words": []
+},
+{
+"id": "essen-gewuerze",
+"name": "Lebensmittel · Kräuter & Gewürze",
+"words": []
+},
+{
+"id": "essen-fleisch",
+"name": "Lebensmittel · Fleisch & Wurst",
+"words": []
+},
+{
+"id": "essen-fisch",
+"name": "Lebensmittel · Fisch & Meeresfrüchte",
+"words": []
+},
+{
+"id": "essen-milch",
+"name": "Lebensmittel · Milchprodukte & Eier",
+"words": []
+},
+{
+"id": "essen-brot",
+"name": "Lebensmittel · Brot, Getreide & Hülsenfrüchte",
+"words": []
+},
+{
+"id": "essen-getraenke",
+"name": "Lebensmittel · Getränke",
+"words": []
+},
+{
+"id": "essen-suess",
+"name": "Lebensmittel · Süßes & Nachspeisen",
+"words": []
+},
+{
+"id": "essen-kochen",
+"name": "Lebensmittel · Kochen & Küche",
+"words": []
+},
+{
 "id": "essen",
 "name": "Essen & Trinken",
 "words": [

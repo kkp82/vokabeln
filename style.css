@@ -184,3 +184,6 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 .flash.tint-f, .back.tint-f { background: var(--f-tint); border-color: var(--f-soft); }
 .item.tint-m { background: var(--m-tint); box-shadow: inset 4px 0 0 var(--m); }
 .item.tint-f { background: var(--f-tint); box-shadow: inset 4px 0 0 var(--f); }
+.muted #say { display: none; }
+.mute-btn[aria-pressed="true"] { color: var(--f); }
+.topbar .mute-btn { flex: none; }
