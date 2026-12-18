@@ -724,8 +724,9 @@
 "g": "m"
 },
 {
-"t": "quizá",
+"t": "quizá / quizás",
 "n": "vielleicht",
+"note": "quizá und quizás sind gleich, beides ist richtig. Gleiche Bedeutung: tal vez",
 "ex": "Quizá llueva mañana.",
 "exN": "Vielleicht regnet es morgen.",
 "pos": "other"
@@ -801,13 +802,6 @@
 "n": "in Richtung; gegen (zeitlich)",
 "ex": "Caminamos hacia el río.",
 "exN": "Wir gingen in Richtung Fluss.",
-"pos": "other"
-},
-{
-"t": "quizás",
-"n": "vielleicht",
-"ex": "Quizás nos vemos el lunes.",
-"exN": "Vielleicht sehen wir uns am Montag.",
 "pos": "other"
 },
 {
@@ -14340,7 +14334,8 @@
 },
 {
 "t": "tal vez",
-"n": "vielleicht",
+"n": "vielleicht (2 Wörter)",
+"note": "Gleiche Bedeutung wie quizá / quizás",
 "pos": "adv",
 "ex": "Tal vez mañana.",
 "exN": "Vielleicht morgen."

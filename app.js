@@ -159,6 +159,17 @@
       if (mine && d.tags && !mine.tags) mine.tags = d.tags;
       if (!have.has(id)) cards.push({ id, src: "user", tags: d.tags || [], t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() + i });
     });
+    // A theme word that was merged into another card ("quizás" into "quizá / quizás"): keep the
+    // better progress on the merged card and drop the old one.
+    const valid = new Set((L.topics || []).flatMap((tp) => tp.words.map((d) => "t:" + tp.id + ":" + d.t + "|" + d.n)));
+    const vars = (t) => t.split(" / ").map((x) => x.trim());
+    cards = cards.filter((o) => {
+      if (!o.id.startsWith("t:") || valid.has(o.id) || o.hidden) return true;
+      const into = cards.find((c) => c !== o && c.deck === o.deck && valid.has(c.id) && c.t.includes(" / ") && vars(c.t).includes(first(o.t)));
+      if (!into) return true;
+      if ((o.step ?? -1) > (into.step ?? -1)) Object.assign(into, { step: o.step, due: o.due, lapses: o.lapses || 0 });
+      return false;
+    });
     persist();
   }
   const persist = () => { localStorage.setItem(ck(), JSON.stringify(cards)); localStorage.setItem(lk(), JSON.stringify(log)); };
