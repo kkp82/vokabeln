@@ -26,7 +26,7 @@
       aiHint: "Tipp: Mit einem Anthropic-API-Schlüssel in den Einstellungen prüft die App auch Rechtschreibung und ergänzt Beispiele.",
       chAccent: (a, b) => `Schreibweise: ${a} → ${b}`, chArticle: (a, why) => `Artikel ergänzt: ${a}${why ? ` (nach Endung ${why})` : ""}`,
       chFromDeck: "Aus der Top-Liste übernommen", chNative: (a) => `Übersetzung ergänzt: ${a}`, guessed: "geraten – bitte prüfen",
-      exists: "Dieses Wort ist schon in deinen Karten.", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
+      exists: "Dieses Wort ist schon in deinen Karten.", dupNew: "noch nicht gelernt", dupLearning: "wird schon gelernt", dupArch: "als „kenne ich“ archiviert", dupQueued: "Kommt in deiner nächsten Runde dran", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
       learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", deckProgress: (d) => `${d}-Wörter`,
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", newShort: "Neu",
       last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!",
@@ -67,7 +67,7 @@
       aiHint: "Tip: with an Anthropic API key in Settings, the app also checks spelling and adds examples.",
       chAccent: (a, b) => `Spelling: ${a} → ${b}`, chArticle: (a, why) => `Article added: ${a}${why ? ` (from ending ${why})` : ""}`,
       chFromDeck: "Taken from the word list", chNative: (a) => `Translation added: ${a}`, guessed: "guessed – please check",
-      exists: "This word is already in your cards.", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
+      exists: "This word is already in your cards.", dupNew: "not learned yet", dupLearning: "already learning", dupArch: "archived as known", dupQueued: "Comes up in your next round", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
       learned: "words learned", streak: "day streak", accuracy: "accuracy", deckProgress: (d) => `${d} words`,
       strength: "How well do you know your words?", perInterval: "Cards per review interval", newShort: "New",
       last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!",
@@ -306,7 +306,10 @@
       if (g) g.push(c);
     }
     for (const [k, g] of groups) g.sort(k === OWN ? (a, b) => (a.created || 0) - (b.created || 0) : (a, b) => (a.order ?? 0) - (b.order ?? 0));
-    const head = ownFirst() ? groups.get(OWN) : [];
+    const boosted = cards.filter((c) => c.boost && !c.hidden && !c.arch && c.step < 0).sort((a, b) => a.boost - b.boost);
+    const isB = new Set(boosted);
+    for (const g of groups.values()) for (let i = g.length - 1; i >= 0; i--) if (isB.has(g[i])) g.splice(i, 1);
+    const head = [...boosted, ...(ownFirst() ? groups.get(OWN) : [])];
     const rest = ids.filter((id) => !(id === OWN && ownFirst())).map((id) => groups.get(id)).filter((g) => g.length);
     let tail = [];
     if (S.newMix) { // take one word from each deck in turn
@@ -395,6 +398,24 @@
     const newTmrw = head.length + Math.min(S.newPerDay, tail.length);
     const intro = todayLog().intro;
     return `<div class="small">${intro && tail.length ? T.limitHit(intro) + " " : ""}${T.tomorrow(newTmrw, dueTmrw)}</div>`;
+  }
+  // Adding a word you already have: offer to pull that card into the next round right away.
+  function showDup(c) {
+    document.getElementById("dupbox")?.remove();
+    const box = document.createElement("section");
+    box.id = "dupbox"; box.className = "panel"; box.setAttribute("role", "status");
+    const where = c.src === "deck" ? (c.deck && c.deck !== "top200" ? allTags().get(c.deck) || c.deck : L.deckName) : T.ownWords;
+    const state = c.arch ? T.dupArch : c.step < 0 ? T.dupNew : T.dupLearning;
+    box.innerHTML = `<b>${T.exists}</b><div><span style="font-weight:600">${esc(c.t)}</span> – ${esc(c.n)}</div>
+      <div class="small">${esc(where)} · ${state}</div>
+      <button class="btn primary" id="duplearn">${T.learnNow}</button>`;
+    document.getElementById("f").after(box);
+    box.scrollIntoView({ block: "nearest" });
+    document.getElementById("duplearn").onclick = () => {
+      c.arch = false; c.boost = Date.now();
+      if (c.step >= 0) c.due = Date.now(); // already learning: due now
+      persist(); box.remove(); toast(T.dupQueued);
+    };
   }
   function moreButtons() {
     const nn = moreNew().length, fp = freePool().length;
@@ -577,7 +598,7 @@
     tl.n++; if (g !== "again") tl.ok++;
     // Free practice never changes the schedule; other practice only records mistakes.
     if (sess.practice !== "free" && (!sess.practice || g === "again")) {
-      if (c.step < 0 && (c.src === "deck" || !ownFirst())) tl.intro++;
+      if (c.step < 0 && !c.boost && (c.src === "deck" || !ownFirst())) tl.intro++;
       Object.assign(c, SRS.schedule(c, g));
     }
     sess.queue.shift();
@@ -1088,7 +1109,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const r = current();
       if (!r.t || !r.n) return toast(T.needBoth);
       const key = SRS.stripAccents(r.t.toLowerCase());
-      if (cards.some((c) => !c.hidden && SRS.stripAccents(c.t.toLowerCase()) === key)) return toast(T.exists);
+      const dup = cards.find((c) => !c.hidden && SRS.stripAccents(c.t.toLowerCase()) === key);
+      if (dup) return showDup(dup);
       cards.push({ id: "u:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), src: "user", t: r.t, n: r.n, g: r.g, pos: r.pos, note: r.note || "",
         plural: r.plural || "", ex: r.ex || "", exN: r.exN || "", tags: [...chosen], step: -1, due: null, created: Date.now() });
       lastTags = [...chosen];
