@@ -17,7 +17,7 @@
       you: "Du", correct: "Richtig", countWrong: "Als Fehler zählen", countRight: "War nur ein Tippfehler – richtig zählen", next: "Weiter",
       didYouKnow: "Wusstest du es?", again: "Nochmal", hard: "Schwer", good: "Gut", easy: "Leicht",
       inDays: (n) => (n === 0 ? "heute" : n === 1 ? "morgen" : `in ${n} Tagen`),
-      masc: "maskulin", fem: "feminin", neut: "neutrum", listen: "Aussprache anhören", noteTitle: "Merkhilfe",
+      masc: "maskulin", fem: "feminin", neut: "neutrum", listen: "Aussprache anhören", noteTitle: "Merkhilfe", alsoRight: "Auch richtig!", synMeant: (a, b) => `„${a}“ bedeutet dasselbe. Hier war „${b}“ gemeint.`, alsoOkBtn: "Meine Antwort war auch richtig", alsoOkSaved: "Wird bei dieser Karte ab jetzt als richtig gezählt", sameMeaning: "Gleiche Bedeutung", alsoOkField: "Auch richtig (mit Komma trennen)",
       pos: { n: "Substantiv", v: "Verb", adj: "Adjektiv", adv: "Adverb", prep: "Präposition", conj: "Konjunktion", pron: "Pronomen", num: "Zahl", phr: "Ausdruck", art: "Artikel" },
       doneTitle: "Geschafft! ¡Muy bien!", doneText: (n, p) => `${n} Karten gelernt, ${p}% richtig.`, home: "Zur Startseite",
       newWord: "Neues Wort", target: (t) => t, native: (n) => n, gender: "Artikel", none: "keiner",
@@ -58,7 +58,7 @@
       you: "You", correct: "Correct", countWrong: "Count as mistake", countRight: "Just a typo – count as correct", next: "Next",
       didYouKnow: "Did you know it?", again: "Again", hard: "Hard", good: "Good", easy: "Easy",
       inDays: (n) => (n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`),
-      masc: "masculine", fem: "feminine", neut: "neuter", listen: "Play pronunciation", noteTitle: "Memory hook",
+      masc: "masculine", fem: "feminine", neut: "neuter", listen: "Play pronunciation", noteTitle: "Memory hook", alsoRight: "Also right!", synMeant: (a, b) => `“${a}” means the same. This card was asking for “${b}”.`, alsoOkBtn: "My answer was right too", alsoOkSaved: "Counted as right on this card from now on", sameMeaning: "Same meaning", alsoOkField: "Also right (separate with commas)",
       pos: { n: "noun", v: "verb", adj: "adjective", adv: "adverb", prep: "preposition", conj: "conjunction", pron: "pronoun", num: "number", phr: "phrase", art: "article" },
       doneTitle: "Done! Sehr gut!", doneText: (n, p) => `${n} cards reviewed, ${p}% correct.`, home: "Home",
       newWord: "New word", target: (t) => t, native: (n) => n, gender: "Article", none: "none",
@@ -100,7 +100,7 @@
   const ck = () => `vocab:${L.id}:cards`;
   const lk = () => `vocab:${L.id}:log`;
   function load() {
-    L = window.LANGS[S.lang];
+    L = window.LANGS[S.lang]; synMap = null;
     T = TEXT[L.ui] || TEXT.en;
     document.documentElement.lang = L.ui;
     document.title = L.title;
@@ -481,13 +481,36 @@
         if (!inp.value.trim()) return;
         const answer = dir === "n2t" ? c.t : c.n;
         const arts = dir === "n2t" ? L.target.articleWords : L.native.articleWords;
-        renderBack(c, dir, { typed: inp.value.trim(), ...SRS.check(inp.value, answer, arts) });
+        renderBack(c, dir, { typed: inp.value.trim(), ...checkAnswer(c, dir, inp.value, answer, arts) });
       };
       document.getElementById("idk").onclick = () => renderBack(c, dir, { typed: "", result: "wrong", expected: dir === "n2t" ? c.t : c.n });
       const say = document.getElementById("say");
       if (say) say.onclick = () => speak(c.ex || c.t, L.target.tts);
     }
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
+  }
+
+  // Exact synonyms (from the word list) and answers you marked as "also right" count as right.
+  var synMap = null;
+  function synonymsOf(c) {
+    if (!synMap) {
+      const bare = (t) => stripArt(t.split(" / ")[0].trim(), L.target.articleWords)[1].toLowerCase();
+      const forms = new Map();
+      for (const x of cards) if (!x.hidden) { const b = bare(x.t); if (!forms.has(b) || x.src === "deck") forms.set(b, x.t); }
+      synMap = new Map(); synMap.bare = bare;
+      for (const g of L.synonyms || []) for (const w of g) { const b = bare(w); synMap.set(b, g.map(bare).filter((o) => o !== b).map((o) => forms.get(o) || o)); }
+    }
+    return synMap.get(synMap.bare(c.t)) || [];
+  }
+  function checkAnswer(c, dir, typed, answer, arts) {
+    const r = SRS.check(typed, answer, arts);
+    if (r.result === "right") return r;
+    const alts = dir === "n2t" ? [...(c.alt || []), ...synonymsOf(c)] : c.altN || [];
+    for (const a of alts) {
+      const r2 = SRS.check(typed, a, arts);
+      if (r2.result === "right") return { ...r2, result: "right", syn: a, expected: answer };
+    }
+    return r;
   }
 
   function diffHtml(arr, cls) { return arr.map(([ch, bad]) => (bad ? `<span class="${cls}">${esc(ch)}</span>` : esc(ch))).join(""); }
@@ -499,7 +522,7 @@
     if (!res) {
       actions = `<div class="small" style="text-align:center;font-weight:600">${T.didYouKnow}</div><div class="grades">${g("again")}${g("hard")}${g("good")}${g("easy")}</div>`;
     } else if (res.result === "right") {
-      verdict = `<div class="verdict ok"><div class="title">${icon.check} ${T.right}</div></div>`;
+      verdict = `<div class="verdict ok"><div class="title">${icon.check} ${res.syn ? T.alsoRight : T.right}</div>${res.syn ? `<div class="small">${T.synMeant(res.typed, dir === "n2t" ? c.t : c.n)}</div>` : ""}</div>`;
       actions = `<div class="grades three">${g("hard")}${g("good", true)}${g("easy")}</div>`;
     } else {
       const d = SRS.diff(res.typed, res.matched || res.expected);
@@ -509,10 +532,13 @@
       actions = almost
         ? `<button class="btn primary" data-grade="again">${T.countWrong} · ${T.next}</button><button class="btn" data-grade="hard">${T.countRight}</button>`
         : `<button class="btn primary" data-grade="again">${T.next}</button>`;
+      if (res.typed) actions += `<button class="btn ghost small" id="alsook">${T.alsoOkBtn}</button>`;
     }
+    const syns = synonymsOf(c), mine = c.alt || [];
     const extra = [c.plural ? `<div class="small">${T.plural}: ${esc(c.plural)}</div>` : "",
       c.ex ? `<div class="col" style="gap:4px"><div class="label">${T.examples}</div><div style="font-size:17px">${esc(c.ex)}</div><div class="small">${esc(c.exN || "")}</div></div>` : "",
-      c.note ? `<div class="col" style="gap:4px"><div class="label">${T.noteTitle}</div><div class="note">${esc(c.note)}</div></div>` : ""].join("");
+      c.note ? `<div class="col" style="gap:4px"><div class="label">${T.noteTitle}</div><div class="note">${esc(c.note)}</div></div>` : "",
+      syns.length || mine.length ? `<div class="small"><b>${T.sameMeaning}:</b> ${esc([...syns, ...mine].join(", "))}</div>` : ""].join("");
     $app.innerHTML = `${topbar()}
       <div class="back ${gClass(c)}">
         <div class="head">
@@ -531,6 +557,13 @@
       persist(); toast(T.archived); renderStudy();
     };
     document.getElementById("say").onclick = () => speak(c.ex || c.t, L.target.tts);
+    const ao = document.getElementById("alsook");
+    if (ao) ao.onclick = () => {
+      // Your answer was a real synonym: accept it on this card from now on.
+      const key = dir === "n2t" ? "alt" : "altN";
+      c[key] = [...new Set([...(c[key] || []), res.typed])]; persist(); toast(T.alsoOkSaved);
+      renderBack(c, dir, { ...res, result: "right", syn: res.typed });
+    };
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
     $app.querySelectorAll("[data-grade]").forEach((b) => (b.onclick = () => grade(c, b.dataset.grade)));
     if (res && res.result === "right") speak(c.ex || c.t, L.target.tts);
@@ -1096,6 +1129,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     box.innerHTML = `<div class="field"><label>${esc(L.target.name)}</label><input class="input soft" name="t" value="${esc(c.t)}"></div>
       <div class="field"><label>${esc(L.native.name)}</label><input class="input soft" name="n" value="${esc(c.n)}"></div>
       <div class="field"><label>${T.noteTitle}</label><input class="input soft" name="note" value="${esc(c.note || "")}"></div>
+      <div class="field"><label>${T.alsoOkField}</label><input class="input soft" name="alt" value="${esc((c.alt || []).join(", "))}"></div>
       <div class="field"><label>${T.exField}</label><input class="input soft" name="ex" lang="${L.target.code}" value="${esc(c.ex || "")}"></div>
       <div class="field"><label>${T.exNField}</label><input class="input soft" name="exN" value="${esc(c.exN || "")}"></div>
       <div class="field"><label>${T.tagsField}</label><input class="input soft" name="tags" value="${esc((c.tags || []).map((t) => allTags().get(t) || t).join(", "))}"></div>
@@ -1104,7 +1138,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     box.onsubmit = (e) => {
       e.preventDefault();
       const f = new FormData(box);
-      c.t = f.get("t").trim(); c.n = f.get("n").trim(); c.note = f.get("note").trim(); c.ex = f.get("ex").trim(); c.exN = f.get("exN").trim(); c.exMine = true;
+      c.t = f.get("t").trim(); c.n = f.get("n").trim(); c.note = f.get("note").trim(); c.alt = f.get("alt").split(",").map((x) => x.trim()).filter(Boolean); c.ex = f.get("ex").trim(); c.exN = f.get("exN").trim(); c.exMine = true;
       c.tags = [...new Set(f.get("tags").split(",").map((x) => x.trim()).filter(Boolean).map(tagId))];
       if (c.deck && c.deck !== "top200" && !c.tags.includes(c.deck)) c.tags.unshift(c.deck);
       const [a] = stripArt(c.t, L.target.articleWords);

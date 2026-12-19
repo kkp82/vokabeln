@@ -219,6 +219,8 @@
 }
 ],
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
+  // Words with exactly the same meaning: on a card for one of them, the others count as right too.
+  synonyms: [["empezar", "comenzar"], ["entender", "comprender"], ["recordar", "acordarse"], ["terminar", "acabar"], ["fin", "final"], ["lugar", "sitio"], ["solo", "solamente"], ["usar", "utilizar"], ["aún", "todavía"], ["cara", "rostro"], ["enviar", "mandar"], ["doctor", "médico"], ["hermoso", "precioso"], ["estúpido", "tonto"], ["horrible", "terrible"], ["responder", "contestar"], ["revisar", "comprobar"], ["enseguida", "inmediatamente"], ["prisión", "cárcel"], ["objetivo", "meta"], ["disparo", "tiro"], ["pedazo", "trozo"], ["marido", "esposo"], ["tarta", "pastel"], ["cabello", "pelo"], ["diferente", "distinto"], ["quedarse", "permanecer"], ["tal vez", "quizá"], ["vuelta", "regreso"], ["marcharse", "irse"], ["evidencia", "prueba"], ["bonito", "lindo"], ["andar", "caminar"], ["pasar", "ocurrir"], ["razón", "motivo"], ["escuela", "colegio"], ["despectivo", "peyorativo"], ["cierto", "verdadero"], ["dentro", "adentro"], ["echar", "tirar", "lanzar"], ["muchacho", "chico"], ["atrás", "detrás"], ["raro", "extraño"], ["cuarto", "habitación"], ["lograr", "alcanzar"], ["maestro", "profesor"], ["pelear", "discutir"], ["tejado", "techo"], ["inglés", "el inglés"], ["coche", "auto", "carro"], ["aquí", "acá"], ["enojarse", "enfadarse"], ["conducir", "manejar"], ["trabajo", "chamba"], ["charlar", "platicar"], ["plátano", "banana"], ["fresa", "frutilla"], ["melocotón", "durazno"], ["albaricoque", "chabacano"], ["tomate", "jitomate"], ["aguacate", "palta"], ["guisantes", "chícharos"], ["carne picada", "carne molida"], ["gamba", "camarón"], ["nata", "crema"], ["cacahuete", "cacahuate"], ["zumo", "jugo"], ["frijoles", "judías"], ["nevera", "refrigerador"], ["patata", "papa"], ["tomar", "coger"], ["estupendo", "padre"]],
   // Former theme decks that were merged into another one (old id -> new id).
   mergedTopics: { "essen-obst": "essen", "essen-gemuese": "essen", "essen-gewuerze": "essen", "essen-fleisch": "essen", "essen-fisch": "essen", "essen-milch": "essen", "essen-brot": "essen", "essen-getraenke": "essen", "essen-suess": "essen", "essen-kochen": "essen" },
   topics: [
@@ -346,7 +348,7 @@
 },
 {
 "t": "valer",
-"n": "kosten; wert sein; gelten",
+"n": "wert sein; kosten; gelten",
 "ex": "¿Cuánto vale esta camiseta?",
 "exN": "Was kostet dieses T-Shirt?",
 "pos": "v"
@@ -360,7 +362,7 @@
 },
 {
 "t": "quedar",
-"n": "bleiben; sich verabreden; übrig sein",
+"n": "übrig bleiben; sich verabreden; bleiben",
 "ex": "¿Quedamos a las ocho?",
 "exN": "Treffen wir uns um acht?",
 "pos": "v"
@@ -449,7 +451,7 @@
 },
 {
 "t": "conseguir",
-"n": "bekommen; schaffen; erreichen",
+"n": "schaffen; bekommen (erreichen)",
 "ex": "Por fin conseguí entradas.",
 "exN": "Endlich habe ich Karten bekommen.",
 "pos": "v"
@@ -463,7 +465,7 @@
 },
 {
 "t": "suponer",
-"n": "annehmen; vermuten",
+"n": "annehmen (vermuten)",
 "ex": "Supongo que sí.",
 "exN": "Ich nehme es an.",
 "pos": "v"
@@ -550,7 +552,7 @@
 },
 {
 "t": "cualquiera",
-"n": "irgendein; jeder beliebige",
+"n": "jeder beliebige; irgendein",
 "ex": "Cualquiera puede aprenderlo.",
 "exN": "Jeder kann es lernen.",
 "pos": "other"
@@ -917,7 +919,7 @@
 },
 {
 "t": "igual",
-"n": "gleich; egal",
+"n": "gleich (identisch); egal",
 "ex": "Me da igual.",
 "exN": "Das ist mir egal.",
 "pos": "other"
@@ -947,7 +949,7 @@
 },
 {
 "t": "recibir",
-"n": "bekommen; empfangen",
+"n": "bekommen (erhalten); empfangen",
 "ex": "¿Recibiste mi mensaje?",
 "exN": "Hast du meine Nachricht bekommen?",
 "pos": "v"
@@ -1189,7 +1191,7 @@
 },
 {
 "t": "exactamente",
-"n": "genau",
+"n": "genau (Adverb)",
 "ex": "Eso es exactamente lo que quiero.",
 "exN": "Das ist genau, was ich will.",
 "pos": "other"
@@ -1217,7 +1219,7 @@
 },
 {
 "t": "el modo",
-"n": "die Art; der Modus",
+"n": "die Art (und Weise); der Modus",
 "ex": "De todos modos, voy a ir.",
 "exN": "Ich gehe jedenfalls hin.",
 "pos": "n",
@@ -1308,7 +1310,7 @@
 },
 {
 "t": "el par",
-"n": "das Paar",
+"n": "das Paar (zwei Stück)",
 "ex": "Un par de zapatos.",
 "exN": "Ein Paar Schuhe.",
 "pos": "n",
@@ -1505,7 +1507,7 @@
 },
 {
 "t": "andar",
-"n": "gehen; laufen",
+"n": "gehen; laufen (auch: funktionieren)",
 "ex": "Me gusta andar por la ciudad.",
 "exN": "Ich gehe gern durch die Stadt.",
 "pos": "v"
@@ -1519,7 +1521,7 @@
 },
 {
 "t": "simplemente",
-"n": "einfach; bloß",
+"n": "einfach (Adverb); bloß",
 "ex": "Simplemente no tengo tiempo.",
 "exN": "Ich habe einfach keine Zeit.",
 "pos": "other"
@@ -1592,7 +1594,7 @@
 },
 {
 "t": "aceptar",
-"n": "annehmen; akzeptieren",
+"n": "annehmen (akzeptieren)",
 "ex": "Aceptamos tarjetas.",
 "exN": "Wir akzeptieren Karten.",
 "pos": "v"
@@ -1621,7 +1623,7 @@
 },
 {
 "t": "especial",
-"n": "besonders",
+"n": "besonders (Adjektiv); speziell",
 "ex": "Hoy es un día especial.",
 "exN": "Heute ist ein besonderer Tag.",
 "pos": "other"
@@ -1766,7 +1768,7 @@
 },
 {
 "t": "el mensaje",
-"n": "die Nachricht",
+"n": "die Nachricht (SMS, Botschaft)",
 "ex": "Te mandé un mensaje.",
 "exN": "Ich habe dir eine Nachricht geschickt.",
 "pos": "n",
@@ -1864,7 +1866,7 @@
 },
 {
 "t": "la niña",
-"n": "das Mädchen",
+"n": "das Mädchen (Kind)",
 "ex": "La niña juega en el parque.",
 "exN": "Das Mädchen spielt im Park.",
 "pos": "n",
@@ -2059,7 +2061,7 @@
 },
 {
 "t": "lograr",
-"n": "erreichen; schaffen",
+"n": "schaffen; erreichen",
 "ex": "¡Lo logramos!",
 "exN": "Wir haben es geschafft!",
 "pos": "v"
@@ -2112,7 +2114,7 @@
 },
 {
 "t": "caminar",
-"n": "gehen; laufen",
+"n": "(zu Fuß) gehen; spazieren",
 "ex": "Caminamos por la playa.",
 "exN": "Wir gingen am Strand spazieren.",
 "pos": "v"
@@ -2221,7 +2223,7 @@
 },
 {
 "t": "la mente",
-"n": "der Geist; der Verstand",
+"n": "der Verstand; der Geist",
 "ex": "Tengo la mente en blanco.",
 "exN": "Ich habe einen Blackout.",
 "pos": "n",
@@ -2325,7 +2327,7 @@
 },
 {
 "t": "la compañía",
-"n": "die Gesellschaft; die Firma",
+"n": "die Gesellschaft (Begleitung); die Firma",
 "ex": "Gracias por tu compañía.",
 "exN": "Danke für deine Gesellschaft.",
 "pos": "n",
@@ -2416,7 +2418,7 @@
 },
 {
 "t": "la carrera",
-"n": "das Studium; das Rennen; die Karriere",
+"n": "das Studium (Studiengang); das Rennen; die Karriere",
 "ex": "Estudio la carrera de Derecho.",
 "exN": "Ich studiere Jura.",
 "pos": "n",
@@ -2703,7 +2705,7 @@
 },
 {
 "t": "pelear",
-"n": "streiten; kämpfen",
+"n": "kämpfen; sich prügeln; streiten",
 "ex": "Mis hermanos siempre pelean.",
 "exN": "Meine Geschwister streiten immer.",
 "pos": "v"
@@ -2747,7 +2749,7 @@
 },
 {
 "t": "la nave",
-"n": "das Schiff; das Raumschiff",
+"n": "das Raumschiff; das (große) Schiff",
 "ex": "La nave espacial llegó a Marte.",
 "exN": "Das Raumschiff erreichte den Mars.",
 "pos": "n",
@@ -2828,7 +2830,7 @@
 },
 {
 "t": "antiguo / antigua",
-"n": "alt; antik (m / f)",
+"n": "alt (antik); ehemalig (m / f)",
 "ex": "Vivimos en un edificio antiguo.",
 "exN": "Wir wohnen in einem Altbau.",
 "pos": "adj"
@@ -3111,7 +3113,7 @@
 },
 {
 "t": "el fondo",
-"n": "der Grund; der Hintergrund",
+"n": "der Grund (Boden); der Hintergrund",
 "ex": "Al fondo a la derecha.",
 "exN": "Hinten rechts.",
 "pos": "n",
@@ -3220,7 +3222,7 @@
 },
 {
 "t": "elegir",
-"n": "wählen; aussuchen",
+"n": "wählen (aussuchen)",
 "ex": "Elige un número.",
 "exN": "Wähl eine Zahl.",
 "pos": "v"
@@ -3279,7 +3281,7 @@
 },
 {
 "t": "simple",
-"n": "einfach",
+"n": "einfach (Adjektiv)",
 "ex": "Es muy simple.",
 "exN": "Es ist ganz einfach.",
 "pos": "other"
@@ -3353,7 +3355,7 @@
 },
 {
 "t": "la opción",
-"n": "die Möglichkeit; die Option",
+"n": "die Option; die Wahl(möglichkeit)",
 "ex": "No tenemos otra opción.",
 "exN": "Wir haben keine andere Wahl.",
 "pos": "n",
@@ -3816,7 +3818,7 @@
 },
 {
 "t": "finalmente",
-"n": "schließlich",
+"n": "schließlich (endlich)",
 "ex": "Finalmente llegamos.",
 "exN": "Schließlich kamen wir an.",
 "pos": "other"
@@ -3884,7 +3886,7 @@
 },
 {
 "t": "estudiar",
-"n": "lernen; studieren",
+"n": "lernen (für die Schule); studieren",
 "ex": "Estudio español todos los días.",
 "exN": "Ich lerne jeden Tag Spanisch.",
 "pos": "v"
@@ -3905,7 +3907,7 @@
 },
 {
 "t": "compartir",
-"n": "teilen",
+"n": "teilen (mit jdm.)",
 "ex": "¿Compartimos una pizza?",
 "exN": "Teilen wir uns eine Pizza?",
 "pos": "v"
@@ -4078,7 +4080,7 @@
 },
 {
 "t": "la pareja",
-"n": "das Paar; der Partner",
+"n": "das (Liebes-)Paar; der Partner",
 "ex": "Mi pareja es de Chile.",
 "exN": "Mein Partner ist aus Chile.",
 "pos": "n",
@@ -4139,7 +4141,7 @@
 },
 {
 "t": "exacto / exacta",
-"n": "genau (m / f)",
+"n": "genau (m / f, Adjektiv); exakt",
 "ex": "¡Exacto!",
 "exN": "Genau!",
 "pos": "adj"
@@ -4348,7 +4350,7 @@
 },
 {
 "t": "partir",
-"n": "teilen; abreisen; ab (zeitlich)",
+"n": "teilen (zerteilen); abreisen; ab (zeitlich)",
 "note": "a partir de = ab",
 "ex": "A partir de mañana, no fumo.",
 "exN": "Ab morgen rauche ich nicht mehr.",
@@ -4379,7 +4381,7 @@
 },
 {
 "t": "debajo",
-"n": "unten; unter",
+"n": "darunter; unten drunter",
 "note": "debajo de = unter",
 "ex": "El gato está debajo de la cama.",
 "exN": "Die Katze ist unter dem Bett.",
@@ -4490,7 +4492,7 @@
 },
 {
 "t": "el vistazo",
-"n": "der Blick",
+"n": "der (kurze) Blick",
 "note": "echar un vistazo = einen Blick werfen",
 "ex": "Échale un vistazo a esto.",
 "exN": "Wirf einen Blick darauf.",
@@ -4514,7 +4516,7 @@
 },
 {
 "t": "la marcha",
-"n": "der Gang; die Stimmung; der Marsch",
+"n": "der Gang (Auto); die Stimmung; der Marsch",
 "ex": "¡Vaya marcha hay aquí!",
 "exN": "Hier ist ja Stimmung!",
 "pos": "n",
@@ -5150,7 +5152,7 @@
 },
 {
 "t": "absolutamente",
-"n": "absolut; völlig",
+"n": "absolut (Adverb); völlig",
 "ex": "Absolutamente nada.",
 "exN": "Absolut nichts.",
 "pos": "other"
@@ -5301,7 +5303,7 @@
 },
 {
 "t": "especialmente",
-"n": "besonders",
+"n": "besonders (Adverb)",
 "ex": "Me gusta especialmente el queso.",
 "exN": "Ich mag besonders Käse.",
 "pos": "other"
@@ -5331,7 +5333,7 @@
 },
 {
 "t": "al cabo",
-"n": "schließlich",
+"n": "schließlich (letzten Endes)",
 "note": "al fin y al cabo = letzten Endes",
 "ex": "Al fin y al cabo, es tu decisión.",
 "exN": "Letztendlich ist es deine Entscheidung.",
@@ -5824,7 +5826,7 @@
 },
 {
 "t": "seguramente",
-"n": "wahrscheinlich; sicher",
+"n": "sicherlich; wahrscheinlich",
 "ex": "Seguramente está en casa.",
 "exN": "Er ist wahrscheinlich zu Hause.",
 "pos": "other"
@@ -5907,7 +5909,7 @@
 },
 {
 "t": "la época",
-"n": "die Zeit; die Epoche",
+"n": "die Epoche; die Zeit(spanne)",
 "ex": "En aquella época vivía en Berlín.",
 "exN": "Damals wohnte ich in Berlin.",
 "pos": "n",
@@ -6144,7 +6146,7 @@
 },
 {
 "t": "entero / entera",
-"n": "ganz (m / f)",
+"n": "ganz; vollständig (m / f)",
 "ex": "Me comí la pizza entera.",
 "exN": "Ich habe die ganze Pizza gegessen.",
 "pos": "adj"
@@ -6269,7 +6271,7 @@
 },
 {
 "t": "abandonado / abandonada",
-"n": "verlassen (m / f)",
+"n": "verlassen (m / f, Adjektiv)",
 "pos": "adj",
 "ex": "Entraron en una fábrica abandonada.",
 "exN": "Sie betraten eine verlassene Fabrik."
@@ -7197,7 +7199,7 @@
 },
 {
 "t": "el cuento",
-"n": "die Geschichte; die Erzählung",
+"n": "die Geschichte (Erzählung); das Märchen",
 "pos": "n",
 "ex": "Cada capítulo es un cuento corto.",
 "exN": "Jedes Kapitel ist eine kurze Geschichte.",
@@ -7249,7 +7251,7 @@
 },
 {
 "t": "guapo / guapa",
-"n": "hübsch (m / f)",
+"n": "gutaussehend; hübsch (Person) (m / f)",
 "pos": "adj",
 "ex": "Sally es muy guapa.",
 "exN": "Sally ist sehr hübsch."
@@ -7377,7 +7379,7 @@
 },
 {
 "t": "inglés",
-"n": "Englisch",
+"n": "Englisch (Sprache)",
 "pos": "n",
 "ex": "Su papá aprendió poco inglés.",
 "exN": "Ihr Vater lernte wenig Englisch.",
@@ -7694,7 +7696,7 @@
 },
 {
 "t": "el búho",
-"n": "die Eule; der Uhu",
+"n": "der Uhu",
 "pos": "n",
 "ex": "Los búhos traen el correo cada mañana.",
 "exN": "Die Eulen bringen jeden Morgen die Post.",
@@ -7750,7 +7752,7 @@
 },
 {
 "t": "el baúl",
-"n": "der Koffer; die Truhe",
+"n": "die Truhe; der (Schrank-)Koffer",
 "pos": "n",
 "ex": "Su baúl pesaba muchísimo.",
 "exN": "Sein Koffer war unglaublich schwer.",
@@ -7974,7 +7976,7 @@
 },
 {
 "t": "el pasillo",
-"n": "der Gang; der Flur",
+"n": "der Gang (Flur)",
 "pos": "n",
 "ex": "El pasillo del tercer piso está prohibido.",
 "exN": "Der Korridor im dritten Stock ist verboten.",
@@ -7997,7 +7999,7 @@
 },
 {
 "t": "el partido",
-"n": "das Spiel",
+"n": "das Spiel (Sport, Match)",
 "pos": "n",
 "ex": "Harry ganó su primer partido de quidditch.",
 "exN": "Harry gewann sein erstes Quidditchspiel.",
@@ -8259,7 +8261,7 @@
 },
 {
 "t": "el campo",
-"n": "das Land; das Feld",
+"n": "das Land (nicht Stadt); das Feld",
 "pos": "n",
 "ex": "Pasó su juventud en el campo.",
 "exN": "Er verbrachte seine Jugend auf dem Land.",
@@ -8891,7 +8893,7 @@
 },
 {
 "t": "la suerte",
-"n": "das Glück",
+"n": "das Glück (Zufall)",
 "pos": "n",
 "ex": "La suerte del principiante es real.",
 "exN": "Anfängerglück gibt es wirklich.",
@@ -9191,7 +9193,7 @@
 },
 {
 "t": "la pista",
-"n": "die Spur; der Hinweis",
+"n": "der Hinweis; die Spur",
 "pos": "n",
 "ex": "Esta carta es una pista.",
 "exN": "Dieser Brief ist eine Spur.",
@@ -9231,7 +9233,7 @@
 },
 {
 "t": "la denuncia",
-"n": "die Anzeige",
+"n": "die Anzeige (bei der Polizei)",
 "pos": "n",
 "ex": "Quiero poner una denuncia.",
 "exN": "Ich will Anzeige erstatten.",
@@ -9526,7 +9528,7 @@
 },
 {
 "t": "ahorita",
-"n": "gleich; jetzt sofort (Mex.)",
+"n": "gleich (zeitlich); jetzt sofort (Mex.)",
 "pos": "adv",
 "ex": "Ahorita vengo.",
 "exN": "Ich komme gleich.",
@@ -12482,7 +12484,7 @@
 },
 {
 "t": "batir",
-"n": "schlagen; verquirlen",
+"n": "(Eier, Sahne) schlagen; verquirlen",
 "pos": "v",
 "ex": "Bate los huevos para la tortilla.",
 "exN": "Verquirle die Eier für die Tortilla."
@@ -12646,7 +12648,7 @@
 },
 {
 "t": "votar",
-"n": "wählen; abstimmen",
+"n": "wählen (bei einer Wahl); abstimmen",
 "pos": "v",
 "ex": "Mañana vamos a votar.",
 "exN": "Morgen gehen wir wählen."
@@ -12801,7 +12803,7 @@
 },
 {
 "t": "la noticia",
-"n": "die Nachricht",
+"n": "die Nachricht (Neuigkeit)",
 "pos": "n",
 "ex": "¿Has visto la noticia?",
 "exN": "Hast du die Nachricht gesehen?",
