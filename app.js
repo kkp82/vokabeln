@@ -6,7 +6,7 @@
   // ---------- UI text ----------
   const TEXT = {
     de: {
-      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
+      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
       goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
@@ -47,7 +47,7 @@
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
     en: {
-      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
+      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practise these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
       goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
@@ -1124,21 +1124,34 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   }
 
   // ---------- word list ----------
+  // "Often wrong": how often a card was answered with "again" (history keeps the last 30 answers).
+  const WRONG = "_wrong";
+  const wrongCount = (c) => Math.max((c.history || []).filter((h) => h[1] === "again").length, c.lapses || 0);
+  const lastWrong = (c) => (c.history || []).reduce((m, h) => (h[1] === "again" && h[0] > m ? h[0] : m), 0);
   function renderWords(q = "", tag = wordTag) {
     wordTag = tag;
     const status = (c) => (c.step < 0 ? T.status.new : daysUntil(c.due) <= 0 ? T.status.dueToday : T.status.inD(daysUntil(c.due)));
     $app.innerHTML = `
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.words}</h1><span class="small grow" style="text-align:right">${cards.length}</span></div>
       <input id="q" class="input soft" type="search" placeholder="${T.search}" aria-label="${T.search}" value="${esc(q)}">
-      <div class="chips" id="wtags" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${[["", T.all], ...allTags()].map(([id, name]) => `<button class="chip" style="flex:none" data-wt="${esc(id)}" aria-pressed="${id === tag}">${esc(name)}</button>`).join("")}</div>
+      <div class="chips" id="wtags" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${[["", T.all], [WRONG, T.oftWrong], ...allTags()].map(([id, name]) => `<button class="chip" style="flex:none" data-wt="${esc(id)}" aria-pressed="${id === tag}">${esc(name)}</button>`).join("")}</div>
+      <div id="wtop"></div>
       <div class="list" id="wl"></div>`;
     document.getElementById("wtags").onclick = (e) => { const b = e.target.closest("[data-wt]"); if (b) renderWords(document.getElementById("q").value, b.dataset.wt); };
     const wl = document.getElementById("wl"), qi = document.getElementById("q");
     function fill() {
       const s = SRS.stripAccents(qi.value.toLowerCase());
-      const list = cards.filter((c) => !c.hidden && (!wordTag || hasTag(c, wordTag))).filter((c) => !s || SRS.stripAccents((c.t + " " + c.n).toLowerCase()).includes(s))
-        .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
-      wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${c.arch ? T.archivedLabel : status(c)}</span></button>`).join("") || `<div class="empty">–</div>`;
+      const match = (c) => !s || SRS.stripAccents((c.t + " " + c.n).toLowerCase()).includes(s);
+      const wrong = wordTag === WRONG;
+      const list = wrong
+        ? cards.filter((c) => !c.hidden && wrongCount(c) > 0 && match(c)).sort((a, b) => wrongCount(b) - wrongCount(a) || lastWrong(b) - lastWrong(a)).slice(0, 300)
+        : cards.filter((c) => !c.hidden && (!wordTag || hasTag(c, wordTag))).filter(match)
+          .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
+      const top = document.getElementById("wtop");
+      const practice = list.filter((c) => !c.arch).slice(0, 20);
+      top.innerHTML = wrong ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin:4px 0 8px"><span class="small grow">${list.length ? T.wrongHint : ""}</span>${practice.length ? `<button class="btn small primary" id="wpract">${T.wrongPractice(practice.length)}</button>` : ""}</div>` : "";
+      if (wrong && practice.length) document.getElementById("wpract").onclick = () => startSession(practice.map((c) => c.id), true);
+      wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${wrong ? T.wrongN(wrongCount(c)) : c.arch ? T.archivedLabel : status(c)}</span></button>`).join("") || `<div class="empty">${wrong && !s ? T.wrongNone : "–"}</div>`;
       wl.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => editCard(b.dataset.id, b)));
     }
     qi.oninput = fill;
