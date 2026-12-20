@@ -34,7 +34,7 @@
       confirmDel: "Diese Karte löschen?", lang: "Sprache", direction: "Abfragerichtung", newPerDay: "Neue Wörter pro Tag (aus der Liste)", dailyGoal: "Tagesziel (Karten)",
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
       model: "Modell", data: "Deine Daten", exportBtn: "Exportieren", importBtn: "Importieren", imported: (n) => `${n} Karten importiert.`, importBad: "Diese Datei konnte nicht gelesen werden.",
-      resetAll: "Fortschritt löschen", confirmReset: "Wirklich allen Lernfortschritt löschen? Eigene Wörter bleiben erhalten.",
+      resetAll: "Fortschritt löschen", undo: "Rückgängig", resetDone: "Fortschritt gelöscht", resetUndone: "Fortschritt wiederhergestellt", backups: "Sicherungen", backupsHint: "Die App sichert deinen Lernstand automatisch einmal am Tag und vor jedem Löschen, Importieren oder Wiederherstellen. Gespeichert auf diesem Gerät.", backupNow: "Jetzt sichern", backupSaved: "Gesichert", restore: "Wiederherstellen", noBackups: "Noch keine Sicherung.", confirmRestore: (d) => `Lernstand vom ${d} wiederherstellen? Der jetzige Stand wird vorher gesichert.`, restored: "Lernstand wiederhergestellt", bkLearned: (n) => `${n} Wörter gelernt`, bkWhy: { daily: "täglich", reset: "vor dem Löschen", import: "vor dem Import", restore: "vor dem Wiederherstellen", manual: "von Hand" }, confirmReset: "Wirklich allen Lernfortschritt löschen? Eigene Wörter bleiben erhalten.",
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
@@ -75,7 +75,7 @@
       confirmDel: "Delete this card?", lang: "Language", direction: "Direction", newPerDay: "New words per day (from the list)", dailyGoal: "Daily goal (cards)",
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
       model: "Model", data: "Your data", exportBtn: "Export", importBtn: "Import", imported: (n) => `${n} cards imported.`, importBad: "That file could not be read.",
-      resetAll: "Reset progress", confirmReset: "Really reset all learning progress? Your own words are kept.",
+      resetAll: "Reset progress", undo: "Undo", resetDone: "Progress reset", resetUndone: "Progress restored", backups: "Backups", backupsHint: "The app backs up your progress automatically once a day and before every reset, import or restore. Stored on this device.", backupNow: "Back up now", backupSaved: "Backed up", restore: "Restore", noBackups: "No backup yet.", confirmRestore: (d) => `Restore progress from ${d}? Your current progress is backed up first.`, restored: "Progress restored", bkLearned: (n) => `${n} words learned`, bkWhy: { daily: "daily", reset: "before reset", import: "before import", restore: "before restore", manual: "manual" }, confirmReset: "Really reset all learning progress? Your own words are kept.",
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
@@ -173,6 +173,50 @@
     persist();
   }
   const persist = () => { localStorage.setItem(ck(), JSON.stringify(cards)); localStorage.setItem(lk(), JSON.stringify(log)); };
+
+  // ---------- backups ----------
+  // Snapshots of the learning progress, kept on this device: one a day (last 7) and one before
+  // every reset, import or restore (last 5). Only cards with progress are stored, plus own words in full.
+  const bk = () => `vocab:${L.id}:backups`;
+  const PROG = ["step", "due", "lapses", "reps", "history", "last", "arch", "boost"];
+  function getBackups() { try { return JSON.parse(localStorage.getItem(bk()) || "[]"); } catch { return []; } }
+  function snapshot() {
+    const out = [];
+    for (const c of cards) {
+      if (c.src === "user") { out.push({ ...c }); continue; }
+      if ((c.step ?? -1) < 0 && !c.reps && !c.arch && !c.lapses) continue;
+      const o = { id: c.id }; for (const k of PROG) if (c[k] != null) o[k] = c[k]; out.push(o);
+    }
+    return out;
+  }
+  function makeBackup(why) {
+    const snap = snapshot();
+    if (!snap.some((c) => (c.step ?? -1) >= 0 || c.reps || c.arch)) return null; // nothing worth keeping
+    const list = getBackups(), b = { at: Date.now(), why, learned: cards.filter((c) => c.step >= 0).length, cards: snap, log };
+    list.unshift(b);
+    const daily = list.filter((x) => x.why === "daily").slice(0, 7), other = list.filter((x) => x.why !== "daily").slice(0, 5);
+    const keep = list.filter((x) => daily.includes(x) || other.includes(x));
+    for (let n = keep.length; n > 0; n--) {
+      try { localStorage.setItem(bk(), JSON.stringify(keep.slice(0, n))); return b; } catch { /* storage full: drop the oldest */ }
+    }
+    return null;
+  }
+  function dailyBackup() {
+    const last = getBackups().find((x) => x.why === "daily");
+    if (!last || Date.now() - last.at > 20 * 3600 * 1000) makeBackup("daily");
+  }
+  function restoreBackup(b) {
+    const byId = new Map(b.cards.map((c) => [c.id, c])), have = new Set(cards.map((c) => c.id));
+    for (const c of cards) {
+      const s = byId.get(c.id);
+      if (s) { for (const k of PROG) delete c[k]; Object.assign(c, c.src === "user" ? s : Object.fromEntries(Object.entries(s).filter(([k]) => k !== "id"))); }
+      else if (!(c.src === "user" && (c.created || 0) > b.at)) Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, arch: false });
+      if (c.step == null) c.step = -1;
+    }
+    for (const s of b.cards) if (s.src === "user" && !have.has(s.id)) cards.push({ ...s });
+    log = JSON.parse(JSON.stringify(b.log || {}));
+    persist();
+  }
   const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const todayLog = () => (log[dayKey()] ||= { n: 0, ok: 0, intro: 0 });
 
@@ -236,6 +280,17 @@
     document.body.appendChild(d);
     setTimeout(() => d.remove(), 2600);
   }
+  // A toast with a button (e.g. Undo) that stays a little longer.
+  function actionToast(msg, label, fn, ms = 10000) {
+    document.querySelectorAll(".toast.act").forEach((x) => x.remove());
+    const d = document.createElement("div");
+    d.className = "toast act"; d.setAttribute("role", "status");
+    d.innerHTML = `<span>${esc(msg)}</span><button type="button">${esc(label)}</button>`;
+    d.querySelector("button").onclick = () => { d.remove(); fn(); };
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), ms);
+  }
+  const fmtWhen = (t) => new Date(t).toLocaleString(L.ui === "de" ? "de-DE" : "en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const daysUntil = (due) => Math.round((due - SRS.today()) / SRS.DAY);
 
   // ---------- stats ----------
@@ -326,7 +381,7 @@
   let view = "home", updatePending = false;
   function go(v, arg) {
     if (v === "verbs" && view !== "verbs") vs = null;
-    if (updatePending && v === "home") return location.reload(); document.querySelectorAll(".toast").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
+    if (updatePending && v === "home") return location.reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
     ({ topics: renderTopics, verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
@@ -1187,7 +1242,11 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       persist(); renderWords(document.getElementById("q").value);
     };
     box.querySelector('[data-a="arch"]').onclick = () => { c.arch = !c.arch; persist(); toast(c.arch ? T.archived : T.unarchived); renderWords(document.getElementById("q").value); };
-    box.querySelector('[data-a="reset"]').onclick = () => { Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [] }); persist(); renderWords(document.getElementById("q").value); };
+    box.querySelector('[data-a="reset"]').onclick = () => {
+      const before = Object.fromEntries(PROG.map((k) => [k, c[k]]));
+      Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [] }); persist(); renderWords(document.getElementById("q").value);
+      actionToast(T.resetDone, T.undo, () => { Object.assign(c, before); persist(); if (view === "words") renderWords(document.getElementById("q").value); toast(T.resetUndone); });
+    };
   }
 
   // ---------- progress ----------
@@ -1249,6 +1308,11 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="row"><button class="btn small grow" id="exp">${T.exportBtn}</button><label class="btn small grow" style="display:flex;align-items:center;justify-content:center">${T.importBtn}<input id="imp" type="file" accept="application/json,.json" class="sr"></label></div>
         <button class="btn small" id="reset" style="color:var(--bad)">${T.resetAll}</button>
       </section>
+      <section class="panel" id="bkp">
+        <div class="row"><b class="grow">${T.backups}</b><button class="btn small" id="bknow">${T.backupNow}</button></div>
+        <div class="small">${T.backupsHint}</div>
+        <div class="list">${getBackups().map((b, i) => `<div class="item"><span>${esc(fmtWhen(b.at))}<br><span class="small">${T.bkLearned(b.learned)} · ${esc(T.bkWhy[b.why] || b.why)}</span></span><button class="btn small" style="flex:none" data-restore="${i}">${T.restore}</button></div>`).join("") || `<div class="empty small">${T.noBackups}</div>`}</div>
+      </section>
       <p class="small">${T.install} ${T.offline}</p>`;
     const num = (id, lo, hi) => Math.max(lo, Math.min(hi, parseInt(document.getElementById(id).value, 10) || lo));
     document.getElementById("lang").onchange = (e) => { S.lang = e.target.value; saveSettings(); load(); renderSettings(); };
@@ -1270,6 +1334,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       try {
         const data = JSON.parse(await f.text());
         if (!Array.isArray(data.cards)) throw new Error();
+        makeBackup("import");
         if (data.lang && data.lang !== L.id && window.LANGS[data.lang]) { S.lang = data.lang; saveSettings(); load(); }
         // Merge: for each card keep whichever copy was reviewed most recently.
         const byId = new Map(cards.map((c) => [c.id, c]));
@@ -1279,10 +1344,18 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         persist(); toast(T.imported(data.cards.length)); renderSettings();
       } catch { toast(T.importBad); }
     };
+    document.getElementById("bknow").onclick = () => { makeBackup("manual") ? toast(T.backupSaved) : toast(T.noBackups); renderSettings(); };
+    $app.querySelectorAll("[data-restore]").forEach((btn) => (btn.onclick = () => {
+      const b = getBackups()[+btn.dataset.restore]; if (!b || !confirm(T.confirmRestore(fmtWhen(b.at)))) return;
+      makeBackup("restore"); restoreBackup(b); toast(T.restored); renderSettings();
+    }));
     document.getElementById("reset").onclick = () => {
       if (!confirm(T.confirmReset)) return;
+      const b = makeBackup("reset");
       cards.forEach((c) => Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0 }));
-      log = {}; persist(); toast("✓");
+      log = {}; persist(); renderSettings();
+      if (b) actionToast(T.resetDone, T.undo, () => { restoreBackup(b); toast(T.resetUndone); renderSettings(); }, 15000);
+      else toast("✓");
     };
   }
 
@@ -1296,6 +1369,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   });
 
   load();
+  dailyBackup();
   render();
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

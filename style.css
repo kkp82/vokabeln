@@ -161,6 +161,9 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 .hist > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; font-size: 12px; font-weight: 600; }
 .hist .b { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--accent); min-height: 2px; }
 .hist .k { font-size: 10px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.toast.act { pointer-events: auto; display: flex; align-items: center; gap: 14px; }
+.toast.act span { white-space: nowrap; }
+.toast.act button { flex: none; background: none; border: 0; color: var(--bg); font: inherit; font-weight: 700; text-decoration: underline; padding: 4px; cursor: pointer; }
 .toast { pointer-events: none; position: fixed; left: 50%; top: max(16px, env(safe-area-inset-top)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-size: 14px; z-index: 10; max-width: 90vw; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (min-width: 700px) { #app { padding-top: 40px; } }
