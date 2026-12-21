@@ -1,0 +1,21 @@
+de-en-dict.tsv (German -> English word list used by "Add word") is built from:
+
+1. @langle/de-en 2026.1218.0 (npm, https://www.npmjs.com/package/@langle/de-en):
+   English meanings from the English Wiktionary (German entries, extracted by
+   wiktextract, published by kaikki.org), by the contributors to Wiktionary.
+   License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+2. @langle/de 2026.1218.0 (npm): noun genders and frequency ranks (English
+   Wiktionary; Wiktionary frequency list "German/TV and movie subtitles (2009)"
+   by Matthias Buchmeier, CC BY-SA 3.0; Leipzig Corpora Collection, CC BY 4.0;
+   see that package's README for the full list).
+   License: CC BY-SA 4.0.
+
+Changes: entries selected and reformatted (word, gender, part of speech, up to
+6 English meanings, frequency rank); nouns capitalized; long definitions and
+labels removed.
+
+The frequency ranks also decided which words are in the app's word lists
+(lang/de-en.js); the translations and example sentences there were written for
+this app.
+
+This file is distributed under CC BY-SA 4.0.
