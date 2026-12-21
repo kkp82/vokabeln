@@ -2,6 +2,8 @@
 (function (root) {
   // Days until the next review for each step. A new card starts before step 0.
   const STEPS = [1, 3, 7, 14, 30, 60, 120];
+  // After this many successful reviews at the last step, a card is retired (no longer asked).
+  const RETIRE_AFTER = 3;
   const DAY = 86400000;
 
   function today(now = Date.now()) {
@@ -19,6 +21,7 @@
     const c = { ...card };
     const last = STEPS.length - 1;
     const isNew = c.step == null || c.step < 0;
+    const atTop = !isNew && c.step === last;
     if (grade === "again") {
       c.step = 0;
       if (!isNew) c.lapses = (c.lapses || 0) + 1;
@@ -30,6 +33,12 @@
       c.step = isNew ? 1 : Math.min(c.step + 2, last);
     }
     c.due = addDays(today(now), STEPS[c.step]);
+    // Count reviews passed at the last step; a mistake starts the count again.
+    if (grade === "again") { c.top = 0; c.retired = 0; }
+    else if (atTop && (grade === "good" || grade === "easy")) {
+      c.top = (c.top || 0) + 1;
+      if (c.top >= RETIRE_AFTER && !c.retired) c.retired = now;
+    }
     c.reps = (c.reps || 0) + 1;
     c.last = now;
     c.history = [...(c.history || []), [now, grade]].slice(-30);
@@ -134,7 +143,7 @@
     return { typed: outA, expected: outB };
   }
 
-  const api = { STEPS, DAY, today, addDays, schedule, preview, isDue, check, diff, norm, stripAccents };
+  const api = { STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, isDue, check, diff, norm, stripAccents };
   if (typeof module !== "undefined") module.exports = api;
   else root.SRS = api;
 })(typeof window !== "undefined" ? window : globalThis);
