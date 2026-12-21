@@ -195,3 +195,10 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 .plan li:last-child { border-bottom: 0; }
 .plan .icon-btn { color: var(--ink); }
 .plan .icon-btn:disabled { opacity: .25; }
+/* Card viewer sheet (tap a tricky word on the progress page) */
+.tag.tap { border: 0; font-family: inherit; cursor: pointer; }
+.sheet { position: fixed; inset: 0; z-index: 9; background: rgba(20, 30, 40, .45); display: flex; align-items: flex-end; justify-content: center; padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.sheet-in { width: 100%; max-width: 520px; max-height: 88dvh; overflow: auto; background: var(--bg); border-radius: 24px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.sheet-in .btn[disabled] { opacity: .4; }
+.sheet-open body { overflow: hidden; }
+@media (min-width: 640px) { .sheet { align-items: center; } }
