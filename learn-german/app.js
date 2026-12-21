@@ -29,7 +29,7 @@
       exists: "Dieses Wort ist schon in deinen Karten.", dupNew: "noch nicht gelernt", dupLearning: "wird schon gelernt", dupArch: "als „kenne ich“ archiviert", dupQueued: "Kommt in deiner nächsten Runde dran", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
       learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", deckProgress: (d) => `${d}-Wörter`,
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", upcoming: "Was steht an?", upcomingHint: "Fällige Wiederholungen in den nächsten 8 Tagen (ohne neue Wörter)", todayShort: "Heute", tmrwShort: "Morgen", newShort: "Neu",
-      last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
+      last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, retiredTab: "Ausgelernt", retiredLabel: (d) => "ausgelernt " + d, retiredToast: "Ausgelernt! Dreimal nach 120 Tagen gewusst – wird nicht mehr abgefragt.", retiredHint: "Wörter, die du dreimal nach 120 Tagen gewusst hast. Sie werden nicht mehr abgefragt. Antippen und „Wieder abfragen“ holt eines zurück.", retiredNone: "Noch keine ausgelernten Wörter. Ein Wort ist ausgelernt, wenn du es dreimal nach 120 Tagen gewusst hast.", retiredShow: "Liste ansehen", stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
       search: "Suchen …", status: { new: "neu", dueToday: "heute fällig", inD: (n) => `in ${n} T.` }, edit: "Bearbeiten", del: "Löschen", reset: "Zurücksetzen", cancel: "Abbrechen",
       confirmDel: "Diese Karte löschen?", lang: "Sprache", direction: "Abfragerichtung", newPerDay: "Neue Wörter pro Tag (aus der Liste)", dailyGoal: "Tagesziel (Karten)",
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
@@ -70,7 +70,7 @@
       exists: "This word is already in your cards.", dupNew: "not learned yet", dupLearning: "already learning", dupArch: "archived as known", dupQueued: "Comes up in your next round", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
       learned: "words learned", streak: "day streak", accuracy: "accuracy", deckProgress: (d) => `${d} words`,
       strength: "How well do you know your words?", perInterval: "Cards per review interval", upcoming: "What's coming up?", upcomingHint: "Reviews due over the next 8 days (not counting new words)", todayShort: "Today", tmrwShort: "Tmrw", newShort: "New",
-      last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, stumble: "Your tricky words", practice: "Practice these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
+      last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, retiredTab: "Mastered", retiredLabel: (d) => "mastered " + d, retiredToast: "Mastered! Known three times after 120 days – won't be asked again.", retiredHint: "Words you knew three times after 120 days. They are no longer asked. Tap one and choose “Ask again” to bring it back.", retiredNone: "No mastered words yet. A word is mastered once you know it three times after 120 days.", retiredShow: "Show list", stumble: "Your tricky words", practice: "Practice these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
       search: "Search …", status: { new: "new", dueToday: "due today", inD: (n) => `in ${n} d` }, edit: "Edit", del: "Delete", reset: "Reset", cancel: "Cancel",
       confirmDel: "Delete this card?", lang: "Language", direction: "Direction", newPerDay: "New words per day (from the list)", dailyGoal: "Daily goal (cards)",
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
@@ -179,7 +179,7 @@
   // Snapshots of the learning progress, kept on this device: one a day (last 7) and one before
   // every reset, import or restore (last 5). Only cards with progress are stored, plus own words in full.
   const bk = () => `${NS}:${L.id}:backups`;
-  const PROG = ["step", "due", "lapses", "reps", "history", "last", "arch", "boost"];
+  const PROG = ["step", "due", "lapses", "reps", "history", "last", "arch", "boost", "top", "retired"];
   function getBackups() { try { return JSON.parse(localStorage.getItem(bk()) || "[]"); } catch { return []; } }
   function snapshot() {
     const out = [];
@@ -211,7 +211,7 @@
     for (const c of cards) {
       const s = byId.get(c.id);
       if (s) { for (const k of PROG) delete c[k]; Object.assign(c, c.src === "user" ? s : Object.fromEntries(Object.entries(s).filter(([k]) => k !== "id"))); }
-      else if (!(c.src === "user" && (c.created || 0) > b.at)) Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, arch: false });
+      else if (!(c.src === "user" && (c.created || 0) > b.at)) Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, arch: false, top: 0, retired: 0 });
       if (c.step == null) c.step = -1;
     }
     for (const s of b.cards) if (s.src === "user" && !have.has(s.id)) cards.push({ ...s });
@@ -291,6 +291,7 @@
     document.body.appendChild(d);
     setTimeout(() => d.remove(), ms);
   }
+  const fmtDay = (t) => new Date(t).toLocaleDateString(L.ui === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
   const fmtWhen = (t) => new Date(t).toLocaleString(L.ui === "de" ? "de-DE" : "en-US", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const daysUntil = (due) => Math.round((due - SRS.today()) / SRS.DAY);
 
@@ -673,7 +674,11 @@
     // Free practice never changes the schedule; other practice only records mistakes.
     if (sess.practice !== "free" && (!sess.practice || g === "again")) {
       if (c.step < 0 && !c.boost && (c.src === "deck" || !ownFirst())) tl.intro++;
+      const wasRetired = c.retired;
       Object.assign(c, SRS.schedule(c, g));
+      // Known three times at 120 days: out of the reviews, but kept in the "Mastered" list.
+      if (c.retired && !wasRetired) { c.arch = true; toast(T.retiredToast); }
+      else if (wasRetired && !c.retired) c.arch = false;
     }
     sess.queue.shift();
     if (g === "again") {
@@ -1199,7 +1204,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
 
   // ---------- word list ----------
   // "Often wrong": how often a card was answered with "again" (history keeps the last 30 answers).
-  const WRONG = "_wrong";
+  const WRONG = "_wrong", RETIRED = "_retired";
   const wrongCount = (c) => Math.max((c.history || []).filter((h) => h[1] === "again").length, c.lapses || 0);
   const lastWrong = (c) => (c.history || []).reduce((m, h) => (h[1] === "again" && h[0] > m ? h[0] : m), 0);
   function renderWords(q = "", tag = wordTag) {
@@ -1208,7 +1213,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     $app.innerHTML = `
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.words}</h1><span class="small grow" style="text-align:right">${cards.length}</span></div>
       <input id="q" class="input soft" type="search" placeholder="${T.search}" aria-label="${T.search}" value="${esc(q)}">
-      <div class="chips" id="wtags" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${[["", T.all], [WRONG, T.oftWrong], ...allTags()].map(([id, name]) => `<button class="chip" style="flex:none" data-wt="${esc(id)}" aria-pressed="${id === tag}">${esc(name)}</button>`).join("")}</div>
+      <div class="chips" id="wtags" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${[["", T.all], [WRONG, T.oftWrong], [RETIRED, T.retiredTab], ...allTags()].map(([id, name]) => `<button class="chip" style="flex:none" data-wt="${esc(id)}" aria-pressed="${id === tag}">${esc(name)}</button>`).join("")}</div>
       <div id="wtop"></div>
       <div class="list" id="wl"></div>`;
     document.getElementById("wtags").onclick = (e) => { const b = e.target.closest("[data-wt]"); if (b) renderWords(document.getElementById("q").value, b.dataset.wt); };
@@ -1216,16 +1221,18 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     function fill() {
       const s = SRS.stripAccents(qi.value.toLowerCase());
       const match = (c) => !s || SRS.stripAccents((c.t + " " + c.n).toLowerCase()).includes(s);
-      const wrong = wordTag === WRONG;
-      const list = wrong
+      const wrong = wordTag === WRONG, retired = wordTag === RETIRED;
+      const list = retired
+        ? cards.filter((c) => !c.hidden && c.retired && match(c)).sort((a, b) => b.retired - a.retired)
+        : wrong
         ? cards.filter((c) => !c.hidden && wrongCount(c) > 0 && match(c)).sort((a, b) => wrongCount(b) - wrongCount(a) || lastWrong(b) - lastWrong(a)).slice(0, 300)
         : cards.filter((c) => !c.hidden && (!wordTag || hasTag(c, wordTag))).filter(match)
           .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
       const top = document.getElementById("wtop");
       const practice = list.filter((c) => !c.arch).slice(0, 20);
-      top.innerHTML = wrong ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin:4px 0 8px"><span class="small grow">${list.length ? T.wrongHint : ""}</span>${practice.length ? `<button class="btn small primary" id="wpract">${T.wrongPractice(practice.length)}</button>` : ""}</div>` : "";
+      top.innerHTML = retired ? `<div class="small" style="margin:4px 0 8px">${list.length ? T.retiredHint : ""}</div>` : wrong ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin:4px 0 8px"><span class="small grow">${list.length ? T.wrongHint : ""}</span>${practice.length ? `<button class="btn small primary" id="wpract">${T.wrongPractice(practice.length)}</button>` : ""}</div>` : "";
       if (wrong && practice.length) document.getElementById("wpract").onclick = () => startSession(practice.map((c) => c.id), true);
-      wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${wrong ? T.wrongN(wrongCount(c)) : c.arch ? T.archivedLabel : status(c)}</span></button>`).join("") || `<div class="empty">${wrong && !s ? T.wrongNone : "–"}</div>`;
+      wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${wrong ? T.wrongN(wrongCount(c)) : c.retired ? T.retiredLabel(fmtDay(c.retired)) : c.arch ? T.archivedLabel : status(c)}</span></button>`).join("") || `<div class="empty">${wrong && !s ? T.wrongNone : retired && !s ? T.retiredNone : "–"}</div>`;
       wl.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => editCard(b.dataset.id, b)));
     }
     qi.oninput = fill;
@@ -1260,10 +1267,10 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       if (c.src === "deck") cards.push({ ...c, hidden: true }); // keep a tombstone so it is not re-added
       persist(); renderWords(document.getElementById("q").value);
     };
-    box.querySelector('[data-a="arch"]').onclick = () => { c.arch = !c.arch; persist(); toast(c.arch ? T.archived : T.unarchived); renderWords(document.getElementById("q").value); };
+    box.querySelector('[data-a="arch"]').onclick = () => { c.arch = !c.arch; if (!c.arch && c.retired) Object.assign(c, { retired: 0, top: 0 }); persist(); toast(c.arch ? T.archived : T.unarchived); renderWords(document.getElementById("q").value); };
     box.querySelector('[data-a="reset"]').onclick = () => {
       const before = Object.fromEntries(PROG.map((k) => [k, c[k]]));
-      Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [] }); persist(); renderWords(document.getElementById("q").value);
+      Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], top: 0 }, c.retired ? { retired: 0, arch: false } : {}); persist(); renderWords(document.getElementById("q").value);
       actionToast(T.resetDone, T.undo, () => { Object.assign(c, before); persist(); if (view === "words") renderWords(document.getElementById("q").value); toast(T.resetUndone); });
     };
   }
@@ -1290,6 +1297,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const n = (log[dayKey(d)] || {}).n || 0; if (n) active++;
       heat.push(`<div class="${n === 0 ? "" : n < 10 ? "l1" : n < 25 ? "l2" : "l3"}" title="${dayKey(d)}: ${n}"></div>`);
     }
+    const nRetired = cards.filter((c) => c.retired && !c.hidden).length;
     const tricky = cards.filter((c) => (c.lapses || 0) > 0 && !c.hidden).sort((a, b) => b.lapses - a.lapses).slice(0, 8);
     $app.innerHTML = `
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.progress}</h1></div>
@@ -1302,12 +1310,16 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="bar" style="height:10px"><div style="width:${deck.length ? (deckDone / deck.length) * 100 : 0}%"></div></div></div>
       <div class="panel" style="gap:8px"><b style="font-size:14px">${T.strength}</b><span class="small">${T.perInterval}</span>
         <div class="hist">${buckets.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((Math.min(n, max) / max) * 80)}px;${i === 0 ? "background:#9AA6B2" : `opacity:${0.45 + i * 0.08}`}"></div><span class="k">${labels[i]}</span></div>`).join("")}</div></div>
+      <div class="panel" style="gap:8px"><div class="row between" style="font-size:14px"><b>${T.retiredTab}</b><span class="small">${nRetired}</span></div>
+        ${nRetired ? `<button class="btn small" id="retlist">${T.retiredShow}</button>` : `<span class="small">${T.retiredNone}</span>`}</div>
       <div class="panel" style="gap:8px"><b style="font-size:14px">${T.upcoming}</b><span class="small">${T.upcomingHint}</span>
         <div class="hist" id="fut">${fut.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((n / futMax) * 80)}px;${i === 0 ? "" : "opacity:.7"}"></div><span class="k">${futLabels[i]}</span></div>`).join("")}</div></div>
       <div class="panel" style="gap:10px"><div class="row between" style="font-size:14px"><b>${T.last4}</b><span class="small">${T.daysOf(active, 28)}</span></div><div class="heat">${heat.join("")}</div></div>
       <div class="panel" style="gap:10px"><b style="font-size:14px">${T.stumble}</b>
         ${tricky.length ? `<span class="small">${T.tapToView}</span><div class="chips">${tricky.map((c, i) => `<button type="button" class="tag tap" data-tricky="${i}" style="background:var(--bad-soft);color:var(--f-deep);font-size:13px">${esc(c.t)}</button>`).join("")}</div>
         <button class="btn small" id="practice">${T.practice}</button>` : `<span class="small">${T.noStumble}</span>`}</div>`;
+    const rb = document.getElementById("retlist");
+    if (rb) rb.onclick = () => { wordTag = RETIRED; go("words"); };
     const pb = document.getElementById("practice");
     if (pb) pb.onclick = () => startSession(tricky.map((c) => c.id), true);
     $app.querySelectorAll("[data-tricky]").forEach((b) => (b.onclick = () => showCardSheet(tricky, +b.dataset.tricky)));
@@ -1409,7 +1421,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     document.getElementById("reset").onclick = () => {
       if (!confirm(T.confirmReset)) return;
       const b = makeBackup("reset");
-      cards.forEach((c) => Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0 }));
+      cards.forEach((c) => Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, top: 0 }, c.retired ? { retired: 0, arch: false } : {}));
       log = {}; persist(); renderSettings();
       if (b) actionToast(T.resetDone, T.undo, () => { restoreBackup(b); toast(T.resetUndone); renderSettings(); }, 15000);
       else toast("✓");
