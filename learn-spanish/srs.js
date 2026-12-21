@@ -1,0 +1,140 @@
+// Review timing and answer checking. No DOM here, so it can be tested in Node.
+(function (root) {
+  // Days until the next review for each step. A new card starts before step 0.
+  const STEPS = [1, 3, 7, 14, 30, 60, 120];
+  const DAY = 86400000;
+
+  function today(now = Date.now()) {
+    const d = new Date(now);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+  function addDays(dayStart, n) {
+    const d = new Date(dayStart);
+    d.setDate(d.getDate() + n);
+    return d.getTime();
+  }
+
+  // grade: "again" | "hard" | "good" | "easy"
+  function schedule(card, grade, now = Date.now()) {
+    const c = { ...card };
+    const last = STEPS.length - 1;
+    const isNew = c.step == null || c.step < 0;
+    if (grade === "again") {
+      c.step = 0;
+      if (!isNew) c.lapses = (c.lapses || 0) + 1;
+    } else if (grade === "hard") {
+      c.step = isNew ? 0 : c.step;
+    } else if (grade === "good") {
+      c.step = isNew ? 0 : Math.min(c.step + 1, last);
+    } else if (grade === "easy") {
+      c.step = isNew ? 1 : Math.min(c.step + 2, last);
+    }
+    c.due = addDays(today(now), STEPS[c.step]);
+    c.reps = (c.reps || 0) + 1;
+    c.last = now;
+    c.history = [...(c.history || []), [now, grade]].slice(-30);
+    return c;
+  }
+
+  // What the next interval would be for each grade (for button labels).
+  function preview(card) {
+    const out = {};
+    for (const g of ["again", "hard", "good", "easy"]) {
+      out[g] = g === "again" ? 0 : STEPS[schedule(card, g, 0).step];
+    }
+    return out;
+  }
+
+  function isDue(card, now = Date.now()) {
+    return card.step >= 0 && card.due != null && card.due <= today(now);
+  }
+
+  // ---- answer checking ----
+  function stripAccents(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function norm(s) {
+    return s.toLowerCase().replace(/[¿?¡!.,;:"„“”']/g, " ").replace(/\s+/g, " ").trim();
+  }
+  // Edit distance where swapping two neighbouring letters counts as one mistake.
+  function lev(a, b) {
+    const m = a.length, n = b.length;
+    const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 0; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++)
+      for (let j = 1; j <= n; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    return d[m][n];
+  }
+  // Every accepted answer: "este / esta" -> both; "von; aus" -> both; "(...)" removed.
+  function variants(answer) {
+    return answer.replace(/\(.*?\)/g, "").split(/\s*[\/;]\s*|\s*,\s+/).map((s) => norm(s)).filter(Boolean);
+  }
+  function splitArticle(s, articles) {
+    const parts = s.split(" ");
+    if (parts.length > 1 && articles.includes(parts[0])) return [parts[0], parts.slice(1).join(" ")];
+    return ["", s];
+  }
+
+  // Returns { result: "right"|"accent"|"article"|"typo"|"wrong", expected }
+  function check(typed, answer, articles = []) {
+    const t = norm(typed);
+    const opts = variants(answer);
+    if (!t) return { result: "wrong", expected: answer };
+    // Both forms typed together ("un / una", "un, una", "un una"): each one must match.
+    if (opts.length > 1) {
+      let parts = t.split(/\s*[\/,;]\s*|\s+(?:y|und|o|oder)\s+/).filter(Boolean);
+      if (parts.length < 2 && opts.every((o) => !o.includes(" "))) parts = t.split(/\s+/);
+      if (parts.length > 1) {
+        const rank = { right: 0, accent: 1, article: 2, typo: 3, wrong: 4 };
+        let worst = "right";
+        for (const p of parts) { const r = check(p, answer, articles).result; if (rank[r] > rank[worst]) worst = r; }
+        return { result: worst, expected: answer, matched: answer };
+      }
+    }
+    // When the card is "die Stadt", "Stadt" alone is fine in the native direction,
+    // but in the target direction the article is required.
+    let best = { result: "wrong", expected: answer, score: 9 };
+    const rank = { right: 0, accent: 1, article: 2, typo: 3, wrong: 4 };
+    for (const o of opts) {
+      let r = "wrong";
+      const [ta, tw] = splitArticle(t, articles);
+      const [oa, ow] = splitArticle(o, articles);
+      if (t === o) r = "right";
+      else if (stripAccents(t) === stripAccents(o)) r = "accent";
+      else if (oa && stripAccents(tw) === stripAccents(ow)) r = "article";
+      else {
+        const d = lev(stripAccents(t), stripAccents(o));
+        if (d === 1 || (d === 2 && o.length >= 7)) r = "typo";
+      }
+      if (rank[r] < best.score) best = { result: r, expected: opts.length > 1 ? answer : o, score: rank[r], matched: o };
+    }
+    return best;
+  }
+
+  // Letter-by-letter diff for showing what went wrong.
+  function diff(typed, expected) {
+    const a = typed, b = expected;
+    const m = a.length, n = b.length;
+    const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+    for (let i = m - 1; i >= 0; i--)
+      for (let j = n - 1; j >= 0; j--)
+        dp[i][j] = a[i].toLowerCase() === b[j].toLowerCase() ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const outA = [], outB = [];
+    let i = 0, j = 0;
+    while (i < m && j < n) {
+      if (a[i].toLowerCase() === b[j].toLowerCase()) { outA.push([a[i], 0]); outB.push([b[j], 0]); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { outA.push([a[i], 1]); i++; }
+      else { outB.push([b[j], 1]); j++; }
+    }
+    while (i < m) outA.push([a[i++], 1]);
+    while (j < n) outB.push([b[j++], 1]);
+    return { typed: outA, expected: outB };
+  }
+
+  const api = { STEPS, DAY, today, addDays, schedule, preview, isDue, check, diff, norm, stripAccents };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.SRS = api;
+})(typeof window !== "undefined" ? window : globalThis);

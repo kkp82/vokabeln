@@ -1,0 +1,16 @@
+es-en-dict.tsv (Spanish -> English word list used by "Add word") is built from:
+
+1. @langle/es-en 2026.1206.1 (npm, https://www.npmjs.com/package/@langle/es-en):
+   English meanings from the English Wiktionary (Spanish entries, extracted by
+   wiktextract, published by kaikki.org), by the contributors to Wiktionary.
+   License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+2. @langle/es 2026.1214.0 (npm): frequency ranks, noun genders and parts of speech
+   (English Wiktionary and the other sources named in that package's README).
+   License: CC BY-SA 4.0.
+3. The word list of es-de-dict.tsv in the main app (FreeDict, see
+   ../../lang/es-de-dict.LICENSE.txt): which Spanish words are included.
+
+Changes: entries selected and reformatted (word, gender, part of speech, up to
+6 English meanings, frequency rank); long definitions and labels removed.
+
+This file is distributed under CC BY-SA 4.0.

@@ -1,0 +1,6 @@
+de-words.txt (offline spelling list) holds the German base forms of
+@langle/de 2026.1218.0 (npm, https://www.npmjs.com/package/@langle/de), from the
+English Wiktionary's German entries (extracted by wiktextract, published by
+kaikki.org), by the contributors to Wiktionary.
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Changes: only the words kept, lowercased, one per line.
