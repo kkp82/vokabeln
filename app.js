@@ -29,7 +29,7 @@
       exists: "Dieses Wort ist schon in deinen Karten.", dupNew: "noch nicht gelernt", dupLearning: "wird schon gelernt", dupArch: "als „kenne ich“ archiviert", dupQueued: "Kommt in deiner nächsten Runde dran", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
       learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", deckProgress: (d) => `${d}-Wörter`,
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", upcoming: "Was steht an?", upcomingHint: "Fällige Wiederholungen in den nächsten 8 Tagen (ohne neue Wörter)", todayShort: "Heute", tmrwShort: "Morgen", newShort: "Neu",
-      last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!",
+      last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
       search: "Suchen …", status: { new: "neu", dueToday: "heute fällig", inD: (n) => `in ${n} T.` }, edit: "Bearbeiten", del: "Löschen", reset: "Zurücksetzen", cancel: "Abbrechen",
       confirmDel: "Diese Karte löschen?", lang: "Sprache", direction: "Abfragerichtung", newPerDay: "Neue Wörter pro Tag (aus der Liste)", dailyGoal: "Tagesziel (Karten)",
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
@@ -70,7 +70,7 @@
       exists: "This word is already in your cards.", dupNew: "not learned yet", dupLearning: "already learning", dupArch: "archived as known", dupQueued: "Comes up in your next round", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
       learned: "words learned", streak: "day streak", accuracy: "accuracy", deckProgress: (d) => `${d} words`,
       strength: "How well do you know your words?", perInterval: "Cards per review interval", upcoming: "What's coming up?", upcomingHint: "Reviews due over the next 8 days (not counting new words)", todayShort: "Today", tmrwShort: "Tmrw", newShort: "New",
-      last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!",
+      last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
       search: "Search …", status: { new: "new", dueToday: "due today", inD: (n) => `in ${n} d` }, edit: "Edit", del: "Delete", reset: "Reset", cancel: "Cancel",
       confirmDel: "Delete this card?", lang: "Language", direction: "Direction", newPerDay: "New words per day (from the list)", dailyGoal: "Daily goal (cards)",
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
@@ -591,6 +591,24 @@
 
   function diffHtml(arr, cls) { return arr.map(([ch, bad]) => (bad ? `<span class="${cls}">${esc(ch)}</span>` : esc(ch))).join(""); }
 
+  // The card's answer side: word, gender, examples, memory hook.
+  function cardFace(c) {
+    const syns = synonymsOf(c), mine = c.alt || [];
+    const extra = [c.plural ? `<div class="small">${T.plural}: ${esc(c.plural)}</div>` : "",
+      c.ex ? `<div class="col" style="gap:4px"><div class="label">${T.examples}</div><div style="font-size:17px">${esc(c.ex)}</div><div class="small">${esc(c.exN || "")}</div></div>` : "",
+      c.note ? `<div class="col" style="gap:4px"><div class="label">${T.noteTitle}</div><div class="note">${esc(c.note)}</div></div>` : "",
+      syns.length || mine.length ? `<div class="small"><b>${T.sameMeaning}:</b> ${esc([...syns, ...mine].join(", "))}</div>` : ""].join("");
+    return `<div class="back ${gClass(c)}">
+        <div class="head">
+          <div class="small" style="font-size:15px">${esc(c.n)}</div>
+          <div class="row" style="justify-content:center;flex-wrap:wrap"><span class="answer">${fmtTarget(c)}</span>
+            <button class="icon-btn" id="say" aria-label="${T.listen}" style="border:1px solid var(--line2);border-radius:999px;color:var(--ink)">${icon.speaker}</button></div>
+          <div class="chips" style="justify-content:center">${genderTag(c.g)}${c.pos ? `<span class="tag">${esc(T.pos[c.pos] || c.pos)}</span>` : ""}</div>
+        </div>
+        ${extra ? `<div class="divider"></div>${extra}` : ""}
+      </div>`;
+  }
+
   function renderBack(c, dir, res) {
     const pv = SRS.preview(c);
     let verdict = "", actions = "";
@@ -610,21 +628,8 @@
         : `<button class="btn primary" data-grade="again">${T.next}</button>`;
       if (res.typed) actions += `<button class="btn ghost small" id="alsook">${T.alsoOkBtn}</button>`;
     }
-    const syns = synonymsOf(c), mine = c.alt || [];
-    const extra = [c.plural ? `<div class="small">${T.plural}: ${esc(c.plural)}</div>` : "",
-      c.ex ? `<div class="col" style="gap:4px"><div class="label">${T.examples}</div><div style="font-size:17px">${esc(c.ex)}</div><div class="small">${esc(c.exN || "")}</div></div>` : "",
-      c.note ? `<div class="col" style="gap:4px"><div class="label">${T.noteTitle}</div><div class="note">${esc(c.note)}</div></div>` : "",
-      syns.length || mine.length ? `<div class="small"><b>${T.sameMeaning}:</b> ${esc([...syns, ...mine].join(", "))}</div>` : ""].join("");
     $app.innerHTML = `${topbar()}
-      <div class="back ${gClass(c)}">
-        <div class="head">
-          <div class="small" style="font-size:15px">${esc(c.n)}</div>
-          <div class="row" style="justify-content:center;flex-wrap:wrap"><span class="answer">${fmtTarget(c)}</span>
-            <button class="icon-btn" id="say" aria-label="${T.listen}" style="border:1px solid var(--line2);border-radius:999px;color:var(--ink)">${icon.speaker}</button></div>
-          <div class="chips" style="justify-content:center">${genderTag(c.g)}${c.pos ? `<span class="tag">${esc(T.pos[c.pos] || c.pos)}</span>` : ""}</div>
-        </div>
-        ${extra ? `<div class="divider"></div>${extra}` : ""}
-      </div>
+      ${cardFace(c)}
       ${verdict}
       <div class="col">${actions}<button class="btn ghost small" id="arch" style="color:var(--muted)">${T.archive}</button></div>`;
     document.getElementById("arch").onclick = () => {
@@ -1287,10 +1292,41 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="hist" id="fut">${fut.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((n / futMax) * 80)}px;${i === 0 ? "" : "opacity:.7"}"></div><span class="k">${futLabels[i]}</span></div>`).join("")}</div></div>
       <div class="panel" style="gap:10px"><div class="row between" style="font-size:14px"><b>${T.last4}</b><span class="small">${T.daysOf(active, 28)}</span></div><div class="heat">${heat.join("")}</div></div>
       <div class="panel" style="gap:10px"><b style="font-size:14px">${T.stumble}</b>
-        ${tricky.length ? `<div class="chips">${tricky.map((c) => `<span class="tag" style="background:var(--bad-soft);color:var(--f-deep);font-size:13px">${esc(c.t)}</span>`).join("")}</div>
+        ${tricky.length ? `<span class="small">${T.tapToView}</span><div class="chips">${tricky.map((c, i) => `<button type="button" class="tag tap" data-tricky="${i}" style="background:var(--bad-soft);color:var(--f-deep);font-size:13px">${esc(c.t)}</button>`).join("")}</div>
         <button class="btn small" id="practice">${T.practice}</button>` : `<span class="small">${T.noStumble}</span>`}</div>`;
     const pb = document.getElementById("practice");
     if (pb) pb.onclick = () => startSession(tricky.map((c) => c.id), true);
+    $app.querySelectorAll("[data-tricky]").forEach((b) => (b.onclick = () => showCardSheet(tricky, +b.dataset.tricky)));
+  }
+
+  // Look at a card without being quizzed (e.g. your tricky words); swipe or use the buttons to page through.
+  function showCardSheet(list, i) {
+    document.getElementById("sheet")?.remove();
+    const c = list[i], back = document.activeElement;
+    const el = document.createElement("div");
+    el.id = "sheet"; el.className = "sheet";
+    el.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-label="${esc(c.t)}">
+        <div class="row between"><span class="small">${list.length > 1 ? `${i + 1} / ${list.length} · ` : ""}${T.wrongN(wrongCount(c))}</span>
+          <button class="icon-btn" id="shx" aria-label="${T.close}" style="color:var(--ink)">${icon.x}</button></div>
+        ${cardFace(c)}
+        ${list.length > 1 ? `<div class="row"><button class="btn grow" id="shp" ${i ? "" : "disabled"}>${T.back}</button><button class="btn primary grow" id="shn" ${i < list.length - 1 ? "" : "disabled"}>${T.next}</button></div>` : ""}
+      </div>`;
+    document.body.appendChild(el);
+    document.documentElement.classList.add("sheet-open");
+    const close = () => { el.remove(); document.documentElement.classList.remove("sheet-open"); document.removeEventListener("keydown", onKey); back?.focus?.({ preventScroll: true }); };
+    const to = (j) => { if (j < 0 || j >= list.length) return; document.removeEventListener("keydown", onKey); el.remove(); showCardSheet(list, j); };
+    const onKey = (e) => { if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") to(i - 1); else if (e.key === "ArrowRight") to(i + 1); };
+    document.addEventListener("keydown", onKey);
+    el.onclick = (e) => { if (e.target === el) close(); };
+    el.querySelector("#shx").onclick = close;
+    el.querySelector("#say").onclick = () => speak(c.ex || c.t, L.target.tts);
+    const p = el.querySelector("#shp"), n = el.querySelector("#shn");
+    if (p) p.onclick = () => to(i - 1);
+    if (n) n.onclick = () => to(i + 1);
+    let x0 = null;
+    el.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) to(dx < 0 ? i + 1 : i - 1); });
+    el.querySelector(n && !n.disabled ? "#shn" : "#shx").focus({ preventScroll: true });
   }
 
   // ---------- settings ----------
