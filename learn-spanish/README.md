@@ -11,7 +11,7 @@ storage and offline cache, so it can be installed next to the other apps on the 
 Locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 ## What's inside
-- `lang/es-en.js`: Top 200, the 3,800 most common words in lists of 200, book and TV-series lists and
+- `lang/es-en.js`: Top 200, the 3,800 most common words in lists of 200 and
   topic lists (countries, travel, food, politics, media), all with English meanings and examples.
 - `verbs.js`: verb trainer (presente, indefinido, imperfecto, perfecto, futuro, condicional, subjuntivo).
 - `lang/es-en-dict.tsv`: about 29,000 Spanish words with English meanings for "Add word"
