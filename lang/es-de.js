@@ -24763,6 +24763,771 @@
 ]
 },
 {
+"id": "phrasen",
+"name": "Wichtige Phrasen",
+"words": [
+{
+"t": "Buenos días",
+"n": "Guten Morgen; Guten Tag",
+"pos": "phr",
+"note": "Bis etwa zum Mittagessen.",
+"ex": "Buenos días, ¿tiene mesa para dos?",
+"exN": "Guten Tag, haben Sie einen Tisch für zwei?"
+},
+{
+"t": "Buenas tardes",
+"n": "Guten Tag; Guten Abend",
+"pos": "phr",
+"note": "Nach dem Mittagessen, bis es dunkel wird.",
+"ex": "Buenas tardes, quería información sobre el curso.",
+"exN": "Guten Tag, ich hätte gern Infos zu dem Kurs."
+},
+{
+"t": "Buenas noches",
+"n": "Guten Abend; Gute Nacht",
+"pos": "phr",
+"note": "Zur Begrüßung am Abend und zum Abschied vor dem Schlafen.",
+"ex": "Buenas noches, hasta mañana.",
+"exN": "Gute Nacht, bis morgen."
+},
+{
+"t": "¿Qué tal?",
+"n": "Wie geht's?",
+"pos": "phr",
+"note": "Locker, oft direkt nach hola.",
+"ex": "¡Hola, Marta! ¿Qué tal?",
+"exN": "Hallo Marta! Wie geht's?"
+},
+{
+"t": "¿Cómo estás?",
+"n": "Wie geht es dir?",
+"pos": "phr",
+"ex": "—¿Cómo estás? —Muy bien, gracias.",
+"exN": "„Wie geht es dir?“ – „Sehr gut, danke.“"
+},
+{
+"t": "¿Cómo está usted?",
+"n": "Wie geht es Ihnen?",
+"pos": "phr",
+"note": "Höfliche Form mit usted.",
+"ex": "Buenos días, señora López. ¿Cómo está usted?",
+"exN": "Guten Tag, Frau López. Wie geht es Ihnen?"
+},
+{
+"t": "¿Y tú?",
+"n": "Und du?; Und dir?",
+"pos": "phr",
+"note": "Mit usted: ¿Y usted?",
+"ex": "Estoy bien. ¿Y tú?",
+"exN": "Mir geht's gut. Und dir?"
+},
+{
+"t": "Mucho gusto",
+"n": "Freut mich",
+"pos": "phr",
+"note": "Beim Kennenlernen. Antwort: Igualmente.",
+"ex": "—Soy Kai. —Mucho gusto, yo soy Lucía.",
+"exN": "„Ich bin Kai.“ – „Freut mich, ich bin Lucía.“"
+},
+{
+"t": "Encantado / Encantada",
+"n": "Sehr erfreut; Freut mich",
+"pos": "phr",
+"note": "Männer sagen encantado, Frauen encantada.",
+"ex": "Encantada de conocerte.",
+"exN": "Freut mich, dich kennenzulernen."
+},
+{
+"t": "¿Cómo te llamas?",
+"n": "Wie heißt du?",
+"pos": "phr",
+"note": "Mit usted: ¿Cómo se llama?",
+"ex": "Hola, ¿cómo te llamas?",
+"exN": "Hallo, wie heißt du?"
+},
+{
+"t": "Me llamo (…)",
+"n": "Ich heiße …",
+"pos": "phr",
+"ex": "Me llamo Kai y soy de Alemania.",
+"exN": "Ich heiße Kai und komme aus Deutschland."
+},
+{
+"t": "¿Cuántos años tienes?",
+"n": "Wie alt bist du?",
+"pos": "phr",
+"note": "Wörtlich: Wie viele Jahre hast du?",
+"ex": "¿Cuántos años tiene tu hermano?",
+"exN": "Wie alt ist dein Bruder?"
+},
+{
+"t": "Tengo (…) años",
+"n": "Ich bin … Jahre alt",
+"pos": "phr",
+"note": "Alter mit tener, nicht mit ser.",
+"ex": "Tengo cuarenta y cuatro años.",
+"exN": "Ich bin vierundvierzig Jahre alt."
+},
+{
+"t": "¿A qué te dedicas?",
+"n": "Was machst du beruflich?",
+"pos": "phr",
+"ex": "—¿A qué te dedicas? —Soy periodista.",
+"exN": "„Was machst du beruflich?“ – „Ich bin Journalist.“"
+},
+{
+"t": "Hasta luego",
+"n": "Bis später; Tschüss",
+"pos": "phr",
+"note": "In Spanien das übliche Tschüss, auch wenn man sich nicht wiedersieht.",
+"ex": "Gracias por todo. ¡Hasta luego!",
+"exN": "Danke für alles. Tschüss!"
+},
+{
+"t": "Hasta mañana",
+"n": "Bis morgen",
+"pos": "phr",
+"ex": "Me voy a casa. ¡Hasta mañana!",
+"exN": "Ich gehe nach Hause. Bis morgen!"
+},
+{
+"t": "Hasta pronto",
+"n": "Bis bald",
+"pos": "phr",
+"ex": "Ha sido un placer. ¡Hasta pronto!",
+"exN": "Es war mir eine Freude. Bis bald!"
+},
+{
+"t": "Nos vemos",
+"n": "Wir sehen uns; Bis dann",
+"pos": "phr",
+"ex": "Nos vemos el lunes en la oficina.",
+"exN": "Wir sehen uns am Montag im Büro."
+},
+{
+"t": "¡Que te vaya bien!",
+"n": "Mach's gut!; Alles Gute!",
+"pos": "phr",
+"note": "Mit usted: ¡Que le vaya bien!",
+"ex": "Adiós, Carlos. ¡Que te vaya bien!",
+"exN": "Tschüss, Carlos. Mach's gut!"
+},
+{
+"t": "De nada",
+"n": "Gern geschehen; Bitte",
+"pos": "phr",
+"note": "Die Antwort auf gracias.",
+"ex": "—Muchas gracias. —De nada.",
+"exN": "„Vielen Dank.“ – „Gern geschehen.“"
+},
+{
+"t": "Muchas gracias",
+"n": "Vielen Dank",
+"pos": "phr",
+"ex": "Muchas gracias por la ayuda.",
+"exN": "Vielen Dank für die Hilfe."
+},
+{
+"t": "Perdón",
+"n": "Entschuldigung; Verzeihung",
+"pos": "phr",
+"note": "Auch zum Nachfragen: ¿Perdón?",
+"ex": "Perdón, no te he visto.",
+"exN": "Entschuldigung, ich habe dich nicht gesehen."
+},
+{
+"t": "Disculpe",
+"n": "Entschuldigen Sie",
+"pos": "phr",
+"note": "Um jemanden anzusprechen. Spanien auch: perdone. Mit tú: disculpa.",
+"ex": "Disculpe, ¿dónde está la estación?",
+"exN": "Entschuldigen Sie, wo ist der Bahnhof?"
+},
+{
+"t": "Lo siento",
+"n": "Es tut mir leid",
+"pos": "phr",
+"note": "Lo siento mucho = Es tut mir sehr leid.",
+"ex": "Lo siento, no tengo cambio.",
+"exN": "Tut mir leid, ich habe kein Kleingeld."
+},
+{
+"t": "Con permiso",
+"n": "Darf ich mal vorbei?; Mit Verlaub",
+"pos": "phr",
+"note": "Beim Vorbeigehen oder Hereinkommen.",
+"ex": "Con permiso, tengo que bajar aquí.",
+"exN": "Darf ich mal vorbei, ich muss hier aussteigen."
+},
+{
+"t": "No pasa nada",
+"n": "Macht nichts; Kein Problem",
+"pos": "phr",
+"ex": "—Perdona, llego tarde. —No pasa nada.",
+"exN": "„Entschuldige, ich bin spät dran.“ – „Macht nichts.“"
+},
+{
+"t": "Vale",
+"n": "Okay; In Ordnung",
+"pos": "phr",
+"note": "Typisch Spanien. Lateinamerika: está bien, dale (Arg.), órale (Méx.).",
+"ex": "—¿Quedamos a las ocho? —Vale.",
+"exN": "„Treffen wir uns um acht?“ – „Okay.“"
+},
+{
+"t": "Claro",
+"n": "Klar; Natürlich",
+"pos": "phr",
+"ex": "—¿Me ayudas? —¡Claro!",
+"exN": "„Hilfst du mir?“ – „Klar!“"
+},
+{
+"t": "¡Qué amable!",
+"n": "Wie nett!",
+"pos": "phr",
+"ex": "¡Qué amable! Muchas gracias.",
+"exN": "Wie nett! Vielen Dank."
+},
+{
+"t": "Un momento",
+"n": "Einen Moment",
+"pos": "phr",
+"ex": "Un momento, por favor, ahora vuelvo.",
+"exN": "Einen Moment bitte, ich bin gleich zurück."
+},
+{
+"t": "¡Salud!",
+"n": "Prost!; Gesundheit!",
+"pos": "phr",
+"note": "Beim Anstoßen und nach dem Niesen.",
+"ex": "¡Salud! Por los amigos.",
+"exN": "Prost! Auf die Freunde."
+},
+{
+"t": "¡Que aproveche!",
+"n": "Guten Appetit!",
+"pos": "phr",
+"note": "Lateinamerika eher: ¡Buen provecho!",
+"ex": "La comida está servida. ¡Que aproveche!",
+"exN": "Das Essen ist fertig. Guten Appetit!"
+},
+{
+"t": "¡Buen viaje!",
+"n": "Gute Reise!",
+"pos": "phr",
+"ex": "¡Buen viaje y escríbeme cuando llegues!",
+"exN": "Gute Reise und schreib mir, wenn du ankommst!"
+},
+{
+"t": "¡Felicidades!",
+"n": "Herzlichen Glückwunsch!",
+"pos": "phr",
+"ex": "¡Felicidades por el nuevo trabajo!",
+"exN": "Herzlichen Glückwunsch zur neuen Arbeit!"
+},
+{
+"t": "¡Feliz cumpleaños!",
+"n": "Alles Gute zum Geburtstag!",
+"pos": "phr",
+"ex": "¡Feliz cumpleaños, abuela!",
+"exN": "Alles Gute zum Geburtstag, Oma!"
+},
+{
+"t": "¡Mucha suerte!",
+"n": "Viel Glück!",
+"pos": "phr",
+"ex": "Mañana tienes el examen. ¡Mucha suerte!",
+"exN": "Morgen hast du die Prüfung. Viel Glück!"
+},
+{
+"t": "¡Buen fin de semana!",
+"n": "Schönes Wochenende!",
+"pos": "phr",
+"ex": "Nos vemos el lunes. ¡Buen fin de semana!",
+"exN": "Bis Montag. Schönes Wochenende!"
+},
+{
+"t": "¡Feliz Navidad!",
+"n": "Frohe Weihnachten!",
+"pos": "phr",
+"ex": "¡Feliz Navidad y próspero Año Nuevo!",
+"exN": "Frohe Weihnachten und ein gutes neues Jahr!"
+},
+{
+"t": "No entiendo",
+"n": "Ich verstehe nicht",
+"pos": "phr",
+"ex": "Lo siento, no entiendo.",
+"exN": "Tut mir leid, ich verstehe nicht."
+},
+{
+"t": "No lo sé",
+"n": "Ich weiß es nicht",
+"pos": "phr",
+"note": "Locker auch: ni idea (keine Ahnung).",
+"ex": "—¿Dónde está Pedro? —No lo sé.",
+"exN": "„Wo ist Pedro?“ – „Ich weiß es nicht.“"
+},
+{
+"t": "¿Cómo?",
+"n": "Wie bitte?",
+"pos": "phr",
+"note": "Zum Nachfragen. Mexiko: ¿Mande?",
+"ex": "¿Cómo? No te he oído bien.",
+"exN": "Wie bitte? Ich habe dich nicht gut gehört."
+},
+{
+"t": "¿Hablas inglés?",
+"n": "Sprichst du Englisch?",
+"pos": "phr",
+"note": "Mit usted: ¿Habla inglés?",
+"ex": "Perdona, ¿hablas inglés?",
+"exN": "Entschuldige, sprichst du Englisch?"
+},
+{
+"t": "Hablo un poco de español",
+"n": "Ich spreche ein bisschen Spanisch",
+"pos": "phr",
+"ex": "Hablo un poco de español, pero todavía no mucho.",
+"exN": "Ich spreche ein bisschen Spanisch, aber noch nicht viel."
+},
+{
+"t": "Estoy aprendiendo español",
+"n": "Ich lerne Spanisch; Ich lerne gerade Spanisch",
+"pos": "phr",
+"note": "estar + Gerundium = gerade dabei sein.",
+"ex": "Estoy aprendiendo español para viajar.",
+"exN": "Ich lerne Spanisch, um zu reisen."
+},
+{
+"t": "¿Puedes repetirlo?",
+"n": "Kannst du das wiederholen?",
+"pos": "phr",
+"note": "Mit usted: ¿Puede repetirlo?",
+"ex": "Perdona, ¿puedes repetirlo más despacio?",
+"exN": "Entschuldige, kannst du das langsamer wiederholen?"
+},
+{
+"t": "¿Puede hablar más despacio?",
+"n": "Können Sie langsamer sprechen?",
+"pos": "phr",
+"ex": "¿Puede hablar más despacio, por favor?",
+"exN": "Können Sie bitte langsamer sprechen?"
+},
+{
+"t": "¿Qué significa (…)?",
+"n": "Was bedeutet …?",
+"pos": "phr",
+"ex": "¿Qué significa «madrugada»?",
+"exN": "Was bedeutet „madrugada“?"
+},
+{
+"t": "¿Cómo se dice (…) en español?",
+"n": "Wie sagt man … auf Spanisch?",
+"pos": "phr",
+"ex": "¿Cómo se dice «Feierabend» en español?",
+"exN": "Wie sagt man „Feierabend“ auf Spanisch?"
+},
+{
+"t": "¿Cómo se escribe?",
+"n": "Wie schreibt man das?",
+"pos": "phr",
+"ex": "Tu apellido, ¿cómo se escribe?",
+"exN": "Wie schreibt man deinen Nachnamen?"
+},
+{
+"t": "¿Dónde está (…)?",
+"n": "Wo ist …?",
+"pos": "phr",
+"ex": "¿Dónde está la parada del autobús?",
+"exN": "Wo ist die Bushaltestelle?"
+},
+{
+"t": "¿Dónde está el baño?",
+"n": "Wo ist die Toilette?",
+"pos": "phr",
+"note": "Spanien im Lokal auch: ¿Dónde están los servicios?",
+"ex": "Perdone, ¿dónde está el baño?",
+"exN": "Entschuldigung, wo ist die Toilette?"
+},
+{
+"t": "¿Cuánto cuesta?",
+"n": "Wie viel kostet das?",
+"pos": "phr",
+"note": "Mehrere Dinge: ¿Cuánto cuestan?",
+"ex": "¿Cuánto cuesta esta camiseta?",
+"exN": "Wie viel kostet dieses T-Shirt?"
+},
+{
+"t": "¿Qué hora es?",
+"n": "Wie spät ist es?",
+"pos": "phr",
+"ex": "—¿Qué hora es? —Son las tres y media.",
+"exN": "„Wie spät ist es?“ – „Halb vier.“"
+},
+{
+"t": "¿A qué hora (…)?",
+"n": "Um wie viel Uhr …?",
+"pos": "phr",
+"ex": "¿A qué hora sale el tren?",
+"exN": "Um wie viel Uhr fährt der Zug ab?"
+},
+{
+"t": "¿Hay (…)?",
+"n": "Gibt es …?",
+"pos": "phr",
+"ex": "¿Hay una farmacia por aquí?",
+"exN": "Gibt es hier eine Apotheke?"
+},
+{
+"t": "¿Me puede ayudar?",
+"n": "Können Sie mir helfen?",
+"pos": "phr",
+"note": "Mit tú: ¿Me puedes ayudar?",
+"ex": "Perdone, ¿me puede ayudar con la maleta?",
+"exN": "Entschuldigung, können Sie mir mit dem Koffer helfen?"
+},
+{
+"t": "Necesito ayuda",
+"n": "Ich brauche Hilfe",
+"pos": "phr",
+"ex": "Necesito ayuda con este formulario.",
+"exN": "Ich brauche Hilfe mit diesem Formular."
+},
+{
+"t": "Quisiera (…)",
+"n": "Ich hätte gern …; Ich möchte …",
+"pos": "phr",
+"note": "Höflicher als quiero.",
+"ex": "Quisiera un café con leche.",
+"exN": "Ich hätte gern einen Milchkaffee."
+},
+{
+"t": "¿Se puede (…)?",
+"n": "Darf man …?; Kann man …?",
+"pos": "phr",
+"ex": "¿Se puede fumar aquí?",
+"exN": "Darf man hier rauchen?"
+},
+{
+"t": "¿Puedo pagar con tarjeta?",
+"n": "Kann ich mit Karte zahlen?",
+"pos": "phr",
+"ex": "¿Puedo pagar con tarjeta o solo en efectivo?",
+"exN": "Kann ich mit Karte zahlen oder nur bar?"
+},
+{
+"t": "Una mesa para dos",
+"n": "Ein Tisch für zwei",
+"pos": "phr",
+"ex": "Buenas noches, una mesa para dos, por favor.",
+"exN": "Guten Abend, einen Tisch für zwei bitte."
+},
+{
+"t": "¿Qué me recomienda?",
+"n": "Was empfehlen Sie mir?",
+"pos": "phr",
+"ex": "Es la primera vez que vengo. ¿Qué me recomienda?",
+"exN": "Ich bin zum ersten Mal hier. Was empfehlen Sie mir?"
+},
+{
+"t": "Para mí (…)",
+"n": "Für mich …",
+"pos": "phr",
+"note": "Beim Bestellen.",
+"ex": "Para mí, la paella.",
+"exN": "Für mich die Paella."
+},
+{
+"t": "¿Me pone (…)?",
+"n": "Bekomme ich …?",
+"pos": "phr",
+"note": "Spanien, an der Theke. Lateinamerika: ¿Me da …?",
+"ex": "¿Me pone una caña, por favor?",
+"exN": "Bekomme ich ein kleines Bier, bitte?"
+},
+{
+"t": "¿Me trae la cuenta?",
+"n": "Bringen Sie mir die Rechnung?",
+"pos": "phr",
+"note": "Kurz: La cuenta, por favor.",
+"ex": "Perdone, ¿me trae la cuenta?",
+"exN": "Entschuldigung, bringen Sie mir die Rechnung?"
+},
+{
+"t": "Está riquísimo",
+"n": "Das ist superlecker",
+"pos": "phr",
+"ex": "¡Esta tortilla está riquísima!",
+"exN": "Diese Tortilla ist superlecker!"
+},
+{
+"t": "Soy vegetariano / Soy vegetariana",
+"n": "Ich bin Vegetarier / Ich bin Vegetarierin",
+"pos": "phr",
+"ex": "Soy vegetariana. ¿Este plato lleva carne?",
+"exN": "Ich bin Vegetarierin. Ist in diesem Gericht Fleisch?"
+},
+{
+"t": "Para llevar",
+"n": "Zum Mitnehmen",
+"pos": "phr",
+"ex": "Dos cafés para llevar, por favor.",
+"exN": "Zwei Kaffee zum Mitnehmen, bitte."
+},
+{
+"t": "Solo estoy mirando",
+"n": "Ich schaue nur",
+"pos": "phr",
+"ex": "Gracias, solo estoy mirando.",
+"exN": "Danke, ich schaue nur."
+},
+{
+"t": "Me lo llevo",
+"n": "Ich nehme es",
+"pos": "phr",
+"note": "Beim Einkaufen. Weiblich: me la llevo.",
+"ex": "Me gusta mucho. Me lo llevo.",
+"exN": "Gefällt mir sehr. Ich nehme es."
+},
+{
+"t": "¿Tiene otra talla?",
+"n": "Haben Sie eine andere Größe?",
+"pos": "phr",
+"ex": "Me queda pequeño. ¿Tiene otra talla?",
+"exN": "Das ist mir zu klein. Haben Sie eine andere Größe?"
+},
+{
+"t": "¿Cómo llego a (…)?",
+"n": "Wie komme ich zu …?",
+"pos": "phr",
+"ex": "¿Cómo llego al museo?",
+"exN": "Wie komme ich zum Museum?"
+},
+{
+"t": "¿Está lejos?",
+"n": "Ist es weit?",
+"pos": "phr",
+"ex": "¿Está lejos la playa?",
+"exN": "Ist der Strand weit weg?"
+},
+{
+"t": "Está cerca",
+"n": "Es ist in der Nähe",
+"pos": "phr",
+"ex": "El hotel está cerca de la estación.",
+"exN": "Das Hotel ist in der Nähe des Bahnhofs."
+},
+{
+"t": "Tengo una reserva",
+"n": "Ich habe eine Reservierung",
+"pos": "phr",
+"ex": "Tengo una reserva a nombre de Kai.",
+"exN": "Ich habe eine Reservierung auf den Namen Kai."
+},
+{
+"t": "Estoy perdido / Estoy perdida",
+"n": "Ich habe mich verlaufen",
+"pos": "phr",
+"note": "Männer: perdido, Frauen: perdida.",
+"ex": "Perdone, estoy perdido. ¿Dónde estamos?",
+"exN": "Entschuldigung, ich habe mich verlaufen. Wo sind wir?"
+},
+{
+"t": "¡Cuidado!",
+"n": "Vorsicht!",
+"pos": "phr",
+"ex": "¡Cuidado, que viene un coche!",
+"exN": "Vorsicht, da kommt ein Auto!"
+},
+{
+"t": "¡Llame a una ambulancia!",
+"n": "Rufen Sie einen Krankenwagen!",
+"pos": "phr",
+"ex": "¡Rápido, llame a una ambulancia!",
+"exN": "Schnell, rufen Sie einen Krankenwagen!"
+},
+{
+"t": "Me duele (…)",
+"n": "Mir tut … weh",
+"pos": "phr",
+"note": "Bei mehreren Dingen: me duelen.",
+"ex": "Me duele la cabeza.",
+"exN": "Mir tut der Kopf weh."
+},
+{
+"t": "Me siento mal",
+"n": "Mir geht es schlecht; Ich fühle mich nicht gut",
+"pos": "phr",
+"ex": "Me siento mal, creo que tengo fiebre.",
+"exN": "Mir geht es schlecht, ich glaube, ich habe Fieber."
+},
+{
+"t": "He perdido (…)",
+"n": "Ich habe … verloren",
+"pos": "phr",
+"note": "Lateinamerika eher: perdí.",
+"ex": "He perdido mi pasaporte.",
+"exN": "Ich habe meinen Pass verloren."
+},
+{
+"t": "Creo que sí",
+"n": "Ich glaube schon",
+"pos": "phr",
+"ex": "—¿Viene Ana? —Creo que sí.",
+"exN": "„Kommt Ana?“ – „Ich glaube schon.“"
+},
+{
+"t": "Creo que no",
+"n": "Ich glaube nicht",
+"pos": "phr",
+"ex": "—¿Está abierto hoy? —Creo que no.",
+"exN": "„Ist heute geöffnet?“ – „Ich glaube nicht.“"
+},
+{
+"t": "Tienes razón",
+"n": "Du hast recht",
+"pos": "phr",
+"note": "Mit usted: tiene razón.",
+"ex": "Tienes razón, es demasiado caro.",
+"exN": "Du hast recht, das ist zu teuer."
+},
+{
+"t": "Estoy de acuerdo",
+"n": "Ich bin einverstanden; Ich stimme zu",
+"pos": "phr",
+"ex": "Estoy de acuerdo contigo.",
+"exN": "Da stimme ich dir zu."
+},
+{
+"t": "Me gusta (…)",
+"n": "Ich mag …; … gefällt mir",
+"pos": "phr",
+"note": "Bei mehreren Dingen: me gustan.",
+"ex": "Me gusta mucho esta ciudad.",
+"exN": "Diese Stadt gefällt mir sehr."
+},
+{
+"t": "No me gusta",
+"n": "Das gefällt mir nicht; Ich mag das nicht",
+"pos": "phr",
+"ex": "No me gusta el café sin azúcar.",
+"exN": "Ich mag Kaffee ohne Zucker nicht."
+},
+{
+"t": "Me encanta",
+"n": "Ich liebe es; Das gefällt mir sehr",
+"pos": "phr",
+"ex": "¡Me encanta la comida mexicana!",
+"exN": "Ich liebe mexikanisches Essen!"
+},
+{
+"t": "Depende",
+"n": "Kommt drauf an",
+"pos": "phr",
+"ex": "—¿Vienes mañana? —Depende del tiempo.",
+"exN": "„Kommst du morgen?“ – „Kommt aufs Wetter an.“"
+},
+{
+"t": "Da igual",
+"n": "Egal; Ist doch egal",
+"pos": "phr",
+"ex": "—¿Vino o cerveza? —Me da igual.",
+"exN": "„Wein oder Bier?“ – „Ist mir egal.“"
+},
+{
+"t": "¡Qué bien!",
+"n": "Wie schön!; Super!",
+"pos": "phr",
+"ex": "¿Te han dado el trabajo? ¡Qué bien!",
+"exN": "Du hast die Stelle bekommen? Wie schön!"
+},
+{
+"t": "¡Qué pena!",
+"n": "Wie schade!",
+"pos": "phr",
+"note": "Auch: ¡Qué lástima!",
+"ex": "¿No puedes venir? ¡Qué pena!",
+"exN": "Du kannst nicht kommen? Wie schade!"
+},
+{
+"t": "¿En serio?",
+"n": "Im Ernst?; Wirklich?",
+"pos": "phr",
+"ex": "¿En serio? ¡No me lo creo!",
+"exN": "Im Ernst? Das glaube ich nicht!"
+},
+{
+"t": "¡No me digas!",
+"n": "Was du nicht sagst!; Echt?",
+"pos": "phr",
+"note": "Ausdruck der Überraschung.",
+"ex": "—Me caso en junio. —¡No me digas!",
+"exN": "„Ich heirate im Juni.“ – „Echt jetzt?“"
+},
+{
+"t": "¿Qué pasa?",
+"n": "Was ist los?",
+"pos": "phr",
+"ex": "¿Qué pasa? Pareces preocupado.",
+"exN": "Was ist los? Du siehst besorgt aus."
+},
+{
+"t": "No te preocupes",
+"n": "Mach dir keine Sorgen",
+"pos": "phr",
+"note": "Mit usted: no se preocupe.",
+"ex": "No te preocupes, todo va a salir bien.",
+"exN": "Mach dir keine Sorgen, alles wird gut."
+},
+{
+"t": "Me alegro",
+"n": "Das freut mich",
+"pos": "phr",
+"ex": "Me alegro de verte.",
+"exN": "Schön, dich zu sehen."
+},
+{
+"t": "Tengo prisa",
+"n": "Ich habe es eilig",
+"pos": "phr",
+"note": "Lateinamerika eher: estoy apurado / estoy apurada.",
+"ex": "Lo siento, tengo prisa.",
+"exN": "Tut mir leid, ich habe es eilig."
+},
+{
+"t": "¿Quedamos?",
+"n": "Treffen wir uns?",
+"pos": "phr",
+"note": "quedar = sich verabreden (Spanien).",
+"ex": "¿Quedamos el sábado para tomar algo?",
+"exN": "Treffen wir uns am Samstag auf einen Drink?"
+},
+{
+"t": "¡Vamos!",
+"n": "Los geht's!; Komm schon!",
+"pos": "phr",
+"ex": "¡Vamos, que llegamos tarde!",
+"exN": "Los, wir kommen zu spät!"
+},
+{
+"t": "Hace calor",
+"n": "Es ist heiß; Es ist warm",
+"pos": "phr",
+"note": "Wetter mit hacer.",
+"ex": "Hoy hace mucho calor.",
+"exN": "Heute ist es sehr heiß."
+},
+{
+"t": "Hace frío",
+"n": "Es ist kalt",
+"pos": "phr",
+"ex": "En invierno hace frío en Madrid.",
+"exN": "Im Winter ist es kalt in Madrid."
+}
+]
+},
+{
 "id": "laender",
 "name": "Länder & Nationalitäten",
 "words": [
