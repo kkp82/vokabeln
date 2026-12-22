@@ -216,6 +216,18 @@
 "tags": [
 "politik"
 ]
+},
+{
+"t": "la charola",
+"n": "das Tablett; das Backblech (Mexiko)",
+"pos": "n",
+"g": "f",
+"note": "Vor allem in Mexiko, sonst meist: la bandeja. Backblech genauer: la charola para hornear. In Mexiko umgangssprachlich auch: die Polizeimarke.",
+"ex": "El mesero trae las bebidas en una charola.",
+"exN": "Der Kellner bringt die Getränke auf einem Tablett.",
+"tags": [
+"essen"
+]
 }
 ],
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
