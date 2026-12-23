@@ -31,6 +31,11 @@ The language is chosen in Settings; each pair keeps its own cards.
 - Optional: an Anthropic API key in Settings adds a full AI check (spelling, gender, plural, example
   sentence). The key stays on the device.
 
+## Verb trainer
+Verbs and conjugation rules are in `verbs.js`, the gap sentences in `verb-sentences.js` (one line per
+sentence, format explained at the top). Two modes: fill the gap in a sentence, or a form on its own.
+Mistakes are counted per verb and tense and make that pair come up more often.
+
 ## Wörterbuch / Dictionary
 
 `lang/es-de-dict.tsv` (about 32,000 Spanish words with German translations) is built from FreeDict's

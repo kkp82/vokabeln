@@ -41,7 +41,9 @@
       topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen", planOrder: "Reihenfolge im Lernplan", planHint: "Neue Wörter kommen in dieser Reihenfolge dran. Mit den Pfeilen verschieben.", ownWords: "Deine eigenen Wörter", ownAll: "alle sofort", moveUp: "Nach oben", moveDown: "Nach unten", inOrder: "Der Reihe nach", mixed: "Abwechselnd", inOrderHint: "Erst das oberste Thema fertig, dann das nächste.", mixedHint: "Jeden Tag ein Wort aus jedem Thema im Wechsel.",
       topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
       tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)", exField: "Beispielsatz (Spanisch)", exNField: "Beispielsatz (Deutsch)",
-      verbs: "Verben üben", verbsSub: "Zeit und Person zufällig", verbForm: "Verbform", tenses: "Zeiten", vos: "mit vosotros",
+      verbs: "Verben üben", verbsSub: "Im Satz oder einzeln, mit Imperativ und reflexiven Verben", verbForm: "Verbform", vos: "mit vosotros",
+      vSent: "Im Satz", vForm: "Nur Formen", vRefl: "reflexive Verben", vPick: (n, m) => `Zeiten und Formen (${n} von ${m})`, vFill: "Was fehlt im Satz?", vHint: "Zeit zeigen", gap: "Lücke",
+      vIs: (w, t, p) => `„${w}“ ist ${t}, ${p}.`, vPron: (p) => `Das Pronomen „${p}“ fehlt.`, vAlso: (f) => `Auch möglich: ${f}`, vLatam: (f) => `So sagt man es vor allem in Lateinamerika. In Spanien meist: ${f}`,
       verbDone: (n, k) => `${k} von ${n} richtig.`, again2: "Noch eine Runde", allForms: "Alle Formen",
       moreNew: (n) => `${n} weitere neue Wörter`, freePractice: "Freies Üben", freeHint: "Wiederholt gelernte Wörter, die schwächsten zuerst. Ändert deinen Lernplan nicht.",
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
@@ -82,7 +84,9 @@
       topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics", planOrder: "Order in your plan", planHint: "New words come in this order. Move with the arrows.", ownWords: "Your own words", ownAll: "all right away", moveUp: "Move up", moveDown: "Move down", inOrder: "One after another", mixed: "Alternating", inOrderHint: "Finish the top topic first, then the next.", mixedHint: "One word from each topic in turn.",
       topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
       tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)", exField: "Example sentence", exNField: "Example translation",
-      verbs: "Practise verbs", verbsSub: "Random tense and person", verbForm: "Verb form", tenses: "Tenses", vos: "with vosotros",
+      verbs: "Practise verbs", verbsSub: "In a sentence or on their own, with imperative and reflexive verbs", verbForm: "Verb form", vos: "with vosotros",
+      vSent: "In a sentence", vForm: "Forms only", vRefl: "reflexive verbs", vPick: (n, m) => `Tenses and forms (${n} of ${m})`, vFill: "What is missing?", vHint: "Show tense", gap: "gap",
+      vIs: (w, t, p) => `“${w}” is ${t}, ${p}.`, vPron: (p) => `The pronoun “${p}” is missing.`, vAlso: (f) => `Also possible: ${f}`, vLatam: (f) => `This is mostly how it is said in Latin America. In Spain usually: ${f}`,
       verbDone: (n, k) => `${k} of ${n} correct.`, again2: "Another round", allForms: "All forms",
       moreNew: (n) => `${n} more new words`, freePractice: "Free practice", freeHint: "Repeats words you have learned, weakest first. Does not change your schedule.",
       chSpell: (a, b) => `Spelling: ${a} → ${b}`, notFound: (w) => `“${w}” is not in the dictionary – please check`, spellGuess: "Correction suggested – please check",
@@ -94,6 +98,9 @@
   const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
+  S = { vMode: "sent", vRefl: true, ...S }; // verb trainer: gap sentences or single forms, with reflexive verbs
+  // Verb forms added later are switched on once; after that your own choice counts.
+  if (!S.vNewForms) { S.vNewForms = 1; S.vTenses = [...new Set([...S.vTenses, "gerundio", "imperativo", "imperativoNeg"])]; localStorage.setItem(SKEY, JSON.stringify(S)); }
   const saveSettings = () => localStorage.setItem(SKEY, JSON.stringify(S));
 
   let L, T, cards, log;
@@ -886,33 +893,80 @@
   let vs = null;
   const vk = () => `vocab:${L.id}:verbs`;
   function verbStats() { return JSON.parse(localStorage.getItem(vk()) || "{}"); }
+  const verbPersons = () => [0, 1, 2, 3, 4, 5].filter((p) => S.vVos || p !== 4);
   function pickVerb() {
     const st = verbStats(), V = window.VERBS;
     const tenses = S.vTenses.length ? S.vTenses : ["presente"];
-    const persons = [0, 1, 2, 3, 4, 5].filter((p) => S.vVos || p !== 4);
-    // More weight on verb/tense pairs you got wrong before.
-    const pool = [];
-    for (const v of V.VERBS) for (const t of tenses) {
-      const s = st[v[0] + "|" + t] || { n: 0, ok: 0 };
-      pool.push([v, t, 1 + 2 * (s.n - s.ok) + (s.n ? 0 : 0.5)]);
+    const persons = verbPersons(), seen = (vs && vs.seen) || new Set();
+    // In sentence mode only verb/tense pairs that have a sentence count, unseen sentences first.
+    const byPair = new Map();
+    if (S.vMode === "sent") for (const s of window.VERB_SENTENCES || []) {
+      if (seen.has(s) || !persons.includes(s.person)) continue;
+      const k = s.inf + "|" + s.tense;
+      if (!byPair.has(k)) byPair.set(k, []);
+      byPair.get(k).push(s);
     }
+    const all = [];
+    for (const v of V.VERBS) for (const t of tenses) {
+      if (!V.has(v, t) || (v[2].refl && !S.vRefl)) continue;
+      // More weight on verb/tense pairs you got wrong before.
+      const s = st[v[0] + "|" + t] || { n: 0, ok: 0 };
+      all.push([v, t, 1 + 2 * (s.n - s.ok) + (s.n ? 0 : 0.5)]);
+    }
+    const withSent = all.filter((x) => byPair.has(x[0][0] + "|" + x[1]));
+    const pool = withSent.length ? withSent : all;
     let r = Math.random() * pool.reduce((a, x) => a + x[2], 0), pick = pool[0];
     for (const x of pool) { r -= x[2]; if (r <= 0) { pick = x; break; } }
-    const [v, t] = pick;
-    const p = persons[Math.floor(Math.random() * persons.length)];
-    return { inf: v[0], de: v[1], tense: t, person: p, forms: V.conjugate(v[0], v[2], t) };
+    const [v, t] = pick, any = (list) => list[Math.floor(Math.random() * list.length)];
+    const sent = withSent.length ? any(byPair.get(v[0] + "|" + t)) : null;
+    const p = sent ? sent.person : any(persons.filter((x) => x || !V.isImp(t)));
+    const forms = V.conjugate(v[0], v[2], t);
+    // In "No ___ tarde" the "no" is already in the sentence.
+    const expected = sent ? sent.own || forms[p].replace(/^no /, "") : forms[p];
+    return { v, inf: v[0], de: v[1], tense: t, person: p, forms, sent, expected };
   }
+  // Compare the answer. "note" explains what the typed form really is.
+  function checkVerb(c, typed) {
+    const V = window.VERBS, bare = (s) => s.replace(/^no\s+/i, "");
+    // Accept the form with or without the subject pronoun.
+    let t = typed.trim().replace(/^[¡¿]+|[.!?]+$/g, "").replace(/^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\s+/i, "");
+    if (V.isImp(c.tense)) t = bare(t);
+    if (!t) return { typed: t, result: "wrong" };
+    const want = bare(c.expected), low = SRS.norm(t);
+    if (!(c.sent && c.sent.own) && V.alternatives(c.inf, c.v[2], c.tense, c.person).includes(low)) return { typed: t, result: "right", note: T.vAlso(c.expected) };
+    let { result } = SRS.check(t, want, []);
+    if (result === "right") return { typed: t, result };
+    if (c.sent && c.sent.indef && low === V.conjugate(c.inf, c.v[2], "indefinido")[c.person]) return { typed: t, result: "right", note: T.vLatam(c.expected) };
+    if (c.v[2].refl && !V.isImp(c.tense) && low === want.split(" ").slice(1).join(" ")) return { typed: t, result: "wrong", note: T.vPron(want.split(" ")[0]) };
+    if (c.sent && /me$/.test(c.sent.own) && low === c.forms[c.person]) return { typed: t, result: "wrong", note: T.vPron("me") };
+    const is = V.identify(c.v, low, c.tense, c.person);
+    if (!is) return { typed: t, result };
+    // A real form of the verb is a mix-up, not a typo (tuvo instead of tuve).
+    if (result === "typo") result = "wrong";
+    return { typed: t, result, note: T.vIs(low, V.TENSES[is.tense].name, V.personName(is.tense, is.person)) };
+  }
+  // The sentence with a gap, or with the form filled in and the signal words marked.
+  function sentenceHtml(s, fill) {
+    const [a, b] = s.es.split("{}");
+    const cap = /(^|[.!?]\s+)[¿¡]*$/.test(a.replace(/[[\]]/g, ""));
+    const mark = (x) => esc(x).replace(/\[/g, fill ? '<mark class="signal">' : "").replace(/\]/g, fill ? "</mark>" : "");
+    const word = fill && cap ? fill[0].toUpperCase() + fill.slice(1) : fill;
+    return mark(a) + (fill ? `<b class="filled">${esc(word)}</b>` : `<span class="gap" role="img" aria-label="${T.gap}">&nbsp;</span>`) + mark(b);
+  }
+  const sentenceText = (c) => c.sent.es.replace(/[[\]]/g, "").replace("{}", c.expected);
+
   function renderVerbs() {
-    if (!vs) vs = { total: 15, done: 0, ok: 0, cur: pickVerb(), res: null };
+    if (!vs) { vs = { total: 15, done: 0, ok: 0, seen: new Set(), res: null }; vs.cur = pickVerb(); }
     if (vs.done >= vs.total) return verbsDone();
     const V = window.VERBS, c = vs.cur;
+    if (c.sent) vs.seen.add(c.sent);
     const pct = Math.round((vs.done / vs.total) * 100);
     const tchips = Object.entries(V.TENSES).map(([k, t]) => `<button class="chip" data-t="${k}" aria-pressed="${S.vTenses.includes(k)}">${esc(t.name)}</button>`).join("");
-    const expected = c.forms[c.person];
+    const expected = c.expected, person = V.personName(c.tense, c.person), tense = V.TENSES[c.tense];
     let bottom;
     if (!vs.res) {
       bottom = `<form id="vf" class="col" autocomplete="off">
-        <label for="vans" class="small" style="font-weight:600">${T.verbForm}</label>
+        <label for="vans" class="small" style="font-weight:600">${c.sent ? T.vFill : T.verbForm}</label>
         <input id="vans" class="input" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" lang="es">
         <div class="keys">${L.target.chars.slice(0, 6).map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>
         <div class="row"><button type="button" class="btn" id="vidk" style="flex:1">${T.dontKnow}</button><button class="btn primary" style="flex:2">${T.check}</button></div></form>`;
@@ -921,30 +975,50 @@
       const cls = r.result === "right" ? "ok" : r.result === "wrong" ? "bad" : "almost";
       const verdict = `<div class="verdict ${cls}"><div class="title">${r.result === "right" ? icon.check : icon.alert} ${T[r.result === "right" ? "right" : r.result === "accent" ? "accent" : r.result === "typo" ? "typo" : "wrong"]}</div>
         ${r.result !== "right" && r.typed ? `<div class="difflines"><span class="k">${T.you}</span><span>${diffHtml(d.typed, "x")}</span><span class="k">${T.correct}</span><span>${diffHtml(d.expected, "y")}</span></div>` : ""}
-        ${r.result !== "right" && !r.typed ? `<div class="difflines"><span class="k">${T.correct}</span><span>${esc(expected)}</span></div>` : ""}</div>`;
-      const table = `<div class="panel" style="gap:8px"><div class="small" style="font-weight:600">${T.allForms} · ${esc(V.TENSES[c.tense].name)}</div>
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px">${c.forms.map((f, i) => `<span class="small">${esc(V.PERSONS[i])}</span><span style="${i === c.person ? "font-weight:700;color:var(--good)" : ""}">${esc(f)}</span>`).join("")}</div></div>`;
+        ${r.result !== "right" && !r.typed ? `<div class="difflines"><span class="k">${T.correct}</span><span>${esc(expected)}</span></div>` : ""}
+        ${r.note ? `<div class="note" id="vnote">${esc(r.note)}</div>` : ""}</div>`;
+      const table = `<div class="panel" style="gap:8px"><div class="small" style="font-weight:600">${T.allForms} · ${esc(tense.name)}</div>
+        ${c.sent ? `<div class="note" id="vwhy">${esc(tense.why)}</div>` : ""}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px">${c.forms.map((f, i) => (f ? `<span class="small">${esc(V.personName(c.tense, i))}</span><span style="${i === c.person ? "font-weight:700;color:var(--good)" : ""}">${esc(f)}${i === c.person && c.sent && c.sent.own ? " → " + esc(c.sent.own) : ""}</span>` : "")).join("")}</div></div>`;
       bottom = verdict + table + `<button class="btn primary" id="vnext">${T.next}</button>`;
     }
+    const tag = (cls, text, id) => `<span class="tag ${cls}" ${id ? `id="${id}"` : ""} style="font-size:14px;padding:8px 12px">${esc(text)}</span>`;
+    // "estar + hablar" and "decir + me" say what belongs in the gap when it is more than the plain verb form.
+    const own = c.sent && c.sent.own, lemma = c.tense === "gerundio" ? "estar + " + c.inf : own && own !== "hay" ? c.inf + " + me" : c.inf;
+    const front = c.sent
+      ? `<span class="gapline" lang="es">${sentenceHtml(c.sent, vs.res && expected)}</span><span class="small" style="font-size:15px">${esc(c.sent.de)}</span>
+        <div class="chips" style="justify-content:center">${tag("", lemma)}${tag("f", person)}${vs.res || vs.hint ? tag("m", tense.name, "vtense") : `<button type="button" class="tag m tap" id="vhint" style="font-size:14px;padding:8px 12px">${T.vHint}</button>`}</div>`
+      : `<span class="prompt">${esc(c.inf)}</span><span class="small">${esc(c.de)}</span>
+        <div class="chips" style="justify-content:center">${tag("m", tense.name)}${tag("f", person)}</div>
+        <span class="small">${esc(tense.de)}</span>`;
+    const modes = `<div class="chips vmode">${[["sent", T.vSent], ["form", T.vForm]].map(([k, l]) => `<button class="chip" data-vmode="${k}" aria-pressed="${S.vMode === k}">${l}</button>`).join("")}</div>`;
+    const first = vs.done === 0 && !vs.res;
     $app.innerHTML = `<div class="topbar"><button class="icon-btn" id="vquit" aria-label="${T.close}">${icon.x}</button>
         <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(vs.done + 1, vs.total)}/${vs.total}</span>${muteBtn()}</div>
-      <details ${vs.done === 0 && !vs.res ? "open" : ""}><summary class="small" style="font-weight:600;cursor:pointer;min-height:32px">${T.tenses}</summary>
-        <div class="chips" style="margin-top:8px">${tchips}<button class="chip" id="vvos" aria-pressed="${S.vVos}">${T.vos}</button></div></details>
+      ${first ? modes : ""}
+      <details><summary class="small" style="font-weight:600;cursor:pointer;min-height:32px">${T.vPick(S.vTenses.length, Object.keys(V.TENSES).length)}</summary>
+        ${first ? "" : modes}<div class="chips" style="margin-top:8px">${tchips}<button class="chip" id="vrefl" aria-pressed="${S.vRefl}">${T.vRefl}</button><button class="chip" id="vvos" aria-pressed="${S.vVos}">${T.vos}</button></div></details>
       <div class="flash" style="min-height:200px;flex:0 0 auto;padding:28px 22px">
-        <span class="prompt">${esc(c.inf)}</span><span class="small">${esc(c.de)}</span>
-        <div class="chips" style="justify-content:center"><span class="tag m" style="font-size:14px;padding:8px 12px">${esc(V.TENSES[c.tense].name)}</span><span class="tag f" style="font-size:14px;padding:8px 12px">${esc(V.PERSONS[c.person])}</span></div>
-        <span class="small">${esc(V.TENSES[c.tense].de)}</span>
+        ${front}
       </div>
       ${bottom}`;
     document.getElementById("vquit").onclick = () => { vs = null; go("home"); };
+    // A changed setting brings a new question, unless the current one is already answered.
+    const changed = (keepOpen) => {
+      saveSettings(); if (!vs.res) { vs.hint = false; vs.cur = pickVerb(); } renderVerbs();
+      if (keepOpen) $app.querySelector("details").open = true;
+    };
     $app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => {
       const k = b.dataset.t;
       S.vTenses = S.vTenses.includes(k) ? S.vTenses.filter((x) => x !== k) : [...S.vTenses, k];
       if (!S.vTenses.length) S.vTenses = [k];
-      saveSettings(); if (!vs.res) vs.cur = pickVerb(); renderVerbs();
-      const det = $app.querySelector("details"); if (det) det.open = true;
+      changed(true);
     }));
-    document.getElementById("vvos").onclick = () => { S.vVos = !S.vVos; saveSettings(); if (!vs.res) vs.cur = pickVerb(); renderVerbs(); $app.querySelector("details").open = true; };
+    $app.querySelectorAll("[data-vmode]").forEach((b) => (b.onclick = () => { S.vMode = b.dataset.vmode; changed($app.querySelector("details").open); }));
+    document.getElementById("vvos").onclick = () => { S.vVos = !S.vVos; changed(true); };
+    document.getElementById("vrefl").onclick = () => { S.vRefl = !S.vRefl; changed(true); };
+    const hint = document.getElementById("vhint");
+    if (hint) hint.onclick = () => { vs.hint = true; hint.outerHTML = tag("m", tense.name, "vtense"); document.getElementById("vans").focus(); };
     if (!vs.res) {
       const inp = document.getElementById("vans");
       setTimeout(() => inp.focus(), 50);
@@ -954,23 +1028,20 @@
         inp.focus(); inp.setSelectionRange(s + 1, s + 1);
       }));
       const answer = (typed) => {
-        // Accept the form with or without the subject pronoun.
-        const t = typed.trim().replace(/^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\s+/i, "");
-        const r = t ? SRS.check(t, expected, []) : { result: "wrong" };
-        vs.res = { typed: t, result: r.result };
+        const r = vs.res = checkVerb(c, typed);
         const st = verbStats(), key = c.inf + "|" + c.tense;
         st[key] = st[key] || { n: 0, ok: 0 }; st[key].n++; if (r.result === "right") { st[key].ok++; vs.ok++; }
         localStorage.setItem(vk(), JSON.stringify(st));
         const tl = todayLog(); tl.n++; if (r.result === "right") tl.ok++; persist();
         renderVerbs();
-        if (r.result === "right") speak(expected, L.target.tts);
+        if (r.result === "right") speak(c.sent ? sentenceText(c) : expected, L.target.tts);
       };
       document.getElementById("vf").onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) answer(inp.value); };
       document.getElementById("vidk").onclick = () => answer("");
     } else {
       const nb = document.getElementById("vnext");
       nb.focus({ preventScroll: true });
-      nb.onclick = () => { vs.done++; vs.res = null; vs.cur = pickVerb(); renderVerbs(); };
+      nb.onclick = () => { vs.done++; vs.res = null; vs.hint = false; vs.cur = pickVerb(); renderVerbs(); window.scrollTo(0, 0); };
     }
   }
   function verbsDone() {
