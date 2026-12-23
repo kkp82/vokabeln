@@ -470,7 +470,7 @@
     box.scrollIntoView({ block: "nearest" });
     document.getElementById("duplearn").onclick = () => {
       c.arch = false; c.boost = Date.now();
-      if (c.step >= 0) c.due = Date.now(); // already learning: due now
+      if (c.step >= 0) c.due = SRS.today(); // already learning: due now
       persist(); box.remove(); toast(T.dupQueued);
     };
   }
@@ -491,8 +491,10 @@
     let queue;
     if (list) queue = list.slice();
     else {
-      const due = dueCards(), nw = newCards();
-      queue = [];
+      // Words you just added or asked for with "learn now" (boost) open the round.
+      const allDue = dueCards(), allNew = newCards();
+      queue = [...allNew, ...allDue].filter((c) => c.boost).sort((a, b) => a.boost - b.boost).map((c) => c.id);
+      const due = allDue.filter((c) => !c.boost), nw = allNew.filter((c) => !c.boost);
       // Mix new words in between reviews so a session never starts with a wall of new cards.
       const gap = nw.length ? Math.max(1, Math.floor(due.length / nw.length)) : 0;
       let i = 0;
@@ -677,6 +679,7 @@
       if (c.step < 0 && !c.boost && (c.src === "deck" || !ownFirst())) tl.intro++;
       const wasRetired = c.retired;
       Object.assign(c, SRS.schedule(c, g));
+      delete c.boost; // has had its turn
       // Known three times at 120 days: out of the reviews, but kept in the "Mastered" list.
       if (c.retired && !wasRetired) { c.arch = true; toast(T.retiredToast); }
       else if (wasRetired && !c.retired) c.arch = false;
@@ -1200,7 +1203,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const dup = cards.find((c) => !c.hidden && SRS.stripAccents(c.t.toLowerCase()) === key);
       if (dup) return showDup(dup);
       cards.push({ id: "u:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), src: "user", t: r.t, n: r.n, g: r.g, pos: r.pos, note: r.note || "",
-        plural: r.plural || "", ex: r.ex || "", exN: r.exN || "", tags: [...chosen], step: -1, due: null, created: Date.now() });
+        plural: r.plural || "", ex: r.ex || "", exN: r.exN || "", tags: [...chosen], step: -1, due: null, created: Date.now(), boost: Date.now() });
       lastTags = [...chosen];
       persist();
       toast(T.saved);
