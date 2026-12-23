@@ -99,6 +99,10 @@
   let L, T, cards, log;
   const ck = () => `vocab:${L.id}:cards`;
   const lk = () => `vocab:${L.id}:log`;
+  // Ids of listed words contain the Spanish and the German text ("t:freq2:loco / loca|verrückt").
+  // The key leaves out what may be reworded later, so progress can still be matched to the card.
+  const cardKey = (id) => (id.includes("|") ? id.slice(0, id.indexOf("|")).split(" / ")[0].trim() : id);
+  const idText = (id) => { const i = id.indexOf("|"); return [id.slice(0, i).replace(/^(t:[^:]*:|[dx]:)/, ""), id.slice(i + 1)]; };
   function load() {
     L = window.LANGS[S.lang]; synMap = null;
     T = TEXT[L.ui] || TEXT.en;
@@ -127,16 +131,28 @@
     const have = new Set(cards.map((c) => c.id));
     // "otro" became "otro / otra": same card, keep the progress.
     const first = (t) => t.split(" / ")[0].trim();
-    const renamed = (prefix, d, id) => {
-      const old = cards.find((c) => c.id.startsWith(prefix) && c.id !== id && first(c.t) === first(d.t) && !have.has(id));
-      if (old) { Object.assign(old, { id, t: d.t, n: d.n, note: d.note || old.note || "" }); have.add(id); }
+    // Take the new text, but never overwrite text you edited yourself (it differs from the one in the id).
+    const retext = (old, id, d) => {
+      const [t0, n0] = idText(old.id);
+      if (old.t === t0) Object.assign(old, { t: d.t, pos: d.pos, g: d.g || "" });
+      if (old.n === n0) old.n = d.n;
+      if (!old.exMine) old.note = d.note || old.note || "";
+      old.id = id;
     };
-    const byOrder = new Map(cards.filter((c) => c.src === "deck" && (c.deck || "top200") === "top200").map((c) => [c.order, c]));
+    const byKey = new Map();
+    for (const c of cards) {
+      const k = cardKey(c.id), o = byKey.get(k);
+      if (!o || (c.step ?? -1) > (o.step ?? -1)) byKey.set(k, c);
+    }
+    const renamed = (d, id) => {
+      if (have.has(id)) return;
+      const old = byKey.get(cardKey(id));
+      if (old) { retext(old, id, d); have.add(id); }
+    };
     L.deck.forEach((d, i) => {
       const id = "d:" + d.t + "|" + d.n;
       // Word list updated (e.g. clearer translation): keep the progress, take the new text.
-      const old = byOrder.get(i);
-      if (!have.has(id) && old && first(old.t) === first(d.t)) { Object.assign(old, { id, t: d.t, n: d.n, note: d.note || "", pos: d.pos, g: d.g || "" }); have.add(id); return; }
+      renamed(d, id);
       // Fill in example sentences added later, without touching your own edits.
       const mine = cards.find((c) => c.id === id);
       if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
@@ -146,14 +162,14 @@
     const mineBare = new Set(cards.filter((c) => c.src === "user").map((c) => bareT(c.t)));
     (L.topics || []).forEach((tp) => tp.words.forEach((d, i) => {
       const id = "t:" + tp.id + ":" + d.t + "|" + d.n;
-      renamed("t:" + tp.id + ":", d, id);
+      renamed(d, id);
       // Already one of your own words: don't learn it twice.
       if (!have.has(id) && mineBare.has(bareT(d.t))) return;
       if (!have.has(id)) cards.push({ id, src: "deck", deck: tp.id, tags: [tp.id], order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     }));
     (L.extra || []).forEach((d, i) => {
       const id = "x:" + d.t + "|" + d.n;
-      renamed("x:", d, id);
+      renamed(d, id);
       const mine = cards.find((c) => c.id === id);
       if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (mine && d.tags && !mine.tags) mine.tags = d.tags;
@@ -206,14 +222,16 @@
     if (!last || Date.now() - last.at > 20 * 3600 * 1000) makeBackup("daily");
   }
   function restoreBackup(b) {
-    const byId = new Map(b.cards.map((c) => [c.id, c])), have = new Set(cards.map((c) => c.id));
+    // Backups may be older than a rewording of the cards, so fall back to the key without the German text.
+    const byId = new Map(b.cards.map((c) => [c.id, c])), byKey = new Map(b.cards.map((c) => [cardKey(c.id), c]));
+    const have = new Set(cards.map((c) => cardKey(c.id)));
     for (const c of cards) {
-      const s = byId.get(c.id);
-      if (s) { for (const k of PROG) delete c[k]; Object.assign(c, c.src === "user" ? s : Object.fromEntries(Object.entries(s).filter(([k]) => k !== "id"))); }
+      const s = byId.get(c.id) || byKey.get(cardKey(c.id));
+      if (s) { for (const k of PROG) delete c[k]; Object.assign(c, c.src === "user" ? (s.id === c.id ? s : { ...s, id: c.id, t: c.t, n: c.n, note: c.note }) : Object.fromEntries(Object.entries(s).filter(([k]) => k !== "id"))); }
       else if (!(c.src === "user" && (c.created || 0) > b.at)) Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, arch: false, top: 0, retired: 0 });
       if (c.step == null) c.step = -1;
     }
-    for (const s of b.cards) if (s.src === "user" && !have.has(s.id)) cards.push({ ...s });
+    for (const s of b.cards) if (s.src === "user" && !have.has(cardKey(s.id))) cards.push({ ...s });
     log = JSON.parse(JSON.stringify(b.log || {}));
     persist();
   }
@@ -575,7 +593,7 @@
       const forms = new Map();
       for (const x of cards) if (!x.hidden) { const b = bare(x.t); if (!forms.has(b) || x.src === "deck") forms.set(b, x.t); }
       synMap = new Map(); synMap.bare = bare;
-      for (const g of L.synonyms || []) for (const w of g) { const b = bare(w); synMap.set(b, g.map(bare).filter((o) => o !== b).map((o) => forms.get(o) || o)); }
+      for (const g of L.synonyms || []) for (const w of g) { const b = bare(w); synMap.set(b, [...new Set([...(synMap.get(b) || []), ...g.map(bare).filter((o) => o !== b).map((o) => forms.get(o) || o)])]); }
     }
     return synMap.get(synMap.bare(c.t)) || [];
   }
@@ -1392,8 +1410,13 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         makeBackup("import");
         if (data.lang && data.lang !== L.id && window.LANGS[data.lang]) { S.lang = data.lang; saveSettings(); load(); }
         // Merge: for each card keep whichever copy was reviewed most recently.
-        const byId = new Map(cards.map((c) => [c.id, c]));
-        for (const c of data.cards) { const mine = byId.get(c.id); if (!mine || (c.last || 0) >= (mine.last || 0)) byId.set(c.id, c); }
+        const byId = new Map(cards.map((c) => [c.id, c])), byKey = new Map(cards.map((c) => [cardKey(c.id), c]));
+        for (let c of data.cards) {
+          // Exported before a card was reworded: use the card's current id and text.
+          const now = !byId.has(c.id) && byKey.get(cardKey(c.id));
+          if (now) c = { ...c, id: now.id, t: now.t, n: now.n, note: now.note };
+          const mine = byId.get(c.id); if (!mine || (c.last || 0) >= (mine.last || 0)) byId.set(c.id, c);
+        }
         cards = [...byId.values()];
         for (const [k, v] of Object.entries(data.log || {})) if (!log[k] || v.n > log[k].n) log[k] = v;
         persist(); toast(T.imported(data.cards.length)); renderSettings();
