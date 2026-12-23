@@ -594,6 +594,8 @@
       for (const x of cards) if (!x.hidden) { const b = bare(x.t); if (!forms.has(b) || x.src === "deck") forms.set(b, x.t); }
       synMap = new Map(); synMap.bare = bare;
       for (const g of L.synonyms || []) for (const w of g) { const b = bare(w); synMap.set(b, [...new Set([...(synMap.get(b) || []), ...g.map(bare).filter((o) => o !== b).map((o) => forms.get(o) || o)])]); }
+      // One-way: the other word has more meanings, so it counts here but not the other way round.
+      for (const [w, also] of Object.entries(L.alsoRight || {})) synMap.set(bare(w), [...new Set([...(synMap.get(bare(w)) || []), ...also.map(bare).map((o) => forms.get(o) || o)])]);
     }
     return synMap.get(synMap.bare(c.t)) || [];
   }

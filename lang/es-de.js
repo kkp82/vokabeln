@@ -232,7 +232,9 @@
 ],
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
   // Words with exactly the same meaning: on a card for one of them, the others count as right too.
-  synonyms: [["empezar", "comenzar"], ["entender", "comprender"], ["recordar", "acordarse"], ["terminar", "acabar"], ["fin", "final"], ["lugar", "sitio"], ["solo", "solamente"], ["usar", "utilizar"], ["aún", "todavía"], ["cara", "rostro"], ["enviar", "mandar"], ["doctor", "médico"], ["hermoso", "precioso"], ["estúpido", "tonto"], ["horrible", "terrible"], ["responder", "contestar"], ["revisar", "comprobar"], ["enseguida", "inmediatamente"], ["prisión", "cárcel"], ["objetivo", "meta"], ["disparo", "tiro"], ["pedazo", "trozo"], ["marido", "esposo"], ["tarta", "pastel"], ["cabello", "pelo"], ["diferente", "distinto"], ["quedarse", "permanecer"], ["tal vez", "quizá"], ["vuelta", "regreso"], ["marcharse", "irse"], ["evidencia", "prueba"], ["bonito", "lindo"], ["andar", "caminar"], ["pasar", "ocurrir"], ["razón", "motivo"], ["escuela", "colegio"], ["despectivo", "peyorativo"], ["cierto", "verdadero"], ["dentro", "adentro"], ["echar", "tirar", "lanzar"], ["muchacho", "chico"], ["atrás", "detrás"], ["raro", "extraño"], ["cuarto", "habitación"], ["lograr", "alcanzar"], ["maestro", "profesor"], ["pelear", "discutir"], ["tejado", "techo"], ["inglés", "el inglés"], ["coche", "auto", "carro"], ["aquí", "acá"], ["enojarse", "enfadarse"], ["conducir", "manejar"], ["trabajo", "chamba"], ["charlar", "platicar"], ["plátano", "banana"], ["fresa", "frutilla"], ["melocotón", "durazno"], ["albaricoque", "chabacano"], ["tomate", "jitomate"], ["aguacate", "palta"], ["guisantes", "chícharos"], ["carne picada", "carne molida"], ["gamba", "camarón"], ["nata", "crema"], ["cacahuete", "cacahuate"], ["zumo", "jugo"], ["frijoles", "judías"], ["nevera", "refrigerador"], ["patata", "papa"], ["tomar", "coger"], ["encontrar", "hallar"], ["gustar", "agradar"], ["antes", "anteriormente"], ["loco", "chiflado"], ["socorro", "auxilio"], ["rápidamente", "deprisa"], ["incluso", "aun"], ["oportunidad", "ocasión"], ["idiota", "imbécil"], ["salvar", "rescatar"], ["arreglar", "reparar"], ["parar", "detenerse"], ["destruir", "destrozar"], ["chiste", "broma"], ["principio", "comienzo", "inicio"], ["amable", "gentil"], ["regla", "norma"], ["resolver", "solucionar"], ["enfrentar", "afrontar"], ["borracho", "ebrio"], ["causar", "provocar"], ["enorme", "inmenso"], ["sugerir", "proponer"], ["conversación", "charla"], ["lucha", "combate"], ["enfermarse", "enfermar"], ["encender", "prender"], ["agujero", "hoyo"], ["autobús", "bus"], ["pelota", "balón"], ["despacio", "lentamente"], ["pájaro", "ave"], ["convertir", "transformar"], ["guardia", "guardián"], ["apuntar", "anotar"], ["obligar", "forzar"], ["computador", "ordenador"], ["magnífico", "grandioso"], ["homicidio", "asesinato"], ["concentrarse", "centrarse"], ["móvil", "celular"], ["cura", "sacerdote"], ["anterior", "previo"], ["atravesar", "cruzar"], ["capturar", "atrapar"], ["desgraciado", "infeliz"], ["arresto", "detención"], ["comportamiento", "conducta"], ["beneficio", "ganancia"], ["desafío", "reto"], ["apreciar", "valorar"], ["costumbre", "hábito"], ["comportarse", "portarse"], ["coincidir", "concordar"], ["fantasía", "imaginación"], ["boleto", "billete", "pasaje"], ["dispositivo", "aparato"], ["derrotar", "vencer"], ["escape", "fuga"], ["propuesta", "sugerencia"], ["fiel", "leal"], ["estallar", "reventar"], ["engaño", "fraude"], ["agitar", "sacudir"], ["lentes", "gafas"], ["fiarse", "confiar"], ["agregar", "añadir"], ["rabia", "furia"], ["estricto", "severo"], ["sentencia", "veredicto"], ["progreso", "avance"], ["chica", "muchacha"], ["simple", "sencillo"], ["real", "auténtico"], ["puesto", "empleo"], ["gusto", "sabor"], ["baile", "danza"], ["contento", "satisfecho"], ["invitado", "huésped"], ["estupendo", "padre", "guay"], ["lastimar", "herir"], ["montaña", "monte"], ["huella", "rastro"], ["pantalones", "pantalón"], ["obvio", "evidente"], ["paga", "salario"], ["seguramente", "ciertamente"], ["aspecto", "apariencia"], ["tribunal", "juzgado"], ["parecido", "similar"], ["apurarse", "apresurarse"], ["curar", "sanar"], ["honesto", "sincero"], ["casualidad", "coincidencia"], ["audiencia", "público"], ["signo", "señal"], ["alquiler", "renta"], ["reporte", "informe"], ["factura", "cuenta"], ["coraje", "valor"], ["jefe", "patrón"], ["error", "fallo", "falla"], ["después", "luego"], ["volver", "regresar"], ["nunca", "jamás"], ["pasar", "suceder"], ["ocurrir", "suceder"], ["elegir", "escoger"], ["prepotente", "arrogante"], ["charola", "bandeja"], ["allí", "allá"], ["instante", "momento"], ["lograr", "conseguir"], ["realmente", "verdaderamente"], ["mostrar", "enseñar"], ["golpear", "pegar"], ["completamente", "totalmente"], ["sala", "salón"], ["huir", "escapar"], ["revisar", "verificar"], ["comprobar", "verificar"], ["diablo", "demonio"], ["foto", "fotografía"], ["televisión", "tele"], ["cigarrillo", "cigarro"], ["apartamento", "departamento"], ["adecuado", "apropiado"], ["manera", "forma", "modo"], ["detener", "arrestar"], ["estadounidense", "norteamericano"], ["salario", "sueldo"], ["dueño", "propietario"], ["aguantar", "soportar"], ["esconder", "ocultar"], ["declarar", "testificar"], ["crédito", "préstamo"], ["rabia", "ira"], ["furia", "ira"], ["asombroso", "sorprendente"], ["lanzar", "arrojar"], ["tirar", "arrojar"], ["medicina", "medicamento"], ["rito", "ritual"], ["materia", "asignatura"], ["lejano", "remoto"], ["poema", "poesía"], ["vidrio", "cristal"], ["comerciante", "mercader"], ["hechizo", "encantamiento"], ["cartera", "maletín"], ["emocionante", "excitante"], ["complejo", "complicado"], ["genial", "estupendo"], ["continuar", "seguir"], ["provenir", "proceder"], ["cariño", "afecto"]],
+  synonyms: [["empezar", "comenzar"], ["entender", "comprender"], ["recordar", "acordarse"], ["terminar", "acabar"], ["fin", "final"], ["lugar", "sitio"], ["solo", "solamente"], ["usar", "utilizar"], ["aún", "todavía"], ["cara", "rostro"], ["enviar", "mandar"], ["doctor", "médico"], ["hermoso", "precioso"], ["estúpido", "tonto"], ["horrible", "terrible"], ["responder", "contestar"], ["revisar", "comprobar"], ["enseguida", "inmediatamente"], ["prisión", "cárcel"], ["objetivo", "meta"], ["disparo", "tiro"], ["pedazo", "trozo"], ["marido", "esposo"], ["tarta", "pastel"], ["cabello", "pelo"], ["diferente", "distinto"], ["quedarse", "permanecer"], ["tal vez", "quizá"], ["vuelta", "regreso"], ["marcharse", "irse"], ["evidencia", "prueba"], ["bonito", "lindo"], ["andar", "caminar"], ["pasar", "ocurrir"], ["razón", "motivo"], ["escuela", "colegio"], ["despectivo", "peyorativo"], ["cierto", "verdadero"], ["dentro", "adentro"], ["echar", "tirar", "lanzar"], ["muchacho", "chico"], ["atrás", "detrás"], ["raro", "extraño"], ["cuarto", "habitación"], ["lograr", "alcanzar"], ["maestro", "profesor"], ["pelear", "discutir"], ["tejado", "techo"], ["inglés", "el inglés"], ["coche", "auto", "carro"], ["aquí", "acá"], ["enojarse", "enfadarse"], ["conducir", "manejar"], ["trabajo", "chamba"], ["charlar", "platicar"], ["plátano", "banana"], ["fresa", "frutilla"], ["melocotón", "durazno"], ["albaricoque", "chabacano"], ["tomate", "jitomate"], ["aguacate", "palta"], ["guisantes", "chícharos"], ["carne picada", "carne molida"], ["gamba", "camarón"], ["nata", "crema"], ["cacahuete", "cacahuate"], ["zumo", "jugo"], ["frijoles", "judías"], ["nevera", "refrigerador"], ["patata", "papa"], ["tomar", "coger"], ["encontrar", "hallar"], ["gustar", "agradar"], ["antes", "anteriormente"], ["loco", "chiflado"], ["socorro", "auxilio"], ["rápidamente", "deprisa"], ["incluso", "aun"], ["oportunidad", "ocasión"], ["idiota", "imbécil"], ["salvar", "rescatar"], ["arreglar", "reparar"], ["parar", "detenerse"], ["destruir", "destrozar"], ["chiste", "broma"], ["principio", "comienzo", "inicio"], ["amable", "gentil"], ["regla", "norma"], ["resolver", "solucionar"], ["enfrentar", "afrontar"], ["borracho", "ebrio"], ["causar", "provocar"], ["enorme", "inmenso"], ["sugerir", "proponer"], ["conversación", "charla"], ["lucha", "combate"], ["enfermarse", "enfermar"], ["encender", "prender"], ["agujero", "hoyo"], ["autobús", "bus"], ["pelota", "balón"], ["despacio", "lentamente"], ["pájaro", "ave"], ["convertir", "transformar"], ["guardia", "guardián"], ["apuntar", "anotar"], ["obligar", "forzar"], ["computador", "ordenador"], ["magnífico", "grandioso"], ["homicidio", "asesinato"], ["concentrarse", "centrarse"], ["móvil", "celular"], ["cura", "sacerdote"], ["anterior", "previo"], ["atravesar", "cruzar"], ["capturar", "atrapar"], ["desgraciado", "infeliz"], ["arresto", "detención"], ["comportamiento", "conducta"], ["beneficio", "ganancia"], ["desafío", "reto"], ["apreciar", "valorar"], ["costumbre", "hábito"], ["comportarse", "portarse"], ["coincidir", "concordar"], ["fantasía", "imaginación"], ["boleto", "billete", "pasaje"], ["dispositivo", "aparato"], ["derrotar", "vencer"], ["escape", "fuga"], ["propuesta", "sugerencia"], ["fiel", "leal"], ["estallar", "reventar"], ["engaño", "fraude"], ["agitar", "sacudir"], ["lentes", "gafas"], ["fiarse", "confiar"], ["agregar", "añadir"], ["rabia", "furia"], ["estricto", "severo"], ["sentencia", "veredicto"], ["progreso", "avance"], ["chica", "muchacha"], ["simple", "sencillo"], ["real", "auténtico"], ["puesto", "empleo"], ["gusto", "sabor"], ["baile", "danza"], ["contento", "satisfecho"], ["invitado", "huésped"], ["estupendo", "padre", "guay"], ["lastimar", "herir"], ["montaña", "monte"], ["huella", "rastro"], ["pantalones", "pantalón"], ["obvio", "evidente"], ["paga", "salario"], ["seguramente", "ciertamente"], ["aspecto", "apariencia"], ["tribunal", "juzgado"], ["parecido", "similar"], ["apurarse", "apresurarse"], ["curar", "sanar"], ["honesto", "sincero"], ["casualidad", "coincidencia"], ["audiencia", "público"], ["signo", "señal"], ["alquiler", "renta"], ["reporte", "informe"], ["factura", "cuenta"], ["coraje", "valor"], ["jefe", "patrón"], ["error", "fallo", "falla"], ["después", "luego"], ["volver", "regresar"], ["nunca", "jamás"], ["elegir", "escoger"], ["prepotente", "arrogante"], ["charola", "bandeja"], ["allí", "allá"], ["instante", "momento"], ["lograr", "conseguir"], ["realmente", "verdaderamente"], ["completamente", "totalmente"], ["sala", "salón"], ["huir", "escapar"], ["revisar", "verificar"], ["comprobar", "verificar"], ["diablo", "demonio"], ["foto", "fotografía"], ["televisión", "tele"], ["adecuado", "apropiado"], ["estadounidense", "norteamericano"], ["salario", "sueldo"], ["dueño", "propietario"], ["aguantar", "soportar"], ["esconder", "ocultar"], ["crédito", "préstamo"], ["rabia", "ira"], ["furia", "ira"], ["asombroso", "sorprendente"], ["lanzar", "arrojar"], ["tirar", "arrojar"], ["rito", "ritual"], ["lejano", "remoto"], ["comerciante", "mercader"], ["hechizo", "encantamiento"], ["emocionante", "excitante"], ["complejo", "complicado"], ["genial", "estupendo"], ["cariño", "afecto"]],
+  // Words that also count as right on the first card, but not the other way round (they have further meanings).
+  alsoRight: {"mostrar": ["enseñar"], "golpear": ["pegar"], "apartamento": ["departamento"], "medicamento": ["medicina"], "asignatura": ["materia"], "poema": ["poesía"], "vidrio": ["cristal"], "cigarrillo": ["cigarro"], "suceder": ["pasar", "ocurrir"], "arrestar": ["detener"], "testificar": ["declarar"], "provenir": ["proceder"], "maletín": ["cartera"], "manera": ["forma", "modo"], "continuar": ["seguir"]},
   // Former theme decks that were merged into another one (old id -> new id).
   mergedTopics: { "essen-obst": "essen", "essen-gemuese": "essen", "essen-gewuerze": "essen", "essen-fleisch": "essen", "essen-fisch": "essen", "essen-milch": "essen", "essen-brot": "essen", "essen-getraenke": "essen", "essen-suess": "essen", "essen-kochen": "essen" },
   topics: [
@@ -2339,7 +2341,7 @@
 },
 {
 "t": "la compañía",
-"n": "die Gesellschaft (Begleitung); die Firma (Konzern)",
+"n": "die Gesellschaft (Begleitung); die Firma (Unternehmen)",
 "ex": "Gracias por tu compañía.",
 "exN": "Danke für deine Gesellschaft.",
 "pos": "n",
@@ -2537,7 +2539,7 @@
 },
 {
 "t": "obtener",
-"n": "erhalten (erlangen, förmlich)",
+"n": "erhalten (erlangen)",
 "ex": "Obtuvo el primer premio.",
 "exN": "Sie erhielt den ersten Preis.",
 "pos": "v"
@@ -2761,7 +2763,7 @@
 },
 {
 "t": "la nave",
-"n": "das Raumschiff; das (große) Schiff (gehoben)",
+"n": "das Raumschiff; das (große) Schiff",
 "ex": "La nave espacial llegó a Marte.",
 "exN": "Das Raumschiff erreichte den Mars.",
 "pos": "n",
@@ -3534,7 +3536,7 @@
 },
 {
 "t": "ante",
-"n": "vor (gehoben: vor jemandem); angesichts",
+"n": "vor (vor jemandem, angesichts von); angesichts",
 "ex": "Ante todo, gracias.",
 "exN": "Vor allem danke.",
 "pos": "other"
@@ -3837,7 +3839,7 @@
 },
 {
 "t": "el encuentro",
-"n": "das Treffen (zu zweit, zufällig); die Begegnung",
+"n": "das Treffen (Begegnung); die Begegnung",
 "ex": "Fue un encuentro inesperado.",
 "exN": "Es war eine unerwartete Begegnung.",
 "pos": "n",
@@ -4528,7 +4530,7 @@
 },
 {
 "t": "la marcha",
-"n": "der Gang (Auto); die Stimmung (Party, Spanien); der Marsch",
+"n": "der Gang (Auto); die Stimmung (Party); der Marsch",
 "ex": "¡Vaya marcha hay aquí!",
 "exN": "Hier ist ja Stimmung!",
 "pos": "n",
@@ -4565,7 +4567,7 @@
 },
 {
 "t": "bello / bella",
-"n": "schön (gehoben) (m / f)",
+"n": "schön (wie ein Kunstwerk) (m / f)",
 "ex": "Es una ciudad muy bella.",
 "exN": "Das ist eine sehr schöne Stadt.",
 "pos": "adj"
@@ -5383,7 +5385,7 @@
 },
 {
 "t": "permanecer",
-"n": "bleiben (förmlich)",
+"n": "bleiben (weiter dort oder so bleiben)",
 "ex": "Permanezcan sentados, por favor.",
 "exN": "Bitte bleiben Sie sitzen.",
 "pos": "v"
@@ -5479,7 +5481,7 @@
 },
 {
 "t": "ocultar",
-"n": "verbergen (förmlich)",
+"n": "verbergen (nicht sehen lassen)",
 "ex": "No tengo nada que ocultar.",
 "exN": "Ich habe nichts zu verbergen.",
 "pos": "v"
@@ -7290,7 +7292,7 @@
 },
 {
 "t": "la firma",
-"n": "die Unterschrift; die Firma (förmlich)",
+"n": "die Unterschrift; die Firma (gleiches Wort wie im Deutschen)",
 "ex": "Necesito tu firma aquí.",
 "exN": "Ich brauche hier deine Unterschrift.",
 "pos": "n",
@@ -8745,7 +8747,7 @@
 },
 {
 "t": "la ira",
-"n": "der Zorn; die Wut (gehoben)",
+"n": "der Zorn; die Wut (heftiger Zorn)",
 "ex": "Gritó con ira.",
 "exN": "Er schrie vor Wut.",
 "pos": "n",
@@ -9959,7 +9961,7 @@
 },
 {
 "t": "la conferencia",
-"n": "die Konferenz; der Vortrag (förmlich)",
+"n": "die Konferenz; der Vortrag (Fachvortrag)",
 "ex": "Dio una conferencia.",
 "exN": "Er hielt einen Vortrag.",
 "pos": "n",
@@ -10073,7 +10075,7 @@
 },
 {
 "t": "el término",
-"n": "der Fachbegriff; das Ende (förmlich)",
+"n": "der Fachbegriff; das Ende (Abschluss)",
 "ex": "En términos generales…",
 "exN": "Allgemein gesagt …",
 "pos": "n",
@@ -10266,7 +10268,7 @@
 },
 {
 "t": "anteriormente",
-"n": "vorher; zuvor (förmlich)",
+"n": "vorher (Adverb, langes Wort); zuvor",
 "ex": "Como dije anteriormente…",
 "exN": "Wie ich vorher sagte …",
 "pos": "other"
@@ -11555,7 +11557,7 @@
 },
 {
 "t": "el depósito",
-"n": "der Tank (Auto, Spanien); die Kaution (Geld)",
+"n": "der Tank (Auto); die Kaution (Geld)",
 "ex": "Llena el depósito.",
 "exN": "Tank voll.",
 "pos": "n",
@@ -11790,7 +11792,7 @@
 },
 {
 "t": "asistir",
-"n": "teilnehmen (anwesend sein); besuchen (Kurs, Veranstaltung; nicht: assistieren)",
+"n": "teilnehmen (anwesend sein); besuchen (Kurs, Veranstaltung)",
 "ex": "Asistí a la reunión.",
 "exN": "Ich habe an der Besprechung teilgenommen.",
 "pos": "v"
@@ -14396,7 +14398,7 @@
 },
 {
 "t": "el coraje",
-"n": "der Mut (Tapferkeit); die Wut (Lateinamerika)",
+"n": "der Mut (Tapferkeit); die Wut (vor allem Mexiko)",
 "ex": "Hace falta coraje.",
 "exN": "Dazu braucht man Mut.",
 "pos": "n",
@@ -14757,7 +14759,7 @@
 },
 {
 "t": "preciso / precisa",
-"n": "präzise; nötig (förmlich) (m / f)",
+"n": "präzise; nötig (unbedingt) (m / f)",
 "ex": "Es preciso actuar ya.",
 "exN": "Man muss jetzt handeln.",
 "pos": "adj"
@@ -16044,7 +16046,7 @@
 },
 {
 "t": "la villa",
-"n": "die Villa (Ferienhaus); die Kleinstadt",
+"n": "die Villa (Landhaus); die Kleinstadt",
 "ex": "Una villa con piscina.",
 "exN": "Eine Villa mit Pool.",
 "pos": "n",
@@ -17257,7 +17259,7 @@
 },
 {
 "t": "semejante",
-"n": "solch (vor dem Nomen); ähnlich (förmlich)",
+"n": "solch (vor dem Nomen); ähnlich (vergleichbar)",
 "ex": "Nunca vi algo semejante.",
 "exN": "So etwas habe ich noch nie gesehen.",
 "pos": "other"
@@ -18029,7 +18031,7 @@
 },
 {
 "t": "el comercio",
-"n": "der Handel; das Geschäft (Laden, förmlich)",
+"n": "der Handel; das Geschäft (Laden)",
 "ex": "El comercio internacional.",
 "exN": "Der internationale Handel.",
 "pos": "n",
@@ -18127,7 +18129,7 @@
 },
 {
 "t": "la plataforma",
-"n": "die Plattform; der Bahnsteig (Lateinamerika)",
+"n": "die Plattform; der Bahnsteig (Argentinien)",
 "ex": "Una plataforma digital.",
 "exN": "Eine digitale Plattform.",
 "pos": "n",
@@ -19195,7 +19197,7 @@
 },
 {
 "t": "comentar",
-"n": "kommentieren; erwähnen (besprechen)",
+"n": "kommentieren; erwähnen (eine Bemerkung machen)",
 "ex": "Me comentó que se mudaba.",
 "exN": "Er erwähnte, dass er umzieht.",
 "pos": "v"
@@ -19324,7 +19326,7 @@
 },
 {
 "t": "legítimo / legítima",
-"n": "rechtmäßig; echt (förmlich) (m / f)",
+"n": "rechtmäßig; echt (kein Nachgemachtes) (m / f)",
 "ex": "El dueño legítimo.",
 "exN": "Der rechtmäßige Besitzer.",
 "pos": "adj"
@@ -19660,7 +19662,7 @@
 },
 {
 "t": "la asistencia",
-"n": "die Teilnahme; die Hilfe (Unterstützung, förmlich)",
+"n": "die Teilnahme; die Hilfe (Unterstützung)",
 "ex": "Asistencia técnica.",
 "exN": "Technischer Support.",
 "pos": "n",
@@ -19882,7 +19884,7 @@
 },
 {
 "t": "sereno / serena",
-"n": "gelassen; ruhig (gehoben) (m / f)",
+"n": "gelassen; ruhig (innerlich) (m / f)",
 "ex": "Mantente sereno.",
 "exN": "Bleib gelassen.",
 "pos": "adj"
@@ -20001,7 +20003,7 @@
 },
 {
 "t": "el afecto",
-"n": "die Zuneigung (förmlich)",
+"n": "die Zuneigung (Gefühl für jemanden)",
 "ex": "Con mucho afecto.",
 "exN": "Mit viel Zuneigung.",
 "pos": "n",
@@ -20613,7 +20615,7 @@
 },
 {
 "t": "el vínculo",
-"n": "die Bindung (enge Beziehung); die Verbindung (Beziehung); der Link (selten)",
+"n": "die Bindung (enge Beziehung); die Verbindung (Beziehung); der Link (im Internet)",
 "ex": "Un vínculo fuerte.",
 "exN": "Eine starke Bindung.",
 "pos": "n",
@@ -20920,7 +20922,7 @@
 },
 {
 "t": "el oriente",
-"n": "der Osten (förmlich); der Orient",
+"n": "der Osten; der Orient",
 "ex": "Oriente Medio.",
 "exN": "Naher Osten.",
 "pos": "n",
@@ -21011,7 +21013,7 @@
 },
 {
 "t": "la convención",
-"n": "die Konvention; der Kongress (Fantreffen, Partei)",
+"n": "die Konvention; der Kongress (z. B. einer Partei)",
 "ex": "La Convención de Ginebra.",
 "exN": "Die Genfer Konvention.",
 "pos": "n",
@@ -22532,7 +22534,7 @@
 },
 {
 "t": "la bruja",
-"n": "die Hexe; die Wahrsagerin (abwertend)",
+"n": "die Hexe; die Wahrsagerin",
 "pos": "n",
 "ex": "Una bruja le leyó el futuro.",
 "exN": "Eine Wahrsagerin las ihr die Zukunft.",
@@ -23001,7 +23003,7 @@
 },
 {
 "t": "el encantamiento",
-"n": "die Verzauberung; der Zauber (Zustand)",
+"n": "die Verzauberung; der Zauber (das Verzaubern)",
 "pos": "n",
 "ex": "Practicaron un encantamiento para hacer volar plumas.",
 "exN": "Sie übten einen Zauber, um Federn fliegen zu lassen.",
@@ -23695,7 +23697,7 @@
 },
 {
 "t": "el mercader",
-"n": "der Händler (gehoben, früher)",
+"n": "der Händler (früher)",
 "pos": "n",
 "ex": "El mercader de cristales le dio trabajo a Santiago.",
 "exN": "Der Kristallwarenhändler gab Santiago Arbeit.",
