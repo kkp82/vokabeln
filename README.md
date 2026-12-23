@@ -18,6 +18,12 @@ New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 �
 still due the same day. After four misses in one session it waits until tomorrow. "Hard" keeps the gap,
 "Easy" skips a step. Logic is in `srs.js`.
 
+## Gap sentences
+Words you got wrong at least twice are asked as a sentence with a gap, until you know them three times
+in a row. "Oft falsch" and "Stolpersteine" always practise this way. Can be turned off in Settings.
+Logic is in `gaps.js`. The sentence is the card's own example; `lang/es-gaps.js` has better ones
+where that example is missing or too short, with the gap marked by `[ ]`.
+
 ## Languages
 Each language pair is one file in `lang/` (word list, articles, special letters, gender rules).
 `es-de.js` = Spanish for German speakers (Top 200). `de-en.js` = German for English speakers (starter deck).

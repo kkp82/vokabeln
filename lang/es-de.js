@@ -61,7 +61,7 @@
 },
 {
 "t": "ensayar",
-"n": "proben; üben",
+"n": "proben (Theater, Musik); üben (für einen Auftritt)",
 "pos": "v",
 "ex": "La banda ensaya los martes.",
 "exN": "Die Band probt dienstags.",
@@ -93,7 +93,7 @@
 },
 {
 "t": "prepotente",
-"n": "überheblich; arrogant",
+"n": "überheblich; arrogant (spielt seine Macht aus)",
 "pos": "adj",
 "ex": "Es un jefe muy prepotente.",
 "exN": "Er ist ein sehr überheblicher Chef.",
@@ -144,7 +144,7 @@
 },
 {
 "t": "el pozo",
-"n": "der Brunnen",
+"n": "der Brunnen (zum Wasserholen)",
 "pos": "n",
 "g": "m",
 "ex": "Sacan agua del pozo.",
@@ -155,7 +155,7 @@
 },
 {
 "t": "grabar",
-"n": "aufnehmen; aufzeichnen",
+"n": "aufnehmen; aufzeichnen (Ton, Video)",
 "pos": "v",
 "note": "grabar en vídeo = auf Video aufnehmen (in Lateinamerika: video, ohne Akzent).",
 "ex": "Vamos a grabar un vídeo.",
@@ -187,7 +187,7 @@
 },
 {
 "t": "el anuncio",
-"n": "die Anzeige; die Ankündigung; die Werbung",
+"n": "die Anzeige (Zeitung, Internet); die Ankündigung; die Werbung (einzelner Spot)",
 "pos": "n",
 "g": "m",
 "ex": "Vi el anuncio en el periódico.",
@@ -219,7 +219,7 @@
 },
 {
 "t": "la charola",
-"n": "das Tablett; das Backblech (Mexiko)",
+"n": "das Tablett (Mexiko); das Backblech",
 "pos": "n",
 "g": "f",
 "note": "Vor allem in Mexiko, sonst meist: la bandeja. Backblech genauer: la charola para hornear. In Mexiko umgangssprachlich auch: die Polizeimarke.",
@@ -232,7 +232,9 @@
 ],
   // Theme decks: switched on under "Themen". Their words come in like the Top 200.
   // Words with exactly the same meaning: on a card for one of them, the others count as right too.
-  synonyms: [["empezar", "comenzar"], ["entender", "comprender"], ["recordar", "acordarse"], ["terminar", "acabar"], ["fin", "final"], ["lugar", "sitio"], ["solo", "solamente"], ["usar", "utilizar"], ["aún", "todavía"], ["cara", "rostro"], ["enviar", "mandar"], ["doctor", "médico"], ["hermoso", "precioso"], ["estúpido", "tonto"], ["horrible", "terrible"], ["responder", "contestar"], ["revisar", "comprobar"], ["enseguida", "inmediatamente"], ["prisión", "cárcel"], ["objetivo", "meta"], ["disparo", "tiro"], ["pedazo", "trozo"], ["marido", "esposo"], ["tarta", "pastel"], ["cabello", "pelo"], ["diferente", "distinto"], ["quedarse", "permanecer"], ["tal vez", "quizá"], ["vuelta", "regreso"], ["marcharse", "irse"], ["evidencia", "prueba"], ["bonito", "lindo"], ["andar", "caminar"], ["pasar", "ocurrir"], ["razón", "motivo"], ["escuela", "colegio"], ["despectivo", "peyorativo"], ["cierto", "verdadero"], ["dentro", "adentro"], ["echar", "tirar", "lanzar"], ["muchacho", "chico"], ["atrás", "detrás"], ["raro", "extraño"], ["cuarto", "habitación"], ["lograr", "alcanzar"], ["maestro", "profesor"], ["pelear", "discutir"], ["tejado", "techo"], ["inglés", "el inglés"], ["coche", "auto", "carro"], ["aquí", "acá"], ["enojarse", "enfadarse"], ["conducir", "manejar"], ["trabajo", "chamba"], ["charlar", "platicar"], ["plátano", "banana"], ["fresa", "frutilla"], ["melocotón", "durazno"], ["albaricoque", "chabacano"], ["tomate", "jitomate"], ["aguacate", "palta"], ["guisantes", "chícharos"], ["carne picada", "carne molida"], ["gamba", "camarón"], ["nata", "crema"], ["cacahuete", "cacahuate"], ["zumo", "jugo"], ["frijoles", "judías"], ["nevera", "refrigerador"], ["patata", "papa"], ["tomar", "coger"], ["encontrar", "hallar"], ["gustar", "agradar"], ["antes", "anteriormente"], ["loco", "chiflado"], ["socorro", "auxilio"], ["rápidamente", "deprisa"], ["incluso", "aun"], ["oportunidad", "ocasión"], ["idiota", "imbécil"], ["salvar", "rescatar"], ["arreglar", "reparar"], ["parar", "detenerse"], ["destruir", "destrozar"], ["chiste", "broma"], ["principio", "comienzo", "inicio"], ["amable", "gentil"], ["regla", "norma"], ["resolver", "solucionar"], ["enfrentar", "afrontar"], ["borracho", "ebrio"], ["causar", "provocar"], ["enorme", "inmenso"], ["sugerir", "proponer"], ["conversación", "charla"], ["lucha", "combate"], ["enfermarse", "enfermar"], ["encender", "prender"], ["agujero", "hoyo"], ["autobús", "bus"], ["pelota", "balón"], ["despacio", "lentamente"], ["pájaro", "ave"], ["convertir", "transformar"], ["guardia", "guardián"], ["apuntar", "anotar"], ["obligar", "forzar"], ["computador", "ordenador"], ["magnífico", "grandioso"], ["homicidio", "asesinato"], ["concentrarse", "centrarse"], ["móvil", "celular"], ["cura", "sacerdote"], ["anterior", "previo"], ["atravesar", "cruzar"], ["capturar", "atrapar"], ["desgraciado", "infeliz"], ["arresto", "detención"], ["comportamiento", "conducta"], ["beneficio", "ganancia"], ["desafío", "reto"], ["apreciar", "valorar"], ["costumbre", "hábito"], ["comportarse", "portarse"], ["coincidir", "concordar"], ["fantasía", "imaginación"], ["boleto", "billete", "pasaje"], ["dispositivo", "aparato"], ["derrotar", "vencer"], ["escape", "fuga"], ["propuesta", "sugerencia"], ["fiel", "leal"], ["estallar", "reventar"], ["engaño", "fraude"], ["agitar", "sacudir"], ["lentes", "gafas"], ["fiarse", "confiar"], ["agregar", "añadir"], ["rabia", "furia"], ["estricto", "severo"], ["sentencia", "veredicto"], ["progreso", "avance"], ["chica", "muchacha"], ["simple", "sencillo"], ["real", "auténtico"], ["puesto", "empleo"], ["gusto", "sabor"], ["baile", "danza"], ["contento", "satisfecho"], ["invitado", "huésped"], ["estupendo", "padre", "guay"], ["lastimar", "herir"], ["montaña", "monte"], ["huella", "rastro"], ["pantalones", "pantalón"], ["obvio", "evidente"], ["paga", "salario"], ["seguramente", "ciertamente"], ["aspecto", "apariencia"], ["tribunal", "juzgado"], ["parecido", "similar"], ["apurarse", "apresurarse"], ["curar", "sanar"], ["honesto", "sincero"], ["casualidad", "coincidencia"], ["audiencia", "público"], ["signo", "señal"], ["alquiler", "renta"], ["reporte", "informe"], ["factura", "cuenta"], ["coraje", "valor"], ["jefe", "patrón"], ["error", "fallo", "falla"]],
+  synonyms: [["empezar", "comenzar"], ["entender", "comprender"], ["recordar", "acordarse"], ["terminar", "acabar"], ["fin", "final"], ["lugar", "sitio"], ["solo", "solamente"], ["usar", "utilizar"], ["aún", "todavía"], ["cara", "rostro"], ["enviar", "mandar"], ["doctor", "médico"], ["hermoso", "precioso"], ["estúpido", "tonto"], ["horrible", "terrible"], ["responder", "contestar"], ["revisar", "comprobar"], ["enseguida", "inmediatamente"], ["prisión", "cárcel"], ["objetivo", "meta"], ["disparo", "tiro"], ["pedazo", "trozo"], ["marido", "esposo"], ["tarta", "pastel"], ["cabello", "pelo"], ["diferente", "distinto"], ["quedarse", "permanecer"], ["tal vez", "quizá"], ["vuelta", "regreso"], ["marcharse", "irse"], ["evidencia", "prueba"], ["bonito", "lindo"], ["andar", "caminar"], ["pasar", "ocurrir"], ["razón", "motivo"], ["escuela", "colegio"], ["despectivo", "peyorativo"], ["cierto", "verdadero"], ["dentro", "adentro"], ["echar", "tirar", "lanzar"], ["muchacho", "chico"], ["atrás", "detrás"], ["raro", "extraño"], ["cuarto", "habitación"], ["lograr", "alcanzar"], ["maestro", "profesor"], ["pelear", "discutir"], ["tejado", "techo"], ["inglés", "el inglés"], ["coche", "auto", "carro"], ["aquí", "acá"], ["enojarse", "enfadarse"], ["conducir", "manejar"], ["trabajo", "chamba"], ["charlar", "platicar"], ["plátano", "banana"], ["fresa", "frutilla"], ["melocotón", "durazno"], ["albaricoque", "chabacano"], ["tomate", "jitomate"], ["aguacate", "palta"], ["guisantes", "chícharos"], ["carne picada", "carne molida"], ["gamba", "camarón"], ["nata", "crema"], ["cacahuete", "cacahuate"], ["zumo", "jugo"], ["frijoles", "judías"], ["nevera", "refrigerador"], ["patata", "papa"], ["tomar", "coger"], ["encontrar", "hallar"], ["gustar", "agradar"], ["antes", "anteriormente"], ["loco", "chiflado"], ["socorro", "auxilio"], ["rápidamente", "deprisa"], ["incluso", "aun"], ["oportunidad", "ocasión"], ["idiota", "imbécil"], ["salvar", "rescatar"], ["arreglar", "reparar"], ["parar", "detenerse"], ["destruir", "destrozar"], ["chiste", "broma"], ["principio", "comienzo", "inicio"], ["amable", "gentil"], ["regla", "norma"], ["resolver", "solucionar"], ["enfrentar", "afrontar"], ["borracho", "ebrio"], ["causar", "provocar"], ["enorme", "inmenso"], ["sugerir", "proponer"], ["conversación", "charla"], ["lucha", "combate"], ["enfermarse", "enfermar"], ["encender", "prender"], ["agujero", "hoyo"], ["autobús", "bus"], ["pelota", "balón"], ["despacio", "lentamente"], ["pájaro", "ave"], ["convertir", "transformar"], ["guardia", "guardián"], ["apuntar", "anotar"], ["obligar", "forzar"], ["computador", "ordenador"], ["magnífico", "grandioso"], ["homicidio", "asesinato"], ["concentrarse", "centrarse"], ["móvil", "celular"], ["cura", "sacerdote"], ["anterior", "previo"], ["atravesar", "cruzar"], ["capturar", "atrapar"], ["desgraciado", "infeliz"], ["arresto", "detención"], ["comportamiento", "conducta"], ["beneficio", "ganancia"], ["desafío", "reto"], ["apreciar", "valorar"], ["costumbre", "hábito"], ["comportarse", "portarse"], ["coincidir", "concordar"], ["fantasía", "imaginación"], ["boleto", "billete", "pasaje"], ["dispositivo", "aparato"], ["derrotar", "vencer"], ["escape", "fuga"], ["propuesta", "sugerencia"], ["fiel", "leal"], ["estallar", "reventar"], ["engaño", "fraude"], ["agitar", "sacudir"], ["lentes", "gafas"], ["fiarse", "confiar"], ["agregar", "añadir"], ["rabia", "furia"], ["estricto", "severo"], ["sentencia", "veredicto"], ["progreso", "avance"], ["chica", "muchacha"], ["simple", "sencillo"], ["real", "auténtico"], ["puesto", "empleo"], ["gusto", "sabor"], ["baile", "danza"], ["contento", "satisfecho"], ["invitado", "huésped"], ["estupendo", "padre", "guay"], ["lastimar", "herir"], ["montaña", "monte"], ["huella", "rastro"], ["pantalones", "pantalón"], ["obvio", "evidente"], ["paga", "salario"], ["seguramente", "ciertamente"], ["aspecto", "apariencia"], ["tribunal", "juzgado"], ["parecido", "similar"], ["apurarse", "apresurarse"], ["curar", "sanar"], ["honesto", "sincero"], ["casualidad", "coincidencia"], ["audiencia", "público"], ["signo", "señal"], ["alquiler", "renta"], ["reporte", "informe"], ["factura", "cuenta"], ["coraje", "valor"], ["jefe", "patrón"], ["error", "fallo", "falla"], ["después", "luego"], ["volver", "regresar"], ["nunca", "jamás"], ["elegir", "escoger"], ["prepotente", "arrogante"], ["charola", "bandeja"], ["allí", "allá"], ["instante", "momento"], ["lograr", "conseguir"], ["realmente", "verdaderamente"], ["completamente", "totalmente"], ["sala", "salón"], ["huir", "escapar"], ["revisar", "verificar"], ["comprobar", "verificar"], ["diablo", "demonio"], ["foto", "fotografía"], ["televisión", "tele"], ["adecuado", "apropiado"], ["estadounidense", "norteamericano"], ["salario", "sueldo"], ["dueño", "propietario"], ["aguantar", "soportar"], ["esconder", "ocultar"], ["crédito", "préstamo"], ["rabia", "ira"], ["furia", "ira"], ["asombroso", "sorprendente"], ["lanzar", "arrojar"], ["tirar", "arrojar"], ["rito", "ritual"], ["lejano", "remoto"], ["comerciante", "mercader"], ["hechizo", "encantamiento"], ["emocionante", "excitante"], ["complejo", "complicado"], ["genial", "estupendo"], ["cariño", "afecto"]],
+  // Words that also count as right on the first card, but not the other way round (they have further meanings).
+  alsoRight: {"mostrar": ["enseñar"], "golpear": ["pegar"], "apartamento": ["departamento"], "medicamento": ["medicina"], "asignatura": ["materia"], "poema": ["poesía"], "vidrio": ["cristal"], "cigarrillo": ["cigarro"], "suceder": ["pasar", "ocurrir"], "arrestar": ["detener"], "testificar": ["declarar"], "provenir": ["proceder"], "maletín": ["cartera"], "manera": ["forma", "modo"], "continuar": ["seguir"]},
   // Former theme decks that were merged into another one (old id -> new id).
   mergedTopics: { "essen-obst": "essen", "essen-gemuese": "essen", "essen-gewuerze": "essen", "essen-fleisch": "essen", "essen-fisch": "essen", "essen-milch": "essen", "essen-brot": "essen", "essen-getraenke": "essen", "essen-suess": "essen", "essen-kochen": "essen" },
   topics: [
@@ -242,7 +244,7 @@
 "words": [
 {
 "t": "dejar",
-"n": "lassen; verlassen; aufhören (mit etw.)",
+"n": "lassen; verlassen (jemanden); aufhören (mit etw.)",
 "note": "dejar de + Infinitiv = aufhören zu …",
 "ex": "Deja de mirar el móvil.",
 "exN": "Hör auf, aufs Handy zu schauen.",
@@ -250,7 +252,7 @@
 },
 {
 "t": "alguno / alguna",
-"n": "irgendein; einige (m / f)",
+"n": "irgendein; einige (manche) (m / f)",
 "ex": "¿Tienes alguna pregunta?",
 "exN": "Hast du irgendeine Frage?",
 "pos": "adj"
@@ -272,7 +274,7 @@
 },
 {
 "t": "mismo / misma",
-"n": "derselbe; selbst (m / f)",
+"n": "derselbe; selbst (ich selbst) (m / f)",
 "ex": "Llevamos el mismo vestido.",
 "exN": "Wir tragen dasselbe Kleid.",
 "pos": "adj"
@@ -300,7 +302,7 @@
 },
 {
 "t": "llamar",
-"n": "rufen; anrufen; nennen",
+"n": "rufen; anrufen; nennen (beim Namen)",
 "ex": "Te llamo esta noche.",
 "exN": "Ich rufe dich heute Abend an.",
 "pos": "v"
@@ -330,7 +332,7 @@
 },
 {
 "t": "tal",
-"n": "solch; so",
+"n": "solch; so (ein)",
 "note": "¿qué tal? = wie geht's?",
 "ex": "¿Qué tal estás?",
 "exN": "Wie geht's dir?",
@@ -352,7 +354,7 @@
 },
 {
 "t": "el tipo",
-"n": "der Typ; die Art",
+"n": "der Typ (Kerl); die Art (Sorte)",
 "ex": "Es un tipo muy simpático.",
 "exN": "Er ist ein sehr netter Typ.",
 "pos": "n",
@@ -360,21 +362,21 @@
 },
 {
 "t": "valer",
-"n": "wert sein; kosten; gelten",
+"n": "wert sein; gelten (gültig sein); kosten (wert sein)",
 "ex": "¿Cuánto vale esta camiseta?",
 "exN": "Was kostet dieses T-Shirt?",
 "pos": "v"
 },
 {
 "t": "seguro / segura",
-"n": "sicher (m / f)",
+"n": "sicher (gewiss; ungefährlich) (m / f)",
 "ex": "¿Estás segura?",
 "exN": "Bist du sicher?",
 "pos": "adj"
 },
 {
 "t": "quedar",
-"n": "übrig bleiben; sich verabreden; bleiben",
+"n": "übrig bleiben; sich verabreden; bleiben (übrig sein)",
 "ex": "¿Quedamos a las ocho?",
 "exN": "Treffen wir uns um acht?",
 "pos": "v"
@@ -396,7 +398,7 @@
 },
 {
 "t": "vestirse",
-"n": "sich anziehen",
+"n": "sich anziehen (sich ankleiden)",
 "ex": "Me visto y salimos.",
 "exN": "Ich ziehe mich an und wir gehen.",
 "pos": "v"
@@ -411,7 +413,7 @@
 },
 {
 "t": "tratar",
-"n": "behandeln; versuchen",
+"n": "behandeln; versuchen (mit „de“ + Infinitiv)",
 "note": "tratar de + Infinitiv = versuchen zu …",
 "ex": "Trata de llegar a tiempo.",
 "exN": "Versuch, pünktlich zu kommen.",
@@ -426,7 +428,7 @@
 },
 {
 "t": "importar",
-"n": "wichtig sein; ausmachen",
+"n": "wichtig sein; ausmachen (stören)",
 "ex": "No me importa.",
 "exN": "Das ist mir egal.",
 "pos": "v"
@@ -449,21 +451,21 @@
 },
 {
 "t": "intentar",
-"n": "versuchen",
+"n": "versuchen (direkt mit Infinitiv)",
 "ex": "Voy a intentarlo otra vez.",
 "exN": "Ich versuche es noch einmal.",
 "pos": "v"
 },
 {
 "t": "traer",
-"n": "bringen; mitbringen",
+"n": "bringen; mitbringen (hierher)",
 "ex": "¿Traes el vino?",
 "exN": "Bringst du den Wein mit?",
 "pos": "v"
 },
 {
 "t": "conseguir",
-"n": "schaffen; bekommen (erreichen)",
+"n": "schaffen (hinkriegen); bekommen (sich beschaffen)",
 "ex": "Por fin conseguí entradas.",
 "exN": "Endlich habe ich Karten bekommen.",
 "pos": "v"
@@ -484,7 +486,7 @@
 },
 {
 "t": "preocupar",
-"n": "Sorgen machen",
+"n": "Sorgen machen (jemandem)",
 "note": "me preocupa = es macht mir Sorgen",
 "ex": "Me preocupa tu salud.",
 "exN": "Deine Gesundheit macht mir Sorgen.",
@@ -492,14 +494,14 @@
 },
 {
 "t": "realmente",
-"n": "wirklich",
+"n": "wirklich (Adverb)",
 "ex": "¿Realmente quieres ir?",
 "exN": "Willst du wirklich gehen?",
 "pos": "other"
 },
 {
 "t": "cierto / cierta",
-"n": "wahr; gewiss (m / f)",
+"n": "wahr; gewiss (Adjektiv) (m / f)",
 "ex": "Eso no es cierto.",
 "exN": "Das ist nicht wahr.",
 "pos": "adj"
@@ -513,7 +515,7 @@
 },
 {
 "t": "aún",
-"n": "noch (= todavía)",
+"n": "noch (3 Buchstaben, mit Akzent)",
 "ex": "Aún no he comido.",
 "exN": "Ich habe noch nicht gegessen.",
 "pos": "other"
@@ -535,14 +537,14 @@
 },
 {
 "t": "preguntar",
-"n": "fragen",
+"n": "fragen (etwas wissen wollen)",
 "ex": "¿Le preguntamos al camarero?",
 "exN": "Fragen wir den Kellner?",
 "pos": "v"
 },
 {
 "t": "serio / seria",
-"n": "ernst (m / f)",
+"n": "ernst (nicht zum Lachen) (m / f)",
 "ex": "¿Lo dices en serio?",
 "exN": "Meinst du das ernst?",
 "pos": "adj"
@@ -564,7 +566,7 @@
 },
 {
 "t": "cualquiera",
-"n": "jeder beliebige; irgendein",
+"n": "jeder beliebige; irgendein (egal welcher)",
 "ex": "Cualquiera puede aprenderlo.",
 "exN": "Jeder kann es lernen.",
 "pos": "other"
@@ -607,7 +609,7 @@
 },
 {
 "t": "la ayuda",
-"n": "die Hilfe",
+"n": "die Hilfe (allgemein)",
 "ex": "Gracias por tu ayuda.",
 "exN": "Danke für deine Hilfe.",
 "pos": "n",
@@ -615,14 +617,14 @@
 },
 {
 "t": "todavía",
-"n": "noch",
+"n": "noch (immer noch; langes Wort)",
 "ex": "Todavía estoy en el trabajo.",
 "exN": "Ich bin noch auf der Arbeit.",
 "pos": "other"
 },
 {
 "t": "el lado",
-"n": "die Seite",
+"n": "die Seite (links, rechts)",
 "ex": "Siéntate a mi lado.",
 "exN": "Setz dich neben mich.",
 "pos": "n",
@@ -630,21 +632,21 @@
 },
 {
 "t": "maldito / maldita",
-"n": "verflucht; verdammt (m / f)",
+"n": "verflucht; verdammt (Fluch) (m / f)",
 "ex": "¡Maldito tráfico!",
 "exN": "Verdammter Verkehr!",
 "pos": "adj"
 },
 {
 "t": "mantener",
-"n": "halten; aufrechterhalten",
+"n": "halten (beibehalten); aufrechterhalten",
 "ex": "Mantén la calma.",
 "exN": "Bleib ruhig.",
 "pos": "v"
 },
 {
 "t": "la pregunta",
-"n": "die Frage",
+"n": "die Frage (die man stellt)",
 "ex": "Tengo una pregunta.",
 "exN": "Ich habe eine Frage.",
 "pos": "n",
@@ -659,7 +661,7 @@
 },
 {
 "t": "rápido / rápida",
-"n": "schnell (m / f)",
+"n": "schnell (Adjektiv) (m / f)",
 "ex": "Es un tren muy rápido.",
 "exN": "Das ist ein sehr schneller Zug.",
 "pos": "adj"
@@ -674,7 +676,7 @@
 },
 {
 "t": "genial",
-"n": "genial; super",
+"n": "genial; super (großartig)",
 "ex": "¡Qué idea tan genial!",
 "exN": "Was für eine geniale Idee!",
 "pos": "other"
@@ -696,21 +698,21 @@
 },
 {
 "t": "feliz",
-"n": "glücklich",
+"n": "glücklich (froh)",
 "ex": "¡Feliz cumpleaños!",
 "exN": "Alles Gute zum Geburtstag!",
 "pos": "other"
 },
 {
 "t": "por supuesto",
-"n": "selbstverständlich",
+"n": "selbstverständlich (2 Wörter)",
 "ex": "—¿Me ayudas? —Por supuesto.",
 "exN": "„Hilfst du mir?“ – „Selbstverständlich.“",
 "pos": "other"
 },
 {
 "t": "pues",
-"n": "also; nun ja",
+"n": "also (Füllwort am Satzanfang); nun ja",
 "ex": "Pues no sé qué decir.",
 "exN": "Also, ich weiß nicht, was ich sagen soll.",
 "pos": "other"
@@ -724,7 +726,7 @@
 },
 {
 "t": "sacar",
-"n": "herausnehmen; holen",
+"n": "herausnehmen; holen (aus etwas heraus)",
 "ex": "Saca la basura, por favor.",
 "exN": "Bring bitte den Müll raus.",
 "pos": "v"
@@ -739,7 +741,7 @@
 },
 {
 "t": "quizá / quizás",
-"n": "vielleicht",
+"n": "vielleicht (1 Wort)",
 "note": "quizá und quizás sind gleich, beides ist richtig. Gleiche Bedeutung: tal vez",
 "ex": "Quizá llueva mañana.",
 "exN": "Vielleicht regnet es morgen.",
@@ -747,7 +749,7 @@
 },
 {
 "t": "ocurrir",
-"n": "passieren; einfallen",
+"n": "passieren (geschehen); einfallen (Idee)",
 "ex": "¿Qué ha ocurrido?",
 "exN": "Was ist passiert?",
 "pos": "v"
@@ -806,7 +808,7 @@
 },
 {
 "t": "querido / querida",
-"n": "lieb; geliebt (m / f)",
+"n": "lieb (Anrede); geliebt (m / f)",
 "ex": "Querida Ana: ¿cómo estás?",
 "exN": "Liebe Ana, wie geht es dir?",
 "pos": "adj"
@@ -827,7 +829,7 @@
 },
 {
 "t": "pronto",
-"n": "bald; früh",
+"n": "bald; früh (eher als erwartet)",
 "ex": "¡Hasta pronto!",
 "exN": "Bis bald!",
 "pos": "other"
@@ -849,7 +851,7 @@
 },
 {
 "t": "justo / justa",
-"n": "gerecht; genau (m / f)",
+"n": "gerecht; genau (passend) (m / f)",
 "ex": "No es justo.",
 "exN": "Das ist nicht fair.",
 "pos": "adj"
@@ -872,7 +874,7 @@
 },
 {
 "t": "suficiente",
-"n": "genug",
+"n": "genug (ausreichend, Adjektiv)",
 "ex": "No tenemos suficiente tiempo.",
 "exN": "Wir haben nicht genug Zeit.",
 "pos": "other"
@@ -886,7 +888,7 @@
 },
 {
 "t": "el juego",
-"n": "das Spiel",
+"n": "das Spiel (zum Spielen)",
 "ex": "Es solo un juego.",
 "exN": "Es ist nur ein Spiel.",
 "pos": "n",
@@ -894,7 +896,7 @@
 },
 {
 "t": "bajo / baja",
-"n": "niedrig; klein (m / f)",
+"n": "niedrig; klein (Körpergröße) (m / f)",
 "ex": "Mi hermano es bajo.",
 "exN": "Mein Bruder ist klein.",
 "pos": "adj"
@@ -917,7 +919,7 @@
 },
 {
 "t": "bastante",
-"n": "ziemlich; genug",
+"n": "ziemlich; genug (ganz schön viel)",
 "ex": "Es bastante caro.",
 "exN": "Es ist ziemlich teuer.",
 "pos": "other"
@@ -938,7 +940,7 @@
 },
 {
 "t": "la vuelta",
-"n": "die Rückkehr; der Spaziergang; das Wechselgeld",
+"n": "die Rückkehr; der Spaziergang (kleine Runde); das Wechselgeld (Spanien)",
 "ex": "Vamos a dar una vuelta.",
 "exN": "Lass uns eine Runde drehen.",
 "pos": "n",
@@ -946,7 +948,7 @@
 },
 {
 "t": "correr",
-"n": "rennen; laufen",
+"n": "rennen; laufen (schnell)",
 "ex": "Corro cada mañana en el parque.",
 "exN": "Ich laufe jeden Morgen im Park.",
 "pos": "v"
@@ -975,7 +977,7 @@
 },
 {
 "t": "el número",
-"n": "die Nummer; die Zahl",
+"n": "die Nummer; die Zahl (1, 2, 3 …)",
 "ex": "¿Me das tu número?",
 "exN": "Gibst du mir deine Nummer?",
 "pos": "n",
@@ -1027,7 +1029,7 @@
 },
 {
 "t": "allá",
-"n": "dort (weiter weg)",
+"n": "dort (weit weg, ungefähre Richtung)",
 "ex": "Allá en el norte hace frío.",
 "exN": "Dort oben im Norden ist es kalt.",
 "pos": "other"
@@ -1093,7 +1095,7 @@
 },
 {
 "t": "permitir",
-"n": "erlauben",
+"n": "erlauben (zulassen)",
 "ex": "No se permite fumar.",
 "exN": "Rauchen ist nicht erlaubt.",
 "pos": "v"
@@ -1137,14 +1139,14 @@
 },
 {
 "t": "mover",
-"n": "bewegen",
+"n": "bewegen (etwas)",
 "ex": "No puedo mover el brazo.",
 "exN": "Ich kann den Arm nicht bewegen.",
 "pos": "v"
 },
 {
 "t": "el plan",
-"n": "der Plan",
+"n": "der Plan (Vorhaben)",
 "ex": "¿Qué planes tienes para el finde?",
 "exN": "Was hast du am Wochenende vor?",
 "pos": "n",
@@ -1196,7 +1198,7 @@
 },
 {
 "t": "santo / santa",
-"n": "heilig (m / f)",
+"n": "heilig (Person) (m / f)",
 "ex": "La Semana Santa es en abril.",
 "exN": "Die Karwoche ist im April.",
 "pos": "adj"
@@ -1210,7 +1212,7 @@
 },
 {
 "t": "correcto / correcta",
-"n": "richtig (m / f)",
+"n": "richtig (korrekt) (m / f)",
 "ex": "La respuesta es correcta.",
 "exN": "Die Antwort ist richtig.",
 "pos": "adj"
@@ -1224,7 +1226,7 @@
 },
 {
 "t": "bonito / bonita",
-"n": "hübsch; schön (m / f)",
+"n": "hübsch; schön (Sache, Ort) (m / f)",
 "ex": "¡Qué casa tan bonita!",
 "exN": "Was für ein schönes Haus!",
 "pos": "adj"
@@ -1239,7 +1241,7 @@
 },
 {
 "t": "la foto",
-"n": "das Foto",
+"n": "das Foto (kurzes Wort)",
 "ex": "¿Nos haces una foto?",
 "exN": "Machst du ein Foto von uns?",
 "pos": "n",
@@ -1269,7 +1271,7 @@
 },
 {
 "t": "la chica",
-"n": "das Mädchen; die junge Frau",
+"n": "das Mädchen (Jugendliche); die junge Frau",
 "ex": "La chica de la tienda es muy amable.",
 "exN": "Die junge Frau im Laden ist sehr nett.",
 "pos": "n",
@@ -1277,7 +1279,7 @@
 },
 {
 "t": "el negocio",
-"n": "das Geschäft",
+"n": "das Geschäft (Firma, Deal)",
 "ex": "Tiene un negocio de ropa.",
 "exN": "Sie hat ein Bekleidungsgeschäft.",
 "pos": "n",
@@ -1285,7 +1287,7 @@
 },
 {
 "t": "el muchacho",
-"n": "der Junge; der Bursche",
+"n": "der Junge (Jugendlicher); der Bursche",
 "ex": "El muchacho corre hacia la playa.",
 "exN": "Der Junge rennt zum Strand.",
 "pos": "n",
@@ -1307,7 +1309,7 @@
 },
 {
 "t": "próximo / próxima",
-"n": "nächster (m / f)",
+"n": "nächster (kommender) (m / f)",
 "ex": "Bajo en la próxima parada.",
 "exN": "Ich steige an der nächsten Haltestelle aus.",
 "pos": "adj"
@@ -1358,7 +1360,7 @@
 },
 {
 "t": "quedarse",
-"n": "bleiben",
+"n": "bleiben (an einem Ort)",
 "ex": "Me quedo en casa esta noche.",
 "exN": "Ich bleibe heute Abend zu Hause.",
 "pos": "v"
@@ -1386,21 +1388,21 @@
 },
 {
 "t": "perfecto / perfecta",
-"n": "perfekt (m / f)",
+"n": "perfekt (Adjektiv) (m / f)",
 "ex": "¡Perfecto, nos vemos allí!",
 "exN": "Perfekt, wir sehen uns dort!",
 "pos": "adj"
 },
 {
 "t": "raro / rara",
-"n": "seltsam; selten (m / f)",
+"n": "seltsam (ungewöhnlich); selten (m / f)",
 "ex": "Qué raro, no contesta.",
 "exN": "Komisch, er antwortet nicht.",
 "pos": "adj"
 },
 {
 "t": "probablemente",
-"n": "wahrscheinlich",
+"n": "wahrscheinlich (Adverb)",
 "ex": "Probablemente llegue tarde.",
 "exN": "Ich komme wahrscheinlich spät.",
 "pos": "other"
@@ -1414,7 +1416,7 @@
 },
 {
 "t": "crear",
-"n": "erschaffen; gründen",
+"n": "erschaffen; gründen (neu schaffen)",
 "ex": "Creó su propia empresa.",
 "exN": "Sie gründete ihre eigene Firma.",
 "pos": "v"
@@ -1445,7 +1447,7 @@
 },
 {
 "t": "quitar",
-"n": "wegnehmen; ausziehen",
+"n": "wegnehmen; ausziehen (ein Kleidungsstück)",
 "ex": "Quítate los zapatos.",
 "exN": "Zieh die Schuhe aus.",
 "pos": "v"
@@ -1467,7 +1469,7 @@
 },
 {
 "t": "molestar",
-"n": "stören",
+"n": "stören (belästigen)",
 "ex": "¿Te molesta la música?",
 "exN": "Stört dich die Musik?",
 "pos": "v"
@@ -1496,7 +1498,7 @@
 },
 {
 "t": "el sitio",
-"n": "der Ort; der Platz",
+"n": "der Ort; der Platz (Stelle, Sitzplatz)",
 "ex": "No hay sitio para aparcar.",
 "exN": "Es gibt keinen Parkplatz.",
 "pos": "n",
@@ -1504,7 +1506,7 @@
 },
 {
 "t": "imaginar",
-"n": "sich vorstellen",
+"n": "sich vorstellen (im Kopf)",
 "ex": "Imagina que estás en la playa.",
 "exN": "Stell dir vor, du bist am Strand.",
 "pos": "v"
@@ -1519,7 +1521,7 @@
 },
 {
 "t": "andar",
-"n": "gehen; laufen (auch: funktionieren)",
+"n": "gehen (umherlaufen); laufen (auch: funktionieren)",
 "ex": "Me gusta andar por la ciudad.",
 "exN": "Ich gehe gern durch die Stadt.",
 "pos": "v"
@@ -1548,7 +1550,7 @@
 },
 {
 "t": "la oficina",
-"n": "das Büro",
+"n": "das Büro (allgemein)",
 "ex": "Trabajo en una oficina.",
 "exN": "Ich arbeite in einem Büro.",
 "pos": "n",
@@ -1570,7 +1572,7 @@
 },
 {
 "t": "tranquilo / tranquila",
-"n": "ruhig (m / f)",
+"n": "ruhig (entspannt) (m / f)",
 "ex": "Tranquilo, no pasa nada.",
 "exN": "Ruhig, alles gut.",
 "pos": "adj"
@@ -1620,7 +1622,7 @@
 },
 {
 "t": "unir",
-"n": "verbinden; vereinen",
+"n": "verbinden (zusammenfügen); vereinen",
 "ex": "El puente une las dos orillas.",
 "exN": "Die Brücke verbindet die beiden Ufer.",
 "pos": "v"
@@ -1642,28 +1644,28 @@
 },
 {
 "t": "enseñar",
-"n": "lehren; zeigen",
+"n": "lehren; zeigen (jemandem etwas)",
 "ex": "Te enseño la casa.",
 "exN": "Ich zeige dir das Haus.",
 "pos": "v"
 },
 {
 "t": "parar",
-"n": "anhalten; aufhören",
+"n": "anhalten (stoppen); aufhören (Schluss machen)",
 "ex": "Para aquí, por favor.",
 "exN": "Halt bitte hier.",
 "pos": "v"
 },
 {
 "t": "real",
-"n": "echt; königlich",
+"n": "echt (gibt es wirklich); königlich",
 "ex": "Es una historia real.",
 "exN": "Das ist eine wahre Geschichte.",
 "pos": "other"
 },
 {
 "t": "romper",
-"n": "zerbrechen; kaputt machen",
+"n": "zerbrechen; kaputt machen (allgemein)",
 "ex": "Rompí mi móvil.",
 "exN": "Ich habe mein Handy kaputt gemacht.",
 "pos": "v"
@@ -1677,7 +1679,7 @@
 },
 {
 "t": "mostrar",
-"n": "zeigen",
+"n": "zeigen (jemandem etwas)",
 "ex": "Muéstrame tu pasaporte.",
 "exN": "Zeig mir deinen Pass.",
 "pos": "v"
@@ -1727,7 +1729,7 @@
 },
 {
 "t": "el cambio",
-"n": "die Änderung; das Wechselgeld",
+"n": "die Änderung; das Wechselgeld (allgemein)",
 "ex": "¿Tienes cambio de veinte?",
 "exN": "Kannst du zwanzig wechseln?",
 "pos": "n",
@@ -1735,7 +1737,7 @@
 },
 {
 "t": "el cuarto",
-"n": "das Zimmer; das Viertel",
+"n": "das Zimmer; das Viertel (1/4)",
 "ex": "Son las tres y cuarto.",
 "exN": "Es ist Viertel nach drei.",
 "pos": "n",
@@ -1743,14 +1745,14 @@
 },
 {
 "t": "presentar",
-"n": "vorstellen",
+"n": "vorstellen (jemanden, etwas)",
 "ex": "Te presento a mi novia.",
 "exN": "Ich stelle dir meine Freundin vor.",
 "pos": "v"
 },
 {
 "t": "el puesto",
-"n": "die Stelle; der Stand",
+"n": "die Stelle (Arbeitsplatz); der Stand (Markt)",
 "ex": "Busco un puesto de trabajo.",
 "exN": "Ich suche eine Arbeitsstelle.",
 "pos": "n",
@@ -1758,14 +1760,14 @@
 },
 {
 "t": "explicar",
-"n": "erklären",
+"n": "erklären (erläutern)",
 "ex": "¿Me lo explicas otra vez?",
 "exN": "Erklärst du es mir noch einmal?",
 "pos": "v"
 },
 {
 "t": "despertarse",
-"n": "aufwachen",
+"n": "aufwachen (von selbst)",
 "ex": "Me despierto a las siete.",
 "exN": "Ich wache um sieben auf.",
 "pos": "v"
@@ -1788,7 +1790,7 @@
 },
 {
 "t": "increíble",
-"n": "unglaublich",
+"n": "unglaublich (Adjektiv)",
 "ex": "¡Es increíble!",
 "exN": "Das ist unglaublich!",
 "pos": "other"
@@ -1901,14 +1903,14 @@
 },
 {
 "t": "verdadero / verdadera",
-"n": "wahr; echt (m / f)",
+"n": "wahr; echt (nicht falsch) (m / f)",
 "ex": "Es un verdadero amigo.",
 "exN": "Er ist ein echter Freund.",
 "pos": "adj"
 },
 {
 "t": "divertido / divertida",
-"n": "lustig; unterhaltsam (m / f)",
+"n": "lustig (macht Spaß); unterhaltsam (m / f)",
 "ex": "La fiesta fue muy divertida.",
 "exN": "Die Party war sehr lustig.",
 "pos": "adj"
@@ -1938,7 +1940,7 @@
 },
 {
 "t": "la disculpa",
-"n": "die Entschuldigung",
+"n": "die Entschuldigung (Bitte um Verzeihung)",
 "ex": "Te debo una disculpa.",
 "exN": "Ich schulde dir eine Entschuldigung.",
 "pos": "n",
@@ -1953,7 +1955,7 @@
 },
 {
 "t": "detrás",
-"n": "hinten; hinter",
+"n": "hinten; hinter (mit „de“)",
 "note": "detrás de = hinter",
 "ex": "El parque está detrás del hotel.",
 "exN": "Der Park ist hinter dem Hotel.",
@@ -1961,7 +1963,7 @@
 },
 {
 "t": "golpear",
-"n": "schlagen",
+"n": "schlagen (einen Schlag versetzen)",
 "ex": "No golpees la puerta.",
 "exN": "Schlag nicht gegen die Tür.",
 "pos": "v"
@@ -1976,7 +1978,7 @@
 },
 {
 "t": "amar",
-"n": "lieben",
+"n": "lieben (tief, leidenschaftlich)",
 "ex": "Te amo.",
 "exN": "Ich liebe dich.",
 "pos": "v"
@@ -2006,7 +2008,7 @@
 },
 {
 "t": "la voz",
-"n": "die Stimme",
+"n": "die Stimme (zum Sprechen)",
 "ex": "Tiene una voz muy bonita.",
 "exN": "Sie hat eine sehr schöne Stimme.",
 "pos": "n",
@@ -2022,7 +2024,7 @@
 },
 {
 "t": "siguiente",
-"n": "folgend; nächster",
+"n": "folgend; nächster (in der Reihenfolge)",
 "ex": "Al día siguiente llovió.",
 "exN": "Am nächsten Tag regnete es.",
 "pos": "other"
@@ -2036,14 +2038,14 @@
 },
 {
 "t": "continuar",
-"n": "weitermachen",
+"n": "weitermachen; fortsetzen",
 "ex": "Continúa recto.",
 "exN": "Geh geradeaus weiter.",
 "pos": "v"
 },
 {
 "t": "levantarse",
-"n": "aufstehen",
+"n": "aufstehen (aus dem Bett, vom Stuhl)",
 "ex": "Me levanto temprano.",
 "exN": "Ich stehe früh auf.",
 "pos": "v"
@@ -2104,7 +2106,7 @@
 },
 {
 "t": "el baño",
-"n": "das Bad; die Toilette",
+"n": "das Bad; die Toilette (allgemein)",
 "ex": "¿Dónde está el baño?",
 "exN": "Wo ist die Toilette?",
 "pos": "n",
@@ -2119,7 +2121,7 @@
 },
 {
 "t": "personal",
-"n": "persönlich",
+"n": "persönlich (Adjektiv)",
 "ex": "Es un asunto personal.",
 "exN": "Das ist eine persönliche Angelegenheit.",
 "pos": "other"
@@ -2157,14 +2159,14 @@
 },
 {
 "t": "tirar",
-"n": "werfen; wegwerfen; ziehen",
+"n": "werfen; wegwerfen (in den Müll); ziehen (an etwas)",
 "ex": "No tires papeles al suelo.",
 "exN": "Wirf kein Papier auf den Boden.",
 "pos": "v"
 },
 {
 "t": "la pena",
-"n": "die Strafe; der Kummer",
+"n": "die Strafe (vor Gericht); der Kummer",
 "note": "¡qué pena! = wie schade!",
 "ex": "¡Qué pena que no vengas!",
 "exN": "Schade, dass du nicht kommst!",
@@ -2181,7 +2183,7 @@
 },
 {
 "t": "aparecer",
-"n": "erscheinen; auftauchen",
+"n": "erscheinen; auftauchen (sichtbar werden)",
 "ex": "Mis llaves aparecieron en el coche.",
 "exN": "Meine Schlüssel sind im Auto aufgetaucht.",
 "pos": "v"
@@ -2203,7 +2205,7 @@
 },
 {
 "t": "encima",
-"n": "oben drauf; auf",
+"n": "oben drauf; auf (mit „de“)",
 "note": "encima de = auf",
 "ex": "El libro está encima de la mesa.",
 "exN": "Das Buch liegt auf dem Tisch.",
@@ -2211,7 +2213,7 @@
 },
 {
 "t": "la atención",
-"n": "die Aufmerksamkeit",
+"n": "die Aufmerksamkeit (Konzentration)",
 "ex": "Presta atención, por favor.",
 "exN": "Pass bitte auf.",
 "pos": "n",
@@ -2219,7 +2221,7 @@
 },
 {
 "t": "la calma",
-"n": "die Ruhe",
+"n": "die Ruhe (Gelassenheit)",
 "ex": "Con calma, no hay prisa.",
 "exN": "Ganz ruhig, keine Eile.",
 "pos": "n",
@@ -2235,7 +2237,7 @@
 },
 {
 "t": "la mente",
-"n": "der Verstand; der Geist",
+"n": "der Verstand; der Geist (Denken)",
 "ex": "Tengo la mente en blanco.",
 "exN": "Ich habe einen Blackout.",
 "pos": "n",
@@ -2324,14 +2326,14 @@
 },
 {
 "t": "enterarse",
-"n": "erfahren; mitbekommen",
+"n": "erfahren (eine Neuigkeit); mitbekommen",
 "ex": "¿Te has enterado de la noticia?",
 "exN": "Hast du die Nachricht mitbekommen?",
 "pos": "v"
 },
 {
 "t": "el gusto",
-"n": "der Geschmack; das Vergnügen",
+"n": "der Geschmack (Vorliebe); das Vergnügen",
 "ex": "Mucho gusto.",
 "exN": "Freut mich.",
 "pos": "n",
@@ -2339,7 +2341,7 @@
 },
 {
 "t": "la compañía",
-"n": "die Gesellschaft (Begleitung); die Firma",
+"n": "die Gesellschaft (Begleitung); die Firma (Unternehmen)",
 "ex": "Gracias por tu compañía.",
 "exN": "Danke für deine Gesellschaft.",
 "pos": "n",
@@ -2355,7 +2357,7 @@
 },
 {
 "t": "el maestro",
-"n": "der Lehrer (Grundschule); der Meister",
+"n": "der Lehrer (Grundschule); der Meister (Könner)",
 "ex": "La maestra es muy paciente.",
 "exN": "Die Lehrerin ist sehr geduldig.",
 "pos": "n",
@@ -2378,7 +2380,7 @@
 },
 {
 "t": "alrededor",
-"n": "herum; ungefähr",
+"n": "herum; ungefähr (mit „de“)",
 "ex": "Llegamos alrededor de las diez.",
 "exN": "Wir kommen gegen zehn an.",
 "pos": "other"
@@ -2416,7 +2418,7 @@
 },
 {
 "t": "luchar",
-"n": "kämpfen",
+"n": "kämpfen (für etwas, gegen etwas)",
 "ex": "Hay que luchar por tus sueños.",
 "exN": "Man muss für seine Träume kämpfen.",
 "pos": "v"
@@ -2459,7 +2461,7 @@
 },
 {
 "t": "la reunión",
-"n": "die Besprechung; das Treffen",
+"n": "die Besprechung; das Treffen (Versammlung)",
 "ex": "Tengo una reunión a las diez.",
 "exN": "Ich habe um zehn eine Besprechung.",
 "pos": "n",
@@ -2467,7 +2469,7 @@
 },
 {
 "t": "el traje",
-"n": "der Anzug; das Kostüm",
+"n": "der Anzug; das Kostüm (Bühne, Tracht)",
 "ex": "Lleva un traje azul.",
 "exN": "Er trägt einen blauen Anzug.",
 "pos": "n",
@@ -2490,7 +2492,7 @@
 },
 {
 "t": "el cargo",
-"n": "das Amt; die Verantwortung",
+"n": "das Amt; die Verantwortung (Aufsicht)",
 "ex": "Está a cargo del proyecto.",
 "exN": "Sie ist für das Projekt verantwortlich.",
 "pos": "n",
@@ -2506,14 +2508,14 @@
 },
 {
 "t": "necesario / necesaria",
-"n": "nötig (m / f)",
+"n": "nötig; notwendig (m / f)",
 "ex": "No es necesario.",
 "exN": "Das ist nicht nötig.",
 "pos": "adj"
 },
 {
 "t": "abandonar",
-"n": "verlassen; aufgeben",
+"n": "verlassen (im Stich lassen); aufgeben (Vorhaben)",
 "ex": "Nunca abandones tus sueños.",
 "exN": "Gib deine Träume nie auf.",
 "pos": "v"
@@ -2529,7 +2531,7 @@
 },
 {
 "t": "la vista",
-"n": "die Aussicht; der Blick",
+"n": "die Aussicht; der Blick (Ausblick)",
 "ex": "¡Qué vista tan bonita!",
 "exN": "Was für eine schöne Aussicht!",
 "pos": "n",
@@ -2537,7 +2539,7 @@
 },
 {
 "t": "obtener",
-"n": "erhalten",
+"n": "erhalten (erlangen)",
 "ex": "Obtuvo el primer premio.",
 "exN": "Sie erhielt den ersten Preis.",
 "pos": "v"
@@ -2551,14 +2553,14 @@
 },
 {
 "t": "tras",
-"n": "nach; hinter",
+"n": "nach (zeitlich); hinter (kurzes Wort)",
 "ex": "Tras la cena, fuimos a bailar.",
 "exN": "Nach dem Abendessen gingen wir tanzen.",
 "pos": "other"
 },
 {
 "t": "el placer",
-"n": "das Vergnügen",
+"n": "das Vergnügen (Genuss)",
 "ex": "Es un placer conocerte.",
 "exN": "Es ist mir ein Vergnügen, dich kennenzulernen.",
 "pos": "n",
@@ -2596,7 +2598,7 @@
 },
 {
 "t": "la dirección",
-"n": "die Adresse; die Richtung",
+"n": "die Adresse; die Richtung (wohin)",
 "ex": "¿Cuál es tu dirección?",
 "exN": "Wie ist deine Adresse?",
 "pos": "n",
@@ -2642,7 +2644,7 @@
 },
 {
 "t": "el programa",
-"n": "das Programm; die Sendung",
+"n": "das Programm; die Sendung (TV)",
 "ex": "Es mi programa favorito.",
 "exN": "Das ist meine Lieblingssendung.",
 "pos": "n",
@@ -2650,7 +2652,7 @@
 },
 {
 "t": "la broma",
-"n": "der Witz; der Scherz",
+"n": "der Witz (Streich, Spaß); der Scherz",
 "ex": "Es una broma.",
 "exN": "Das ist ein Scherz.",
 "pos": "n",
@@ -2688,7 +2690,7 @@
 },
 {
 "t": "horrible",
-"n": "schrecklich",
+"n": "schrecklich (Adjektiv)",
 "ex": "Hace un tiempo horrible.",
 "exN": "Es ist schreckliches Wetter.",
 "pos": "other"
@@ -2702,7 +2704,7 @@
 },
 {
 "t": "gracioso / graciosa",
-"n": "witzig (m / f)",
+"n": "witzig (Person, Bemerkung) (m / f)",
 "ex": "Tu hermano es muy gracioso.",
 "exN": "Dein Bruder ist sehr witzig.",
 "pos": "adj"
@@ -2717,7 +2719,7 @@
 },
 {
 "t": "pelear",
-"n": "kämpfen; sich prügeln; streiten",
+"n": "kämpfen (mit Fäusten); sich prügeln; streiten",
 "ex": "Mis hermanos siempre pelean.",
 "exN": "Meine Geschwister streiten immer.",
 "pos": "v"
@@ -2754,7 +2756,7 @@
 },
 {
 "t": "recoger",
-"n": "abholen; aufräumen",
+"n": "abholen; aufräumen (Sachen aufheben)",
 "ex": "Te recojo a las ocho.",
 "exN": "Ich hole dich um acht ab.",
 "pos": "v"
@@ -2776,7 +2778,7 @@
 },
 {
 "t": "terrible",
-"n": "schrecklich",
+"n": "schrecklich (Adjektiv)",
 "ex": "Fue un error terrible.",
 "exN": "Es war ein schrecklicher Fehler.",
 "pos": "other"
@@ -2797,7 +2799,7 @@
 },
 {
 "t": "la pierna",
-"n": "das Bein",
+"n": "das Bein (Mensch)",
 "ex": "Me duele la pierna.",
 "exN": "Mir tut das Bein weh.",
 "pos": "n",
@@ -2821,14 +2823,14 @@
 },
 {
 "t": "completamente",
-"n": "völlig",
+"n": "völlig (ganz und gar)",
 "ex": "Estoy completamente de acuerdo.",
 "exN": "Ich bin völlig einverstanden.",
 "pos": "other"
 },
 {
 "t": "totalmente",
-"n": "total; völlig",
+"n": "total (Adverb); völlig (ganz und gar)",
 "ex": "Es totalmente gratis.",
 "exN": "Es ist völlig kostenlos.",
 "pos": "other"
@@ -2842,7 +2844,7 @@
 },
 {
 "t": "antiguo / antigua",
-"n": "alt (antik); ehemalig (m / f)",
+"n": "alt (aus früherer Zeit); ehemalig (Adjektiv) (m / f)",
 "ex": "Vivimos en un edificio antiguo.",
 "exN": "Wir wohnen in einem Altbau.",
 "pos": "adj"
@@ -2864,7 +2866,7 @@
 },
 {
 "t": "la sala",
-"n": "der Saal; das Wohnzimmer",
+"n": "der Saal (Kino, Krankenhaus); das Wohnzimmer",
 "ex": "Te espero en la sala de espera.",
 "exN": "Ich warte im Wartezimmer auf dich.",
 "pos": "n",
@@ -2916,7 +2918,7 @@
 },
 {
 "t": "la muestra",
-"n": "die Probe; das Zeichen",
+"n": "die Probe (Muster); das Zeichen (Beweis)",
 "ex": "Una muestra gratis.",
 "exN": "Eine Gratisprobe.",
 "pos": "n",
@@ -2932,7 +2934,7 @@
 },
 {
 "t": "la acción",
-"n": "die Handlung; die Aktion",
+"n": "die Handlung (Tat); die Aktion",
 "ex": "Me gustan las películas de acción.",
 "exN": "Ich mag Actionfilme.",
 "pos": "n",
@@ -2940,14 +2942,14 @@
 },
 {
 "t": "dirigir",
-"n": "leiten; regieren (Film: Regie führen)",
+"n": "leiten (Firma, Orchester); Regie führen (Film)",
 "ex": "Dirige una empresa pequeña.",
 "exN": "Sie leitet ein kleines Unternehmen.",
 "pos": "v"
 },
 {
 "t": "la prisa",
-"n": "die Eile",
+"n": "die Eile (Zeitdruck)",
 "ex": "Tengo prisa.",
 "exN": "Ich habe es eilig.",
 "pos": "n",
@@ -2962,7 +2964,7 @@
 },
 {
 "t": "el suelo",
-"n": "der Boden",
+"n": "der Boden (unter den Füßen)",
 "ex": "El vaso cayó al suelo.",
 "exN": "Das Glas fiel auf den Boden.",
 "pos": "n",
@@ -3016,7 +3018,7 @@
 },
 {
 "t": "mandar",
-"n": "schicken; befehlen",
+"n": "schicken; befehlen (das Sagen haben)",
 "ex": "Mándame la dirección.",
 "exN": "Schick mir die Adresse.",
 "pos": "v"
@@ -3089,7 +3091,7 @@
 },
 {
 "t": "costar",
-"n": "kosten",
+"n": "kosten (einen Preis haben)",
 "ex": "¿Cuánto cuesta?",
 "exN": "Was kostet das?",
 "pos": "v"
@@ -3104,7 +3106,7 @@
 },
 {
 "t": "ponerse",
-"n": "anziehen; werden (Gefühl)",
+"n": "anziehen (ein Kleidungsstück); werden (Gefühl)",
 "ex": "Se puso muy nerviosa.",
 "exN": "Sie wurde sehr nervös.",
 "pos": "v"
@@ -3125,7 +3127,7 @@
 },
 {
 "t": "el fondo",
-"n": "der Grund (Boden); der Hintergrund",
+"n": "der Grund (Boden, Tiefe); der Hintergrund",
 "ex": "Al fondo a la derecha.",
 "exN": "Hinten rechts.",
 "pos": "n",
@@ -3155,14 +3157,14 @@
 },
 {
 "t": "engañar",
-"n": "betrügen; täuschen",
+"n": "betrügen (belügen); täuschen",
 "ex": "Las apariencias engañan.",
 "exN": "Der Schein trügt.",
 "pos": "v"
 },
 {
 "t": "lleno / llena",
-"n": "voll (m / f)",
+"n": "voll (nicht leer) (m / f)",
 "ex": "El restaurante está lleno.",
 "exN": "Das Restaurant ist voll.",
 "pos": "adj"
@@ -3184,7 +3186,7 @@
 },
 {
 "t": "entregar",
-"n": "abgeben; liefern",
+"n": "abgeben; liefern (übergeben)",
 "ex": "Entrego el trabajo mañana.",
 "exN": "Ich gebe die Arbeit morgen ab.",
 "pos": "v"
@@ -3199,7 +3201,7 @@
 },
 {
 "t": "la pelea",
-"n": "der Streit; der Kampf",
+"n": "der Streit (heftig); der Kampf (Schlägerei)",
 "ex": "Hubo una pelea en el bar.",
 "exN": "Es gab eine Schlägerei in der Bar.",
 "pos": "n",
@@ -3213,7 +3215,7 @@
 "words": [
 {
 "t": "reconocer",
-"n": "erkennen; zugeben",
+"n": "erkennen (wiedererkennen); zugeben (einsehen)",
 "ex": "No te reconocí con gafas.",
 "exN": "Mit Brille habe ich dich nicht erkannt.",
 "pos": "v"
@@ -3278,14 +3280,14 @@
 },
 {
 "t": "caliente",
-"n": "heiß; warm",
+"n": "heiß; warm (Temperatur)",
 "ex": "Una sopa caliente, por favor.",
 "exN": "Eine heiße Suppe, bitte.",
 "pos": "other"
 },
 {
 "t": "delante",
-"n": "vorne; vor",
+"n": "vorne; vor (räumlich, mit „de“)",
 "note": "delante de = vor",
 "ex": "Te espero delante del cine.",
 "exN": "Ich warte vor dem Kino auf dich.",
@@ -3293,14 +3295,14 @@
 },
 {
 "t": "simple",
-"n": "einfach (Adjektiv)",
+"n": "einfach (nicht kompliziert, Adjektiv)",
 "ex": "Es muy simple.",
 "exN": "Es ist ganz einfach.",
 "pos": "other"
 },
 {
 "t": "el color",
-"n": "die Farbe",
+"n": "die Farbe (rot, blau …)",
 "ex": "¿Cuál es tu color favorito?",
 "exN": "Was ist deine Lieblingsfarbe?",
 "pos": "n",
@@ -3316,7 +3318,7 @@
 },
 {
 "t": "manejar",
-"n": "fahren (Auto, Lateinamerika); handhaben",
+"n": "fahren (Auto, Lateinamerika); handhaben (umgehen mit)",
 "ex": "¿Sabes manejar?",
 "exN": "Kannst du Auto fahren?",
 "pos": "v"
@@ -3339,7 +3341,7 @@
 },
 {
 "t": "preparado / preparada",
-"n": "bereit; vorbereitet (m / f)",
+"n": "bereit (vorbereitet); vorbereitet (m / f)",
 "ex": "¿Estás preparada para el examen?",
 "exN": "Bist du für die Prüfung vorbereitet?",
 "pos": "adj"
@@ -3375,7 +3377,7 @@
 },
 {
 "t": "la misión",
-"n": "die Mission; der Auftrag",
+"n": "die Mission; der Auftrag (Aufgabe)",
 "ex": "Misión cumplida.",
 "exN": "Auftrag erledigt.",
 "pos": "n",
@@ -3454,7 +3456,7 @@
 },
 {
 "t": "enfrentar",
-"n": "sich stellen; konfrontieren",
+"n": "sich stellen (einem Problem); konfrontieren",
 "ex": "Tienes que enfrentar tus miedos.",
 "exN": "Du musst dich deinen Ängsten stellen.",
 "pos": "v"
@@ -3482,7 +3484,7 @@
 },
 {
 "t": "el departamento",
-"n": "die Abteilung; (Lateinamerika) die Wohnung",
+"n": "die Abteilung (Firma, Kaufhaus); (Lateinamerika) die Wohnung",
 "ex": "Vivo en un departamento pequeño.",
 "exN": "Ich wohne in einer kleinen Wohnung.",
 "pos": "n",
@@ -3505,7 +3507,7 @@
 },
 {
 "t": "resolver",
-"n": "lösen",
+"n": "lösen (Problem, Rätsel)",
 "ex": "Hay que resolver el problema.",
 "exN": "Man muss das Problem lösen.",
 "pos": "v"
@@ -3534,7 +3536,7 @@
 },
 {
 "t": "ante",
-"n": "vor; angesichts",
+"n": "vor (vor jemandem, angesichts von); angesichts",
 "ex": "Ante todo, gracias.",
 "exN": "Vor allem danke.",
 "pos": "other"
@@ -3565,7 +3567,7 @@
 },
 {
 "t": "la causa",
-"n": "die Ursache; der Grund",
+"n": "die Ursache; der Grund (Auslöser)",
 "ex": "¿Cuál es la causa del problema?",
 "exN": "Was ist die Ursache des Problems?",
 "pos": "n",
@@ -3580,7 +3582,7 @@
 },
 {
 "t": "guardar",
-"n": "aufbewahren; speichern",
+"n": "aufbewahren (weglegen); speichern",
 "ex": "Guarda el archivo.",
 "exN": "Speichere die Datei.",
 "pos": "v"
@@ -3603,7 +3605,7 @@
 },
 {
 "t": "la bolsa",
-"n": "die Tüte; die Tasche; die Börse",
+"n": "die Tüte; die Tasche (Beutel); die Börse",
 "ex": "¿Necesita una bolsa?",
 "exN": "Brauchen Sie eine Tüte?",
 "pos": "n",
@@ -3649,7 +3651,7 @@
 },
 {
 "t": "el nivel",
-"n": "das Niveau",
+"n": "das Niveau (Stufe, Höhe)",
 "ex": "Mi nivel de español es básico.",
 "exN": "Mein Spanischniveau ist Anfänger.",
 "pos": "n",
@@ -3770,7 +3772,7 @@
 },
 {
 "t": "planear",
-"n": "planen",
+"n": "planen (ein Vorhaben)",
 "ex": "Estamos planeando un viaje.",
 "exN": "Wir planen eine Reise.",
 "pos": "v"
@@ -3792,7 +3794,7 @@
 },
 {
 "t": "el estudio",
-"n": "das Studium; das Studio; die Studie",
+"n": "das Studium (Lernen); das Studio; die Studie",
 "ex": "Vive en un estudio en el centro.",
 "exN": "Er wohnt in einem Einzimmerapartment im Zentrum.",
 "pos": "n",
@@ -3808,7 +3810,7 @@
 },
 {
 "t": "temprano",
-"n": "früh",
+"n": "früh (am Tag; nicht spät)",
 "ex": "Mañana me levanto temprano.",
 "exN": "Morgen stehe ich früh auf.",
 "pos": "other"
@@ -3837,7 +3839,7 @@
 },
 {
 "t": "el encuentro",
-"n": "das Treffen; die Begegnung",
+"n": "das Treffen (Begegnung); die Begegnung",
 "ex": "Fue un encuentro inesperado.",
 "exN": "Es war eine unerwartete Begegnung.",
 "pos": "n",
@@ -3852,7 +3854,7 @@
 },
 {
 "t": "la imagen",
-"n": "das Bild",
+"n": "das Bild (Abbildung)",
 "ex": "La imagen no se ve bien.",
 "exN": "Das Bild ist nicht gut zu sehen.",
 "pos": "n",
@@ -3890,7 +3892,7 @@
 },
 {
 "t": "la banda",
-"n": "die Band; die Bande",
+"n": "die Band (Musik); die Bande (Verbrecher)",
 "ex": "Toca en una banda de rock.",
 "exN": "Er spielt in einer Rockband.",
 "pos": "n",
@@ -3898,7 +3900,7 @@
 },
 {
 "t": "estudiar",
-"n": "lernen (für die Schule); studieren",
+"n": "lernen (Stoff für die Schule); studieren",
 "ex": "Estudio español todos los días.",
 "exN": "Ich lerne jeden Tag Spanisch.",
 "pos": "v"
@@ -3912,7 +3914,7 @@
 },
 {
 "t": "mencionar",
-"n": "erwähnen",
+"n": "erwähnen (nennen)",
 "ex": "No lo mencionó.",
 "exN": "Er hat es nicht erwähnt.",
 "pos": "v"
@@ -3926,7 +3928,7 @@
 },
 {
 "t": "el sentimiento",
-"n": "das Gefühl",
+"n": "das Gefühl (Emotion)",
 "ex": "Es un sentimiento extraño.",
 "exN": "Das ist ein seltsames Gefühl.",
 "pos": "n",
@@ -3949,7 +3951,7 @@
 },
 {
 "t": "separar",
-"n": "trennen",
+"n": "trennen (auseinanderbringen)",
 "ex": "Separa la basura.",
 "exN": "Trenn den Müll.",
 "pos": "v"
@@ -3979,7 +3981,7 @@
 },
 {
 "t": "el motivo",
-"n": "der Grund",
+"n": "der Grund (für etwas)",
 "ex": "¿Cuál es el motivo?",
 "exN": "Was ist der Grund?",
 "pos": "n",
@@ -3987,7 +3989,7 @@
 },
 {
 "t": "la operación",
-"n": "die Operation",
+"n": "die Operation (allgemein)",
 "ex": "La operación fue un éxito.",
 "exN": "Die Operation war ein Erfolg.",
 "pos": "n",
@@ -4002,7 +4004,7 @@
 },
 {
 "t": "el juicio",
-"n": "der Prozess; das Urteil",
+"n": "der Prozess (vor Gericht); das Urteil (Urteilsvermögen)",
 "ex": "El juicio empieza mañana.",
 "exN": "Der Prozess beginnt morgen.",
 "pos": "n",
@@ -4017,7 +4019,7 @@
 },
 {
 "t": "discutir",
-"n": "streiten; diskutieren",
+"n": "streiten (mit Worten); diskutieren",
 "ex": "No quiero discutir contigo.",
 "exN": "Ich will nicht mit dir streiten.",
 "pos": "v"
@@ -4031,7 +4033,7 @@
 },
 {
 "t": "el miembro",
-"n": "das Mitglied",
+"n": "das Mitglied (einer Gruppe)",
 "ex": "Es miembro del club.",
 "exN": "Er ist Mitglied des Vereins.",
 "pos": "n",
@@ -4054,7 +4056,7 @@
 },
 {
 "t": "el movimiento",
-"n": "die Bewegung",
+"n": "die Bewegung (allgemein)",
 "ex": "El movimiento feminista creció mucho.",
 "exN": "Die feministische Bewegung wuchs stark.",
 "pos": "n",
@@ -4062,7 +4064,7 @@
 },
 {
 "t": "encargarse",
-"n": "sich kümmern um",
+"n": "sich kümmern um (eine Aufgabe übernehmen)",
 "ex": "Yo me encargo de la cena.",
 "exN": "Ich kümmere mich ums Abendessen.",
 "pos": "v"
@@ -4092,7 +4094,7 @@
 },
 {
 "t": "la pareja",
-"n": "das (Liebes-)Paar; der Partner",
+"n": "das (Liebes-)Paar; der Partner (Beziehung)",
 "ex": "Mi pareja es de Chile.",
 "exN": "Mein Partner ist aus Chile.",
 "pos": "n",
@@ -4131,7 +4133,7 @@
 },
 {
 "t": "el precio",
-"n": "der Preis",
+"n": "der Preis (was es kostet)",
 "ex": "El precio incluye el desayuno.",
 "exN": "Der Preis enthält das Frühstück.",
 "pos": "n",
@@ -4146,7 +4148,7 @@
 },
 {
 "t": "principal",
-"n": "Haupt-",
+"n": "Haupt- (wichtigster)",
 "ex": "La calle principal está cerrada.",
 "exN": "Die Hauptstraße ist gesperrt.",
 "pos": "other"
@@ -4198,7 +4200,7 @@
 },
 {
 "t": "agarrar",
-"n": "greifen; nehmen (Lateinamerika)",
+"n": "greifen (packen); nehmen (Lateinamerika)",
 "ex": "Agarra mi mano.",
 "exN": "Nimm meine Hand.",
 "pos": "v"
@@ -4213,7 +4215,7 @@
 },
 {
 "t": "ordenar",
-"n": "aufräumen; bestellen; befehlen",
+"n": "aufräumen (Ordnung machen); bestellen (im Restaurant); befehlen (anordnen)",
 "ex": "Tengo que ordenar mi cuarto.",
 "exN": "Ich muss mein Zimmer aufräumen.",
 "pos": "v"
@@ -4227,7 +4229,7 @@
 },
 {
 "t": "el objetivo",
-"n": "das Ziel",
+"n": "das Ziel (das man erreichen will)",
 "ex": "Mi objetivo es hablar español.",
 "exN": "Mein Ziel ist es, Spanisch zu sprechen.",
 "pos": "n",
@@ -4249,7 +4251,7 @@
 },
 {
 "t": "la pared",
-"n": "die Wand",
+"n": "die Wand (im Haus)",
 "ex": "Hay un cuadro en la pared.",
 "exN": "An der Wand hängt ein Bild.",
 "pos": "n",
@@ -4302,7 +4304,7 @@
 },
 {
 "t": "común",
-"n": "gemeinsam; üblich",
+"n": "gemeinsam; üblich (weit verbreitet)",
 "ex": "Tenemos mucho en común.",
 "exN": "Wir haben viel gemeinsam.",
 "pos": "other"
@@ -4370,7 +4372,7 @@
 },
 {
 "t": "completo / completa",
-"n": "vollständig; ausgebucht (m / f)",
+"n": "vollständig (nichts fehlt); ausgebucht (m / f)",
 "ex": "El hotel está completo.",
 "exN": "Das Hotel ist ausgebucht.",
 "pos": "adj"
@@ -4437,7 +4439,7 @@
 },
 {
 "t": "admitir",
-"n": "zugeben",
+"n": "zugeben (eingestehen); zulassen",
 "ex": "Admito que me equivoqué.",
 "exN": "Ich gebe zu, dass ich mich geirrt habe.",
 "pos": "v"
@@ -4458,7 +4460,7 @@
 },
 {
 "t": "el espíritu",
-"n": "der Geist",
+"n": "der Geist (Seele, Wesen)",
 "ex": "Tiene un espíritu joven.",
 "exN": "Sie ist jung im Herzen.",
 "pos": "n",
@@ -4496,7 +4498,7 @@
 },
 {
 "t": "el detalle",
-"n": "das Detail; die Aufmerksamkeit",
+"n": "das Detail; die Aufmerksamkeit (nette Geste)",
 "ex": "¡Qué detalle!",
 "exN": "Wie aufmerksam!",
 "pos": "n",
@@ -4521,14 +4523,14 @@
 },
 {
 "t": "soportar",
-"n": "ertragen",
+"n": "ertragen (aushalten)",
 "ex": "No soporto el calor.",
 "exN": "Ich ertrage die Hitze nicht.",
 "pos": "v"
 },
 {
 "t": "la marcha",
-"n": "der Gang (Auto); die Stimmung; der Marsch",
+"n": "der Gang (Auto); die Stimmung (Party); der Marsch",
 "ex": "¡Vaya marcha hay aquí!",
 "exN": "Hier ist ja Stimmung!",
 "pos": "n",
@@ -4550,7 +4552,7 @@
 },
 {
 "t": "prestar",
-"n": "leihen",
+"n": "leihen (jemandem)",
 "ex": "¿Me prestas tu bici?",
 "exN": "Leihst du mir dein Fahrrad?",
 "pos": "v"
@@ -4565,7 +4567,7 @@
 },
 {
 "t": "bello / bella",
-"n": "schön (m / f)",
+"n": "schön (wie ein Kunstwerk) (m / f)",
 "ex": "Es una ciudad muy bella.",
 "exN": "Das ist eine sehr schöne Stadt.",
 "pos": "adj"
@@ -4647,7 +4649,7 @@
 },
 {
 "t": "aguantar",
-"n": "aushalten",
+"n": "aushalten (ertragen)",
 "ex": "No aguanto más.",
 "exN": "Ich halte es nicht mehr aus.",
 "pos": "v"
@@ -4684,7 +4686,7 @@
 },
 {
 "t": "la trampa",
-"n": "die Falle; der Betrug",
+"n": "die Falle; der Betrug (Schummelei)",
 "note": "hacer trampa = schummeln",
 "ex": "¡No hagas trampa!",
 "exN": "Schummle nicht!",
@@ -4693,7 +4695,7 @@
 },
 {
 "t": "absoluto / absoluta",
-"n": "absolut (m / f)",
+"n": "absolut (Adjektiv) (m / f)",
 "note": "en absoluto = überhaupt nicht",
 "ex": "—¿Te molesta? —En absoluto.",
 "exN": "„Stört es dich?“ – „Überhaupt nicht.“",
@@ -4701,7 +4703,7 @@
 },
 {
 "t": "el trago",
-"n": "der Schluck; der Drink",
+"n": "der Schluck; der Drink (Alkohol)",
 "ex": "¿Vamos a tomar un trago?",
 "exN": "Gehen wir was trinken?",
 "pos": "n",
@@ -4738,14 +4740,14 @@
 },
 {
 "t": "a menudo",
-"n": "oft",
+"n": "oft (2 Wörter)",
 "ex": "Voy a menudo al cine.",
 "exN": "Ich gehe oft ins Kino.",
 "pos": "other"
 },
 {
 "t": "la piedra",
-"n": "der Stein",
+"n": "der Stein (allgemein)",
 "ex": "La casa es de piedra.",
 "exN": "Das Haus ist aus Stein.",
 "pos": "n",
@@ -4753,7 +4755,7 @@
 },
 {
 "t": "el estado",
-"n": "der Zustand; der Staat",
+"n": "der Zustand (wie etwas ist); der Staat",
 "ex": "El coche está en buen estado.",
 "exN": "Das Auto ist in gutem Zustand.",
 "pos": "n",
@@ -4784,7 +4786,7 @@
 },
 {
 "t": "avisar",
-"n": "Bescheid geben; warnen",
+"n": "Bescheid geben; warnen (vorher informieren)",
 "ex": "Avísame cuando llegues.",
 "exN": "Sag mir Bescheid, wenn du ankommst.",
 "pos": "v"
@@ -4798,7 +4800,7 @@
 },
 {
 "t": "la montaña",
-"n": "der Berg; das Gebirge",
+"n": "der Berg; das Gebirge (Landschaft)",
 "ex": "Pasamos el fin de semana en la montaña.",
 "exN": "Wir verbrachten das Wochenende in den Bergen.",
 "pos": "n",
@@ -4844,7 +4846,7 @@
 },
 {
 "t": "la huella",
-"n": "die Spur; der Fußabdruck",
+"n": "die Spur (Abdruck); der Fußabdruck",
 "ex": "Dejó huellas en la arena.",
 "exN": "Er hinterließ Spuren im Sand.",
 "pos": "n",
@@ -4859,7 +4861,7 @@
 },
 {
 "t": "definitivamente",
-"n": "endgültig; definitiv (Adverb)",
+"n": "endgültig (Adverb); definitiv",
 "ex": "Me mudo definitivamente a Madrid.",
 "exN": "Ich ziehe endgültig nach Madrid.",
 "pos": "other"
@@ -4874,7 +4876,7 @@
 },
 {
 "t": "el cuello",
-"n": "der Hals",
+"n": "der Hals (außen)",
 "ex": "Llevo una bufanda en el cuello.",
 "exN": "Ich trage einen Schal um den Hals.",
 "pos": "n",
@@ -4904,14 +4906,14 @@
 },
 {
 "t": "visitar",
-"n": "besuchen",
+"n": "besuchen (Person, Ort)",
 "ex": "Visitamos a mis padres.",
 "exN": "Wir besuchen meine Eltern.",
 "pos": "v"
 },
 {
 "t": "profundo / profunda",
-"n": "tief (m / f)",
+"n": "tief (Adjektiv) (m / f)",
 "ex": "El lago es muy profundo.",
 "exN": "Der See ist sehr tief.",
 "pos": "adj"
@@ -4934,7 +4936,7 @@
 },
 {
 "t": "directo / directa",
-"n": "direkt (m / f)",
+"n": "direkt (Adjektiv) (m / f)",
 "ex": "Hay un vuelo directo.",
 "exN": "Es gibt einen Direktflug.",
 "pos": "adj"
@@ -4948,7 +4950,7 @@
 },
 {
 "t": "el sonido",
-"n": "der Klang; der Ton",
+"n": "der Klang; der Ton (Hörbares)",
 "ex": "El sonido es muy malo.",
 "exN": "Der Ton ist sehr schlecht.",
 "pos": "n",
@@ -4979,7 +4981,7 @@
 },
 {
 "t": "el turno",
-"n": "die Schicht (Arbeit); die Reihe",
+"n": "die Schicht (Arbeit); die Reihe (wer dran ist)",
 "ex": "Ahora es tu turno.",
 "exN": "Jetzt bist du dran.",
 "pos": "n",
@@ -5057,7 +5059,7 @@
 },
 {
 "t": "la condición",
-"n": "die Bedingung; der Zustand",
+"n": "die Bedingung; der Zustand (Verfassung)",
 "ex": "Con una condición.",
 "exN": "Unter einer Bedingung.",
 "pos": "n",
@@ -5081,7 +5083,7 @@
 },
 {
 "t": "obviamente",
-"n": "offensichtlich (Adverb); natürlich",
+"n": "offensichtlich (Adverb); natürlich (klar!)",
 "ex": "Obviamente, no vino.",
 "exN": "Offensichtlich ist er nicht gekommen.",
 "pos": "other"
@@ -5118,7 +5120,7 @@
 },
 {
 "t": "el pedazo",
-"n": "das Stück",
+"n": "das Stück (abgebrochen, abgeschnitten)",
 "ex": "Un pedazo de pan.",
 "exN": "Ein Stück Brot.",
 "pos": "n",
@@ -5164,7 +5166,7 @@
 },
 {
 "t": "absolutamente",
-"n": "absolut (Adverb); völlig",
+"n": "absolut (Adverb); völlig (ohne Ausnahme)",
 "ex": "Absolutamente nada.",
 "exN": "Absolut nichts.",
 "pos": "other"
@@ -5187,7 +5189,7 @@
 },
 {
 "t": "colgar",
-"n": "aufhängen; auflegen",
+"n": "aufhängen (an die Wand); auflegen (Telefon)",
 "ex": "No cuelgues, por favor.",
 "exN": "Leg bitte nicht auf.",
 "pos": "v"
@@ -5201,7 +5203,7 @@
 },
 {
 "t": "pegar",
-"n": "kleben; schlagen",
+"n": "kleben; schlagen (jemanden)",
 "ex": "Pega la foto en la página.",
 "exN": "Kleb das Foto auf die Seite.",
 "pos": "v"
@@ -5246,7 +5248,7 @@
 },
 {
 "t": "grave",
-"n": "schwer; ernst",
+"n": "schwer (schlimm); ernst (Lage, Krankheit)",
 "ex": "No es nada grave.",
 "exN": "Es ist nichts Ernstes.",
 "pos": "other"
@@ -5269,7 +5271,7 @@
 },
 {
 "t": "la lucha",
-"n": "der Kampf",
+"n": "der Kampf (Einsatz, Ringen)",
 "ex": "La lucha por la igualdad sigue.",
 "exN": "Der Kampf für Gleichberechtigung geht weiter.",
 "pos": "n",
@@ -5300,7 +5302,7 @@
 },
 {
 "t": "contratar",
-"n": "einstellen; buchen",
+"n": "einstellen (Mitarbeiter); buchen (Dienst)",
 "ex": "La empresa contrató a diez personas.",
 "exN": "Die Firma stellte zehn Leute ein.",
 "pos": "v"
@@ -5345,7 +5347,7 @@
 },
 {
 "t": "al cabo",
-"n": "schließlich (letzten Endes)",
+"n": "schließlich (letzten Endes, 2 Wörter)",
 "note": "al fin y al cabo = letzten Endes",
 "ex": "Al fin y al cabo, es tu decisión.",
 "exN": "Letztendlich ist es deine Entscheidung.",
@@ -5353,7 +5355,7 @@
 },
 {
 "t": "la cantidad",
-"n": "die Menge",
+"n": "die Menge (wie viel)",
 "ex": "Una pequeña cantidad de sal.",
 "exN": "Eine kleine Menge Salz.",
 "pos": "n",
@@ -5383,7 +5385,7 @@
 },
 {
 "t": "permanecer",
-"n": "bleiben",
+"n": "bleiben (weiter dort oder so bleiben)",
 "ex": "Permanezcan sentados, por favor.",
 "exN": "Bitte bleiben Sie sitzen.",
 "pos": "v"
@@ -5441,7 +5443,7 @@
 },
 {
 "t": "la bola",
-"n": "die Kugel; der Ball",
+"n": "die Kugel (rund); der Ball (klein)",
 "ex": "Una bola de helado.",
 "exN": "Eine Kugel Eis.",
 "pos": "n",
@@ -5456,7 +5458,7 @@
 },
 {
 "t": "la pieza",
-"n": "das Stück; das Teil",
+"n": "das Stück (Einzelteil); das Teil",
 "ex": "Falta una pieza del puzle.",
 "exN": "Ein Puzzleteil fehlt.",
 "pos": "n",
@@ -5464,14 +5466,14 @@
 },
 {
 "t": "encender",
-"n": "anzünden; einschalten",
+"n": "anzünden; einschalten (Licht, Gerät)",
 "ex": "Enciende la luz.",
 "exN": "Mach das Licht an.",
 "pos": "v"
 },
 {
 "t": "el área",
-"n": "die Fläche; der Bereich (f!)",
+"n": "die Fläche (Gebiet); der Bereich (f!)",
 "ex": "Es un área protegida.",
 "exN": "Das ist ein Schutzgebiet.",
 "pos": "n",
@@ -5479,7 +5481,7 @@
 },
 {
 "t": "ocultar",
-"n": "verbergen",
+"n": "verbergen (nicht sehen lassen)",
 "ex": "No tengo nada que ocultar.",
 "exN": "Ich habe nichts zu verbergen.",
 "pos": "v"
@@ -5554,7 +5556,7 @@
 },
 {
 "t": "el contrato",
-"n": "der Vertrag",
+"n": "der Vertrag (Arbeit, Miete)",
 "ex": "Firmé el contrato.",
 "exN": "Ich habe den Vertrag unterschrieben.",
 "pos": "n",
@@ -5562,7 +5564,7 @@
 },
 {
 "t": "el acto",
-"n": "die Tat; der Akt; die Veranstaltung",
+"n": "die Tat; der Akt (Theater); die Veranstaltung (Feierakt)",
 "ex": "El acto empieza a las seis.",
 "exN": "Die Veranstaltung beginnt um sechs.",
 "pos": "n",
@@ -5578,7 +5580,7 @@
 },
 {
 "t": "el agujero",
-"n": "das Loch",
+"n": "das Loch (Öffnung)",
 "ex": "Hay un agujero en el calcetín.",
 "exN": "Im Socken ist ein Loch.",
 "pos": "n",
@@ -5608,7 +5610,7 @@
 },
 {
 "t": "la cinta",
-"n": "das Band; das Klebeband",
+"n": "das Band (Streifen); das Klebeband",
 "ex": "Necesito cinta adhesiva.",
 "exN": "Ich brauche Klebeband.",
 "pos": "n",
@@ -5616,7 +5618,7 @@
 },
 {
 "t": "el pecho",
-"n": "die Brust",
+"n": "die Brust (Mensch)",
 "ex": "Me duele el pecho.",
 "exN": "Mir tut die Brust weh.",
 "pos": "n",
@@ -5639,7 +5641,7 @@
 },
 {
 "t": "el socio",
-"n": "der Partner (Geschäft); das Mitglied",
+"n": "der Partner (Geschäft); das Mitglied (Verein)",
 "ex": "Es socio del club.",
 "exN": "Er ist Mitglied im Verein.",
 "pos": "n",
@@ -5647,7 +5649,7 @@
 },
 {
 "t": "el autobús",
-"n": "der Bus",
+"n": "der Bus (allgemein)",
 "ex": "Cojo el autobús a las ocho.",
 "exN": "Ich nehme den Bus um acht.",
 "pos": "n",
@@ -5733,21 +5735,21 @@
 },
 {
 "t": "completar",
-"n": "vervollständigen; ausfüllen",
+"n": "vervollständigen; ausfüllen (Lücken)",
 "ex": "Completa el formulario.",
 "exN": "Füll das Formular aus.",
 "pos": "v"
 },
 {
 "t": "rendirse",
-"n": "aufgeben",
+"n": "aufgeben (sich geschlagen geben)",
 "ex": "¡No te rindas!",
 "exN": "Gib nicht auf!",
 "pos": "v"
 },
 {
 "t": "cargar",
-"n": "laden; tragen",
+"n": "laden; tragen (schwere Last)",
 "ex": "Tengo que cargar el móvil.",
 "exN": "Ich muss das Handy aufladen.",
 "pos": "v"
@@ -5762,7 +5764,7 @@
 },
 {
 "t": "natural",
-"n": "natürlich",
+"n": "natürlich (Adjektiv)",
 "ex": "Es un zumo natural.",
 "exN": "Das ist ein frischer Saft.",
 "pos": "other"
@@ -5815,7 +5817,7 @@
 },
 {
 "t": "la oferta",
-"n": "das Angebot",
+"n": "das Angebot (Ware, Preis)",
 "ex": "Hay una oferta de dos por uno.",
 "exN": "Es gibt ein Zwei-für-eins-Angebot.",
 "pos": "n",
@@ -5838,7 +5840,7 @@
 },
 {
 "t": "seguramente",
-"n": "sicherlich; wahrscheinlich",
+"n": "sicherlich; wahrscheinlich (ziemlich sicher)",
 "ex": "Seguramente está en casa.",
 "exN": "Er ist wahrscheinlich zu Hause.",
 "pos": "other"
@@ -5906,14 +5908,14 @@
 },
 {
 "t": "notar",
-"n": "bemerken",
+"n": "bemerken (spüren)",
 "ex": "¿Notas la diferencia?",
 "exN": "Merkst du den Unterschied?",
 "pos": "v"
 },
 {
 "t": "el espectáculo",
-"n": "die Vorstellung; die Show",
+"n": "die Vorstellung (Bühne); die Show",
 "ex": "El espectáculo empieza a las diez.",
 "exN": "Die Show beginnt um zehn.",
 "pos": "n",
@@ -5929,7 +5931,7 @@
 },
 {
 "t": "la responsabilidad",
-"n": "die Verantwortung",
+"n": "die Verantwortung (Pflicht)",
 "ex": "Es mi responsabilidad.",
 "exN": "Das ist meine Verantwortung.",
 "pos": "n",
@@ -5945,7 +5947,7 @@
 },
 {
 "t": "la pelota",
-"n": "der Ball",
+"n": "der Ball (allgemein)",
 "ex": "Los niños juegan a la pelota.",
 "exN": "Die Kinder spielen Ball.",
 "pos": "n",
@@ -5990,7 +5992,7 @@
 },
 {
 "t": "corto / corta",
-"n": "kurz (m / f)",
+"n": "kurz (Länge) (m / f)",
 "ex": "Tiene el pelo corto.",
 "exN": "Er hat kurze Haare.",
 "pos": "adj"
@@ -6005,7 +6007,7 @@
 },
 {
 "t": "el paseo",
-"n": "der Spaziergang",
+"n": "der Spaziergang (allgemein)",
 "ex": "Damos un paseo por el río.",
 "exN": "Wir machen einen Spaziergang am Fluss.",
 "pos": "n",
@@ -6073,7 +6075,7 @@
 },
 {
 "t": "la mirada",
-"n": "der Blick",
+"n": "der Blick (der Augen)",
 "ex": "Tiene una mirada triste.",
 "exN": "Sie hat einen traurigen Blick.",
 "pos": "n",
@@ -6081,7 +6083,7 @@
 },
 {
 "t": "fallar",
-"n": "versagen; scheitern",
+"n": "versagen; scheitern (nicht funktionieren)",
 "ex": "Me falló la memoria.",
 "exN": "Mein Gedächtnis hat mich im Stich gelassen.",
 "pos": "v"
@@ -6128,7 +6130,7 @@
 },
 {
 "t": "el aspecto",
-"n": "das Aussehen; der Aspekt",
+"n": "das Aussehen (wie etwas wirkt); der Aspekt",
 "ex": "Tienes buen aspecto.",
 "exN": "Du siehst gut aus.",
 "pos": "n",
@@ -6158,14 +6160,14 @@
 },
 {
 "t": "entero / entera",
-"n": "ganz; vollständig (m / f)",
+"n": "ganz (am Stück); vollständig (ungeteilt) (m / f)",
 "ex": "Me comí la pizza entera.",
 "exN": "Ich habe die ganze Pizza gegessen.",
 "pos": "adj"
 },
 {
 "t": "lanzar",
-"n": "werfen; starten",
+"n": "werfen; starten (Rakete, Produkt)",
 "ex": "Lanzaron un nuevo producto.",
 "exN": "Sie haben ein neues Produkt herausgebracht.",
 "pos": "v"
@@ -6179,7 +6181,7 @@
 },
 {
 "t": "despacio",
-"n": "langsam",
+"n": "langsam (Adverb, kurzes Wort)",
 "ex": "Habla más despacio, por favor.",
 "exN": "Sprich bitte langsamer.",
 "pos": "other"
@@ -6267,14 +6269,14 @@
 },
 {
 "t": "despertar",
-"n": "wecken; aufwachen",
+"n": "wecken (jemanden); aufwachen",
 "ex": "Despiértame a las siete.",
 "exN": "Weck mich um sieben.",
 "pos": "v"
 },
 {
 "t": "el dado",
-"n": "der Würfel",
+"n": "der Würfel (zum Spielen)",
 "ex": "Tira el dado.",
 "exN": "Wirf den Würfel.",
 "pos": "n",
@@ -6303,7 +6305,7 @@
 },
 {
 "t": "el lamento",
-"n": "das Klagen; die Klage",
+"n": "das Klagen; die Klage (Jammern)",
 "ex": "Se oía un lamento.",
 "exN": "Man hörte ein Klagen.",
 "pos": "n",
@@ -6319,7 +6321,7 @@
 },
 {
 "t": "reunir",
-"n": "versammeln; sammeln",
+"n": "versammeln; sammeln (Personen, Informationen)",
 "ex": "Reunimos a toda la familia.",
 "exN": "Wir haben die ganze Familie versammelt.",
 "pos": "v"
@@ -6334,7 +6336,7 @@
 },
 {
 "t": "acordar",
-"n": "vereinbaren; ausmachen",
+"n": "vereinbaren; ausmachen (abmachen)",
 "ex": "Acordamos un precio.",
 "exN": "Wir haben einen Preis vereinbart.",
 "pos": "v"
@@ -6378,7 +6380,7 @@
 },
 {
 "t": "encargar",
-"n": "bestellen; beauftragen",
+"n": "bestellen (in Auftrag geben); beauftragen",
 "ex": "Encargué una pizza.",
 "exN": "Ich habe eine Pizza bestellt.",
 "pos": "v"
@@ -6399,7 +6401,7 @@
 },
 {
 "t": "aun",
-"n": "sogar; selbst (ohne Akzent)",
+"n": "sogar; selbst (3 Buchstaben, ohne Akzent)",
 "ex": "Aun así, no me convence.",
 "exN": "Selbst so überzeugt es mich nicht.",
 "pos": "other"
@@ -6451,7 +6453,7 @@
 },
 {
 "t": "acabado / acabada",
-"n": "fertig; erledigt (m / f)",
+"n": "fertig (abgeschlossen); erledigt (m / f)",
 "ex": "El trabajo está acabado.",
 "exN": "Die Arbeit ist fertig.",
 "pos": "adj"
@@ -6495,14 +6497,14 @@
 },
 {
 "t": "perseguir",
-"n": "verfolgen",
+"n": "verfolgen (hinterherjagen)",
 "ex": "La policía persigue al ladrón.",
 "exN": "Die Polizei verfolgt den Dieb.",
 "pos": "v"
 },
 {
 "t": "involucrar",
-"n": "verwickeln; einbeziehen",
+"n": "verwickeln (hineinziehen); einbeziehen",
 "ex": "No quiero involucrarte.",
 "exN": "Ich will dich nicht hineinziehen.",
 "pos": "v"
@@ -6516,7 +6518,7 @@
 },
 {
 "t": "liberar",
-"n": "befreien; freilassen",
+"n": "befreien; freilassen (aus Gefangenschaft)",
 "ex": "Liberaron a los rehenes.",
 "exN": "Die Geiseln wurden freigelassen.",
 "pos": "v"
@@ -6574,7 +6576,7 @@
 },
 {
 "t": "retirar",
-"n": "zurückziehen; abheben (Geld)",
+"n": "zurückziehen (etwas); abheben (Geld)",
 "ex": "Retiré dinero del cajero.",
 "exN": "Ich habe Geld am Automaten abgehoben.",
 "pos": "v"
@@ -6617,7 +6619,7 @@
 },
 {
 "t": "identificar",
-"n": "identifizieren; erkennen",
+"n": "identifizieren; erkennen (feststellen, wer oder was)",
 "ex": "Identificaron al ladrón.",
 "exN": "Der Dieb wurde identifiziert.",
 "pos": "v"
@@ -6639,14 +6641,14 @@
 },
 {
 "t": "confirmar",
-"n": "bestätigen",
+"n": "bestätigen (Termin, Nachricht)",
 "ex": "Confirmé la reserva.",
 "exN": "Ich habe die Reservierung bestätigt.",
 "pos": "v"
 },
 {
 "t": "mejorar",
-"n": "verbessern; besser werden",
+"n": "verbessern (Leistung, Zustand); besser werden",
 "ex": "Tu español ha mejorado mucho.",
 "exN": "Dein Spanisch ist viel besser geworden.",
 "pos": "v"
@@ -6660,14 +6662,14 @@
 },
 {
 "t": "culpar",
-"n": "beschuldigen; die Schuld geben",
+"n": "beschuldigen (Schuld zuschieben); die Schuld geben",
 "ex": "No me culpes a mí.",
 "exN": "Gib nicht mir die Schuld.",
 "pos": "v"
 },
 {
 "t": "advertir",
-"n": "warnen",
+"n": "warnen (vor einer Gefahr)",
 "ex": "Te lo advertí.",
 "exN": "Ich habe dich gewarnt.",
 "pos": "v"
@@ -6731,14 +6733,14 @@
 },
 {
 "t": "eliminar",
-"n": "entfernen; beseitigen",
+"n": "entfernen (beseitigen); beseitigen",
 "ex": "Eliminé el archivo.",
 "exN": "Ich habe die Datei gelöscht.",
 "pos": "v"
 },
 {
 "t": "el descanso",
-"n": "die Pause; die Erholung",
+"n": "die Pause; die Erholung (Ausruhen)",
 "ex": "Hacemos un descanso.",
 "exN": "Wir machen eine Pause.",
 "pos": "n",
@@ -6828,7 +6830,7 @@
 },
 {
 "t": "extra",
-"n": "zusätzlich; extra",
+"n": "zusätzlich; extra (Adjektiv)",
 "ex": "Necesito una manta extra.",
 "exN": "Ich brauche eine zusätzliche Decke.",
 "pos": "other"
@@ -6894,14 +6896,14 @@
 },
 {
 "t": "central",
-"n": "zentral; Haupt-",
+"n": "zentral; Haupt- (Sitz, Stelle)",
 "ex": "La estación central.",
 "exN": "Der Hauptbahnhof.",
 "pos": "other"
 },
 {
 "t": "ex",
-"n": "Ex-; ehemalig",
+"n": "Ex-; ehemalig (Vorsilbe)",
 "ex": "Mi ex novio vive aquí.",
 "exN": "Mein Exfreund wohnt hier.",
 "pos": "other"
@@ -6923,7 +6925,7 @@
 },
 {
 "t": "la habilidad",
-"n": "die Fähigkeit; die Geschicklichkeit",
+"n": "die Fähigkeit (Können); die Geschicklichkeit",
 "ex": "Tiene habilidad con las manos.",
 "exN": "Sie ist geschickt mit den Händen.",
 "pos": "n",
@@ -7012,7 +7014,7 @@
 },
 {
 "t": "atender",
-"n": "bedienen; sich kümmern um",
+"n": "bedienen (Kunden); sich kümmern um (Gäste, Patienten)",
 "ex": "¿Ya la atienden?",
 "exN": "Werden Sie schon bedient?",
 "pos": "v"
@@ -7035,7 +7037,7 @@
 },
 {
 "t": "salvaje",
-"n": "wild",
+"n": "wild (Tier, Natur)",
 "ex": "Un animal salvaje.",
 "exN": "Ein wildes Tier.",
 "pos": "other"
@@ -7102,7 +7104,7 @@
 },
 {
 "t": "el bote",
-"n": "das Boot (klein); die Dose",
+"n": "das Boot (klein); die Dose (Behälter mit Deckel)",
 "ex": "Subimos al bote.",
 "exN": "Wir stiegen ins Boot.",
 "pos": "n",
@@ -7125,7 +7127,7 @@
 },
 {
 "t": "traicionar",
-"n": "verraten",
+"n": "verraten (jemanden)",
 "ex": "Me traicionó.",
 "exN": "Er hat mich verraten.",
 "pos": "v"
@@ -7155,7 +7157,7 @@
 },
 {
 "t": "la conexión",
-"n": "die Verbindung",
+"n": "die Verbindung (Internet, Anschluss)",
 "ex": "No hay conexión a internet.",
 "exN": "Es gibt keine Internetverbindung.",
 "pos": "n",
@@ -7178,7 +7180,7 @@
 },
 {
 "t": "parecido / parecida",
-"n": "ähnlich (m / f)",
+"n": "ähnlich (Aussehen, Art) (m / f)",
 "ex": "Somos muy parecidos.",
 "exN": "Wir sind uns sehr ähnlich.",
 "pos": "adj"
@@ -7267,7 +7269,7 @@
 },
 {
 "t": "indicar",
-"n": "anzeigen; hinweisen",
+"n": "anzeigen (Gerät, Schild); hinweisen",
 "ex": "La flecha indica la salida.",
 "exN": "Der Pfeil zeigt den Ausgang an.",
 "pos": "v"
@@ -7290,7 +7292,7 @@
 },
 {
 "t": "la firma",
-"n": "die Unterschrift; die Firma",
+"n": "die Unterschrift; die Firma (gleiches Wort wie im Deutschen)",
 "ex": "Necesito tu firma aquí.",
 "exN": "Ich brauche hier deine Unterschrift.",
 "pos": "n",
@@ -7298,7 +7300,7 @@
 },
 {
 "t": "el esfuerzo",
-"n": "die Anstrengung; die Mühe",
+"n": "die Anstrengung; die Mühe (Kraftaufwand)",
 "ex": "Vale la pena el esfuerzo.",
 "exN": "Die Mühe lohnt sich.",
 "pos": "n",
@@ -7321,7 +7323,7 @@
 },
 {
 "t": "el proceso",
-"n": "der Vorgang; der Prozess",
+"n": "der Vorgang; der Prozess (Ablauf)",
 "ex": "Es un proceso largo.",
 "exN": "Es ist ein langer Prozess.",
 "pos": "n",
@@ -7329,7 +7331,7 @@
 },
 {
 "t": "la lengua",
-"n": "die Zunge; die Sprache",
+"n": "die Zunge; die Sprache (Muttersprache)",
 "ex": "Me mordí la lengua.",
 "exN": "Ich habe mir auf die Zunge gebissen.",
 "pos": "n",
@@ -7344,7 +7346,7 @@
 },
 {
 "t": "producir",
-"n": "produzieren; herstellen",
+"n": "produzieren; herstellen (erzeugen)",
 "ex": "La fábrica produce coches.",
 "exN": "Die Fabrik stellt Autos her.",
 "pos": "v"
@@ -7411,7 +7413,7 @@
 },
 {
 "t": "perfectamente",
-"n": "perfekt; völlig (Adverb)",
+"n": "perfekt (Adverb); völlig",
 "ex": "Te entiendo perfectamente.",
 "exN": "Ich verstehe dich perfekt.",
 "pos": "other"
@@ -7447,7 +7449,7 @@
 },
 {
 "t": "el sujeto",
-"n": "das Subjekt; der Typ (Person)",
+"n": "das Subjekt; der Typ (Person, abwertend)",
 "ex": "Un sujeto sospechoso.",
 "exN": "Ein verdächtiger Typ.",
 "pos": "n",
@@ -7576,7 +7578,7 @@
 },
 {
 "t": "sencillo / sencilla",
-"n": "einfach; schlicht (m / f)",
+"n": "einfach (nicht kompliziert, Adjektiv); schlicht (m / f)",
 "ex": "Es una receta sencilla.",
 "exN": "Es ist ein einfaches Rezept.",
 "pos": "adj"
@@ -7612,7 +7614,7 @@
 },
 {
 "t": "resistir",
-"n": "widerstehen; aushalten",
+"n": "widerstehen; aushalten (standhalten)",
 "ex": "No pude resistir la tentación.",
 "exN": "Ich konnte der Versuchung nicht widerstehen.",
 "pos": "v"
@@ -7627,7 +7629,7 @@
 },
 {
 "t": "la roca",
-"n": "der Fels; der Stein",
+"n": "der Fels; der Stein (groß)",
 "ex": "Se sentó en una roca.",
 "exN": "Er setzte sich auf einen Felsen.",
 "pos": "n",
@@ -7649,14 +7651,14 @@
 },
 {
 "t": "acusar",
-"n": "beschuldigen; anklagen",
+"n": "beschuldigen (einer Tat); anklagen",
 "ex": "Lo acusan de robo.",
 "exN": "Er wird des Diebstahls beschuldigt.",
 "pos": "v"
 },
 {
 "t": "practicar",
-"n": "üben; (Sport) treiben",
+"n": "üben (trainieren); (Sport) treiben",
 "ex": "Practico el piano cada día.",
 "exN": "Ich übe jeden Tag Klavier.",
 "pos": "v"
@@ -7743,7 +7745,7 @@
 },
 {
 "t": "el milagro",
-"n": "das Wunder",
+"n": "das Wunder (Übernatürliches)",
 "ex": "¡Es un milagro!",
 "exN": "Es ist ein Wunder!",
 "pos": "n",
@@ -7751,7 +7753,7 @@
 },
 {
 "t": "aprovechar",
-"n": "nutzen; ausnutzen",
+"n": "nutzen (Gelegenheit); ausnutzen (Vorteil ziehen)",
 "ex": "Aprovecha el buen tiempo.",
 "exN": "Nutze das gute Wetter.",
 "pos": "v"
@@ -7766,7 +7768,7 @@
 },
 {
 "t": "la cadena",
-"n": "die Kette; der (TV-)Sender",
+"n": "die Kette; der (TV-)Sender (Sendergruppe)",
 "ex": "Una cadena de oro.",
 "exN": "Eine Goldkette.",
 "pos": "n",
@@ -7774,14 +7776,14 @@
 },
 {
 "t": "llenar",
-"n": "füllen; ausfüllen",
+"n": "füllen; ausfüllen (Formular)",
 "ex": "Llena el vaso de agua.",
 "exN": "Füll das Glas mit Wasser.",
 "pos": "v"
 },
 {
 "t": "apartar",
-"n": "beiseiteschieben; trennen",
+"n": "beiseiteschieben; trennen (absondern)",
 "ex": "Aparta la silla.",
 "exN": "Schieb den Stuhl beiseite.",
 "pos": "v"
@@ -7811,7 +7813,7 @@
 },
 {
 "t": "afortunado / afortunada",
-"n": "vom Glück begünstigt; glücklich (m / f)",
+"n": "vom Glück begünstigt; glücklich (hat Glück) (m / f)",
 "ex": "Eres muy afortunado.",
 "exN": "Du hast großes Glück.",
 "pos": "adj"
@@ -7906,7 +7908,7 @@
 },
 {
 "t": "aparte",
-"n": "beiseite; außerdem; extra",
+"n": "beiseite; außerdem (noch dazu); extra (getrennt)",
 "ex": "Eso es otro tema aparte.",
 "exN": "Das ist ein anderes Thema.",
 "pos": "other"
@@ -7935,7 +7937,7 @@
 },
 {
 "t": "el cura",
-"n": "der Priester; der Pfarrer",
+"n": "der Priester; der Pfarrer (katholisch)",
 "ex": "El cura dio la misa.",
 "exN": "Der Priester hielt die Messe.",
 "pos": "n",
@@ -7957,14 +7959,14 @@
 },
 {
 "t": "delicioso / deliciosa",
-"n": "köstlich; lecker (m / f)",
+"n": "köstlich; lecker (sehr gut) (m / f)",
 "ex": "La sopa está deliciosa.",
 "exN": "Die Suppe ist köstlich.",
 "pos": "adj"
 },
 {
 "t": "deprisa",
-"n": "schnell; eilig (Adverb)",
+"n": "schnell; eilig (Adverb, kurzes Wort)",
 "ex": "Come muy deprisa.",
 "exN": "Er isst sehr hastig.",
 "pos": "other"
@@ -7979,7 +7981,7 @@
 },
 {
 "t": "el curso",
-"n": "der Kurs; das Schuljahr",
+"n": "der Kurs (Unterricht); das Schuljahr",
 "ex": "Hago un curso de español.",
 "exN": "Ich mache einen Spanischkurs.",
 "pos": "n",
@@ -8002,7 +8004,7 @@
 },
 {
 "t": "honesto / honesta",
-"n": "ehrlich (m / f)",
+"n": "ehrlich (anständig) (m / f)",
 "ex": "Es una persona honesta.",
 "exN": "Sie ist ein ehrlicher Mensch.",
 "pos": "adj"
@@ -8038,7 +8040,7 @@
 },
 {
 "t": "la gloria",
-"n": "der Ruhm",
+"n": "der Ruhm (Ehre)",
 "ex": "Luchó por la gloria.",
 "exN": "Er kämpfte für den Ruhm.",
 "pos": "n",
@@ -8046,7 +8048,7 @@
 },
 {
 "t": "firme",
-"n": "fest; standhaft",
+"n": "fest (nicht wackelig); standhaft",
 "ex": "Mantente firme.",
 "exN": "Bleib standhaft.",
 "pos": "other"
@@ -8076,7 +8078,7 @@
 },
 {
 "t": "adecuado / adecuada",
-"n": "passend; angemessen (m / f)",
+"n": "passend; angemessen (geeignet) (m / f)",
 "ex": "No es el momento adecuado.",
 "exN": "Es ist nicht der passende Moment.",
 "pos": "adj"
@@ -8090,7 +8092,7 @@
 },
 {
 "t": "el salón",
-"n": "das Wohnzimmer; der Saal",
+"n": "das Wohnzimmer; der Saal (Festsaal)",
 "ex": "Estamos en el salón.",
 "exN": "Wir sind im Wohnzimmer.",
 "pos": "n",
@@ -8190,7 +8192,7 @@
 },
 {
 "t": "trabajador / trabajadora",
-"n": "fleißig; der Arbeiter (m / f)",
+"n": "fleißig; der Arbeiter (allgemein) (m / f)",
 "ex": "Es muy trabajadora.",
 "exN": "Sie ist sehr fleißig.",
 "pos": "adj"
@@ -8219,7 +8221,7 @@
 },
 {
 "t": "la muñeca",
-"n": "die Puppe; das Handgelenk",
+"n": "die Puppe (Spielzeug); das Handgelenk",
 "ex": "Mi hija juega con su muñeca.",
 "exN": "Meine Tochter spielt mit ihrer Puppe.",
 "pos": "n",
@@ -8243,7 +8245,7 @@
 },
 {
 "t": "el empleo",
-"n": "die Stelle; die Beschäftigung",
+"n": "die Stelle; die Beschäftigung (Arbeitsverhältnis)",
 "ex": "Busco empleo.",
 "exN": "Ich suche eine Stelle.",
 "pos": "n",
@@ -8273,7 +8275,7 @@
 },
 {
 "t": "fijarse",
-"n": "achten (auf); bemerken",
+"n": "achten (auf); bemerken (genau hinsehen)",
 "ex": "Fíjate en los detalles.",
 "exN": "Achte auf die Details.",
 "pos": "v"
@@ -8303,7 +8305,7 @@
 },
 {
 "t": "lento / lenta",
-"n": "langsam (m / f)",
+"n": "langsam (Adjektiv) (m / f)",
 "ex": "El tren es muy lento.",
 "exN": "Der Zug ist sehr langsam.",
 "pos": "adj"
@@ -8317,7 +8319,7 @@
 },
 {
 "t": "el rastro",
-"n": "die Spur; der Flohmarkt (Madrid)",
+"n": "die Spur (Fährte); der Flohmarkt (Madrid)",
 "ex": "No dejó rastro.",
 "exN": "Er hinterließ keine Spur.",
 "pos": "n",
@@ -8371,21 +8373,21 @@
 },
 {
 "t": "ofender",
-"n": "beleidigen; kränken",
+"n": "beleidigen (Gefühle verletzen); kränken",
 "ex": "No quería ofenderte.",
 "exN": "Ich wollte dich nicht kränken.",
 "pos": "v"
 },
 {
 "t": "destrozar",
-"n": "zerstören; kaputt machen",
+"n": "zerstören; kaputt machen (völlig)",
 "ex": "La tormenta destrozó el tejado.",
 "exN": "Der Sturm zerstörte das Dach.",
 "pos": "v"
 },
 {
 "t": "la entrega",
-"n": "die Lieferung; die Abgabe",
+"n": "die Lieferung (Übergabe); die Abgabe",
 "ex": "La entrega es mañana.",
 "exN": "Die Lieferung ist morgen.",
 "pos": "n",
@@ -8422,7 +8424,7 @@
 },
 {
 "t": "la tecnología",
-"n": "die Technik; die Technologie",
+"n": "die Technik (allgemein); die Technologie",
 "ex": "La tecnología avanza rápido.",
 "exN": "Die Technik entwickelt sich schnell.",
 "pos": "n",
@@ -8446,7 +8448,7 @@
 },
 {
 "t": "el conocimiento",
-"n": "das Wissen; das Bewusstsein",
+"n": "das Wissen; das Bewusstsein (bei … sein)",
 "ex": "Perdió el conocimiento.",
 "exN": "Er verlor das Bewusstsein.",
 "pos": "n",
@@ -8485,7 +8487,7 @@
 },
 {
 "t": "el reino",
-"n": "das Königreich; das Reich",
+"n": "das Königreich; das Reich (eines Königs)",
 "ex": "El Reino Unido.",
 "exN": "Das Vereinigte Königreich.",
 "pos": "n",
@@ -8508,7 +8510,7 @@
 },
 {
 "t": "atravesar",
-"n": "überqueren; durchqueren",
+"n": "überqueren; durchqueren (hindurchgehen)",
 "ex": "Atravesamos el río.",
 "exN": "Wir überquerten den Fluss.",
 "pos": "v"
@@ -8529,7 +8531,7 @@
 },
 {
 "t": "recién",
-"n": "gerade erst; frisch",
+"n": "gerade erst; frisch (soeben gemacht)",
 "ex": "Recién llegué.",
 "exN": "Ich bin gerade erst angekommen.",
 "pos": "other"
@@ -8544,7 +8546,7 @@
 },
 {
 "t": "establecer",
-"n": "festlegen; gründen",
+"n": "festlegen (Regeln); gründen (errichten)",
 "ex": "Establecimos unas reglas.",
 "exN": "Wir haben Regeln festgelegt.",
 "pos": "v"
@@ -8567,7 +8569,7 @@
 },
 {
 "t": "la clave",
-"n": "der Schlüssel (Lösung); das Passwort",
+"n": "der Schlüssel (Lösung); das Passwort (Code)",
 "ex": "La clave es la paciencia.",
 "exN": "Der Schlüssel ist Geduld.",
 "pos": "n",
@@ -8590,7 +8592,7 @@
 },
 {
 "t": "el evento",
-"n": "das Ereignis; die Veranstaltung",
+"n": "das Ereignis; die Veranstaltung (Event)",
 "ex": "Es un evento importante.",
 "exN": "Es ist eine wichtige Veranstaltung.",
 "pos": "n",
@@ -8682,7 +8684,7 @@
 },
 {
 "t": "el canal",
-"n": "der Kanal; der (TV-)Sender",
+"n": "der Kanal; der (TV-)Sender (Programm)",
 "ex": "Cambia de canal.",
 "exN": "Schalt um.",
 "pos": "n",
@@ -8698,7 +8700,7 @@
 },
 {
 "t": "la cirugía",
-"n": "die Chirurgie; die Operation",
+"n": "die Chirurgie; die Operation (Eingriff)",
 "ex": "Necesita cirugía.",
 "exN": "Er muss operiert werden.",
 "pos": "n",
@@ -8745,7 +8747,7 @@
 },
 {
 "t": "la ira",
-"n": "der Zorn; die Wut",
+"n": "der Zorn; die Wut (heftiger Zorn)",
 "ex": "Gritó con ira.",
 "exN": "Er schrie vor Wut.",
 "pos": "n",
@@ -8798,14 +8800,14 @@
 },
 {
 "t": "nadar",
-"n": "schwimmen",
+"n": "schwimmen (Sport)",
 "ex": "¿Sabes nadar?",
 "exN": "Kannst du schwimmen?",
 "pos": "v"
 },
 {
 "t": "bravo / brava",
-"n": "wild; mutig; (Lateinamerika) wütend (m / f)",
+"n": "wild (Stier); mutig (draufgängerisch); (Lateinamerika) wütend (m / f)",
 "ex": "El mar está bravo.",
 "exN": "Das Meer ist wild.",
 "pos": "adj"
@@ -8819,7 +8821,7 @@
 },
 {
 "t": "la charla",
-"n": "das Gespräch; der Vortrag",
+"n": "das Gespräch; der Vortrag (locker)",
 "ex": "Tuvimos una charla.",
 "exN": "Wir hatten ein Gespräch.",
 "pos": "n",
@@ -8943,7 +8945,7 @@
 },
 {
 "t": "rápidamente",
-"n": "schnell (Adverb)",
+"n": "schnell (Adverb, langes Wort)",
 "ex": "Respondió rápidamente.",
 "exN": "Er antwortete schnell.",
 "pos": "other"
@@ -8995,7 +8997,7 @@
 },
 {
 "t": "aumentar",
-"n": "zunehmen; erhöhen",
+"n": "zunehmen; erhöhen (Menge, Preis)",
 "ex": "Los precios aumentan.",
 "exN": "Die Preise steigen.",
 "pos": "v"
@@ -9070,7 +9072,7 @@
 },
 {
 "t": "la hoja",
-"n": "das Blatt",
+"n": "das Blatt (Baum, Papier)",
 "ex": "Las hojas caen en otoño.",
 "exN": "Im Herbst fallen die Blätter.",
 "pos": "n",
@@ -9086,7 +9088,7 @@
 },
 {
 "t": "el marco",
-"n": "der Rahmen",
+"n": "der Rahmen (Bild, Tür)",
 "ex": "Un marco de madera.",
 "exN": "Ein Holzrahmen.",
 "pos": "n",
@@ -9124,7 +9126,7 @@
 },
 {
 "t": "la fila",
-"n": "die Reihe; die Schlange (Lateinamerika)",
+"n": "die Reihe (Sitze, Personen); die Schlange (Lateinamerika)",
 "ex": "Nos sentamos en la primera fila.",
 "exN": "Wir setzten uns in die erste Reihe.",
 "pos": "n",
@@ -9132,7 +9134,7 @@
 },
 {
 "t": "la coincidencia",
-"n": "der Zufall; die Übereinstimmung",
+"n": "der Zufall (Zusammentreffen); die Übereinstimmung",
 "ex": "¡Qué coincidencia!",
 "exN": "Was für ein Zufall!",
 "pos": "n",
@@ -9178,7 +9180,7 @@
 },
 {
 "t": "curioso / curiosa",
-"n": "neugierig; seltsam (m / f)",
+"n": "neugierig; seltsam (kurios) (m / f)",
 "ex": "No seas tan curioso.",
 "exN": "Sei nicht so neugierig.",
 "pos": "adj"
@@ -9215,7 +9217,7 @@
 },
 {
 "t": "la explicación",
-"n": "die Erklärung",
+"n": "die Erklärung (Erläuterung)",
 "ex": "No hay explicación.",
 "exN": "Es gibt keine Erklärung.",
 "pos": "n",
@@ -9230,7 +9232,7 @@
 },
 {
 "t": "la ruta",
-"n": "die Route; die Strecke",
+"n": "die Route; die Strecke (Reiseweg)",
 "ex": "Tomamos otra ruta.",
 "exN": "Wir nahmen eine andere Route.",
 "pos": "n",
@@ -9259,7 +9261,7 @@
 },
 {
 "t": "el armario",
-"n": "der Schrank; der Kleiderschrank",
+"n": "der Schrank (für Kleidung); der Kleiderschrank",
 "ex": "La ropa está en el armario.",
 "exN": "Die Kleidung ist im Schrank.",
 "pos": "n",
@@ -9296,7 +9298,7 @@
 },
 {
 "t": "la maravilla",
-"n": "das Wunder; etwas Wunderbares",
+"n": "das Wunder (etwas Großartiges); etwas Wunderbares",
 "ex": "Es una maravilla.",
 "exN": "Es ist wunderbar.",
 "pos": "n",
@@ -9327,7 +9329,7 @@
 },
 {
 "t": "obvio / obvia",
-"n": "offensichtlich (m / f)",
+"n": "offensichtlich (Adjektiv, kurzes Wort) (m / f)",
 "ex": "Es obvio.",
 "exN": "Das ist offensichtlich.",
 "pos": "adj"
@@ -9349,7 +9351,7 @@
 },
 {
 "t": "el chiste",
-"n": "der Witz",
+"n": "der Witz (den man erzählt)",
 "ex": "Cuéntame un chiste.",
 "exN": "Erzähl mir einen Witz.",
 "pos": "n",
@@ -9401,7 +9403,7 @@
 },
 {
 "t": "la alarma",
-"n": "der Alarm; die Alarmanlage",
+"n": "der Alarm (Signal); die Alarmanlage",
 "ex": "Sonó la alarma.",
 "exN": "Der Alarm ging los.",
 "pos": "n",
@@ -9417,7 +9419,7 @@
 },
 {
 "t": "la importancia",
-"n": "die Bedeutung; die Wichtigkeit",
+"n": "die Bedeutung (Wichtigkeit); die Wichtigkeit",
 "ex": "No tiene importancia.",
 "exN": "Das ist nicht wichtig.",
 "pos": "n",
@@ -9439,7 +9441,7 @@
 },
 {
 "t": "girar",
-"n": "abbiegen; sich drehen",
+"n": "abbiegen; sich drehen (im Kreis)",
 "ex": "Gira a la derecha.",
 "exN": "Bieg rechts ab.",
 "pos": "v"
@@ -9467,7 +9469,7 @@
 },
 {
 "t": "el encargo",
-"n": "der Auftrag; die Besorgung",
+"n": "der Auftrag (Bestellung); die Besorgung",
 "ex": "Tengo que hacer un encargo.",
 "exN": "Ich muss etwas besorgen.",
 "pos": "n",
@@ -9482,14 +9484,14 @@
 },
 {
 "t": "arrojar",
-"n": "schleudern; wegwerfen",
+"n": "schleudern; wegwerfen (wegschleudern)",
 "ex": "Prohibido arrojar basura.",
 "exN": "Müll wegwerfen verboten.",
 "pos": "v"
 },
 {
 "t": "contener",
-"n": "enthalten; zurückhalten",
+"n": "enthalten; zurückhalten (Tränen, Gefühle)",
 "ex": "La caja contiene libros.",
 "exN": "Die Kiste enthält Bücher.",
 "pos": "v"
@@ -9512,7 +9514,7 @@
 },
 {
 "t": "participar",
-"n": "teilnehmen",
+"n": "teilnehmen (aktiv mitmachen)",
 "ex": "¿Quieres participar?",
 "exN": "Willst du mitmachen?",
 "pos": "v"
@@ -9527,7 +9529,7 @@
 },
 {
 "t": "la licencia",
-"n": "die Lizenz; die Erlaubnis",
+"n": "die Lizenz; die Erlaubnis (behördlich)",
 "ex": "Licencia de conducir.",
 "exN": "Führerschein.",
 "pos": "n",
@@ -9542,7 +9544,7 @@
 },
 {
 "t": "la hierba",
-"n": "das Gras; das Kraut",
+"n": "das Gras (Wiese); das Kraut",
 "ex": "No pises la hierba.",
 "exN": "Betritt nicht den Rasen.",
 "pos": "n",
@@ -9564,7 +9566,7 @@
 },
 {
 "t": "particular",
-"n": "Privat-; besonders",
+"n": "Privat-; besonders (eigen)",
 "ex": "Una clase particular.",
 "exN": "Eine Privatstunde.",
 "pos": "v"
@@ -9578,7 +9580,7 @@
 },
 {
 "t": "exterior",
-"n": "äußere; Außen-; das Ausland",
+"n": "äußere; Außen-; das Ausland (z. B. Außenhandel)",
 "ex": "El mundo exterior.",
 "exN": "Die Außenwelt.",
 "pos": "other"
@@ -9658,7 +9660,7 @@
 },
 {
 "t": "la sección",
-"n": "der Abschnitt; die Abteilung",
+"n": "der Abschnitt (Teil); die Abteilung (Rubrik, Teilbereich)",
 "ex": "La sección de deportes.",
 "exN": "Der Sportteil.",
 "pos": "n",
@@ -9703,7 +9705,7 @@
 },
 {
 "t": "alerta",
-"n": "wachsam; der Alarm",
+"n": "wachsam; der Alarm (Warnstufe)",
 "ex": "Estad alerta.",
 "exN": "Seid wachsam.",
 "pos": "other"
@@ -9733,7 +9735,7 @@
 },
 {
 "t": "mental",
-"n": "geistig; psychisch",
+"n": "geistig (im Kopf); psychisch",
 "ex": "La salud mental.",
 "exN": "Die psychische Gesundheit.",
 "pos": "other"
@@ -9748,7 +9750,7 @@
 },
 {
 "t": "herir",
-"n": "verletzen; verwunden",
+"n": "verletzen (Körper, Gefühle); verwunden",
 "ex": "No quería herirte.",
 "exN": "Ich wollte dich nicht verletzen.",
 "pos": "v"
@@ -9770,7 +9772,7 @@
 },
 {
 "t": "la práctica",
-"n": "die Praxis; die Übung",
+"n": "die Praxis; die Übung (Erfahrung)",
 "ex": "En la práctica es difícil.",
 "exN": "In der Praxis ist es schwierig.",
 "pos": "n",
@@ -9785,14 +9787,14 @@
 },
 {
 "t": "condenado / condenada",
-"n": "verurteilt; verdammt (m / f)",
+"n": "verurteilt; verdammt (zu etwas) (m / f)",
 "ex": "Fue condenado a cinco años.",
 "exN": "Er wurde zu fünf Jahren verurteilt.",
 "pos": "adj"
 },
 {
 "t": "el aviso",
-"n": "die Benachrichtigung; die Warnung",
+"n": "die Benachrichtigung; die Warnung (Mitteilung)",
 "ex": "Sin previo aviso.",
 "exN": "Ohne Vorwarnung.",
 "pos": "n",
@@ -9884,7 +9886,7 @@
 },
 {
 "t": "la vía",
-"n": "das Gleis; der Weg",
+"n": "das Gleis; der Weg (Verkehrsweg)",
 "ex": "El tren sale de la vía tres.",
 "exN": "Der Zug fährt von Gleis drei ab.",
 "pos": "n",
@@ -9959,7 +9961,7 @@
 },
 {
 "t": "la conferencia",
-"n": "die Konferenz; der Vortrag",
+"n": "die Konferenz; der Vortrag (Fachvortrag)",
 "ex": "Dio una conferencia.",
 "exN": "Er hielt einen Vortrag.",
 "pos": "n",
@@ -10005,7 +10007,7 @@
 },
 {
 "t": "rastrear",
-"n": "aufspüren; verfolgen (Spur)",
+"n": "aufspüren (einer Fährte nach); verfolgen (Spur)",
 "ex": "Rastrearon la llamada.",
 "exN": "Sie haben den Anruf zurückverfolgt.",
 "pos": "v"
@@ -10020,14 +10022,14 @@
 },
 {
 "t": "ciertamente",
-"n": "sicherlich; gewiss",
+"n": "sicherlich; gewiss (Adverb)",
 "ex": "Ciertamente es difícil.",
 "exN": "Es ist sicherlich schwierig.",
 "pos": "other"
 },
 {
 "t": "el tráfico",
-"n": "der Verkehr",
+"n": "der Verkehr (auf der Straße)",
 "ex": "Hay mucho tráfico.",
 "exN": "Es ist viel Verkehr.",
 "pos": "n",
@@ -10043,14 +10045,14 @@
 },
 {
 "t": "mortal",
-"n": "tödlich; sterblich",
+"n": "tödlich (Wunde, Unfall); sterblich",
 "ex": "Una enfermedad mortal.",
 "exN": "Eine tödliche Krankheit.",
 "pos": "other"
 },
 {
 "t": "la conciencia",
-"n": "das Gewissen; das Bewusstsein",
+"n": "das Gewissen; das Bewusstsein (für etwas)",
 "ex": "Tengo la conciencia tranquila.",
 "exN": "Ich habe ein reines Gewissen.",
 "pos": "n",
@@ -10066,14 +10068,14 @@
 },
 {
 "t": "auténtico / auténtica",
-"n": "echt; authentisch (m / f)",
+"n": "echt (keine Kopie); authentisch (m / f)",
 "ex": "Es cuero auténtico.",
 "exN": "Es ist echtes Leder.",
 "pos": "adj"
 },
 {
 "t": "el término",
-"n": "der Fachbegriff; das Ende",
+"n": "der Fachbegriff; das Ende (Abschluss)",
 "ex": "En términos generales…",
 "exN": "Allgemein gesagt …",
 "pos": "n",
@@ -10120,7 +10122,7 @@
 },
 {
 "t": "el análisis",
-"n": "die Analyse; die Untersuchung",
+"n": "die Analyse; die Untersuchung (Blut, Daten)",
 "ex": "Un análisis de sangre.",
 "exN": "Eine Blutuntersuchung.",
 "pos": "n",
@@ -10229,7 +10231,7 @@
 },
 {
 "t": "desagradable",
-"n": "unangenehm",
+"n": "unangenehm (nicht nett)",
 "ex": "Un olor desagradable.",
 "exN": "Ein unangenehmer Geruch.",
 "pos": "other"
@@ -10243,7 +10245,7 @@
 },
 {
 "t": "el tanque",
-"n": "der Panzer; der Tank",
+"n": "der Panzer; der Tank (Behälter)",
 "ex": "Un tanque de gasolina.",
 "exN": "Ein Benzintank.",
 "pos": "n",
@@ -10266,7 +10268,7 @@
 },
 {
 "t": "anteriormente",
-"n": "vorher; zuvor",
+"n": "vorher (Adverb, langes Wort); zuvor",
 "ex": "Como dije anteriormente…",
 "exN": "Wie ich vorher sagte …",
 "pos": "other"
@@ -10289,7 +10291,7 @@
 },
 {
 "t": "el ejercicio",
-"n": "die Übung; die Bewegung (Sport)",
+"n": "die Übung (Aufgabe); die Bewegung (Sport)",
 "ex": "Haz ejercicio cada día.",
 "exN": "Beweg dich jeden Tag.",
 "pos": "n",
@@ -10304,7 +10306,7 @@
 },
 {
 "t": "la consecuencia",
-"n": "die Folge; die Konsequenz",
+"n": "die Folge (Auswirkung); die Konsequenz",
 "ex": "Asume las consecuencias.",
 "exN": "Trag die Konsequenzen.",
 "pos": "n",
@@ -10328,7 +10330,7 @@
 },
 {
 "t": "aprobar",
-"n": "bestehen (Prüfung); genehmigen",
+"n": "bestehen (Prüfung); genehmigen (Gesetz, Plan)",
 "ex": "Aprobé el examen.",
 "exN": "Ich habe die Prüfung bestanden.",
 "pos": "v"
@@ -10357,7 +10359,7 @@
 },
 {
 "t": "extremo / extrema",
-"n": "extrem; äußerst (m / f)",
+"n": "extrem (Adjektiv); äußerst (Adjektiv) (m / f)",
 "ex": "Un frío extremo.",
 "exN": "Eine extreme Kälte.",
 "pos": "adj"
@@ -10380,7 +10382,7 @@
 },
 {
 "t": "el palo",
-"n": "der Stock; der Stab",
+"n": "der Stock (Holz); der Stab",
 "ex": "Se apoya en un palo.",
 "exN": "Er stützt sich auf einen Stock.",
 "pos": "n",
@@ -10418,7 +10420,7 @@
 },
 {
 "t": "la frase",
-"n": "der Satz",
+"n": "der Satz (aus Wörtern)",
 "ex": "Repite la frase.",
 "exN": "Wiederhol den Satz.",
 "pos": "n",
@@ -10472,14 +10474,14 @@
 },
 {
 "t": "desnudarse",
-"n": "sich ausziehen",
+"n": "sich ausziehen (sich nackt machen)",
 "ex": "Se desnudó y se metió al agua.",
 "exN": "Er zog sich aus und ging ins Wasser.",
 "pos": "v"
 },
 {
 "t": "la muchacha",
-"n": "das Mädchen; die junge Frau",
+"n": "das Mädchen (Jugendliche); die junge Frau",
 "ex": "Una muchacha simpática.",
 "exN": "Eine nette junge Frau.",
 "pos": "n",
@@ -10503,7 +10505,7 @@
 },
 {
 "t": "apreciar",
-"n": "schätzen; zu schätzen wissen",
+"n": "schätzen (gernhaben); zu schätzen wissen",
 "ex": "Aprecio tu ayuda.",
 "exN": "Ich weiß deine Hilfe zu schätzen.",
 "pos": "v"
@@ -10518,7 +10520,7 @@
 },
 {
 "t": "la casualidad",
-"n": "der Zufall",
+"n": "der Zufall (Zusammentreffen)",
 "ex": "Por casualidad.",
 "exN": "Zufällig.",
 "pos": "n",
@@ -10588,7 +10590,7 @@
 },
 {
 "t": "fácilmente",
-"n": "leicht; mühelos (Adverb)",
+"n": "leicht (Adverb); mühelos",
 "ex": "Se rompe fácilmente.",
 "exN": "Es geht leicht kaputt.",
 "pos": "other"
@@ -10603,7 +10605,7 @@
 },
 {
 "t": "incómodo / incómoda",
-"n": "unbequem; unangenehm (m / f)",
+"n": "unbequem; unangenehm (peinlich) (m / f)",
 "ex": "Esta silla es incómoda.",
 "exN": "Dieser Stuhl ist unbequem.",
 "pos": "adj"
@@ -10666,7 +10668,7 @@
 },
 {
 "t": "el comentario",
-"n": "der Kommentar; die Bemerkung",
+"n": "der Kommentar; die Bemerkung (Äußerung)",
 "ex": "Fue un comentario tonto.",
 "exN": "Es war eine dumme Bemerkung.",
 "pos": "n",
@@ -10770,7 +10772,7 @@
 },
 {
 "t": "la competencia",
-"n": "die Konkurrenz; der Wettbewerb",
+"n": "die Konkurrenz; der Wettbewerb (am Markt)",
 "ex": "Hay mucha competencia.",
 "exN": "Es gibt viel Konkurrenz.",
 "pos": "n",
@@ -10861,7 +10863,7 @@
 },
 {
 "t": "el transporte",
-"n": "der Transport; der Verkehr",
+"n": "der Transport; der Verkehr (öffentlich)",
 "ex": "El transporte público.",
 "exN": "Die öffentlichen Verkehrsmittel.",
 "pos": "n",
@@ -10924,7 +10926,7 @@
 },
 {
 "t": "juntar",
-"n": "zusammenfügen; sammeln",
+"n": "zusammenfügen; sammeln (zusammenlegen)",
 "ex": "Juntamos las mesas.",
 "exN": "Wir haben die Tische zusammengestellt.",
 "pos": "v"
@@ -11007,7 +11009,7 @@
 },
 {
 "t": "el ambiente",
-"n": "die Atmosphäre; die Umwelt",
+"n": "die Atmosphäre (Stimmung); die Umwelt",
 "ex": "Hay buen ambiente.",
 "exN": "Die Stimmung ist gut.",
 "pos": "n",
@@ -11030,7 +11032,7 @@
 },
 {
 "t": "súper",
-"n": "super; total",
+"n": "super (kurz, umgangssprachlich); total",
 "ex": "Es súper fácil.",
 "exN": "Es ist total einfach.",
 "pos": "v"
@@ -11075,7 +11077,7 @@
 },
 {
 "t": "la reputación",
-"n": "der Ruf; das Ansehen",
+"n": "der Ruf (guter oder schlechter); das Ansehen",
 "ex": "Tiene mala reputación.",
 "exN": "Er hat einen schlechten Ruf.",
 "pos": "n",
@@ -11083,7 +11085,7 @@
 },
 {
 "t": "abierto / abierta",
-"n": "offen; geöffnet (m / f)",
+"n": "offen (nicht zu); geöffnet (m / f)",
 "ex": "La tienda está abierta.",
 "exN": "Der Laden ist geöffnet.",
 "pos": "adj"
@@ -11113,7 +11115,7 @@
 },
 {
 "t": "sincero / sincera",
-"n": "aufrichtig; ehrlich (m / f)",
+"n": "aufrichtig; ehrlich (Adjektiv) (m / f)",
 "ex": "Sé sincero conmigo.",
 "exN": "Sei ehrlich zu mir.",
 "pos": "adj"
@@ -11239,7 +11241,7 @@
 },
 {
 "t": "la superficie",
-"n": "die Oberfläche; die Fläche",
+"n": "die Oberfläche; die Fläche (Größe, Ausdehnung)",
 "ex": "La superficie del agua.",
 "exN": "Die Wasseroberfläche.",
 "pos": "n",
@@ -11247,7 +11249,7 @@
 },
 {
 "t": "la discusión",
-"n": "der Streit; die Diskussion",
+"n": "der Streit (mit Worten); die Diskussion",
 "ex": "Tuvimos una discusión.",
 "exN": "Wir hatten einen Streit.",
 "pos": "n",
@@ -11308,7 +11310,7 @@
 },
 {
 "t": "rescatar",
-"n": "retten; befreien",
+"n": "retten; befreien (aus Gefahr)",
 "ex": "Rescataron a los niños.",
 "exN": "Sie retteten die Kinder.",
 "pos": "v"
@@ -11323,7 +11325,7 @@
 },
 {
 "t": "alterar",
-"n": "verändern; aufregen",
+"n": "verändern; aufregen (aus der Ruhe bringen)",
 "ex": "No te alteres.",
 "exN": "Reg dich nicht auf.",
 "pos": "v"
@@ -11387,7 +11389,7 @@
 },
 {
 "t": "el signo",
-"n": "das Zeichen; das Sternzeichen",
+"n": "das Zeichen (Symbol); das Sternzeichen",
 "ex": "¿Cuál es tu signo?",
 "exN": "Was ist dein Sternzeichen?",
 "pos": "n",
@@ -11441,7 +11443,7 @@
 },
 {
 "t": "el refugio",
-"n": "die Zuflucht; die Hütte",
+"n": "die Zuflucht; die Hütte (Schutzhütte)",
 "ex": "Buscamos refugio de la lluvia.",
 "exN": "Wir suchten Schutz vor dem Regen.",
 "pos": "n",
@@ -11449,7 +11451,7 @@
 },
 {
 "t": "surgir",
-"n": "entstehen; auftauchen",
+"n": "entstehen; auftauchen (Problem, Frage)",
 "ex": "Surgió un problema.",
 "exN": "Es ist ein Problem aufgetaucht.",
 "pos": "v"
@@ -11479,7 +11481,7 @@
 },
 {
 "t": "harto / harta",
-"n": "satt; genervt (estar … de) (m / f)",
+"n": "satt (es satt haben); genervt (estar … de) (m / f)",
 "ex": "Estoy harto de esperar.",
 "exN": "Ich habe es satt zu warten.",
 "pos": "adj"
@@ -11493,14 +11495,14 @@
 },
 {
 "t": "estropear",
-"n": "kaputt machen; verderben",
+"n": "kaputt machen (Gerät); verderben (Essen)",
 "ex": "Has estropeado la sorpresa.",
 "exN": "Du hast die Überraschung verdorben.",
 "pos": "v"
 },
 {
 "t": "la división",
-"n": "die Teilung; die Abteilung",
+"n": "die Teilung; die Abteilung (Militär, Konzern)",
 "ex": "La división del trabajo.",
 "exN": "Die Arbeitsteilung.",
 "pos": "n",
@@ -11524,7 +11526,7 @@
 },
 {
 "t": "el tono",
-"n": "der Ton; der Tonfall",
+"n": "der Ton (Stimme, Musik); der Tonfall",
 "ex": "No me hables en ese tono.",
 "exN": "Sprich nicht in diesem Ton mit mir.",
 "pos": "n",
@@ -11532,7 +11534,7 @@
 },
 {
 "t": "el sabor",
-"n": "der Geschmack",
+"n": "der Geschmack (von Essen)",
 "ex": "¿De qué sabor es el helado?",
 "exN": "Welche Geschmacksrichtung hat das Eis?",
 "pos": "n",
@@ -11555,7 +11557,7 @@
 },
 {
 "t": "el depósito",
-"n": "der Tank; die Kaution",
+"n": "der Tank (Auto); die Kaution (Geld)",
 "ex": "Llena el depósito.",
 "exN": "Tank voll.",
 "pos": "n",
@@ -11593,7 +11595,7 @@
 },
 {
 "t": "la capacidad",
-"n": "die Kapazität; die Fähigkeit",
+"n": "die Kapazität; die Fähigkeit (Vermögen)",
 "ex": "Tiene capacidad para cien personas.",
 "exN": "Es bietet Platz für hundert Personen.",
 "pos": "n",
@@ -11609,7 +11611,7 @@
 },
 {
 "t": "patético / patética",
-"n": "erbärmlich (m / f)",
+"n": "erbärmlich (peinlich) (m / f)",
 "ex": "Es patético.",
 "exN": "Das ist erbärmlich.",
 "pos": "adj"
@@ -11646,7 +11648,7 @@
 },
 {
 "t": "barato / barata",
-"n": "billig; günstig (m / f)",
+"n": "billig; günstig (Preis) (m / f)",
 "ex": "Es muy barato.",
 "exN": "Es ist sehr günstig.",
 "pos": "adj"
@@ -11744,7 +11746,7 @@
 },
 {
 "t": "determinar",
-"n": "bestimmen; festlegen",
+"n": "bestimmen (ermitteln); festlegen (entscheiden)",
 "ex": "Hay que determinar la causa.",
 "exN": "Man muss die Ursache bestimmen.",
 "pos": "v"
@@ -11774,7 +11776,7 @@
 },
 {
 "t": "el arreglo",
-"n": "die Reparatur; die Abmachung",
+"n": "die Reparatur; die Abmachung (Regelung)",
 "ex": "Llegamos a un arreglo.",
 "exN": "Wir haben eine Einigung erzielt.",
 "pos": "n",
@@ -11790,7 +11792,7 @@
 },
 {
 "t": "asistir",
-"n": "teilnehmen (an); besuchen (nicht: assistieren)",
+"n": "teilnehmen (anwesend sein); besuchen (Kurs, Veranstaltung)",
 "ex": "Asistí a la reunión.",
 "exN": "Ich habe an der Besprechung teilgenommen.",
 "pos": "v"
@@ -11818,7 +11820,7 @@
 },
 {
 "t": "detenerse",
-"n": "anhalten; stehen bleiben",
+"n": "anhalten (selbst stehen bleiben); stehen bleiben",
 "ex": "Se detuvo en la puerta.",
 "exN": "Er blieb an der Tür stehen.",
 "pos": "v"
@@ -11925,7 +11927,7 @@
 },
 {
 "t": "el nacimiento",
-"n": "die Geburt",
+"n": "die Geburt (Zur-Welt-Kommen)",
 "ex": "Fecha de nacimiento.",
 "exN": "Geburtsdatum.",
 "pos": "n",
@@ -11933,7 +11935,7 @@
 },
 {
 "t": "el concurso",
-"n": "der Wettbewerb; die Quizshow",
+"n": "der Wettbewerb (mit Preis); die Quizshow",
 "ex": "Ganó un concurso.",
 "exN": "Er hat einen Wettbewerb gewonnen.",
 "pos": "n",
@@ -12039,7 +12041,7 @@
 },
 {
 "t": "la pinta",
-"n": "das Aussehen (tener buena …)",
+"n": "das Aussehen (umgangssprachlich)",
 "ex": "Tiene buena pinta.",
 "exN": "Es sieht gut aus.",
 "pos": "n",
@@ -12047,7 +12049,7 @@
 },
 {
 "t": "generoso / generosa",
-"n": "großzügig (m / f)",
+"n": "großzügig (freigebig) (m / f)",
 "ex": "Es muy generoso.",
 "exN": "Er ist sehr großzügig.",
 "pos": "adj"
@@ -12068,7 +12070,7 @@
 },
 {
 "t": "la figura",
-"n": "die Figur; die Gestalt",
+"n": "die Figur (Form, Körper); die Gestalt",
 "ex": "Una figura de madera.",
 "exN": "Eine Holzfigur.",
 "pos": "n",
@@ -12113,14 +12115,14 @@
 },
 {
 "t": "conservar",
-"n": "erhalten; haltbar machen; aufbewahren",
+"n": "erhalten (bewahren); haltbar machen; aufbewahren (auf Dauer)",
 "ex": "Conserva la calma.",
 "exN": "Bewahre Ruhe.",
 "pos": "v"
 },
 {
 "t": "miserable",
-"n": "elend; erbärmlich",
+"n": "elend; erbärmlich (armselig)",
 "ex": "Una vida miserable.",
 "exN": "Ein elendes Leben.",
 "pos": "other"
@@ -12189,7 +12191,7 @@
 },
 {
 "t": "nombrar",
-"n": "ernennen; nennen",
+"n": "ernennen; nennen (erwähnen)",
 "ex": "Lo nombraron director.",
 "exN": "Er wurde zum Direktor ernannt.",
 "pos": "v"
@@ -12233,7 +12235,7 @@
 },
 {
 "t": "la batería",
-"n": "die Batterie; das Schlagzeug",
+"n": "die Batterie (Auto, Handy); das Schlagzeug",
 "ex": "Se me acabó la batería.",
 "exN": "Mein Akku ist leer.",
 "pos": "n",
@@ -12360,7 +12362,7 @@
 },
 {
 "t": "retener",
-"n": "zurückhalten; behalten",
+"n": "zurückhalten (festhalten); behalten",
 "ex": "Me retuvieron en el aeropuerto.",
 "exN": "Ich wurde am Flughafen festgehalten.",
 "pos": "v"
@@ -12406,7 +12408,7 @@
 },
 {
 "t": "furioso / furiosa",
-"n": "wütend (m / f)",
+"n": "wütend (sehr) (m / f)",
 "ex": "Está furiosa.",
 "exN": "Sie ist wütend.",
 "pos": "adj"
@@ -12498,7 +12500,7 @@
 },
 {
 "t": "prácticamente",
-"n": "praktisch; fast",
+"n": "praktisch; fast (so gut wie)",
 "ex": "Prácticamente terminamos.",
 "exN": "Wir sind praktisch fertig.",
 "pos": "other"
@@ -12605,7 +12607,7 @@
 },
 {
 "t": "el temporal",
-"n": "das Unwetter; der Sturm",
+"n": "das Unwetter; der Sturm (tagelang)",
 "ex": "Se acerca un temporal.",
 "exN": "Ein Unwetter zieht auf.",
 "pos": "n",
@@ -12635,7 +12637,7 @@
 },
 {
 "t": "la unión",
-"n": "die Vereinigung; die Union",
+"n": "die Vereinigung (Zusammenschluss); die Union",
 "ex": "La Unión Europea.",
 "exN": "Die Europäische Union.",
 "pos": "n",
@@ -12643,7 +12645,7 @@
 },
 {
 "t": "el borde",
-"n": "der Rand",
+"n": "der Rand (Kante)",
 "ex": "Está al borde del abismo.",
 "exN": "Er steht am Rand des Abgrunds.",
 "pos": "n",
@@ -12651,7 +12653,7 @@
 },
 {
 "t": "delicado / delicada",
-"n": "zart; heikel (m / f)",
+"n": "zart (empfindlich); heikel (m / f)",
 "ex": "Es un tema delicado.",
 "exN": "Es ist ein heikles Thema.",
 "pos": "adj"
@@ -12673,7 +12675,7 @@
 },
 {
 "t": "la caída",
-"n": "der Sturz; der Fall",
+"n": "der Sturz; der Fall (Hinfallen)",
 "ex": "Tuvo una caída.",
 "exN": "Er ist gestürzt.",
 "pos": "n",
@@ -12710,7 +12712,7 @@
 },
 {
 "t": "razonable",
-"n": "vernünftig; angemessen",
+"n": "vernünftig; angemessen (Preis)",
 "ex": "Es un precio razonable.",
 "exN": "Das ist ein angemessener Preis.",
 "pos": "other"
@@ -12732,7 +12734,7 @@
 },
 {
 "t": "el aliento",
-"n": "der Atem",
+"n": "der Atem (Hauch, Mundgeruch)",
 "ex": "Me quedé sin aliento.",
 "exN": "Mir blieb die Luft weg.",
 "pos": "n",
@@ -12740,7 +12742,7 @@
 },
 {
 "t": "el imperio",
-"n": "das Imperium; das Reich",
+"n": "das Imperium; das Reich (eines Kaisers)",
 "ex": "El imperio azteca.",
 "exN": "Das Aztekenreich.",
 "pos": "n",
@@ -12762,7 +12764,7 @@
 },
 {
 "t": "sano / sana",
-"n": "gesund (m / f)",
+"n": "gesund (nicht krank) (m / f)",
 "ex": "Come sano.",
 "exN": "Iss gesund.",
 "pos": "adj"
@@ -12791,7 +12793,7 @@
 },
 {
 "t": "el ánimo",
-"n": "die Stimmung; der Mut",
+"n": "die Stimmung (Gemüt); der Mut (Zuversicht)",
 "ex": "¡Ánimo!",
 "exN": "Kopf hoch!",
 "pos": "n",
@@ -12799,7 +12801,7 @@
 },
 {
 "t": "activar",
-"n": "aktivieren; einschalten",
+"n": "aktivieren; einschalten (Funktion)",
 "ex": "Activa la alarma.",
 "exN": "Schalte die Alarmanlage ein.",
 "pos": "v"
@@ -12821,7 +12823,7 @@
 },
 {
 "t": "la petición",
-"n": "die Bitte; der Antrag",
+"n": "die Bitte; der Antrag (Gesuch)",
 "ex": "Tengo una petición.",
 "exN": "Ich habe eine Bitte.",
 "pos": "n",
@@ -12829,7 +12831,7 @@
 },
 {
 "t": "la cabaña",
-"n": "die Hütte",
+"n": "die Hütte (Holzhaus)",
 "ex": "Una cabaña en la montaña.",
 "exN": "Eine Hütte in den Bergen.",
 "pos": "n",
@@ -12837,14 +12839,14 @@
 },
 {
 "t": "detectar",
-"n": "entdecken; aufspüren",
+"n": "entdecken (Fehler, Krankheit); aufspüren (messen, bemerken)",
 "ex": "Detectaron un error.",
 "exN": "Sie haben einen Fehler entdeckt.",
 "pos": "v"
 },
 {
 "t": "naturalmente",
-"n": "natürlich; selbstverständlich (Adverb)",
+"n": "natürlich (Adverb); selbstverständlich (langes Wort)",
 "ex": "Naturalmente, te ayudo.",
 "exN": "Natürlich helfe ich dir.",
 "pos": "other"
@@ -12866,7 +12868,7 @@
 },
 {
 "t": "similar",
-"n": "ähnlich (förmlich)",
+"n": "ähnlich (Fremdwort)",
 "ex": "Algo similar.",
 "exN": "Etwas Ähnliches.",
 "pos": "v"
@@ -12911,7 +12913,7 @@
 },
 {
 "t": "la molestia",
-"n": "die Unannehmlichkeit; die Mühe",
+"n": "die Unannehmlichkeit; die Mühe (Umstände)",
 "ex": "Perdone la molestia.",
 "exN": "Entschuldigen Sie die Störung.",
 "pos": "n",
@@ -12942,7 +12944,7 @@
 },
 {
 "t": "sinceramente",
-"n": "ehrlich; aufrichtig (Adverb)",
+"n": "ehrlich (Adverb); aufrichtig (Adverb)",
 "ex": "Sinceramente, no me gusta.",
 "exN": "Ehrlich gesagt gefällt es mir nicht.",
 "pos": "other"
@@ -13009,7 +13011,7 @@
 },
 {
 "t": "la presentación",
-"n": "die Präsentation; die Vorstellung",
+"n": "die Präsentation; die Vorstellung (von Personen, Produkten)",
 "ex": "Hago una presentación mañana.",
 "exN": "Ich halte morgen eine Präsentation.",
 "pos": "n",
@@ -13017,7 +13019,7 @@
 },
 {
 "t": "timar",
-"n": "betrügen; übers Ohr hauen",
+"n": "betrügen (um Geld); übers Ohr hauen",
 "ex": "Nos timaron en la tienda.",
 "exN": "Wir wurden im Laden übers Ohr gehauen.",
 "pos": "v"
@@ -13223,7 +13225,7 @@
 },
 {
 "t": "guiar",
-"n": "führen; leiten",
+"n": "führen (den Weg zeigen); leiten (anleiten)",
 "ex": "Te guiaré.",
 "exN": "Ich führe dich.",
 "pos": "v"
@@ -13274,7 +13276,7 @@
 },
 {
 "t": "el antecedente",
-"n": "die Vorgeschichte; (Plural) die Vorstrafen",
+"n": "die Vorgeschichte (früheres Ereignis); (Plural) die Vorstrafen",
 "ex": "No tiene antecedentes.",
 "exN": "Er ist nicht vorbestraft.",
 "pos": "n",
@@ -13289,7 +13291,7 @@
 },
 {
 "t": "la capa",
-"n": "die Schicht (Lage); der Umhang",
+"n": "die Schicht (Lage); der Umhang (ohne Ärmel)",
 "ex": "Una capa de nieve.",
 "exN": "Eine Schneeschicht.",
 "pos": "n",
@@ -13329,7 +13331,7 @@
 },
 {
 "t": "la propuesta",
-"n": "der Vorschlag; das Angebot",
+"n": "der Vorschlag; das Angebot (Idee)",
 "ex": "Tengo una propuesta.",
 "exN": "Ich habe einen Vorschlag.",
 "pos": "n",
@@ -13397,7 +13399,7 @@
 },
 {
 "t": "el vecindario",
-"n": "die Nachbarschaft; das Viertel",
+"n": "die Nachbarschaft; das Viertel (Wohngegend)",
 "ex": "Un vecindario tranquilo.",
 "exN": "Eine ruhige Gegend.",
 "pos": "n",
@@ -13525,7 +13527,7 @@
 },
 {
 "t": "pleno / plena",
-"n": "voll; mitten in (m / f)",
+"n": "voll (völlig, z. B. volles Vertrauen); mitten in (m / f)",
 "ex": "En pleno centro.",
 "exN": "Mitten im Zentrum.",
 "pos": "adj"
@@ -13539,7 +13541,7 @@
 },
 {
 "t": "lentamente",
-"n": "langsam (Adverb)",
+"n": "langsam (Adverb, langes Wort)",
 "ex": "Camina lentamente.",
 "exN": "Er geht langsam.",
 "pos": "other"
@@ -13620,7 +13622,7 @@
 },
 {
 "t": "la pandilla",
-"n": "die Clique; die Bande",
+"n": "die Clique; die Bande (Jugendliche)",
 "ex": "Salgo con mi pandilla.",
 "exN": "Ich gehe mit meiner Clique aus.",
 "pos": "n",
@@ -13665,7 +13667,7 @@
 },
 {
 "t": "autorizar",
-"n": "genehmigen; erlauben",
+"n": "genehmigen (Erlaubnis geben); erlauben (offiziell)",
 "ex": "No estoy autorizado.",
 "exN": "Ich bin nicht befugt.",
 "pos": "v"
@@ -13687,14 +13689,14 @@
 },
 {
 "t": "elevar",
-"n": "erhöhen; anheben",
+"n": "erhöhen (nach oben bringen); anheben (hochheben)",
 "ex": "Elevar el nivel.",
 "exN": "Das Niveau anheben.",
 "pos": "v"
 },
 {
 "t": "la publicidad",
-"n": "die Werbung",
+"n": "die Werbung (allgemein)",
 "ex": "Hay demasiada publicidad.",
 "exN": "Es gibt zu viel Werbung.",
 "pos": "n",
@@ -13709,7 +13711,7 @@
 },
 {
 "t": "básico / básica",
-"n": "grundlegend; Grund- (m / f)",
+"n": "grundlegend; Grund- (Kenntnisse) (m / f)",
 "ex": "Un curso básico.",
 "exN": "Ein Grundkurs.",
 "pos": "adj"
@@ -13851,7 +13853,7 @@
 },
 {
 "t": "fatal",
-"n": "furchtbar; tödlich",
+"n": "furchtbar; tödlich (verhängnisvoll)",
 "ex": "Me siento fatal.",
 "exN": "Ich fühle mich furchtbar.",
 "pos": "other"
@@ -13909,7 +13911,7 @@
 },
 {
 "t": "la debilidad",
-"n": "die Schwäche",
+"n": "die Schwäche (mangelnde Kraft)",
 "ex": "El chocolate es mi debilidad.",
 "exN": "Schokolade ist meine Schwäche.",
 "pos": "n",
@@ -14100,7 +14102,7 @@
 },
 {
 "t": "el pico",
-"n": "der Schnabel; der Gipfel; die Spitzhacke",
+"n": "der Schnabel; der Gipfel (Bergspitze); die Spitzhacke",
 "ex": "El pájaro abrió el pico.",
 "exN": "Der Vogel öffnete den Schnabel.",
 "pos": "n",
@@ -14159,7 +14161,7 @@
 },
 {
 "t": "ajustar",
-"n": "anpassen; einstellen",
+"n": "anpassen; einstellen (Gerät)",
 "ex": "Ajusta el asiento.",
 "exN": "Stell den Sitz ein.",
 "pos": "v"
@@ -14173,14 +14175,14 @@
 },
 {
 "t": "tímido / tímida",
-"n": "schüchtern (m / f)",
+"n": "schüchtern (zurückhaltend) (m / f)",
 "ex": "Es muy tímido.",
 "exN": "Er ist sehr schüchtern.",
 "pos": "adj"
 },
 {
 "t": "el fracaso",
-"n": "der Misserfolg; das Scheitern",
+"n": "der Misserfolg; das Scheitern (Fehlschlag)",
 "ex": "Fue un fracaso total.",
 "exN": "Es war ein totaler Misserfolg.",
 "pos": "n",
@@ -14188,7 +14190,7 @@
 },
 {
 "t": "proceder",
-"n": "vorgehen; stammen (aus)",
+"n": "vorgehen (handeln); stammen (aus)",
 "ex": "¿Cómo procedemos?",
 "exN": "Wie gehen wir vor?",
 "pos": "v"
@@ -14211,7 +14213,7 @@
 },
 {
 "t": "insultar",
-"n": "beleidigen; beschimpfen",
+"n": "beleidigen (mit Schimpfwörtern); beschimpfen",
 "ex": "Me insultó.",
 "exN": "Er hat mich beschimpft.",
 "pos": "v"
@@ -14327,7 +14329,7 @@
 },
 {
 "t": "grosero / grosera",
-"n": "unhöflich; grob (m / f)",
+"n": "unhöflich; grob (unverschämt) (m / f)",
 "ex": "No seas grosero.",
 "exN": "Sei nicht unhöflich.",
 "pos": "adj"
@@ -14380,7 +14382,7 @@
 },
 {
 "t": "el logro",
-"n": "die Errungenschaft; der Erfolg",
+"n": "die Errungenschaft; der Erfolg (etwas Erreichtes)",
 "ex": "Es un gran logro.",
 "exN": "Das ist ein großer Erfolg.",
 "pos": "n",
@@ -14396,7 +14398,7 @@
 },
 {
 "t": "el coraje",
-"n": "der Mut; die Wut",
+"n": "der Mut (Tapferkeit); die Wut (vor allem Mexiko)",
 "ex": "Hace falta coraje.",
 "exN": "Dazu braucht man Mut.",
 "pos": "n",
@@ -14479,7 +14481,7 @@
 },
 {
 "t": "el monte",
-"n": "der Berg; der Wald (Gebirge)",
+"n": "der Berg (kurzes Wort); der Wald (Gebirge)",
 "ex": "Subimos al monte.",
 "exN": "Wir stiegen auf den Berg.",
 "pos": "n",
@@ -14509,7 +14511,7 @@
 },
 {
 "t": "la advertencia",
-"n": "die Warnung",
+"n": "die Warnung (vor einer Gefahr)",
 "ex": "Es la última advertencia.",
 "exN": "Das ist die letzte Warnung.",
 "pos": "n",
@@ -14517,7 +14519,7 @@
 },
 {
 "t": "el terror",
-"n": "der Schrecken; der Horror",
+"n": "der Schrecken; der Horror (Filmgenre)",
 "ex": "Una película de terror.",
 "exN": "Ein Horrorfilm.",
 "pos": "n",
@@ -14533,7 +14535,7 @@
 },
 {
 "t": "la apariencia",
-"n": "das Aussehen; der Schein",
+"n": "das Aussehen (Äußeres); der Schein",
 "ex": "Las apariencias engañan.",
 "exN": "Der Schein trügt.",
 "pos": "n",
@@ -14548,7 +14550,7 @@
 },
 {
 "t": "la sentencia",
-"n": "das Urteil",
+"n": "das Urteil (des Richters)",
 "ex": "El juez dictó sentencia.",
 "exN": "Der Richter fällte das Urteil.",
 "pos": "n",
@@ -14580,7 +14582,7 @@
 },
 {
 "t": "la cima",
-"n": "der Gipfel",
+"n": "der Gipfel (höchster Punkt)",
 "ex": "Llegamos a la cima.",
 "exN": "Wir erreichten den Gipfel.",
 "pos": "n",
@@ -14665,7 +14667,7 @@
 },
 {
 "t": "el reverendo",
-"n": "der Hochwürden; der Pfarrer",
+"n": "der Hochwürden; der Pfarrer (Anrede)",
 "ex": "El reverendo habló.",
 "exN": "Der Pfarrer sprach.",
 "pos": "n",
@@ -14757,7 +14759,7 @@
 },
 {
 "t": "preciso / precisa",
-"n": "präzise; nötig (m / f)",
+"n": "präzise; nötig (unbedingt) (m / f)",
 "ex": "Es preciso actuar ya.",
 "exN": "Man muss jetzt handeln.",
 "pos": "adj"
@@ -14816,7 +14818,7 @@
 },
 {
 "t": "apropiado / apropiada",
-"n": "angemessen; passend (m / f)",
+"n": "angemessen; passend (geeignet) (m / f)",
 "ex": "No es apropiado.",
 "exN": "Das ist nicht angemessen.",
 "pos": "adj"
@@ -14839,7 +14841,7 @@
 },
 {
 "t": "la materia",
-"n": "der Stoff; das Schulfach",
+"n": "der Stoff (Material, Lernstoff); das Schulfach",
 "ex": "¿Cuál es tu materia favorita?",
 "exN": "Was ist dein Lieblingsfach?",
 "pos": "n",
@@ -14847,7 +14849,7 @@
 },
 {
 "t": "la electricidad",
-"n": "der Strom; die Elektrizität",
+"n": "der Strom (aus der Steckdose); die Elektrizität",
 "ex": "No hay electricidad.",
 "exN": "Es gibt keinen Strom.",
 "pos": "n",
@@ -14863,14 +14865,14 @@
 },
 {
 "t": "habitual",
-"n": "gewöhnlich; üblich",
+"n": "gewöhnlich; üblich (aus Gewohnheit)",
 "ex": "Es lo habitual.",
 "exN": "Das ist das Übliche.",
 "pos": "other"
 },
 {
 "t": "la etapa",
-"n": "die Etappe; der Abschnitt",
+"n": "die Etappe; der Abschnitt (Zeit)",
 "ex": "Una nueva etapa de mi vida.",
 "exN": "Ein neuer Lebensabschnitt.",
 "pos": "n",
@@ -14901,7 +14903,7 @@
 },
 {
 "t": "fastidiar",
-"n": "ärgern; nerven",
+"n": "ärgern; nerven (jemanden)",
 "ex": "Deja de fastidiar.",
 "exN": "Hör auf zu nerven.",
 "pos": "v"
@@ -15059,7 +15061,7 @@
 },
 {
 "t": "el historial",
-"n": "der Verlauf; die Vorgeschichte",
+"n": "der Verlauf (Browser, Krankheit); die Vorgeschichte",
 "ex": "El historial médico.",
 "exN": "Die Krankengeschichte.",
 "pos": "n",
@@ -15074,7 +15076,7 @@
 },
 {
 "t": "satisfacer",
-"n": "befriedigen; zufriedenstellen",
+"n": "befriedigen; zufriedenstellen (Bedarf)",
 "ex": "Es difícil satisfacer a todos.",
 "exN": "Es ist schwer, alle zufriedenzustellen.",
 "pos": "v"
@@ -15097,7 +15099,7 @@
 },
 {
 "t": "fabricar",
-"n": "herstellen",
+"n": "herstellen (in einer Fabrik)",
 "ex": "Fabrican muebles.",
 "exN": "Sie stellen Möbel her.",
 "pos": "v"
@@ -15118,7 +15120,7 @@
 },
 {
 "t": "la mosca",
-"n": "die Fliege",
+"n": "die Fliege (Insekt)",
 "ex": "Hay una mosca en la sopa.",
 "exN": "In der Suppe ist eine Fliege.",
 "pos": "n",
@@ -15157,7 +15159,7 @@
 },
 {
 "t": "el conjunto",
-"n": "die Gesamtheit; das Outfit; die Band",
+"n": "die Gesamtheit; das Outfit; die Band (Musikgruppe)",
 "ex": "Un conjunto de rock.",
 "exN": "Eine Rockband.",
 "pos": "n",
@@ -15203,14 +15205,14 @@
 },
 {
 "t": "excitar",
-"n": "erregen; aufregen",
+"n": "erregen; aufregen (reizen)",
 "ex": "No excites al perro.",
 "exN": "Reg den Hund nicht auf.",
 "pos": "v"
 },
 {
 "t": "trasladar",
-"n": "verlegen; umziehen lassen",
+"n": "verlegen (an einen anderen Ort); umziehen lassen",
 "ex": "Lo trasladaron a otro hospital.",
 "exN": "Er wurde in ein anderes Krankenhaus verlegt.",
 "pos": "v"
@@ -15231,7 +15233,7 @@
 },
 {
 "t": "la respiración",
-"n": "die Atmung; der Atem",
+"n": "die Atmung; der Atem (Atmen)",
 "ex": "Contén la respiración.",
 "exN": "Halt die Luft an.",
 "pos": "n",
@@ -15338,7 +15340,7 @@
 },
 {
 "t": "constante",
-"n": "ständig; konstant",
+"n": "ständig (Adjektiv); konstant",
 "ex": "Un ruido constante.",
 "exN": "Ein ständiges Geräusch.",
 "pos": "other"
@@ -15399,7 +15401,7 @@
 },
 {
 "t": "la fianza",
-"n": "die Kaution",
+"n": "die Kaution (Haft, Miete)",
 "ex": "Pagó la fianza.",
 "exN": "Er hat die Kaution bezahlt.",
 "pos": "n",
@@ -15407,7 +15409,7 @@
 },
 {
 "t": "transmitir",
-"n": "übertragen; senden",
+"n": "übertragen (Signal, Krankheit); senden (weitergeben)",
 "ex": "Transmiten el partido en directo.",
 "exN": "Sie übertragen das Spiel live.",
 "pos": "v"
@@ -15422,7 +15424,7 @@
 },
 {
 "t": "la solicitud",
-"n": "der Antrag; die Bewerbung",
+"n": "der Antrag (Formular); die Bewerbung",
 "ex": "Envié mi solicitud.",
 "exN": "Ich habe meine Bewerbung geschickt.",
 "pos": "n",
@@ -15430,14 +15432,14 @@
 },
 {
 "t": "distraer",
-"n": "ablenken",
+"n": "ablenken (jemanden)",
 "ex": "No me distraigas.",
 "exN": "Lenk mich nicht ab.",
 "pos": "v"
 },
 {
 "t": "transferir",
-"n": "überweisen; übertragen",
+"n": "überweisen (Geld); übertragen (Rechte, Daten)",
 "ex": "Te transfiero el dinero.",
 "exN": "Ich überweise dir das Geld.",
 "pos": "v"
@@ -15459,7 +15461,7 @@
 },
 {
 "t": "complacer",
-"n": "erfreuen; zufriedenstellen",
+"n": "erfreuen; zufriedenstellen (jemandem den Gefallen tun)",
 "ex": "Me complace anunciar…",
 "exN": "Ich freue mich, bekanntzugeben …",
 "pos": "v"
@@ -15580,7 +15582,7 @@
 },
 {
 "t": "el sector",
-"n": "der Sektor; der Bereich",
+"n": "der Sektor; der Bereich (Branche)",
 "ex": "El sector turístico.",
 "exN": "Der Tourismussektor.",
 "pos": "n",
@@ -15596,7 +15598,7 @@
 },
 {
 "t": "el suministro",
-"n": "die Versorgung; die Lieferung",
+"n": "die Versorgung; die Lieferung (von Strom, Wasser, Waren)",
 "ex": "El suministro de agua.",
 "exN": "Die Wasserversorgung.",
 "pos": "n",
@@ -15627,7 +15629,7 @@
 },
 {
 "t": "el rango",
-"n": "der Rang; der Bereich",
+"n": "der Rang; der Bereich (Spanne: von … bis)",
 "ex": "Un oficial de alto rango.",
 "exN": "Ein hochrangiger Offizier.",
 "pos": "n",
@@ -15649,7 +15651,7 @@
 },
 {
 "t": "el arco",
-"n": "der Bogen",
+"n": "der Bogen (Waffe, Bauwerk)",
 "ex": "Un arco y flechas.",
 "exN": "Pfeil und Bogen.",
 "pos": "n",
@@ -15711,7 +15713,7 @@
 },
 {
 "t": "el engaño",
-"n": "der Betrug; die Täuschung",
+"n": "der Betrug (Irreführung); die Täuschung",
 "ex": "Todo fue un engaño.",
 "exN": "Alles war ein Betrug.",
 "pos": "n",
@@ -15788,7 +15790,7 @@
 },
 {
 "t": "extremadamente",
-"n": "äußerst; extrem (Adverb)",
+"n": "äußerst (Adverb); extrem (Adverb)",
 "ex": "Es extremadamente peligroso.",
 "exN": "Es ist äußerst gefährlich.",
 "pos": "other"
@@ -15908,7 +15910,7 @@
 },
 {
 "t": "el individuo",
-"n": "das Individuum; der Typ",
+"n": "das Individuum; der Typ (einzelne Person)",
 "ex": "Un individuo sospechoso.",
 "exN": "Ein verdächtiges Individuum.",
 "pos": "n",
@@ -15968,7 +15970,7 @@
 },
 {
 "t": "afirmar",
-"n": "behaupten; bestätigen",
+"n": "behaupten; bestätigen (bejahen)",
 "ex": "Afirma que es inocente.",
 "exN": "Er behauptet, unschuldig zu sein.",
 "pos": "v"
@@ -16044,7 +16046,7 @@
 },
 {
 "t": "la villa",
-"n": "die Villa; die Kleinstadt",
+"n": "die Villa (Landhaus); die Kleinstadt",
 "ex": "Una villa con piscina.",
 "exN": "Eine Villa mit Pool.",
 "pos": "n",
@@ -16052,7 +16054,7 @@
 },
 {
 "t": "casero / casera",
-"n": "hausgemacht; der Vermieter (m / f)",
+"n": "hausgemacht; der Vermieter (der Wohnung) (m / f)",
 "ex": "Comida casera.",
 "exN": "Hausmannskost.",
 "pos": "adj"
@@ -16128,7 +16130,7 @@
 },
 {
 "t": "el reconocimiento",
-"n": "die Anerkennung; die Untersuchung",
+"n": "die Anerkennung; die Untersuchung (ärztlich)",
 "ex": "Un reconocimiento médico.",
 "exN": "Eine ärztliche Untersuchung.",
 "pos": "n",
@@ -16236,14 +16238,14 @@
 },
 {
 "t": "reservar",
-"n": "reservieren; buchen",
+"n": "reservieren; buchen (Zimmer, Tisch)",
 "ex": "Reservé una mesa para dos.",
 "exN": "Ich habe einen Tisch für zwei reserviert.",
 "pos": "v"
 },
 {
 "t": "programar",
-"n": "programmieren; planen",
+"n": "programmieren; planen (Termine festlegen)",
 "ex": "Programé el despertador.",
 "exN": "Ich habe den Wecker gestellt.",
 "pos": "v"
@@ -16319,7 +16321,7 @@
 },
 {
 "t": "el fallo",
-"n": "der Fehler; das Urteil",
+"n": "der Fehler (Panne); das Urteil (Richterspruch)",
 "ex": "Fue un fallo técnico.",
 "exN": "Es war ein technischer Fehler.",
 "pos": "n",
@@ -16358,21 +16360,21 @@
 },
 {
 "t": "aproximadamente",
-"n": "ungefähr",
+"n": "ungefähr; annähernd",
 "ex": "Aproximadamente cien personas.",
 "exN": "Ungefähr hundert Leute.",
 "pos": "other"
 },
 {
 "t": "convenir",
-"n": "sich lohnen; ratsam sein",
+"n": "sich lohnen (ratsam sein); ratsam sein",
 "ex": "No te conviene.",
 "exN": "Das ist nicht gut für dich.",
 "pos": "v"
 },
 {
 "t": "testificar",
-"n": "aussagen (vor Gericht)",
+"n": "aussagen (als Zeuge vor Gericht)",
 "ex": "Va a testificar mañana.",
 "exN": "Er wird morgen aussagen.",
 "pos": "v"
@@ -16415,7 +16417,7 @@
 },
 {
 "t": "el horror",
-"n": "der Horror; das Grauen",
+"n": "der Horror (Entsetzen); das Grauen",
 "ex": "¡Qué horror!",
 "exN": "Wie schrecklich!",
 "pos": "n",
@@ -16439,7 +16441,7 @@
 },
 {
 "t": "la perspectiva",
-"n": "die Perspektive; die Aussicht",
+"n": "die Perspektive; die Aussicht (Zukunft)",
 "ex": "Desde otra perspectiva.",
 "exN": "Aus einer anderen Perspektive.",
 "pos": "n",
@@ -16471,7 +16473,7 @@
 },
 {
 "t": "remoto / remota",
-"n": "abgelegen; fern (m / f)",
+"n": "abgelegen; fern (weit entlegen) (m / f)",
 "ex": "Un lugar remoto.",
 "exN": "Ein abgelegener Ort.",
 "pos": "adj"
@@ -16507,7 +16509,7 @@
 },
 {
 "t": "tierno / tierna",
-"n": "zart; liebevoll (m / f)",
+"n": "zart (Fleisch); liebevoll (zärtlich) (m / f)",
 "ex": "La carne está tierna.",
 "exN": "Das Fleisch ist zart.",
 "pos": "adj"
@@ -16529,7 +16531,7 @@
 },
 {
 "t": "la profesión",
-"n": "der Beruf",
+"n": "der Beruf (Berufsbezeichnung)",
 "ex": "¿Cuál es tu profesión?",
 "exN": "Was ist dein Beruf?",
 "pos": "n",
@@ -16566,7 +16568,7 @@
 },
 {
 "t": "el ingreso",
-"n": "das Einkommen; die Einzahlung; die Aufnahme",
+"n": "das Einkommen; die Einzahlung; die Aufnahme (Klinik, Verein)",
 "ex": "Ingresos mensuales.",
 "exN": "Monatliches Einkommen.",
 "pos": "n",
@@ -16574,7 +16576,7 @@
 },
 {
 "t": "interferir",
-"n": "sich einmischen; stören",
+"n": "sich einmischen; stören (Ablauf)",
 "ex": "No interfieras.",
 "exN": "Misch dich nicht ein.",
 "pos": "v"
@@ -16612,7 +16614,7 @@
 },
 {
 "t": "el cohete",
-"n": "die Rakete",
+"n": "die Rakete (Raumfahrt, Silvester)",
 "ex": "Lanzaron un cohete al espacio.",
 "exN": "Sie schossen eine Rakete ins All.",
 "pos": "n",
@@ -16635,7 +16637,7 @@
 },
 {
 "t": "el tejido",
-"n": "der Stoff; das Gewebe",
+"n": "der Stoff (gewebt); das Gewebe",
 "ex": "Un tejido suave.",
 "exN": "Ein weicher Stoff.",
 "pos": "n",
@@ -16721,7 +16723,7 @@
 },
 {
 "t": "el congreso",
-"n": "der Kongress; das Parlament",
+"n": "der Kongress (Tagung); das Parlament",
 "ex": "El Congreso de los Diputados.",
 "exN": "Das spanische Parlament.",
 "pos": "n",
@@ -16817,7 +16819,7 @@
 "words": [
 {
 "t": "el lazo",
-"n": "die Schleife; die Bindung",
+"n": "die Schleife; die Bindung (Freundschaft, Familie)",
 "ex": "Un lazo rojo.",
 "exN": "Eine rote Schleife.",
 "pos": "n",
@@ -16825,7 +16827,7 @@
 },
 {
 "t": "el envío",
-"n": "der Versand; die Sendung",
+"n": "der Versand; die Sendung (Paket)",
 "ex": "Envío gratis.",
 "exN": "Kostenloser Versand.",
 "pos": "n",
@@ -16864,7 +16866,7 @@
 },
 {
 "t": "fanático / fanática",
-"n": "fanatisch; der Fan (m / f)",
+"n": "fanatisch; der Fan (glühend) (m / f)",
 "ex": "Es fanático del fútbol.",
 "exN": "Er ist ein Fußballfanatiker.",
 "pos": "adj"
@@ -16886,7 +16888,7 @@
 },
 {
 "t": "manipular",
-"n": "manipulieren; handhaben",
+"n": "manipulieren; handhaben (mit den Händen)",
 "ex": "No me manipules.",
 "exN": "Manipulier mich nicht.",
 "pos": "v"
@@ -16939,7 +16941,7 @@
 },
 {
 "t": "permanente",
-"n": "dauerhaft; ständig",
+"n": "dauerhaft; ständig (für immer)",
 "ex": "Un contrato permanente.",
 "exN": "Ein unbefristeter Vertrag.",
 "pos": "other"
@@ -17029,7 +17031,7 @@
 },
 {
 "t": "la fama",
-"n": "der Ruhm; der Ruf",
+"n": "der Ruhm (Bekanntheit); der Ruf (Bekanntheit)",
 "ex": "Tiene fama de mentiroso.",
 "exN": "Er gilt als Lügner.",
 "pos": "n",
@@ -17088,7 +17090,7 @@
 },
 {
 "t": "el disfraz",
-"n": "das Kostüm; die Verkleidung",
+"n": "das Kostüm (Karneval); die Verkleidung",
 "ex": "Un disfraz de bruja.",
 "exN": "Ein Hexenkostüm.",
 "pos": "n",
@@ -17103,7 +17105,7 @@
 },
 {
 "t": "la huelga",
-"n": "der Streik",
+"n": "der Streik (allgemein)",
 "ex": "Los trabajadores están en huelga.",
 "exN": "Die Arbeiter streiken.",
 "pos": "n",
@@ -17118,7 +17120,7 @@
 },
 {
 "t": "la feria",
-"n": "die Messe; der Jahrmarkt",
+"n": "die Messe (Ausstellung); der Jahrmarkt",
 "ex": "La Feria de Abril.",
 "exN": "Die Aprilmesse.",
 "pos": "n",
@@ -17164,7 +17166,7 @@
 },
 {
 "t": "la asociación",
-"n": "die Vereinigung; der Verband",
+"n": "die Vereinigung (Verein); der Verband",
 "ex": "Una asociación de vecinos.",
 "exN": "Ein Nachbarschaftsverein.",
 "pos": "n",
@@ -17180,7 +17182,7 @@
 },
 {
 "t": "compensar",
-"n": "ausgleichen; sich lohnen",
+"n": "ausgleichen; sich lohnen (die Mühe)",
 "ex": "No compensa el esfuerzo.",
 "exN": "Die Mühe lohnt sich nicht.",
 "pos": "v"
@@ -17209,7 +17211,7 @@
 },
 {
 "t": "el cubo",
-"n": "der Eimer; der Würfel",
+"n": "der Eimer; der Würfel (Geometrie)",
 "ex": "Un cubo de agua.",
 "exN": "Ein Eimer Wasser.",
 "pos": "n",
@@ -17249,7 +17251,7 @@
 },
 {
 "t": "la facultad",
-"n": "die Fakultät; die Fähigkeit",
+"n": "die Fakultät (Uni); die Fähigkeit (geistig)",
 "ex": "La Facultad de Medicina.",
 "exN": "Die medizinische Fakultät.",
 "pos": "n",
@@ -17257,7 +17259,7 @@
 },
 {
 "t": "semejante",
-"n": "solch; ähnlich",
+"n": "solch (vor dem Nomen); ähnlich (vergleichbar)",
 "ex": "Nunca vi algo semejante.",
 "exN": "So etwas habe ich noch nie gesehen.",
 "pos": "other"
@@ -17340,7 +17342,7 @@
 },
 {
 "t": "corregir",
-"n": "korrigieren; verbessern",
+"n": "korrigieren; verbessern (Fehler)",
 "ex": "Corrígeme si me equivoco.",
 "exN": "Korrigier mich, wenn ich mich irre.",
 "pos": "v"
@@ -17425,7 +17427,7 @@
 },
 {
 "t": "el escuadrón",
-"n": "die Staffel; die Schwadron",
+"n": "die Staffel (Militär); die Schwadron",
 "ex": "Un escuadrón de aviones.",
 "exN": "Eine Fliegerstaffel.",
 "pos": "n",
@@ -17448,7 +17450,7 @@
 },
 {
 "t": "bobo / boba",
-"n": "doof; albern (m / f)",
+"n": "doof; albern (kindisch) (m / f)",
 "ex": "No seas bobo.",
 "exN": "Sei nicht doof.",
 "pos": "adj"
@@ -17507,7 +17509,7 @@
 },
 {
 "t": "constantemente",
-"n": "ständig",
+"n": "ständig (Adverb)",
 "ex": "Me interrumpe constantemente.",
 "exN": "Er unterbricht mich ständig.",
 "pos": "other"
@@ -17538,7 +17540,7 @@
 },
 {
 "t": "calcular",
-"n": "berechnen; schätzen",
+"n": "berechnen; schätzen (überschlagen)",
 "ex": "Calcula el total.",
 "exN": "Rechne die Summe aus.",
 "pos": "v"
@@ -17552,7 +17554,7 @@
 },
 {
 "t": "económico / económica",
-"n": "wirtschaftlich; günstig (m / f)",
+"n": "wirtschaftlich; günstig (sparsam) (m / f)",
 "ex": "Un hotel económico.",
 "exN": "Ein günstiges Hotel.",
 "pos": "adj"
@@ -17605,7 +17607,7 @@
 },
 {
 "t": "la atmósfera",
-"n": "die Atmosphäre",
+"n": "die Atmosphäre (der Erde)",
 "ex": "La atmósfera de la Tierra.",
 "exN": "Die Erdatmosphäre.",
 "pos": "n",
@@ -17627,7 +17629,7 @@
 },
 {
 "t": "invadir",
-"n": "einmarschieren; überfallen",
+"n": "einmarschieren; überfallen (ein Land)",
 "ex": "Invadieron el país.",
 "exN": "Sie marschierten in das Land ein.",
 "pos": "v"
@@ -17731,7 +17733,7 @@
 },
 {
 "t": "evidente",
-"n": "offensichtlich",
+"n": "offensichtlich (Adjektiv)",
 "ex": "Es evidente que miente.",
 "exN": "Es ist offensichtlich, dass er lügt.",
 "pos": "other"
@@ -17790,7 +17792,7 @@
 },
 {
 "t": "implicar",
-"n": "bedeuten; mit sich bringen; verwickeln",
+"n": "bedeuten (zur Folge haben); mit sich bringen; verwickeln (in etwas)",
 "ex": "Esto implica más trabajo.",
 "exN": "Das bedeutet mehr Arbeit.",
 "pos": "v"
@@ -17835,7 +17837,7 @@
 },
 {
 "t": "provenir",
-"n": "stammen (aus)",
+"n": "stammen (aus; Herkunft)",
 "ex": "¿De dónde proviene?",
 "exN": "Woher stammt es?",
 "pos": "v"
@@ -17937,14 +17939,14 @@
 },
 {
 "t": "doblar",
-"n": "falten; abbiegen; synchronisieren",
+"n": "falten; abbiegen (um die Ecke); synchronisieren (Film)",
 "ex": "Dobla la ropa.",
 "exN": "Falte die Wäsche.",
 "pos": "v"
 },
 {
 "t": "la formación",
-"n": "die Ausbildung",
+"n": "die Ausbildung (Schule, Beruf)",
 "ex": "Formación profesional.",
 "exN": "Berufsausbildung.",
 "pos": "n",
@@ -17960,7 +17962,7 @@
 },
 {
 "t": "el azar",
-"n": "der Zufall (Glücksspiel); das Schicksal",
+"n": "der Zufall (Glücksspiel); das Schicksal (blinder Zufall)",
 "ex": "Al azar.",
 "exN": "Zufällig; nach dem Zufallsprinzip.",
 "pos": "n",
@@ -18029,7 +18031,7 @@
 },
 {
 "t": "el comercio",
-"n": "der Handel; das Geschäft",
+"n": "der Handel; das Geschäft (Laden)",
 "ex": "El comercio internacional.",
 "exN": "Der internationale Handel.",
 "pos": "n",
@@ -18127,7 +18129,7 @@
 },
 {
 "t": "la plataforma",
-"n": "die Plattform; der Bahnsteig",
+"n": "die Plattform; der Bahnsteig (Argentinien)",
 "ex": "Una plataforma digital.",
 "exN": "Eine digitale Plattform.",
 "pos": "n",
@@ -18196,7 +18198,7 @@
 },
 {
 "t": "recorrer",
-"n": "durchqueren; bereisen; zurücklegen",
+"n": "durchqueren (ganz bereisen); bereisen; zurücklegen (Strecke)",
 "ex": "Recorrimos todo el país.",
 "exN": "Wir haben das ganze Land bereist.",
 "pos": "v"
@@ -18248,7 +18250,7 @@
 },
 {
 "t": "abusar",
-"n": "missbrauchen; ausnutzen",
+"n": "missbrauchen; ausnutzen (jemanden)",
 "ex": "No abuses de su confianza.",
 "exN": "Nutz sein Vertrauen nicht aus.",
 "pos": "v"
@@ -18308,7 +18310,7 @@
 },
 {
 "t": "la observación",
-"n": "die Beobachtung; die Bemerkung",
+"n": "die Beobachtung; die Bemerkung (Anmerkung)",
 "ex": "Una observación interesante.",
 "exN": "Eine interessante Bemerkung.",
 "pos": "n",
@@ -18338,7 +18340,7 @@
 },
 {
 "t": "la rabia",
-"n": "die Wut; die Tollwut",
+"n": "die Wut (Ärger); die Tollwut",
 "ex": "¡Qué rabia!",
 "exN": "Wie ärgerlich!",
 "pos": "n",
@@ -18430,7 +18432,7 @@
 },
 {
 "t": "la creencia",
-"n": "die Überzeugung; der Glaube",
+"n": "die Überzeugung; der Glaube (an etwas)",
 "ex": "Creencias religiosas.",
 "exN": "Religiöse Überzeugungen.",
 "pos": "n",
@@ -18446,7 +18448,7 @@
 },
 {
 "t": "correctamente",
-"n": "richtig; korrekt (Adverb)",
+"n": "richtig (Adverb); korrekt",
 "ex": "Escríbelo correctamente.",
 "exN": "Schreib es richtig.",
 "pos": "other"
@@ -18504,7 +18506,7 @@
 },
 {
 "t": "el apuro",
-"n": "die Notlage; die Eile",
+"n": "die Notlage; die Eile (Lateinamerika)",
 "ex": "Estoy en un apuro.",
 "exN": "Ich stecke in der Klemme.",
 "pos": "n",
@@ -18528,7 +18530,7 @@
 },
 {
 "t": "transportar",
-"n": "transportieren; befördern",
+"n": "transportieren; befördern (Waren, Personen)",
 "ex": "Transportan mercancías.",
 "exN": "Sie transportieren Waren.",
 "pos": "v"
@@ -18580,7 +18582,7 @@
 },
 {
 "t": "satisfecho / satisfecha",
-"n": "zufrieden; satt (m / f)",
+"n": "zufrieden; satt (nach dem Essen) (m / f)",
 "ex": "Estoy satisfecho con el resultado.",
 "exN": "Ich bin mit dem Ergebnis zufrieden.",
 "pos": "adj"
@@ -18734,14 +18736,14 @@
 },
 {
 "t": "primario / primaria",
-"n": "primär; Grund- (m / f)",
+"n": "primär; Grund- (Schule, Farben) (m / f)",
 "ex": "La escuela primaria.",
 "exN": "Die Grundschule.",
 "pos": "adj"
 },
 {
 "t": "vergonzoso / vergonzosa",
-"n": "beschämend; schüchtern (m / f)",
+"n": "beschämend; schüchtern (schämt sich leicht) (m / f)",
 "ex": "Es vergonzoso.",
 "exN": "Das ist beschämend.",
 "pos": "adj"
@@ -18771,14 +18773,14 @@
 },
 {
 "t": "proporcionar",
-"n": "bereitstellen; liefern",
+"n": "bereitstellen; liefern (Daten, Mittel)",
 "ex": "Nos proporcionaron comida.",
 "exN": "Sie haben uns mit Essen versorgt.",
 "pos": "v"
 },
 {
 "t": "amoroso / amorosa",
-"n": "liebevoll; Liebes- (m / f)",
+"n": "liebevoll (Person); Liebes- (Leben, Beziehung) (m / f)",
 "ex": "Una carta amorosa.",
 "exN": "Ein Liebesbrief.",
 "pos": "adj"
@@ -18792,7 +18794,7 @@
 },
 {
 "t": "el hueco",
-"n": "die Lücke; das Loch; der Hohlraum",
+"n": "die Lücke; das Loch (hohle Stelle); der Hohlraum",
 "ex": "Hay un hueco en la pared.",
 "exN": "In der Wand ist ein Loch.",
 "pos": "n",
@@ -18869,7 +18871,7 @@
 },
 {
 "t": "la cifra",
-"n": "die Zahl; die Ziffer",
+"n": "die Zahl (Statistik, Betrag); die Ziffer",
 "ex": "Cifras oficiales.",
 "exN": "Offizielle Zahlen.",
 "pos": "n",
@@ -18962,7 +18964,7 @@
 },
 {
 "t": "reclamar",
-"n": "reklamieren; fordern",
+"n": "reklamieren; fordern (Anspruch erheben)",
 "ex": "Reclamé el dinero.",
 "exN": "Ich habe das Geld zurückgefordert.",
 "pos": "v"
@@ -19012,7 +19014,7 @@
 },
 {
 "t": "despegar",
-"n": "abheben; starten (Flugzeug)",
+"n": "abheben (Flugzeug); starten (Flugzeug)",
 "ex": "El avión despega a las diez.",
 "exN": "Das Flugzeug startet um zehn.",
 "pos": "v"
@@ -19062,7 +19064,7 @@
 },
 {
 "t": "inclinarse",
-"n": "sich neigen; sich bücken",
+"n": "sich neigen; sich bücken (vorbeugen)",
 "ex": "Se inclinó hacia adelante.",
 "exN": "Er beugte sich vor.",
 "pos": "v"
@@ -19115,7 +19117,7 @@
 },
 {
 "t": "el aficionado / la aficionada",
-"n": "der Fan; der Amateur (m / f)",
+"n": "der Fan (Anhänger); der Amateur (Hobby) (m / f)",
 "ex": "Es aficionado al teatro.",
 "exN": "Er ist Theaterliebhaber.",
 "pos": "n"
@@ -19143,7 +19145,7 @@
 },
 {
 "t": "retirado / retirada",
-"n": "im Ruhestand; abgelegen (m / f)",
+"n": "im Ruhestand; abgelegen (Ort) (m / f)",
 "ex": "Un profesor retirado.",
 "exN": "Ein pensionierter Lehrer.",
 "pos": "adj"
@@ -19188,14 +19190,14 @@
 },
 {
 "t": "el obrero / la obrera",
-"n": "der Arbeiter / die Arbeiterin (m / f)",
+"n": "der Arbeiter / die Arbeiterin (Fabrik, Bau) (m / f)",
 "ex": "Los obreros construyen el puente.",
 "exN": "Die Arbeiter bauen die Brücke.",
 "pos": "n"
 },
 {
 "t": "comentar",
-"n": "kommentieren; erwähnen",
+"n": "kommentieren; erwähnen (eine Bemerkung machen)",
 "ex": "Me comentó que se mudaba.",
 "exN": "Er erwähnte, dass er umzieht.",
 "pos": "v"
@@ -19210,7 +19212,7 @@
 },
 {
 "t": "la sierra",
-"n": "die Säge; das Gebirge",
+"n": "die Säge; das Gebirge (Bergkette)",
 "ex": "La Sierra Nevada.",
 "exN": "Die Sierra Nevada.",
 "pos": "n",
@@ -19233,7 +19235,7 @@
 },
 {
 "t": "regular",
-"n": "regulieren; normal; mittelmäßig",
+"n": "regulieren; normal (gleichmäßig); mittelmäßig",
 "ex": "¿Qué tal? —Regular.",
 "exN": "Wie geht's? — Geht so.",
 "pos": "v"
@@ -19324,7 +19326,7 @@
 },
 {
 "t": "legítimo / legítima",
-"n": "rechtmäßig; echt (m / f)",
+"n": "rechtmäßig; echt (kein Nachgemachtes) (m / f)",
 "ex": "El dueño legítimo.",
 "exN": "Der rechtmäßige Besitzer.",
 "pos": "adj"
@@ -19453,7 +19455,7 @@
 },
 {
 "t": "la recuperación",
-"n": "die Erholung; die Genesung",
+"n": "die Erholung (nach Krankheit, Krise); die Genesung",
 "ex": "Una recuperación rápida.",
 "exN": "Eine schnelle Genesung.",
 "pos": "n",
@@ -19461,7 +19463,7 @@
 },
 {
 "t": "el paro",
-"n": "die Arbeitslosigkeit (Spanien); der Streik",
+"n": "die Arbeitslosigkeit (Spanien); der Streik (Arbeitsniederlegung)",
 "ex": "Estoy en el paro.",
 "exN": "Ich bin arbeitslos.",
 "pos": "n",
@@ -19546,14 +19548,14 @@
 },
 {
 "t": "estricto / estricta",
-"n": "streng (m / f)",
+"n": "streng (mit Regeln) (m / f)",
 "ex": "Una profesora estricta.",
 "exN": "Eine strenge Lehrerin.",
 "pos": "adj"
 },
 {
 "t": "la audición",
-"n": "das Vorsingen; das Casting; das Gehör",
+"n": "das Vorsingen; das Casting; das Gehör (Fachwort)",
 "ex": "Tengo una audición mañana.",
 "exN": "Ich habe morgen ein Vorsprechen.",
 "pos": "n",
@@ -19660,7 +19662,7 @@
 },
 {
 "t": "la asistencia",
-"n": "die Teilnahme; die Hilfe",
+"n": "die Teilnahme; die Hilfe (Unterstützung)",
 "ex": "Asistencia técnica.",
 "exN": "Technischer Support.",
 "pos": "n",
@@ -19668,7 +19670,7 @@
 },
 {
 "t": "definitivo / definitiva",
-"n": "endgültig (m / f)",
+"n": "endgültig (Adjektiv) (m / f)",
 "ex": "Es la versión definitiva.",
 "exN": "Es ist die endgültige Version.",
 "pos": "adj"
@@ -19824,14 +19826,14 @@
 },
 {
 "t": "ascender",
-"n": "aufsteigen; befördern",
+"n": "aufsteigen; befördern (im Beruf)",
 "ex": "Lo ascendieron a jefe.",
 "exN": "Er wurde zum Chef befördert.",
 "pos": "v"
 },
 {
 "t": "pararse",
-"n": "stehen bleiben; (Lateinamerika) aufstehen",
+"n": "stehen bleiben (kurzes Wort); (Lateinamerika) aufstehen",
 "ex": "Párate derecho.",
 "exN": "Steh gerade.",
 "pos": "v"
@@ -19882,7 +19884,7 @@
 },
 {
 "t": "sereno / serena",
-"n": "gelassen; ruhig (m / f)",
+"n": "gelassen; ruhig (innerlich) (m / f)",
 "ex": "Mantente sereno.",
 "exN": "Bleib gelassen.",
 "pos": "adj"
@@ -19896,7 +19898,7 @@
 },
 {
 "t": "estándar",
-"n": "Standard-; üblich",
+"n": "Standard-; üblich (genormt)",
 "ex": "Un tamaño estándar.",
 "exN": "Eine Standardgröße.",
 "pos": "v"
@@ -19910,14 +19912,14 @@
 },
 {
 "t": "entusiasmar",
-"n": "begeistern",
+"n": "begeistern (jemanden)",
 "ex": "La idea me entusiasma.",
 "exN": "Die Idee begeistert mich.",
 "pos": "v"
 },
 {
 "t": "cómico / cómica",
-"n": "komisch; lustig (m / f)",
+"n": "komisch; lustig (zum Lachen) (m / f)",
 "ex": "Una situación cómica.",
 "exN": "Eine komische Situation.",
 "pos": "adj"
@@ -20001,7 +20003,7 @@
 },
 {
 "t": "el afecto",
-"n": "die Zuneigung",
+"n": "die Zuneigung (Gefühl für jemanden)",
 "ex": "Con mucho afecto.",
 "exN": "Mit viel Zuneigung.",
 "pos": "n",
@@ -20101,7 +20103,7 @@
 },
 {
 "t": "desviar",
-"n": "umleiten; ablenken",
+"n": "umleiten; ablenken (vom Weg)",
 "ex": "Desviaron el tráfico.",
 "exN": "Der Verkehr wurde umgeleitet.",
 "pos": "v"
@@ -20124,7 +20126,7 @@
 },
 {
 "t": "el oficio",
-"n": "das Handwerk; der Beruf",
+"n": "das Handwerk; der Beruf (handwerklich)",
 "ex": "Aprendió el oficio de su padre.",
 "exN": "Er lernte das Handwerk seines Vaters.",
 "pos": "n",
@@ -20194,7 +20196,7 @@
 },
 {
 "t": "severo / severa",
-"n": "streng; schwer (m / f)",
+"n": "streng; schwer (Strafe, Schaden) (m / f)",
 "ex": "Un castigo severo.",
 "exN": "Eine strenge Strafe.",
 "pos": "adj"
@@ -20277,7 +20279,7 @@
 },
 {
 "t": "el varón",
-"n": "der Mann (männlich, förmlich); der Junge",
+"n": "der Mann (männlich, förmlich); der Junge (Geschlecht)",
 "ex": "Tienen dos hijos varones.",
 "exN": "Sie haben zwei Söhne.",
 "pos": "n",
@@ -20368,7 +20370,7 @@
 },
 {
 "t": "asaltar",
-"n": "überfallen",
+"n": "überfallen (ausrauben)",
 "ex": "Asaltaron una tienda.",
 "exN": "Sie haben einen Laden überfallen.",
 "pos": "v"
@@ -20443,7 +20445,7 @@
 },
 {
 "t": "agacharse",
-"n": "sich bücken; sich ducken",
+"n": "sich bücken (in die Knie); sich ducken",
 "ex": "¡Agáchate!",
 "exN": "Duck dich!",
 "pos": "v"
@@ -20565,7 +20567,7 @@
 },
 {
 "t": "el recorrido",
-"n": "die Strecke; der Rundgang",
+"n": "die Strecke (zurückgelegt); der Rundgang",
 "ex": "Un recorrido por la ciudad.",
 "exN": "Ein Stadtrundgang.",
 "pos": "n",
@@ -20613,7 +20615,7 @@
 },
 {
 "t": "el vínculo",
-"n": "die Bindung; die Verbindung; der Link",
+"n": "die Bindung (enge Beziehung); die Verbindung (Beziehung); der Link (im Internet)",
 "ex": "Un vínculo fuerte.",
 "exN": "Eine starke Bindung.",
 "pos": "n",
@@ -20621,7 +20623,7 @@
 },
 {
 "t": "el bus",
-"n": "der Bus",
+"n": "der Bus (kurz)",
 "ex": "Tomamos el bus.",
 "exN": "Wir nehmen den Bus.",
 "pos": "n",
@@ -20637,7 +20639,7 @@
 },
 {
 "t": "sentimental",
-"n": "sentimental; Liebes-",
+"n": "sentimental; Liebes- (gefühlsmäßig)",
 "ex": "Una vida sentimental complicada.",
 "exN": "Ein kompliziertes Liebesleben.",
 "pos": "other"
@@ -20713,7 +20715,7 @@
 },
 {
 "t": "la furia",
-"n": "die Wut; der Zorn",
+"n": "die Wut (rasend); der Zorn",
 "ex": "Con furia.",
 "exN": "Voller Wut.",
 "pos": "n",
@@ -20751,7 +20753,7 @@
 },
 {
 "t": "la sustancia",
-"n": "die Substanz; der Stoff",
+"n": "die Substanz; der Stoff (chemisch)",
 "ex": "Una sustancia tóxica.",
 "exN": "Ein giftiger Stoff.",
 "pos": "n",
@@ -20759,14 +20761,14 @@
 },
 {
 "t": "espléndido / espléndida",
-"n": "prächtig; großzügig (m / f)",
+"n": "prächtig; großzügig (glanzvoll) (m / f)",
 "ex": "Un día espléndido.",
 "exN": "Ein prächtiger Tag.",
 "pos": "adj"
 },
 {
 "t": "la bandeja",
-"n": "das Tablett",
+"n": "das Tablett (allgemein)",
 "ex": "Trae la bandeja.",
 "exN": "Bring das Tablett.",
 "pos": "n",
@@ -20942,7 +20944,7 @@
 },
 {
 "t": "la manada",
-"n": "das Rudel; die Herde",
+"n": "das Rudel; die Herde (wilde Tiere)",
 "ex": "Una manada de lobos.",
 "exN": "Ein Wolfsrudel.",
 "pos": "n",
@@ -20957,7 +20959,7 @@
 },
 {
 "t": "intelectual",
-"n": "intellektuell; geistig",
+"n": "intellektuell; geistig (Arbeit, Leistung)",
 "ex": "Un trabajo intelectual.",
 "exN": "Eine geistige Arbeit.",
 "pos": "other"
@@ -21011,7 +21013,7 @@
 },
 {
 "t": "la convención",
-"n": "die Konvention; der Kongress",
+"n": "die Konvention; der Kongress (z. B. einer Partei)",
 "ex": "La Convención de Ginebra.",
 "exN": "Die Genfer Konvention.",
 "pos": "n",
@@ -21019,7 +21021,7 @@
 },
 {
 "t": "valorar",
-"n": "schätzen; bewerten",
+"n": "schätzen (Wert erkennen); bewerten",
 "ex": "Valoro tu opinión.",
 "exN": "Ich schätze deine Meinung.",
 "pos": "v"
@@ -21040,7 +21042,7 @@
 },
 {
 "t": "la categoría",
-"n": "die Kategorie; das Niveau",
+"n": "die Kategorie; das Niveau (Rang)",
 "ex": "Un hotel de primera categoría.",
 "exN": "Ein erstklassiges Hotel.",
 "pos": "n",
@@ -21064,7 +21066,7 @@
 },
 {
 "t": "rudo / ruda",
-"n": "grob; rau (m / f)",
+"n": "grob; rau (unsanft) (m / f)",
 "ex": "Un hombre rudo.",
 "exN": "Ein rauer Mann.",
 "pos": "adj"
@@ -21130,7 +21132,7 @@
 },
 {
 "t": "el gallo",
-"n": "der Hahn",
+"n": "der Hahn (Tier)",
 "ex": "Canta el gallo.",
 "exN": "Der Hahn kräht.",
 "pos": "n",
@@ -21174,7 +21176,7 @@
 },
 {
 "t": "frito / frita",
-"n": "frittiert; gebraten (m / f)",
+"n": "frittiert; gebraten (in Öl) (m / f)",
 "ex": "Huevos fritos.",
 "exN": "Spiegeleier.",
 "pos": "adj"
@@ -21224,7 +21226,7 @@
 },
 {
 "t": "el pacto",
-"n": "der Pakt; die Abmachung",
+"n": "der Pakt; die Abmachung (Bündnis)",
 "ex": "Hicimos un pacto.",
 "exN": "Wir haben einen Pakt geschlossen.",
 "pos": "n",
@@ -21232,14 +21234,14 @@
 },
 {
 "t": "el funcionario / la funcionaria",
-"n": "der Beamte / die Beamtin (m / f)",
+"n": "der Beamte / die Beamtin (Verwaltung) (m / f)",
 "ex": "Es funcionario del Estado.",
 "exN": "Er ist Staatsbeamter.",
 "pos": "n"
 },
 {
 "t": "conveniente",
-"n": "günstig; ratsam",
+"n": "günstig (passend); ratsam",
 "ex": "Es conveniente reservar.",
 "exN": "Es ist ratsam zu reservieren.",
 "pos": "other"
@@ -21275,7 +21277,7 @@
 },
 {
 "t": "el enlace",
-"n": "der Link; die Verbindung; die Trauung",
+"n": "der Link (Internet); die Verbindung (Verkehr, Chemie); die Trauung",
 "ex": "Mándame el enlace.",
 "exN": "Schick mir den Link.",
 "pos": "n",
@@ -21283,7 +21285,7 @@
 },
 {
 "t": "afrontar",
-"n": "sich stellen; bewältigen",
+"n": "sich stellen (einer Schwierigkeit); bewältigen",
 "ex": "Hay que afrontar los problemas.",
 "exN": "Man muss sich den Problemen stellen.",
 "pos": "v"
@@ -21311,7 +21313,7 @@
 },
 {
 "t": "definir",
-"n": "definieren; festlegen",
+"n": "definieren; festlegen (genau beschreiben)",
 "ex": "¿Cómo lo definirías?",
 "exN": "Wie würdest du es definieren?",
 "pos": "v"
@@ -21354,7 +21356,7 @@
 "words": [
 {
 "t": "el internado",
-"n": "das Internat",
+"n": "das Internat (allgemein)",
 "pos": "n",
 "ex": "Óscar vive en un internado en Sarriá.",
 "exN": "Óscar lebt in einem Internat in Sarrià.",
@@ -21362,7 +21364,7 @@
 },
 {
 "t": "escaparse",
-"n": "sich davonschleichen; abhauen",
+"n": "sich davonschleichen; abhauen (ausbüxen)",
 "pos": "v",
 "ex": "Óscar se escapaba del internado cada tarde.",
 "exN": "Óscar schlich sich jeden Nachmittag aus dem Internat."
@@ -21384,7 +21386,7 @@
 },
 {
 "t": "la mansión",
-"n": "die Villa; das Herrenhaus",
+"n": "die Villa (sehr groß); das Herrenhaus",
 "pos": "n",
 "ex": "La mansión parecía abandonada.",
 "exN": "Die Villa wirkte verlassen.",
@@ -21431,7 +21433,7 @@
 },
 {
 "t": "el cuadro",
-"n": "das Gemälde",
+"n": "das Gemälde (Bild an der Wand)",
 "pos": "n",
 "ex": "Los cuadros estaban cubiertos de polvo.",
 "exN": "Die Gemälde waren mit Staub bedeckt.",
@@ -21511,7 +21513,7 @@
 },
 {
 "t": "seguir",
-"n": "folgen",
+"n": "folgen; weitermachen",
 "pos": "v",
 "ex": "Decidieron seguir a la mujer.",
 "exN": "Sie beschlossen, der Frau zu folgen."
@@ -21542,7 +21544,7 @@
 },
 {
 "t": "el muñeco",
-"n": "die Puppe",
+"n": "die Puppe (männliche Figur)",
 "pos": "n",
 "ex": "Encontraron un muñeco de madera roto.",
 "exN": "Sie fanden eine kaputte Holzpuppe.",
@@ -21566,7 +21568,7 @@
 },
 {
 "t": "la fotografía",
-"n": "die Fotografie; das Foto",
+"n": "die Fotografie; das Foto (langes Wort)",
 "pos": "n",
 "ex": "Las fotografías mostraban personas deformes.",
 "exN": "Die Fotos zeigten entstellte Menschen.",
@@ -21598,7 +21600,7 @@
 },
 {
 "t": "la empresa",
-"n": "das Unternehmen",
+"n": "das Unternehmen (Firma)",
 "pos": "n",
 "ex": "La empresa se hizo rica muy rápido.",
 "exN": "Das Unternehmen wurde sehr schnell reich.",
@@ -21709,7 +21711,7 @@
 },
 {
 "t": "el tejado",
-"n": "das Dach",
+"n": "das Dach (außen, mit Ziegeln)",
 "pos": "n",
 "ex": "Corrieron por el tejado bajo la lluvia.",
 "exN": "Sie rannten im Regen über das Dach.",
@@ -21875,7 +21877,7 @@
 },
 {
 "t": "extraño / extraña",
-"n": "seltsam; fremd (m / f)",
+"n": "seltsam (befremdlich); fremd (m / f)",
 "pos": "adj",
 "ex": "Pasaban cosas extrañas en el barrio.",
 "exN": "Im Viertel geschahen seltsame Dinge."
@@ -21889,7 +21891,7 @@
 },
 {
 "t": "el misterio",
-"n": "das Rätsel; das Geheimnis",
+"n": "das Rätsel; das Geheimnis (Unerklärliches)",
 "pos": "n",
 "ex": "Juntos resolvieron el misterio.",
 "exN": "Gemeinsam lösten sie das Rätsel.",
@@ -21943,7 +21945,7 @@
 },
 {
 "t": "el secreto",
-"n": "das Geheimnis",
+"n": "das Geheimnis (nicht weitersagen)",
 "pos": "n",
 "ex": "Germán guardaba un secreto terrible.",
 "exN": "Germán hütete ein schreckliches Geheimnis.",
@@ -21967,7 +21969,7 @@
 },
 {
 "t": "el destino",
-"n": "das Schicksal",
+"n": "das Schicksal (Vorherbestimmung)",
 "pos": "n",
 "ex": "Nadie puede cambiar su destino.",
 "exN": "Niemand kann sein Schicksal ändern.",
@@ -21996,14 +21998,14 @@
 },
 {
 "t": "mudarse",
-"n": "umziehen",
+"n": "umziehen (in eine andere Wohnung)",
 "pos": "v",
 "ex": "Se mudaron muchas veces antes de Mango Street.",
 "exN": "Vor der Mango Street sind sie oft umgezogen."
 },
 {
 "t": "el barrio",
-"n": "das Viertel",
+"n": "das Viertel (Stadtteil)",
 "pos": "n",
 "ex": "En el barrio todos se conocen.",
 "exN": "Im Viertel kennen sich alle.",
@@ -22051,7 +22053,7 @@
 },
 {
 "t": "el techo",
-"n": "das Dach; die Decke",
+"n": "das Dach; die Decke (im Zimmer)",
 "pos": "n",
 "ex": "Desde el techo se ve todo el barrio.",
 "exN": "Vom Dach aus sieht man das ganze Viertel.",
@@ -22089,7 +22091,7 @@
 },
 {
 "t": "significar",
-"n": "bedeuten",
+"n": "bedeuten (Wort, Zeichen)",
 "pos": "v",
 "ex": "En inglés su nombre significa esperanza.",
 "exN": "Auf Englisch bedeutet ihr Name Hoffnung."
@@ -22159,7 +22161,7 @@
 },
 {
 "t": "el tacón",
-"n": "der Absatz",
+"n": "der Absatz (am Schuh)",
 "pos": "n",
 "ex": "Caminaron por la calle con tacones altos.",
 "exN": "Sie liefen mit hohen Absätzen die Straße entlang.",
@@ -22167,7 +22169,7 @@
 },
 {
 "t": "la tienda",
-"n": "der Laden",
+"n": "der Laden (Geschäft)",
 "pos": "n",
 "ex": "En la tienda de segunda mano todo es viejo.",
 "exN": "Im Secondhandladen ist alles alt.",
@@ -22275,14 +22277,14 @@
 },
 {
 "t": "ganar",
-"n": "verdienen",
+"n": "verdienen (Geld)",
 "pos": "v",
 "ex": "Gana poco dinero, pero ayuda en casa.",
 "exN": "Sie verdient wenig, hilft aber zu Hause."
 },
 {
 "t": "pobre",
-"n": "arm",
+"n": "arm (ohne Geld)",
 "pos": "adj",
 "ex": "La familia es pobre, pero tiene sueños.",
 "exN": "Die Familie ist arm, hat aber Träume."
@@ -22379,7 +22381,7 @@
 },
 {
 "t": "el chico",
-"n": "der Junge",
+"n": "der Junge (kurzes Wort)",
 "pos": "n",
 "ex": "Marin espera a que un chico la saque de allí.",
 "exN": "Marin wartet darauf, dass ein Junge sie dort herausholt.",
@@ -22451,7 +22453,7 @@
 },
 {
 "t": "la llave",
-"n": "der Schlüssel",
+"n": "der Schlüssel (für die Tür)",
 "pos": "n",
 "ex": "Su madre guardaba la llave de la casa.",
 "exN": "Ihre Mutter bewahrte den Hausschlüssel auf.",
@@ -22475,7 +22477,7 @@
 },
 {
 "t": "el piso",
-"n": "der Stock; der Fußboden",
+"n": "der Stock (Etage); der Fußboden",
 "pos": "n",
 "ex": "Antes vivían en el tercer piso.",
 "exN": "Früher wohnten sie im dritten Stock.",
@@ -22492,7 +22494,7 @@
 },
 {
 "t": "el dueño",
-"n": "der Besitzer; der Vermieter",
+"n": "der Besitzer; der Vermieter (Eigentümer)",
 "pos": "n",
 "ex": "El dueño no arreglaba nada.",
 "exN": "Der Vermieter reparierte nichts.",
@@ -22596,7 +22598,7 @@
 },
 {
 "t": "la mudanza",
-"n": "der Umzug",
+"n": "der Umzug (Wohnungswechsel)",
 "pos": "n",
 "ex": "Después de la mudanza todo era nuevo.",
 "exN": "Nach dem Umzug war alles neu.",
@@ -22673,7 +22675,7 @@
 },
 {
 "t": "la alacena",
-"n": "die Abstellkammer; der Schrank",
+"n": "die Abstellkammer; der Schrank (für Vorräte)",
 "pos": "n",
 "ex": "Harry dormía en la alacena debajo de la escalera.",
 "exN": "Harry schlief im Schrank unter der Treppe.",
@@ -22697,7 +22699,7 @@
 },
 {
 "t": "la tarta",
-"n": "der Kuchen; die Torte",
+"n": "der Kuchen (Spanien); die Torte",
 "pos": "n",
 "ex": "La tarta decía «Feliz cumpleaños, Harry».",
 "exN": "Auf dem Kuchen stand „Alles Gute zum Geburtstag, Harry“.",
@@ -22713,7 +22715,7 @@
 },
 {
 "t": "el sobre",
-"n": "der Umschlag",
+"n": "der Umschlag (für Briefe)",
 "pos": "n",
 "ex": "El sobre tenía tinta verde.",
 "exN": "Der Umschlag war mit grüner Tinte beschriftet.",
@@ -22729,7 +22731,7 @@
 },
 {
 "t": "el rayo",
-"n": "der Blitz",
+"n": "der Blitz (Gewitter)",
 "pos": "n",
 "ex": "La cicatriz tiene forma de rayo.",
 "exN": "Die Narbe hat die Form eines Blitzes.",
@@ -22761,7 +22763,7 @@
 },
 {
 "t": "la serpiente",
-"n": "die Schlange",
+"n": "die Schlange (Tier)",
 "pos": "n",
 "ex": "La serpiente le guiñó un ojo.",
 "exN": "Die Schlange zwinkerte ihm zu.",
@@ -22825,7 +22827,7 @@
 },
 {
 "t": "la túnica",
-"n": "der Umhang; die Robe",
+"n": "der Umhang (langes Gewand); die Robe",
 "pos": "n",
 "ex": "Todos los alumnos llevan túnica negra.",
 "exN": "Alle Schüler tragen einen schwarzen Umhang.",
@@ -22841,7 +22843,7 @@
 },
 {
 "t": "el banco",
-"n": "die Bank",
+"n": "die Bank (Geld)",
 "pos": "n",
 "ex": "Gringotts es el banco de los magos.",
 "exN": "Gringotts ist die Bank der Zauberer.",
@@ -22857,7 +22859,7 @@
 },
 {
 "t": "la cámara",
-"n": "das Verlies; die Kammer",
+"n": "das Verlies; die Kammer (gleiches Wort wie „die Kamera“)",
 "pos": "n",
 "ex": "Hagrid sacó un paquete de la cámara 713.",
 "exN": "Hagrid holte ein Päckchen aus Verlies 713.",
@@ -22865,7 +22867,7 @@
 },
 {
 "t": "el andén",
-"n": "der Bahnsteig",
+"n": "der Bahnsteig (allgemein)",
 "pos": "n",
 "ex": "El tren sale del andén nueve y tres cuartos.",
 "exN": "Der Zug fährt von Gleis neundreiviertel ab.",
@@ -22905,7 +22907,7 @@
 },
 {
 "t": "el colegio",
-"n": "die Schule; das Internat",
+"n": "die Schule; das Internat (Hogwarts)",
 "pos": "n",
 "ex": "Hogwarts es un colegio de magia.",
 "exN": "Hogwarts ist eine Zauberschule.",
@@ -22913,7 +22915,7 @@
 },
 {
 "t": "el castillo",
-"n": "das Schloss",
+"n": "das Schloss (Burg)",
 "pos": "n",
 "ex": "El castillo tiene cientos de pasillos.",
 "exN": "Das Schloss hat Hunderte von Gängen.",
@@ -22929,7 +22931,7 @@
 },
 {
 "t": "el profesor",
-"n": "der Lehrer; der Professor",
+"n": "der Lehrer (weiterführende Schule); der Professor",
 "pos": "n",
 "ex": "El profesor Snape no soporta a Harry.",
 "exN": "Professor Snape kann Harry nicht ausstehen.",
@@ -23001,7 +23003,7 @@
 },
 {
 "t": "el encantamiento",
-"n": "die Verzauberung; der Zauber",
+"n": "die Verzauberung; der Zauber (das Verzaubern)",
 "pos": "n",
 "ex": "Practicaron un encantamiento para hacer volar plumas.",
 "exN": "Sie übten einen Zauber, um Federn fliegen zu lassen.",
@@ -23009,7 +23011,7 @@
 },
 {
 "t": "la pluma",
-"n": "die Feder",
+"n": "die Feder (Vogel, zum Schreiben)",
 "pos": "n",
 "ex": "La pluma flotó en el aire.",
 "exN": "Die Feder schwebte in der Luft.",
@@ -23041,7 +23043,7 @@
 },
 {
 "t": "el castigo",
-"n": "die Strafarbeit; die Strafe",
+"n": "die Strafarbeit; die Strafe (für Fehlverhalten)",
 "pos": "n",
 "ex": "Su castigo fue entrar en el bosque de noche.",
 "exN": "Ihre Strafarbeit war, nachts in den Wald zu gehen.",
@@ -23081,7 +23083,7 @@
 },
 {
 "t": "la contraseña",
-"n": "das Passwort",
+"n": "das Passwort (zum Einloggen)",
 "pos": "n",
 "ex": "Sin contraseña no puedes entrar.",
 "exN": "Ohne Passwort kommst du nicht hinein.",
@@ -23089,7 +23091,7 @@
 },
 {
 "t": "el retrato",
-"n": "das Porträt; das Bild",
+"n": "das Porträt; das Bild (von einer Person)",
 "pos": "n",
 "ex": "La señora gorda del retrato pide la contraseña.",
 "exN": "Die fette Dame im Porträt fragt nach dem Passwort.",
@@ -23221,7 +23223,7 @@
 },
 {
 "t": "el bosque",
-"n": "der Wald",
+"n": "der Wald (Bäume)",
 "pos": "n",
 "ex": "El bosque prohibido da mucho miedo.",
 "exN": "Der Verbotene Wald ist unheimlich.",
@@ -23276,7 +23278,7 @@
 },
 {
 "t": "la llave",
-"n": "der Schlüssel",
+"n": "der Schlüssel (für die Tür)",
 "pos": "n",
 "ex": "Las llaves volaban como pájaros.",
 "exN": "Die Schlüssel flogen wie Vögel.",
@@ -23292,7 +23294,7 @@
 },
 {
 "t": "el valor",
-"n": "der Mut",
+"n": "der Mut (Tapferkeit)",
 "pos": "n",
 "ex": "Neville demostró mucho valor.",
 "exN": "Neville bewies viel Mut.",
@@ -23300,7 +23302,7 @@
 },
 {
 "t": "valiente",
-"n": "mutig",
+"n": "mutig (tapfer)",
 "pos": "adj",
 "ex": "Los de Gryffindor son valientes.",
 "exN": "Gryffindors sind mutig."
@@ -23358,7 +23360,7 @@
 },
 {
 "t": "el rebaño",
-"n": "die Herde",
+"n": "die Herde (Schafe)",
 "pos": "n",
 "ex": "Santiago vendió su rebaño para poder viajar.",
 "exN": "Santiago verkaufte seine Herde, um reisen zu können.",
@@ -23374,7 +23376,7 @@
 },
 {
 "t": "el pasto",
-"n": "die Weide; das Gras",
+"n": "die Weide; das Gras (Viehfutter)",
 "pos": "n",
 "ex": "Buscamos un buen pasto para los animales.",
 "exN": "Wir suchen eine gute Weide für die Tiere.",
@@ -23421,7 +23423,7 @@
 },
 {
 "t": "la gitana",
-"n": "die Wahrsagerin; die Roma-Frau",
+"n": "die Wahrsagerin (im Buch); die Roma-Frau",
 "pos": "n",
 "ex": "La gitana le leyó la mano.",
 "exN": "Die Wahrsagerin las ihm aus der Hand.",
@@ -23459,7 +23461,7 @@
 },
 {
 "t": "el barco",
-"n": "das Schiff",
+"n": "das Schiff (auf dem Wasser)",
 "pos": "n",
 "ex": "Tomó un barco para cruzar el estrecho.",
 "exN": "Er nahm ein Schiff, um die Meerenge zu überqueren.",
@@ -23467,7 +23469,7 @@
 },
 {
 "t": "cruzar",
-"n": "überqueren",
+"n": "überqueren (Straße, Fluss)",
 "pos": "v",
 "ex": "Hay que cruzar el desierto.",
 "exN": "Man muss die Wüste durchqueren."
@@ -23506,7 +23508,7 @@
 },
 {
 "t": "el rumbo",
-"n": "die Richtung; der Kurs",
+"n": "die Richtung (Kurs); der Kurs (Schiff, Reise)",
 "pos": "n",
 "ex": "Perdimos el rumbo durante la tormenta.",
 "exN": "Während des Sturms haben wir die Richtung verloren.",
@@ -23522,7 +23524,7 @@
 },
 {
 "t": "la meta",
-"n": "das Ziel",
+"n": "das Ziel (das man erreichen will; Ziellinie)",
 "pos": "n",
 "ex": "Cada paso lo acerca a su meta.",
 "exN": "Jeder Schritt bringt ihn seinem Ziel näher.",
@@ -23639,7 +23641,7 @@
 },
 {
 "t": "la tormenta",
-"n": "der Sturm",
+"n": "der Sturm (Gewitter)",
 "pos": "n",
 "ex": "Una tormenta de arena se acercaba.",
 "exN": "Ein Sandsturm zog auf.",
@@ -23647,7 +23649,7 @@
 },
 {
 "t": "el pozo",
-"n": "der Brunnen",
+"n": "der Brunnen (zum Wasserholen)",
 "pos": "n",
 "ex": "Las mujeres sacan agua del pozo.",
 "exN": "Die Frauen holen Wasser aus dem Brunnen.",
@@ -23687,7 +23689,7 @@
 },
 {
 "t": "la tienda",
-"n": "das Zelt; der Laden",
+"n": "das Zelt; der Laden (Geschäft)",
 "pos": "n",
 "ex": "Pasaron la noche en una tienda.",
 "exN": "Sie verbrachten die Nacht in einem Zelt.",
@@ -23695,7 +23697,7 @@
 },
 {
 "t": "el mercader",
-"n": "der Händler",
+"n": "der Händler (früher)",
 "pos": "n",
 "ex": "El mercader de cristales le dio trabajo a Santiago.",
 "exN": "Der Kristallwarenhändler gab Santiago Arbeit.",
@@ -23703,7 +23705,7 @@
 },
 {
 "t": "el comerciante",
-"n": "der Kaufmann",
+"n": "der Kaufmann (heute)",
 "pos": "n",
 "ex": "El comerciante soñaba con ir a La Meca, pero tenía miedo.",
 "exN": "Der Kaufmann träumte von Mekka, hatte aber Angst.",
@@ -23711,7 +23713,7 @@
 },
 {
 "t": "el cristal",
-"n": "das Kristall; das Glas",
+"n": "das Kristall; das Glas (Scheibe)",
 "pos": "n",
 "ex": "Limpió todos los cristales de la tienda.",
 "exN": "Er putzte alle Kristallgläser im Laden.",
@@ -23726,7 +23728,7 @@
 },
 {
 "t": "ganar",
-"n": "verdienen; gewinnen",
+"n": "verdienen (Geld); gewinnen",
 "pos": "v",
 "ex": "Trabajó un año para ganar dinero.",
 "exN": "Er arbeitete ein Jahr, um Geld zu verdienen."
@@ -23772,7 +23774,7 @@
 },
 {
 "t": "el idioma",
-"n": "die Sprache",
+"n": "die Sprache (eines Landes)",
 "pos": "n",
 "ex": "No hablaba el idioma del país.",
 "exN": "Er sprach die Sprache des Landes nicht.",
@@ -23882,7 +23884,7 @@
 },
 {
 "t": "el destino",
-"n": "das Schicksal; das Ziel",
+"n": "das Schicksal (Vorherbestimmung); das Ziel (einer Reise)",
 "pos": "n",
 "ex": "Nadie puede escapar de su destino.",
 "exN": "Niemand kann seinem Schicksal entkommen.",
@@ -23906,7 +23908,7 @@
 },
 {
 "t": "la señal",
-"n": "das Zeichen",
+"n": "das Zeichen (Signal, Hinweis)",
 "pos": "n",
 "ex": "Aprende a leer las señales.",
 "exN": "Lerne, die Zeichen zu lesen.",
@@ -23977,14 +23979,14 @@
 },
 {
 "t": "escuchar",
-"n": "zuhören; hören auf",
+"n": "zuhören; hören auf (jemanden)",
 "pos": "v",
 "ex": "Aprendió a escuchar al desierto.",
 "exN": "Er lernte, der Wüste zuzuhören."
 },
 {
 "t": "el valor",
-"n": "der Mut; der Wert",
+"n": "der Mut (Tapferkeit); der Wert",
 "pos": "n",
 "ex": "Hace falta valor para seguir un sueño.",
 "exN": "Es braucht Mut, einem Traum zu folgen.",
@@ -24000,7 +24002,7 @@
 },
 {
 "t": "fracasar",
-"n": "scheitern",
+"n": "scheitern (keinen Erfolg haben)",
 "pos": "v",
 "ex": "No tengas miedo de fracasar.",
 "exN": "Hab keine Angst zu scheitern."
@@ -24030,7 +24032,7 @@
 },
 {
 "t": "la fe",
-"n": "der Glaube",
+"n": "der Glaube (Religion)",
 "pos": "n",
 "ex": "Sin fe no hay camino.",
 "exN": "Ohne Glauben gibt es keinen Weg.",
@@ -24053,7 +24055,7 @@
 },
 {
 "t": "aprender",
-"n": "lernen",
+"n": "lernen (etwas Neues, neu können)",
 "pos": "v",
 "ex": "Cada día aprendía algo nuevo.",
 "exN": "Jeden Tag lernte er etwas Neues."
@@ -24068,7 +24070,7 @@
 },
 {
 "t": "descubrir",
-"n": "entdecken",
+"n": "entdecken (etwas Neues)",
 "pos": "v",
 "ex": "Santiago descubrió que el tesoro estaba en España.",
 "exN": "Santiago entdeckte, dass der Schatz in Spanien lag."
@@ -24167,7 +24169,7 @@
 },
 {
 "t": "el entrenamiento",
-"n": "das Training; die Ausbildung",
+"n": "das Training; die Ausbildung (praktisch, körperlich)",
 "pos": "n",
 "ex": "El entrenamiento empieza a las seis.",
 "exN": "Das Training beginnt um sechs.",
@@ -24198,7 +24200,7 @@
 },
 {
 "t": "detener",
-"n": "festnehmen; anhalten",
+"n": "festnehmen; anhalten (jemanden, etwas)",
 "pos": "v",
 "ex": "Lo detuvieron anoche.",
 "exN": "Sie haben ihn gestern Nacht festgenommen."
@@ -24236,14 +24238,14 @@
 },
 {
 "t": "vigilar",
-"n": "überwachen; aufpassen",
+"n": "überwachen; aufpassen (bewachen)",
 "pos": "v",
 "ex": "Alguien vigila la casa.",
 "exN": "Jemand beobachtet das Haus."
 },
 {
 "t": "la orden",
-"n": "der Befehl",
+"n": "der Befehl (Anweisung)",
 "pos": "n",
 "ex": "Es una orden, no una pregunta.",
 "exN": "Das ist ein Befehl, keine Frage.",
@@ -24251,7 +24253,7 @@
 },
 {
 "t": "el oficial",
-"n": "der Beamte; der Offizier",
+"n": "der Beamte (Polizei); der Offizier",
 "pos": "n",
 "ex": "El oficial nos mandó a casa.",
 "exN": "Der Beamte schickte uns nach Hause.",
@@ -24290,7 +24292,7 @@
 },
 {
 "t": "la víctima",
-"n": "das Opfer",
+"n": "das Opfer (Person)",
 "pos": "n",
 "ex": "La víctima tenía veinte años.",
 "exN": "Das Opfer war zwanzig Jahre alt.",
@@ -24314,7 +24316,7 @@
 },
 {
 "t": "la pista",
-"n": "der Hinweis; die Spur",
+"n": "der Hinweis; die Spur (bei Ermittlungen)",
 "pos": "n",
 "ex": "Esta carta es una pista.",
 "exN": "Dieser Brief ist eine Spur.",
@@ -24346,7 +24348,7 @@
 },
 {
 "t": "el caso",
-"n": "der Fall",
+"n": "der Fall (Kriminalfall, Angelegenheit)",
 "pos": "n",
 "ex": "Este caso es nuestro.",
 "exN": "Dieser Fall gehört uns.",
@@ -24400,7 +24402,7 @@
 },
 {
 "t": "la culpa",
-"n": "die Schuld",
+"n": "die Schuld (Verantwortung)",
 "pos": "n",
 "ex": "No fue tu culpa.",
 "exN": "Es war nicht deine Schuld.",
@@ -24416,7 +24418,7 @@
 },
 {
 "t": "el secreto",
-"n": "das Geheimnis",
+"n": "das Geheimnis (nicht weitersagen)",
 "pos": "n",
 "ex": "Guárdame el secreto.",
 "exN": "Behalt das Geheimnis für dich.",
@@ -24479,7 +24481,7 @@
 },
 {
 "t": "cuidar",
-"n": "sich kümmern; aufpassen",
+"n": "sich kümmern (pflegen); aufpassen (auf jemanden)",
 "pos": "v",
 "ex": "¿Quién va a cuidar a los niños?",
 "exN": "Wer kümmert sich um die Kinder?"
@@ -24511,7 +24513,7 @@
 },
 {
 "t": "el barrio",
-"n": "das Viertel",
+"n": "das Viertel (Stadtteil)",
 "pos": "n",
 "ex": "Todo el barrio habla de ella.",
 "exN": "Das ganze Viertel redet über sie.",
@@ -24534,7 +24536,7 @@
 },
 {
 "t": "el permiso",
-"n": "die Erlaubnis",
+"n": "die Erlaubnis (allgemein)",
 "pos": "n",
 "ex": "No necesito tu permiso.",
 "exN": "Ich brauche deine Erlaubnis nicht.",
@@ -24565,7 +24567,7 @@
 },
 {
 "t": "valiente",
-"n": "mutig",
+"n": "mutig (tapfer)",
 "pos": "adj",
 "ex": "Eres más valiente de lo que crees.",
 "exN": "Du bist mutiger, als du denkst."
@@ -24580,7 +24582,7 @@
 },
 {
 "t": "demostrar",
-"n": "beweisen; zeigen",
+"n": "beweisen; zeigen (unter Beweis stellen)",
 "pos": "v",
 "ex": "Vamos a demostrar que podemos.",
 "exN": "Wir werden zeigen, dass wir es können."
@@ -24682,7 +24684,7 @@
 },
 {
 "t": "el chamaco",
-"n": "das Kind; der Junge (Mex.)",
+"n": "das Kind (Mex.); der Junge (Mex.)",
 "pos": "n",
 "ex": "Los chamacos ya están dormidos.",
 "exN": "Die Kinder schlafen schon.",
@@ -24732,7 +24734,7 @@
 },
 {
 "t": "mande",
-"n": "Wie bitte?; Ja? (Mex., höflich)",
+"n": "Wie bitte? (höflich, Mex.); Ja? (Mex., höflich)",
 "pos": "phr",
 "ex": "¿Mande? No te escuché.",
 "exN": "Wie bitte? Ich habe dich nicht gehört.",
@@ -24780,7 +24782,7 @@
 "words": [
 {
 "t": "Buenos días",
-"n": "Guten Morgen; Guten Tag",
+"n": "Guten Morgen; Guten Tag (vormittags)",
 "pos": "phr",
 "note": "Bis etwa zum Mittagessen.",
 "ex": "Buenos días, ¿tiene mesa para dos?",
@@ -24788,7 +24790,7 @@
 },
 {
 "t": "Buenas tardes",
-"n": "Guten Tag; Guten Abend",
+"n": "Guten Tag (nachmittags); Guten Abend (früher Abend)",
 "pos": "phr",
 "note": "Nach dem Mittagessen, bis es dunkel wird.",
 "ex": "Buenas tardes, quería información sobre el curso.",
@@ -24796,7 +24798,7 @@
 },
 {
 "t": "Buenas noches",
-"n": "Guten Abend; Gute Nacht",
+"n": "Guten Abend (spät, im Dunkeln); Gute Nacht",
 "pos": "phr",
 "note": "Zur Begrüßung am Abend und zum Abschied vor dem Schlafen.",
 "ex": "Buenas noches, hasta mañana.",
@@ -24804,7 +24806,7 @@
 },
 {
 "t": "¿Qué tal?",
-"n": "Wie geht's?",
+"n": "Wie geht's? (locker, 2 Wörter)",
 "pos": "phr",
 "note": "Locker, oft direkt nach hola.",
 "ex": "¡Hola, Marta! ¿Qué tal?",
@@ -24835,7 +24837,7 @@
 },
 {
 "t": "Mucho gusto",
-"n": "Freut mich",
+"n": "Freut mich (beim Kennenlernen, 2 Wörter)",
 "pos": "phr",
 "note": "Beim Kennenlernen. Antwort: Igualmente.",
 "ex": "—Soy Kai. —Mucho gusto, yo soy Lucía.",
@@ -24843,7 +24845,7 @@
 },
 {
 "t": "Encantado / Encantada",
-"n": "Sehr erfreut; Freut mich",
+"n": "Sehr erfreut; Freut mich (beim Kennenlernen, 1 Wort)",
 "pos": "phr",
 "note": "Männer sagen encantado, Frauen encantada.",
 "ex": "Encantada de conocerte.",
@@ -24926,7 +24928,7 @@
 },
 {
 "t": "De nada",
-"n": "Gern geschehen; Bitte",
+"n": "Gern geschehen; Bitte (Antwort auf „Danke“)",
 "pos": "phr",
 "note": "Die Antwort auf gracias.",
 "ex": "—Muchas gracias. —De nada.",
@@ -24941,7 +24943,7 @@
 },
 {
 "t": "Perdón",
-"n": "Entschuldigung; Verzeihung",
+"n": "Entschuldigung; Verzeihung (1 Wort, zu jedem)",
 "pos": "phr",
 "note": "Auch zum Nachfragen: ¿Perdón?",
 "ex": "Perdón, no te he visto.",
@@ -24980,7 +24982,7 @@
 },
 {
 "t": "Vale",
-"n": "Okay; In Ordnung",
+"n": "Okay; In Ordnung (Spanien)",
 "pos": "phr",
 "note": "Typisch Spanien. Lateinamerika: está bien, dale (Arg.), órale (Méx.).",
 "ex": "—¿Quedamos a las ocho? —Vale.",
@@ -24988,7 +24990,7 @@
 },
 {
 "t": "Claro",
-"n": "Klar; Natürlich",
+"n": "Klar; Natürlich (Ausruf)",
 "pos": "phr",
 "ex": "—¿Me ayudas? —¡Claro!",
 "exN": "„Hilfst du mir?“ – „Klar!“"
@@ -25082,7 +25084,7 @@
 },
 {
 "t": "¿Cómo?",
-"n": "Wie bitte?",
+"n": "Wie bitte? (nicht verstanden)",
 "pos": "phr",
 "note": "Zum Nachfragen. Mexiko: ¿Mande?",
 "ex": "¿Cómo? No te he oído bien.",
@@ -25244,7 +25246,7 @@
 },
 {
 "t": "Para mí (…)",
-"n": "Für mich …",
+"n": "Für mich … (beim Bestellen)",
 "pos": "phr",
 "note": "Beim Bestellen.",
 "ex": "Para mí, la paella.",
@@ -25252,7 +25254,7 @@
 },
 {
 "t": "¿Me pone (…)?",
-"n": "Bekomme ich …?",
+"n": "Bekomme ich …? (an der Theke, Spanien)",
 "pos": "phr",
 "note": "Spanien, an der Theke. Lateinamerika: ¿Me da …?",
 "ex": "¿Me pone una caña, por favor?",
@@ -25494,7 +25496,7 @@
 },
 {
 "t": "Me alegro",
-"n": "Das freut mich",
+"n": "Das freut mich (über eine gute Nachricht)",
 "pos": "phr",
 "ex": "Me alegro de verte.",
 "exN": "Schön, dich zu sehen."
@@ -26422,7 +26424,7 @@
 },
 {
 "t": "el extranjero",
-"n": "das Ausland; der Ausländer",
+"n": "das Ausland (z. B. Urlaub im …); der Ausländer",
 "pos": "n",
 "ex": "Trabajé dos años en el extranjero.",
 "exN": "Ich habe zwei Jahre im Ausland gearbeitet.",
@@ -26430,7 +26432,7 @@
 },
 {
 "t": "la frontera",
-"n": "die Grenze",
+"n": "die Grenze (zwischen Ländern)",
 "pos": "n",
 "ex": "Cruzamos la frontera en coche.",
 "exN": "Wir haben die Grenze mit dem Auto überquert.",
@@ -26509,7 +26511,7 @@
 },
 {
 "t": "el billete",
-"n": "die Fahrkarte; das Ticket",
+"n": "die Fahrkarte; das Ticket (Spanien)",
 "pos": "n",
 "ex": "Necesito un billete de ida y vuelta.",
 "exN": "Ich brauche eine Hin- und Rückfahrkarte.",
@@ -26533,7 +26535,7 @@
 },
 {
 "t": "la maleta",
-"n": "der Koffer",
+"n": "der Koffer (für die Reise)",
 "pos": "n",
 "ex": "Mi maleta no ha llegado.",
 "exN": "Mein Koffer ist nicht angekommen.",
@@ -26549,7 +26551,7 @@
 },
 {
 "t": "el tren",
-"n": "der Zug",
+"n": "der Zug (Eisenbahn)",
 "pos": "n",
 "ex": "El tren a Toledo sale a las diez.",
 "exN": "Der Zug nach Toledo fährt um zehn.",
@@ -26589,7 +26591,7 @@
 },
 {
 "t": "el mapa",
-"n": "die Karte; der Stadtplan",
+"n": "die (Land-)Karte; der Stadtplan",
 "pos": "n",
 "ex": "¿Tiene un mapa de la ciudad?",
 "exN": "Haben Sie einen Stadtplan?",
@@ -26679,7 +26681,7 @@
 },
 {
 "t": "la cuenta",
-"n": "die Rechnung",
+"n": "die Rechnung (im Restaurant)",
 "pos": "n",
 "ex": "La cuenta, por favor.",
 "exN": "Die Rechnung, bitte.",
@@ -26695,7 +26697,7 @@
 },
 {
 "t": "la carta",
-"n": "die Speisekarte",
+"n": "die Speisekarte (gleiches Wort wie „der Brief“)",
 "pos": "n",
 "ex": "¿Nos trae la carta, por favor?",
 "exN": "Bringen Sie uns bitte die Speisekarte?",
@@ -26791,21 +26793,21 @@
 },
 {
 "t": "rico / rica",
-"n": "lecker (m / f)",
+"n": "lecker (gleiches Wort wie „reich“) (m / f)",
 "pos": "adj",
 "ex": "¡Qué rico está!",
 "exN": "Wie lecker!"
 },
 {
 "t": "picante",
-"n": "scharf",
+"n": "scharf (Essen)",
 "pos": "adj",
 "ex": "¿Es picante?",
 "exN": "Ist es scharf?"
 },
 {
 "t": "cocinar",
-"n": "kochen",
+"n": "kochen (Essen zubereiten)",
 "pos": "v",
 "ex": "Me gusta cocinar para mis amigos.",
 "exN": "Ich koche gern für meine Freunde."
@@ -27116,7 +27118,7 @@
 },
 {
 "t": "el pimiento",
-"n": "die Paprika",
+"n": "die Paprika (Gemüse)",
 "pos": "n",
 "g": "m",
 "ex": "El pimiento rojo es dulce.",
@@ -27298,7 +27300,7 @@
 },
 {
 "t": "fresco / fresca",
-"n": "frisch (m / f)",
+"n": "frisch (Lebensmittel, kühl) (m / f)",
 "pos": "adj",
 "ex": "Las verduras están muy frescas.",
 "exN": "Das Gemüse ist sehr frisch."
@@ -27661,7 +27663,7 @@
 },
 {
 "t": "asado / asada",
-"n": "gebraten; gegrillt (m / f)",
+"n": "gebraten (Ofen, Grill); gegrillt (m / f)",
 "pos": "adj",
 "ex": "Pollo asado los domingos.",
 "exN": "Sonntags Brathähnchen."
@@ -27928,7 +27930,7 @@
 },
 {
 "t": "la torta",
-"n": "das belegte Brötchen (Mex.); der Kuchen",
+"n": "das belegte Brötchen (Mex.); der Kuchen (Südamerika)",
 "pos": "n",
 "g": "f",
 "ex": "Una torta de jamón para llevar.",
@@ -28178,7 +28180,7 @@
 },
 {
 "t": "la copa",
-"n": "das Weinglas; der Drink",
+"n": "das Weinglas; der Drink (in der Bar)",
 "pos": "n",
 "g": "f",
 "ex": "Vamos a tomar una copa.",
@@ -28202,7 +28204,7 @@
 },
 {
 "t": "el pastel",
-"n": "der Kuchen",
+"n": "der Kuchen (Gebäck)",
 "pos": "n",
 "g": "m",
 "ex": "Un pastel de cumpleaños.",
@@ -28307,14 +28309,14 @@
 },
 {
 "t": "dulce",
-"n": "süß",
+"n": "süß (Geschmack)",
 "pos": "adj",
 "ex": "Este postre es demasiado dulce.",
 "exN": "Diese Nachspeise ist zu süß."
 },
 {
 "t": "freír",
-"n": "frittieren; braten",
+"n": "frittieren; braten (in Öl)",
 "pos": "v",
 "ex": "Fríe las patatas en aceite.",
 "exN": "Frittiere die Kartoffeln in Öl."
@@ -28328,7 +28330,7 @@
 },
 {
 "t": "asar",
-"n": "braten; grillen",
+"n": "braten (im Ofen); grillen",
 "pos": "v",
 "ex": "Vamos a asar carne en el jardín.",
 "exN": "Wir grillen Fleisch im Garten."
@@ -28446,7 +28448,7 @@
 },
 {
 "t": "el plato",
-"n": "der Teller; das Gericht",
+"n": "der Teller; das Gericht (Essen)",
 "pos": "n",
 "g": "m",
 "ex": "Un plato de sopa caliente.",
@@ -28454,7 +28456,7 @@
 },
 {
 "t": "la receta",
-"n": "das Rezept",
+"n": "das Rezept (zum Kochen)",
 "pos": "n",
 "g": "f",
 "ex": "Es la receta de mi abuela.",
@@ -28496,7 +28498,7 @@
 },
 {
 "t": "el trozo",
-"n": "das Stück",
+"n": "das Stück (Kuchen, Brot)",
 "pos": "n",
 "g": "m",
 "ex": "Un trozo de pastel.",
@@ -28504,7 +28506,7 @@
 },
 {
 "t": "la lata",
-"n": "die Dose",
+"n": "die Dose (Konserve, Getränk)",
 "pos": "n",
 "g": "f",
 "ex": "Una lata de atún.",
@@ -28541,7 +28543,7 @@
 },
 {
 "t": "el partido",
-"n": "die Partei; das Spiel",
+"n": "die Partei; das Spiel (Sport)",
 "pos": "n",
 "ex": "Es el partido más votado.",
 "exN": "Es ist die Partei mit den meisten Stimmen.",
@@ -28565,7 +28567,7 @@
 },
 {
 "t": "la sociedad",
-"n": "die Gesellschaft",
+"n": "die Gesellschaft (alle Menschen)",
 "pos": "n",
 "ex": "Es un problema de toda la sociedad.",
 "exN": "Das ist ein Problem der ganzen Gesellschaft.",
@@ -28668,7 +28670,7 @@
 },
 {
 "t": "exigir",
-"n": "fordern; verlangen",
+"n": "fordern (nachdrücklich); verlangen (nachdrücklich)",
 "pos": "v",
 "ex": "Los trabajadores exigen mejores sueldos.",
 "exN": "Die Arbeiter fordern bessere Löhne."
@@ -28721,7 +28723,7 @@
 },
 {
 "t": "la fuente",
-"n": "die Quelle; der Brunnen",
+"n": "die Quelle; der Brunnen (Springbrunnen)",
 "pos": "n",
 "ex": "¿Cuál es la fuente de esta información?",
 "exN": "Was ist die Quelle dieser Information?",
@@ -28767,7 +28769,7 @@
 },
 {
 "t": "el escenario",
-"n": "die Bühne",
+"n": "die Bühne (Theater)",
 "pos": "n",
 "ex": "Los actores salen al escenario.",
 "exN": "Die Schauspieler kommen auf die Bühne.",
@@ -28823,7 +28825,7 @@
 },
 {
 "t": "emitir",
-"n": "senden; ausstrahlen",
+"n": "senden (TV, Radio); ausstrahlen",
 "pos": "v",
 "ex": "El programa se emite a las diez.",
 "exN": "Die Sendung läuft um zehn."
@@ -28842,7 +28844,7 @@
   deck: [
 {
 "t": "de",
-"n": "von; aus",
+"n": "von (Besitz, Herkunft); aus",
 "pos": "prep",
 "ex": "Soy de Alemania.",
 "exN": "Ich bin aus Deutschland."
@@ -28864,14 +28866,14 @@
 },
 {
 "t": "a",
-"n": "zu; nach; an",
+"n": "zu; nach (Richtung); an (jemanden)",
 "pos": "prep",
 "ex": "Mañana voy a Madrid.",
 "exN": "Morgen fahre ich nach Madrid."
 },
 {
 "t": "en",
-"n": "in; auf",
+"n": "in; auf (Ort)",
 "pos": "prep",
 "ex": "Vivo en una ciudad pequeña.",
 "exN": "Ich wohne in einer kleinen Stadt."
@@ -29006,14 +29008,14 @@
 },
 {
 "t": "este / esta",
-"n": "dieser (m) / diese (f)",
+"n": "dieser (m) / diese (f) (hier bei mir)",
 "pos": "pron",
 "ex": "Esta casa es muy bonita.",
 "exN": "Dieses Haus ist sehr schön."
 },
 {
 "t": "ir",
-"n": "gehen; fahren (hin)",
+"n": "gehen (irgendwohin); fahren (hin)",
 "pos": "v",
 "ex": "Vamos a la playa.",
 "exN": "Wir gehen zum Strand."
@@ -29127,7 +29129,7 @@
 },
 {
 "t": "sobre",
-"n": "über",
+"n": "über (Thema, Lage)",
 "pos": "prep",
 "ex": "El libro está sobre la mesa.",
 "exN": "Das Buch liegt auf dem Tisch."
@@ -29179,7 +29181,7 @@
 },
 {
 "t": "querer",
-"n": "wollen; lieben",
+"n": "wollen; lieben (gernhaben)",
 "pos": "v",
 "ex": "Quiero aprender español.",
 "exN": "Ich will Spanisch lernen."
@@ -29208,7 +29210,7 @@
 },
 {
 "t": "desde",
-"n": "seit; von",
+"n": "seit; von (Startpunkt: von … an)",
 "pos": "prep",
 "ex": "Vivo aquí desde 2020.",
 "exN": "Ich wohne seit 2020 hier."
@@ -29230,7 +29232,7 @@
 },
 {
 "t": "pasar",
-"n": "passieren; verbringen",
+"n": "passieren (geschehen); verbringen (Zeit)",
 "pos": "v",
 "ex": "¿Qué pasa?",
 "exN": "Was ist los?"
@@ -29285,14 +29287,14 @@
 },
 {
 "t": "deber",
-"n": "müssen; sollen",
+"n": "müssen; sollen (Pflicht)",
 "pos": "v",
 "ex": "Debes descansar.",
 "exN": "Du solltest dich ausruhen."
 },
 {
 "t": "entonces",
-"n": "dann (in dem Fall); also",
+"n": "dann (in dem Fall); also (Folge)",
 "pos": "adv",
 "ex": "Entonces, ¿vienes o no?",
 "exN": "Also, kommst du oder nicht?"
@@ -29388,7 +29390,7 @@
 },
 {
 "t": "llevar",
-"n": "tragen; (mit)bringen",
+"n": "tragen; (mit)bringen (dorthin)",
 "pos": "v",
 "ex": "Llevo un paraguas.",
 "exN": "Ich habe einen Regenschirm dabei."
@@ -29444,7 +29446,7 @@
 },
 {
 "t": "pensar",
-"n": "denken",
+"n": "denken (nachdenken)",
 "pos": "v",
 "ex": "¿Qué piensas?",
 "exN": "Was denkst du?"
@@ -29590,7 +29592,7 @@
 },
 {
 "t": "pedir",
-"n": "bitten; bestellen",
+"n": "bitten (um etwas); bestellen (im Restaurant)",
 "pos": "v",
 "ex": "Voy a pedir una paella.",
 "exN": "Ich bestelle eine Paella."
@@ -29639,7 +29641,7 @@
 },
 {
 "t": "oír",
-"n": "hören",
+"n": "hören (mit den Ohren wahrnehmen)",
 "pos": "v",
 "ex": "¿Me oyes bien?",
 "exN": "Hörst du mich gut?"
@@ -29683,7 +29685,7 @@
 },
 {
 "t": "jugar",
-"n": "spielen",
+"n": "spielen (Spiel, Sport)",
 "pos": "v",
 "ex": "Los niños juegan en el parque.",
 "exN": "Die Kinder spielen im Park."
@@ -29865,7 +29867,7 @@
 },
 {
 "t": "la historia",
-"n": "die Geschichte",
+"n": "die Geschichte (Vergangenheit, allgemein)",
 "pos": "n",
 "g": "f",
 "ex": "Me encanta la historia de España.",
@@ -29873,7 +29875,7 @@
 },
 {
 "t": "el camino",
-"n": "der Weg",
+"n": "der Weg (den man geht)",
 "pos": "n",
 "g": "m",
 "ex": "¿Es este el camino a la playa?",
@@ -29913,7 +29915,7 @@
 },
 {
 "t": "el dinero",
-"n": "das Geld",
+"n": "das Geld (allgemein)",
 "pos": "n",
 "g": "m",
 "ex": "No tengo dinero.",
@@ -29961,7 +29963,7 @@
 },
 {
 "t": "la razón",
-"n": "der Grund; die Vernunft",
+"n": "der Grund (für etwas); die Vernunft",
 "pos": "n",
 "g": "f",
 "note": "tener razón = recht haben.",
@@ -29987,7 +29989,7 @@
 },
 {
 "t": "el coche",
-"n": "das Auto",
+"n": "das Auto (Spanien)",
 "pos": "n",
 "g": "m",
 "ex": "Vamos en coche.",
@@ -29995,7 +29997,7 @@
 },
 {
 "t": "la comida",
-"n": "das Essen",
+"n": "das Essen (Mahlzeit)",
 "pos": "n",
 "g": "f",
 "ex": "La comida está lista.",
@@ -30035,7 +30037,7 @@
 },
 {
 "t": "pequeño / pequeña",
-"n": "klein (m / f)",
+"n": "klein (Größe) (m / f)",
 "pos": "adj",
 "ex": "Tengo un perro pequeño.",
 "exN": "Ich habe einen kleinen Hund."
@@ -30071,7 +30073,7 @@
 },
 {
 "t": "fácil",
-"n": "leicht; einfach",
+"n": "leicht (nicht schwierig); einfach (nicht schwierig)",
 "pos": "adj",
 "ex": "El español no es tan difícil, es fácil.",
 "exN": "Spanisch ist nicht so schwer, es ist leicht."
@@ -30092,14 +30094,14 @@
 },
 {
 "t": "malo / mala",
-"n": "schlecht (m / f)",
+"n": "schlecht (Adjektiv) (m / f)",
 "pos": "adj",
 "ex": "Hace mal tiempo.",
 "exN": "Es ist schlechtes Wetter."
 },
 {
 "t": "claro / clara",
-"n": "klar; hell (m / f)",
+"n": "klar; hell (Farbe) (m / f)",
 "pos": "adj",
 "note": "¡Claro! = Natürlich!",
 "ex": "¿Vienes? ¡Claro!",
@@ -30107,7 +30109,7 @@
 },
 {
 "t": "viejo / vieja",
-"n": "alt (m / f)",
+"n": "alt (nicht jung, nicht neu) (m / f)",
 "pos": "adj",
 "ex": "Es un edificio muy viejo.",
 "exN": "Das ist ein sehr altes Gebäude."
@@ -30135,7 +30137,7 @@
 },
 {
 "t": "allí",
-"n": "dort",
+"n": "dort (weg von uns beiden)",
 "pos": "adv",
 "ex": "El hotel está allí.",
 "exN": "Das Hotel ist dort."
@@ -30164,7 +30166,7 @@
 },
 {
 "t": "casi",
-"n": "fast",
+"n": "fast (beinahe)",
 "pos": "adv",
 "ex": "Son casi las diez.",
 "exN": "Es ist fast zehn Uhr."
@@ -30186,7 +30188,7 @@
 },
 {
 "t": "contra",
-"n": "gegen",
+"n": "gegen (jemanden, etwas)",
 "pos": "prep",
 "ex": "Estoy contra la guerra.",
 "exN": "Ich bin gegen den Krieg."
@@ -30215,7 +30217,7 @@
 },
 {
 "t": "además",
-"n": "außerdem",
+"n": "außerdem (Satzanfang)",
 "pos": "adv",
 "ex": "Es barato y además está cerca.",
 "exN": "Es ist billig und außerdem in der Nähe."
@@ -30320,7 +30322,7 @@
 },
 {
 "t": "cien",
-"n": "hundert",
+"n": "hundert (genau 100)",
 "pos": "num",
 "ex": "Cuesta cien euros.",
 "exN": "Es kostet hundert Euro."
@@ -30334,7 +30336,7 @@
 },
 {
 "t": "por favor",
-"n": "bitte",
+"n": "bitte (wenn man um etwas bittet)",
 "pos": "phr",
 "ex": "Un café, por favor.",
 "exN": "Einen Kaffee, bitte."
