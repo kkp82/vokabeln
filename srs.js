@@ -32,7 +32,8 @@
     } else if (grade === "easy") {
       c.step = isNew ? 1 : Math.min(c.step + 2, last);
     }
-    c.due = addDays(today(now), STEPS[c.step]);
+    // "Again" stays due today, so the card comes back even if the session is broken off.
+    c.due = grade === "again" ? today(now) : addDays(today(now), STEPS[c.step]);
     // Count reviews passed at the last step; a mistake starts the count again.
     if (grade === "again") { c.top = 0; c.retired = 0; }
     else if (atTop && (grade === "good" || grade === "easy")) {

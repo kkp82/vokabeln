@@ -301,7 +301,7 @@
     while (log[dayKey(d)] && log[dayKey(d)].n) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
-  function dueCards() { return cards.filter((c) => !c.hidden && !c.arch && SRS.isDue(c)).sort((a, b) => a.due - b.due); }
+  function dueCards() { return cards.filter((c) => !c.hidden && !c.arch && SRS.isDue(c)).sort((a, b) => a.due - b.due || (a.last || 0) - (b.last || 0)); }
   const deckOn = (c) => S.decks.includes(c.deck || "top200");
   // Phones: while the answer field has the keyboard open, fit the screen into the visible area
   // above the keyboard, so the question stays in view instead of scrolling away.
@@ -653,6 +653,7 @@
     if (first) first.focus({ preventScroll: true });
   }
 
+  const tomorrow = () => SRS.addDays(SRS.today(), 1);
   function grade(c, g) {
     const tl = todayLog();
     if (!sess.requeued[c.id]) { sess.answered++; if (g !== "again") sess.ok++; }
@@ -671,8 +672,16 @@
       // See it again at the end of this session.
       sess.requeued[c.id] = (sess.requeued[c.id] || 0) + 1;
       if (sess.requeued[c.id] <= 3) sess.queue.push(c.id);
-      else sess.done++;
-    } else sess.done++;
+      else {
+        // Missed four times in one session: enough for today.
+        sess.done++;
+        if (sess.practice !== "free") c.due = tomorrow();
+      }
+    } else {
+      sess.done++;
+      // Practice doesn't record right answers, so a card missed earlier in it would stay due today.
+      if (sess.practice === true && sess.requeued[c.id]) c.due = tomorrow();
+    }
     persist();
     renderStudy();
   }
