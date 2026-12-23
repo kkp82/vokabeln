@@ -2,44 +2,53 @@
 (function (root) {
   const PERSONS = ["yo", "tú", "él/ella/usted", "nosotros", "vosotros", "ellos/ellas/ustedes"];
   const TENSES = {
-    presente: { name: "Presente", de: "Gegenwart" },
-    indefinido: { name: "Indefinido", de: "Vergangenheit (abgeschlossen)" },
-    imperfecto: { name: "Imperfecto", de: "Vergangenheit (Gewohnheit, Hintergrund)" },
-    perfecto: { name: "Perfecto", de: "Perfekt (he + Partizip)" },
-    futuro: { name: "Futuro", de: "Zukunft" },
-    condicional: { name: "Condicional", de: "Konditional (würde)" },
-    subjuntivo: { name: "Subjuntivo presente", de: "Subjunktiv (dass …)" },
+    presente: { name: "Presente", de: "Gegenwart", why: "Was jetzt, normalerweise oder immer so ist." },
+    indefinido: { name: "Indefinido", de: "Vergangenheit (abgeschlossen)", why: "Einmal passiert und abgeschlossen, oft mit genauer Zeitangabe." },
+    imperfecto: { name: "Imperfecto", de: "Vergangenheit (Gewohnheit, Hintergrund)", why: "Gewohnheit, Zustand oder Hintergrund in der Vergangenheit." },
+    perfecto: { name: "Perfecto", de: "Perfekt (he + Partizip)", why: "Vergangen, aber noch mit Bezug zu jetzt (heute, schon, noch nie)." },
+    futuro: { name: "Futuro", de: "Zukunft", why: "Vorhersage, Plan oder Versprechen für später." },
+    condicional: { name: "Condicional", de: "Konditional (würde)", why: "Was wäre oder was man tun würde, auch für höfliche Bitten." },
+    subjuntivo: { name: "Subjuntivo presente", de: "Subjunktiv (dass …)", why: "Nach Wunsch, Zweifel, Gefühl oder Zweck, meist hinter „que“." },
+    gerundio: { name: "Estar + gerundio", de: "Verlaufsform (gerade dabei sein)", why: "Passiert genau in diesem Moment oder gerade in dieser Zeit." },
+    imperativo: { name: "Imperativo", de: "Befehlsform (Komm!)", why: "Aufforderung an jemanden. Pronomen hängen hinten dran." },
+    imperativoNeg: { name: "Imperativo negativo", de: "Verneinte Befehlsform (Komm nicht!)", why: "Verbot oder Abraten: no + Subjuntivo. Pronomen stehen davor." },
   };
+  // The imperative has no yo-form and addresses usted/ustedes directly.
+  const IMP_PERSONS = ["", "tú", "usted", "nosotros", "vosotros", "ustedes"];
+  const isImp = (tense) => tense === "imperativo" || tense === "imperativoNeg";
 
   // [infinitive, German, options]
   //   stem: present stem change "ie" | "ue" | "i" | "uе(jugar)"
   //   yo: irregular present yo-form; pret: strong preterite stem; fut: future stem; part: participle
   //   full: tense -> six forms that override everything
+  //   refl: reflexive verb (the infinitive ends in -se); imp: irregular tú-imperative; impNos: nosotros-imperative
+  //   not: tenses that are not practised because hardly anyone says them
+  const NO_CMD = ["imperativo", "imperativoNeg"], NO_CMD_GER = [...NO_CMD, "gerundio"];
   const VERBS = [
-    ["ser", "sein (Wesen)", { full: {
+    ["ser", "sein (Wesen)", { imp: "sé", not: ["gerundio"], full: {
       presente: ["soy", "eres", "es", "somos", "sois", "son"],
       indefinido: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
       imperfecto: ["era", "eras", "era", "éramos", "erais", "eran"],
       subjuntivo: ["sea", "seas", "sea", "seamos", "seáis", "sean"] } }],
-    ["estar", "sein (Zustand, Ort)", { pret: "estuv", full: {
+    ["estar", "sein (Zustand, Ort)", { not: ["imperativo", "gerundio"], pret: "estuv", full: {
       presente: ["estoy", "estás", "está", "estamos", "estáis", "están"],
       subjuntivo: ["esté", "estés", "esté", "estemos", "estéis", "estén"] } }],
-    ["ir", "gehen; fahren", { full: {
+    ["ir", "gehen; fahren", { imp: "ve", impNos: "vamos", not: ["gerundio"], full: {
       presente: ["voy", "vas", "va", "vamos", "vais", "van"],
       indefinido: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
       imperfecto: ["iba", "ibas", "iba", "íbamos", "ibais", "iban"],
       subjuntivo: ["vaya", "vayas", "vaya", "vayamos", "vayáis", "vayan"] } }],
-    ["haber", "haben (Hilfsverb)", { pret: "hub", fut: "habr", full: {
+    ["haber", "haben (Hilfsverb)", { not: NO_CMD_GER, pret: "hub", fut: "habr", full: {
       presente: ["he", "has", "ha", "hemos", "habéis", "han"],
       subjuntivo: ["haya", "hayas", "haya", "hayamos", "hayáis", "hayan"] } }],
-    ["tener", "haben (besitzen)", { stem: "ie", yo: "tengo", pret: "tuv", fut: "tendr" }],
-    ["hacer", "machen; tun", { yo: "hago", pret: "hic", fut: "har", part: "hecho" }],
-    ["poder", "können", { stem: "ue", pret: "pud", fut: "podr" }],
-    ["decir", "sagen", { stem: "i", yo: "digo", pret: "dij", fut: "dir", part: "dicho" }],
-    ["querer", "wollen; lieben", { stem: "ie", pret: "quis", fut: "querr" }],
-    ["saber", "wissen", { yo: "sé", pret: "sup", fut: "sabr", subj: "sep" }],
-    ["poner", "setzen; stellen; legen", { yo: "pongo", pret: "pus", fut: "pondr", part: "puesto" }],
-    ["venir", "kommen", { stem: "ie", yo: "vengo", pret: "vin", fut: "vendr" }],
+    ["tener", "haben (besitzen)", { imp: "ten", not: ["gerundio"], stem: "ie", yo: "tengo", pret: "tuv", fut: "tendr" }],
+    ["hacer", "machen; tun", { imp: "haz", yo: "hago", pret: "hic", fut: "har", part: "hecho" }],
+    ["poder", "können", { not: NO_CMD_GER, stem: "ue", pret: "pud", fut: "podr" }],
+    ["decir", "sagen", { imp: "di", stem: "i", yo: "digo", pret: "dij", fut: "dir", part: "dicho" }],
+    ["querer", "wollen; lieben", { not: NO_CMD_GER, stem: "ie", pret: "quis", fut: "querr" }],
+    ["saber", "wissen", { not: NO_CMD_GER, yo: "sé", pret: "sup", fut: "sabr", subj: "sep" }],
+    ["poner", "setzen; stellen; legen", { imp: "pon", yo: "pongo", pret: "pus", fut: "pondr", part: "puesto" }],
+    ["venir", "kommen", { imp: "ven", not: ["gerundio"], stem: "ie", yo: "vengo", pret: "vin", fut: "vendr" }],
     ["dar", "geben", { full: {
       presente: ["doy", "das", "da", "damos", "dais", "dan"],
       indefinido: ["di", "diste", "dio", "dimos", "disteis", "dieron"],
@@ -48,33 +57,52 @@
       presente: ["veo", "ves", "ve", "vemos", "veis", "ven"],
       indefinido: ["vi", "viste", "vio", "vimos", "visteis", "vieron"],
       imperfecto: ["veía", "veías", "veía", "veíamos", "veíais", "veían"] } }],
-    ["salir", "ausgehen; hinausgehen", { yo: "salgo", fut: "saldr" }],
+    ["salir", "ausgehen; hinausgehen", { imp: "sal", yo: "salgo", fut: "saldr" }],
     ["traer", "bringen (her)", { yo: "traigo", pret: "traj" }],
-    ["conocer", "kennen", { yo: "conozco" }],
+    ["conocer", "kennen", { not: NO_CMD_GER, yo: "conozco" }],
     ["oír", "hören", { yo: "oigo", full: {
       presente: ["oigo", "oyes", "oye", "oímos", "oís", "oyen"],
       indefinido: ["oí", "oíste", "oyó", "oímos", "oísteis", "oyeron"] } }],
     ["pedir", "bitten; bestellen", { stem: "i" }],
     ["dormir", "schlafen", { stem: "ue" }],
-    ["sentir", "fühlen", { stem: "ie" }],
+    ["sentir", "fühlen", { not: NO_CMD, stem: "ie" }],
     ["seguir", "folgen; weitermachen", { stem: "i", yo: "sigo" }],
     ["jugar", "spielen", { stem: "ue" }],
     ["volver", "zurückkommen", { stem: "ue", part: "vuelto" }],
     ["pensar", "denken", { stem: "ie" }],
     ["empezar", "anfangen", { stem: "ie" }],
-    ["encontrar", "finden", { stem: "ue" }],
-    ["entender", "verstehen", { stem: "ie" }],
-    ["perder", "verlieren", { stem: "ie" }],
+    ["encontrar", "finden", { not: NO_CMD, stem: "ue" }],
+    ["entender", "verstehen", { not: NO_CMD_GER, stem: "ie" }],
+    ["perder", "verlieren", { not: ["imperativo"], stem: "ie" }],
     ["recordar", "sich erinnern", { stem: "ue" }],
-    ["leer", "lesen", {}], ["creer", "glauben", {}],
+    ["leer", "lesen", {}], ["creer", "glauben", { not: ["gerundio"] }],
     ["escribir", "schreiben", { part: "escrito" }],
     ["abrir", "öffnen", { part: "abierto" }],
     ["llegar", "ankommen", {}], ["buscar", "suchen", {}],
     ["hablar", "sprechen", {}], ["trabajar", "arbeiten", {}], ["vivir", "leben; wohnen", {}],
     ["comer", "essen", {}], ["beber", "trinken", {}], ["tomar", "nehmen; trinken", {}],
     ["llevar", "tragen; bringen", {}], ["mirar", "anschauen", {}], ["esperar", "warten; hoffen", {}],
-    ["necesitar", "brauchen", {}], ["entrar", "hineingehen", {}], ["terminar", "beenden", {}],
+    ["necesitar", "brauchen", { not: NO_CMD_GER }], ["entrar", "hineingehen", {}], ["terminar", "beenden", {}],
     ["aprender", "lernen", {}], ["comprar", "kaufen", {}], ["escuchar", "zuhören", {}],
+    ["levantarse", "aufstehen", { refl: true }],
+    ["despertarse", "aufwachen", { refl: true, stem: "ie" }],
+    ["ducharse", "(sich) duschen", { refl: true }],
+    ["lavarse", "sich waschen", { refl: true }],
+    ["vestirse", "sich anziehen", { refl: true, stem: "i" }],
+    ["ponerse", "anziehen (Kleidung); werden", { refl: true, yo: "pongo", pret: "pus", fut: "pondr", part: "puesto", imp: "pon" }],
+    ["sentarse", "sich setzen", { refl: true, stem: "ie" }],
+    ["acostarse", "ins Bett gehen", { refl: true, stem: "ue" }],
+    ["quedarse", "bleiben", { refl: true }],
+    ["irse", "weggehen", { refl: true, imp: "ve", impNos: "vamos", not: ["gerundio"], full: {
+      presente: ["voy", "vas", "va", "vamos", "vais", "van"],
+      indefinido: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+      imperfecto: ["iba", "ibas", "iba", "íbamos", "ibais", "iban"],
+      subjuntivo: ["vaya", "vayas", "vaya", "vayamos", "vayáis", "vayan"] } }],
+    ["llamarse", "heißen", { refl: true, not: NO_CMD_GER }],
+    ["sentirse", "sich fühlen", { refl: true, stem: "ie", not: ["imperativo"] }],
+    ["acordarse", "sich erinnern (de: an)", { refl: true, stem: "ue" }],
+    ["divertirse", "Spaß haben", { refl: true, stem: "ie" }],
+    ["preocuparse", "sich Sorgen machen", { refl: true }],
   ];
 
   const END = {
@@ -87,6 +115,8 @@
   };
   const FUT = ["é", "ás", "á", "emos", "éis", "án"];
   const COND = ["ía", "ías", "ía", "íamos", "íais", "ían"];
+  const ESTAR = ["estoy", "estás", "está", "estamos", "estáis", "están"];
+  const REFL = ["me", "te", "se", "nos", "os", "se"];
   const HABER = ["he", "has", "ha", "hemos", "habéis", "han"];
   const STRONG = ["e", "iste", "o", "imos", "isteis", "ieron"];
 
@@ -103,9 +133,46 @@
     const i = Math.max(ie, io);
     return i < 0 ? stem : stem.slice(0, i) + (stem[i] === "e" ? "i" : "u") + stem.slice(i + 1);
   }
-  const vowel = (s) => /[aeiouáéíóú]$/.test(s);
+  const vowel = (s) => /[aeiouáéíóú]$/.test(s) && !/[gq]u$/.test(s); // the u in segu- is silent
+
+  // Put the accent on the stressed (second to last) syllable, needed once a pronoun is attached: levanta -> levánta(te)
+  function stress(word) {
+    if (/[áéíóú]/.test(word)) return word;
+    // The u in que/qui/gue/gui is silent, so hide it before looking for vowel groups.
+    const w = word.replace(/([qg])u(?=[ei])/g, "$1_"), groups = [...w.matchAll(/[aeiou]+/g)];
+    if (groups.length < 2) return word;
+    const g = groups[groups.length - 2], strong = g[0].search(/[aeo]/), i = g.index + (strong < 0 ? g[0].length - 1 : strong);
+    return word.slice(0, i) + { a: "á", e: "é", i: "í", o: "ó", u: "ú" }[word[i]] + word.slice(i + 1);
+  }
+  // Is this tense practised for this verb?
+  const has = (v, tense) => !(v[2].not || []).includes(tense);
+
+  function reflexive(inf, opt, tense) {
+    const base = inf.slice(0, -2), o = { ...opt, refl: false };
+    const f = conjugate(base, o, tense);
+    if (tense === "imperativoNeg") return f.map((x, i) => (x ? "no " + REFL[i] + x.slice(2) : ""));
+    if (tense !== "imperativo") return f.map((x, i) => REFL[i] + " " + x);
+    return f.map((x, i) => {
+      if (!x) return "";
+      if (i === 3) return stress(x).slice(0, -1) + "nos"; // levantemos + nos -> levantémonos
+      if (i === 4) return base === "ir" ? "idos" : x.slice(0, -1).replace(/i$/, "í") + "os"; // levantad + os -> levantaos
+      return stress(x) + REFL[i];
+    });
+  }
+  // Other correct ways to say the same form.
+  function alternatives(inf, opt, tense, person) {
+    if (tense === "gerundio" && opt.refl) {
+      const g = gerund(inf.slice(0, -2), { ...opt, refl: false });
+      return [ESTAR[person] + " " + g.replace(/ando$/, "ándo").replace(/endo$/, "éndo") + REFL[person]];
+    }
+    if (inf === "irse" && tense === "imperativo" && person === 3) return ["vayámonos"];
+    if (inf === "irse" && tense === "imperativo" && person === 4) return ["iros"];
+    if (inf === "ir" && tense === "imperativo" && person === 3) return ["vayamos"];
+    return [];
+  }
 
   function conjugate(inf, opt, tense) {
+    if (opt.refl) return reflexive(inf, opt, tense);
     if (opt.full && opt.full[tense]) return opt.full[tense].slice();
     const cls = inf.slice(-2).replace("í", "i");
     const stem = inf.slice(0, -2);
@@ -144,6 +211,14 @@
         return COND.map((e) => (opt.fut || inf.replace("í", "i")) + e);
       case "perfecto":
         return HABER.map((h) => h + " " + participle(inf, opt));
+      case "gerundio":
+        return ESTAR.map((e) => e + " " + gerund(inf, opt));
+      case "imperativo": {
+        const sub = conjugate(inf, opt, "subjuntivo");
+        return ["", opt.imp || conjugate(inf, opt, "presente")[2], sub[2], opt.impNos || sub[3], inf.slice(0, -1) + "d", sub[5]];
+      }
+      case "imperativoNeg":
+        return conjugate(inf, opt, "subjuntivo").map((f, i) => (i ? "no " + f : ""));
       case "subjuntivo": {
         // From the yo-form of the present: tengo -> teng-, pienso -> piens-
         const yo = opt.subj ? null : conjugate(inf, { ...opt, full: null }, "presente")[0];
@@ -171,7 +246,26 @@
     return stem + (vowel(stem) ? "ído" : "ido");
   }
 
-  const api = { PERSONS, TENSES, VERBS, conjugate, participle };
+  function gerund(inf, opt) {
+    const cls = inf.slice(-2).replace("í", "i"), stem = inf.slice(0, -2);
+    if (cls === "ar") return stem + "ando";
+    if (!stem || vowel(stem)) return stem + "yendo"; // yendo, leyendo
+    return (cls === "ir" && opt.stem ? weakChange(stem) : stem) + "iendo"; // durmiendo, pidiendo
+  }
+
+  // Which forms of this verb look exactly like the typed word? Same person first, then same tense.
+  function identify(v, typed, tense, person) {
+    const t = typed.toLowerCase().trim(), hits = [];
+    for (const k of Object.keys(TENSES)) {
+      if (!has(v, k)) continue;
+      conjugate(v[0], v[2], k).forEach((f, p) => { if (f && f.replace(/^no /, "") === t) hits.push({ tense: k, person: p }); });
+    }
+    const score = (h) => (h.person === person ? 2 : 0) + (h.tense === tense ? 1 : 0);
+    return hits.sort((a, b) => score(b) - score(a))[0] || null;
+  }
+
+  const personName = (tense, p) => (isImp(tense) ? IMP_PERSONS : PERSONS)[p];
+  const api = { PERSONS, TENSES, VERBS, conjugate, participle, gerund, has, alternatives, identify, isImp, personName };
   if (typeof module !== "undefined") module.exports = api;
   else root.VERBS = api;
 })(typeof window !== "undefined" ? window : globalThis);
