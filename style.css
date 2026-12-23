@@ -70,6 +70,11 @@ button.flash { font: inherit; color: inherit; }
 .back { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow, 0 8px 24px rgba(27,39,51,.07)); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
 .back .head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .divider { height: 1px; background: var(--line); }
+/* Gap sentences */
+.gapline { font-family: "Space Grotesk", Inter, sans-serif; font-size: 26px; font-weight: 600; line-height: 1.35; text-align: center; text-wrap: balance; }
+.gap { display: inline-block; min-width: 3.5em; border-bottom: 3px solid var(--accent); }
+.gapword { font-size: 17px; text-align: center; }
+.gapfill { color: var(--accent); }
 .note { font-size: 15px; color: var(--ink2, #33414F); }
 .input { min-height: 56px; width: 100%; border: 2px solid var(--ink); border-radius: 14px; padding: 0 16px; font-size: 20px; background: var(--card); }
 .input.soft { border: 1px solid var(--line2); font-size: 18px; }
@@ -174,6 +179,10 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 .kb .topbar .icon-btn { height: 34px; }
 .kb .flash { flex: 1 1 0 !important; min-height: 64px !important; padding: 10px 16px !important; gap: 4px; overflow: hidden; border-radius: 18px; }
 .kb .flash .corner-l, .kb .flash .corner-r, .kb .flash .hint, .kb #app > details { display: none; }
+.kb .gaptitle { display: none; }
+.kb .flash:has(.gapline) { padding: 6px 14px !important; overflow-y: auto; justify-content: safe center; }
+.kb .gapline { font-size: 18px; line-height: 1.25; }
+.kb .gapword { font-size: 15px; }
 .kb .prompt { font-size: clamp(22px, 7vw, 32px); }
 .kb .flash .tag { padding: 4px 10px !important; font-size: 12px !important; }
 .kb #f, .kb #vf { gap: 8px; }
