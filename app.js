@@ -27,7 +27,7 @@
       chAccent: (a, b) => `Schreibweise: ${a} → ${b}`, chArticle: (a, why) => `Artikel ergänzt: ${a}${why ? ` (nach Endung ${why})` : ""}`,
       chFromDeck: "Aus der Top-Liste übernommen", chNative: (a) => `Übersetzung ergänzt: ${a}`, guessed: "geraten – bitte prüfen",
       exists: "Dieses Wort ist schon in deinen Karten.", dupNew: "noch nicht gelernt", dupLearning: "wird schon gelernt", dupArch: "als „kenne ich“ archiviert", dupQueued: "Kommt in deiner nächsten Runde dran", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
-      learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", deckProgress: (d) => `${d}-Wörter`,
+      learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", currentTopic: "Aktuelles Thema",
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", upcoming: "Was steht an?", upcomingHint: "Fällige Wiederholungen in den nächsten 8 Tagen (ohne neue Wörter)", todayShort: "Heute", tmrwShort: "Morgen", newShort: "Neu",
       last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, retiredTab: "Ausgelernt", retiredLabel: (d) => "ausgelernt " + d, retiredToast: "Ausgelernt! Dreimal nach 120 Tagen gewusst – wird nicht mehr abgefragt.", retiredHint: "Wörter, die du dreimal nach 120 Tagen gewusst hast. Sie werden nicht mehr abgefragt. Antippen und „Wieder abfragen“ holt eines zurück.", retiredNone: "Noch keine ausgelernten Wörter. Ein Wort ist ausgelernt, wenn du es dreimal nach 120 Tagen gewusst hast.", retiredShow: "Liste ansehen", stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
       search: "Suchen …", status: { new: "neu", dueToday: "heute fällig", inD: (n) => `in ${n} T.` }, edit: "Bearbeiten", del: "Löschen", reset: "Zurücksetzen", cancel: "Abbrechen",
@@ -70,7 +70,7 @@
       chAccent: (a, b) => `Spelling: ${a} → ${b}`, chArticle: (a, why) => `Article added: ${a}${why ? ` (from ending ${why})` : ""}`,
       chFromDeck: "Taken from the word list", chNative: (a) => `Translation added: ${a}`, guessed: "guessed – please check",
       exists: "This word is already in your cards.", dupNew: "not learned yet", dupLearning: "already learning", dupArch: "archived as known", dupQueued: "Comes up in your next round", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
-      learned: "words learned", streak: "day streak", accuracy: "accuracy", deckProgress: (d) => `${d} words`,
+      learned: "words learned", streak: "day streak", accuracy: "accuracy", currentTopic: "Current topic",
       strength: "How well do you know your words?", perInterval: "Cards per review interval", upcoming: "What's coming up?", upcomingHint: "Reviews due over the next 8 days (not counting new words)", todayShort: "Today", tmrwShort: "Tmrw", newShort: "New",
       last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, retiredTab: "Mastered", retiredLabel: (d) => "mastered " + d, retiredToast: "Mastered! Known three times after 120 days – won't be asked again.", retiredHint: "Words you knew three times after 120 days. They are no longer asked. Tap one and choose “Ask again” to bring it back.", retiredNone: "No mastered words yet. A word is mastered once you know it three times after 120 days.", retiredShow: "Show list", stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
       search: "Search …", status: { new: "new", dueToday: "due today", inD: (n) => `in ${n} d` }, edit: "Edit", del: "Delete", reset: "Reset", cancel: "Cancel",
@@ -1328,12 +1328,28 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   }
 
   // ---------- progress ----------
+  // The topic you are working on: the one your latest new word came from. Once all its words
+  // have been started, the topic that delivers the next new word.
+  function currentTopic() {
+    const deckOf = (c) => c.deck || "top200";
+    let latest = null, at = 0;
+    for (const c of cards) {
+      if (c.src !== "deck" || c.hidden || c.step < 0) continue;
+      // The history keeps the last 30 reviews, so its first entry is the first review only up to then.
+      const h = c.history || [], t = h.length && (c.reps || 0) <= h.length ? h[0][0] : 0;
+      if (t > at) { at = t; latest = deckOf(c); }
+    }
+    if (latest && cards.some((c) => c.src === "deck" && deckOf(c) === latest && !c.hidden && !c.arch && c.step < 0)) return latest;
+    const next = newQueue().flat().find((c) => c.src === "deck");
+    return next ? deckOf(next) : latest || "top200";
+  }
   function renderStats() {
     const learned = cards.filter((c) => c.step >= 0 && !c.hidden);
     let tot = 0, ok = 0;
     for (const [k, v] of Object.entries(log)) if (Date.now() - new Date(k).getTime() < 30 * SRS.DAY) { tot += v.n; ok += v.ok; }
     const acc = tot ? Math.round((ok / tot) * 100) : 0;
-    const deck = cards.filter((c) => c.src === "deck" && !c.hidden && (c.deck || "top200") === "top200"), deckDone = deck.filter((c) => c.step >= 0).length;
+    const topic = currentTopic(), deck = cards.filter((c) => hasTag(c, topic)), deckDone = deck.filter((c) => c.step >= 0).length;
+    const topicName = (L.topics || []).find((t) => t.id === topic)?.name || L.deckName;
     const buckets = [cards.filter((c) => c.step < 0 && !c.hidden).length, ...SRS.STEPS.map((_, i) => learned.filter((c) => c.step === i).length)];
     const labels = [T.newShort, ...SRS.STEPS.map((d) => d + (L.ui === "de" ? " T" : " d"))];
     const max = Math.max(1, ...buckets.slice(1), Math.min(buckets[0], Math.max(...buckets.slice(1), 1) * 2));
@@ -1358,7 +1374,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="panel" style="padding:14px;gap:2px"><span class="big" style="font-size:26px">${streak()}</span><span class="small">${T.streak}</span></div>
         <div class="panel" style="padding:14px;gap:2px"><span class="big" style="font-size:26px">${acc}%</span><span class="small">${T.accuracy}</span></div>
       </div>
-      <div class="panel" style="gap:10px"><div class="row between" style="font-size:14px"><b>${esc(T.deckProgress(L.deckName))}</b><span class="small">${deckDone} / ${deck.length}</span></div>
+      <div class="panel" id="curtopic" style="gap:10px"><span class="small">${T.currentTopic}</span><div class="row between" style="font-size:14px"><b>${esc(topicName)}</b><span class="small">${T.learnedOf(deckDone, deck.length)}</span></div>
         <div class="bar" style="height:10px"><div style="width:${deck.length ? (deckDone / deck.length) * 100 : 0}%"></div></div></div>
       <div class="panel" style="gap:8px"><b style="font-size:14px">${T.strength}</b><span class="small">${T.perInterval}</span>
         <div class="hist">${buckets.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((Math.min(n, max) / max) * 80)}px;${i === 0 ? "background:#9AA6B2" : `opacity:${0.45 + i * 0.08}`}"></div><span class="k">${labels[i]}</span></div>`).join("")}</div></div>
