@@ -38,6 +38,8 @@
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
+      gapTitle: "Ergänze den Satz", gapWord: "Gesucht", gapAnswer: "Das fehlende Wort", gapAnswers: (n) => `Die fehlenden ${n} Wörter`, gapStarts: (x) => `beginnt mit „${x}“`, form: "Richtiges Wort, aber hier in einer anderen Form", countForm: "Wort gewusst – richtig zählen",
+      gapSetting: "Lückensätze", gapOn: "An", gapOff: "Aus", gapHelp: (n, k) => `Wörter, die du mindestens ${n}× falsch hattest, kommen als Satz mit Lücke, bis du sie ${k}-mal hintereinander wusstest. „Oft falsch“ und „Stolpersteine“ üben immer mit Sätzen.`,
       topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen", planOrder: "Reihenfolge im Lernplan", planHint: "Neue Wörter kommen in dieser Reihenfolge dran. Mit den Pfeilen verschieben.", ownWords: "Deine eigenen Wörter", ownAll: "alle sofort", moveUp: "Nach oben", moveDown: "Nach unten", inOrder: "Der Reihe nach", mixed: "Abwechselnd", inOrderHint: "Erst das oberste Thema fertig, dann das nächste.", mixedHint: "Jeden Tag ein Wort aus jedem Thema im Wechsel.",
       topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
       tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)", exField: "Beispielsatz (Spanisch)", exNField: "Beispielsatz (Deutsch)",
@@ -79,6 +81,8 @@
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
+      gapTitle: "Complete the sentence", gapWord: "Word", gapAnswer: "The missing word", gapAnswers: (n) => `The ${n} missing words`, gapStarts: (x) => `starts with “${x}”`, form: "Right word, but another form here", countForm: "I knew the word – count as right",
+      gapSetting: "Gap sentences", gapOn: "On", gapOff: "Off", gapHelp: (n, k) => `Words you got wrong at least ${n} times come as a sentence with a gap until you know them ${k} times in a row. “Often wrong” and “tricky words” always practise with sentences.`,
       topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics", planOrder: "Order in your plan", planHint: "New words come in this order. Move with the arrows.", ownWords: "Your own words", ownAll: "all right away", moveUp: "Move up", moveDown: "Move down", inOrder: "One after another", mixed: "Alternating", inOrderHint: "Finish the top topic first, then the next.", mixedHint: "One word from each topic in turn.",
       topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
       tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)", exField: "Example sentence", exNField: "Example translation",
@@ -91,7 +95,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false };
+  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false, gaps: true };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
   const saveSettings = () => localStorage.setItem(SKEY, JSON.stringify(S));
@@ -486,7 +490,7 @@
 
   // ---------- study session ----------
   let sess = null;
-  function startSession(list, practice = false) {
+  function startSession(list, practice = false, gaps = false) {
     let queue;
     if (list) queue = list.slice();
     else {
@@ -500,13 +504,35 @@
     }
     queue = queue.map((x) => (typeof x === "string" ? x : x.id));
     if (!queue.length) return;
-    sess = { queue, total: queue.length, done: 0, ok: 0, answered: 0, practice, requeued: {} };
+    sess = { queue, total: queue.length, done: 0, ok: 0, answered: 0, practice, gaps, requeued: {} };
     go("study");
   }
   const cardById = (id) => cards.find((c) => c.id === id);
   function direction(c) {
     if (S.dir === "mix") return (c.id.length + (c.reps || 0)) % 2 ? "n2t" : "t2n";
     return S.dir;
+  }
+
+  // Often-missed words are asked as a sentence with a gap (always towards the target language).
+  function gapOf(c) {
+    return S.gaps && (sess.gaps || GAPS.needs(c)) ? GAPS.make(c, L.target, L.gaps) : null;
+  }
+  function gapFront(c, gap) {
+    // Several words mean the same: say which one is meant.
+    const first = synonymsOf(c).length ? stripArt(gap.form, L.target.articleWords)[1][0].toLowerCase() : "";
+    return `<span class="small gaptitle">${T.gapTitle}</span>
+      <span class="gapline" lang="${L.target.code}">${esc(gap.before)}<span class="gap">&nbsp;</span>${esc(gap.after)}</span>
+      <span class="small">${esc(gap.native)}</span>
+      <span class="gapword"><span class="small">${T.gapWord}:</span> <b>${esc(c.n)}</b>${first ? ` <span class="small">(${T.gapStarts(esc(first))})</span>` : ""}</span>`;
+  }
+  function checkGap(c, gap, typed) {
+    const r = SRS.check(typed, gap.form, L.target.articleWords);
+    if (r.result === "right" || (r.result === "accent" && gap.attached)) return { ...r, result: "right" };
+    if ((c.altGap || []).some((a) => SRS.check(typed, a, L.target.articleWords).result === "right")) return { ...r, result: "right", syn: typed };
+    // The sentence has the word just as on the card: the card's synonyms fit as well.
+    if (SRS.norm(gap.form) === SRS.norm(c.t)) { const r2 = checkAnswer(c, "n2t", typed, c.t, L.target.articleWords); if (r2.result === "right") return { ...r2, expected: gap.form }; }
+    if (r.result !== "accent" && GAPS.otherForm(typed, gap, c, L.target)) return { ...r, result: "form" };
+    return r;
   }
 
   function topbar() {
@@ -519,29 +545,33 @@
     if (!sess || !sess.queue.length) return go("done");
     const c = cardById(sess.queue[0]);
     if (!c) { sess.queue.shift(); return renderStudy(); }
-    const dir = direction(c);
+    const gap = gapOf(c);
+    const dir = gap ? "n2t" : direction(c);
     const prompt = dir === "n2t" ? esc(c.n) : fmtTarget(c);
     const fromName = dir === "n2t" ? L.native.name : L.target.name;
     const toName = dir === "n2t" ? L.target.name : L.native.name;
     const isNew = c.step < 0;
     const badge = isNew ? `<span class="tag new corner-l">${T.isNew}</span>` : "";
     const src = c.src === "deck" ? `<span class="corner-r">${esc(c.deck && c.deck !== "top200" ? allTags().get(c.deck) || c.deck : L.deckName + " · #" + (c.order + 1))}</span>` : "";
+    const front = gap ? gapFront(c, gap) : `<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>`;
     if (S.mode === "flip") {
       $app.innerHTML = `${topbar()}
-        <button class="flash ${dir === "t2n" ? gClass(c) : ""}" id="card">${badge}${src}<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>
+        <button class="flash ${dir === "t2n" ? gClass(c) : ""}" id="card">${badge}${src}${front}
           <span class="hint">${icon.flip} ${T.tapToFlip}</span></button>
         <button class="btn primary" id="flipbtn">${T.flip}</button>`;
-      const flip = () => renderBack(c, dir, null);
+      const flip = () => renderBack(c, dir, null, gap);
       document.getElementById("card").onclick = flip;
       document.getElementById("flipbtn").onclick = flip;
     } else {
-      const needArt = dir === "n2t" && c.pos === "n" && c.g;
+      const needArt = gap ? gap.article : dir === "n2t" && c.pos === "n" && c.g;
+      const nWords = gap ? stripArt(gap.form, L.target.articleWords)[1].split(" ").length : 0;
+      const label = gap ? (nWords > 1 ? T.gapAnswers(nWords) : T.gapAnswer) : T.answerIn(toName);
       const chars = dir === "n2t" ? L.target.chars : [];
       $app.innerHTML = `${topbar()}
-        <div class="flash ${dir === "t2n" ? gClass(c) : ""}" style="min-height:240px">${badge}${src}<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>
+        <div class="flash ${dir === "t2n" ? gClass(c) : ""}" style="min-height:240px">${badge}${src}${front}
           ${dir === "t2n" ? `<button class="icon-btn" id="say" aria-label="${T.listen}" style="border:1px solid var(--line2);border-radius:999px">${icon.speaker}</button>` : ""}</div>
         <form id="f" class="col" autocomplete="off">
-          <label for="ans" class="small" style="font-weight:600">${esc(T.answerIn(toName))}${needArt ? T.withArticle : ""}</label>
+          <label for="ans" class="small" style="font-weight:600">${esc(label)}${needArt ? T.withArticle : ""}</label>
           <input id="ans" class="input" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" lang="${dir === "n2t" ? L.target.code : L.native.code}">
           ${chars.length ? `<div class="keys">${chars.map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>` : ""}
           <div class="row"><button type="button" class="btn" id="idk" style="flex:1">${T.dontKnow}</button><button class="btn primary" style="flex:2">${T.check}</button></div>
@@ -556,11 +586,12 @@
       document.getElementById("f").onsubmit = (e) => {
         e.preventDefault();
         if (!inp.value.trim()) return;
+        if (gap) return renderBack(c, dir, { typed: inp.value.trim(), ...checkGap(c, gap, inp.value) }, gap);
         const answer = dir === "n2t" ? c.t : c.n;
         const arts = dir === "n2t" ? L.target.articleWords : L.native.articleWords;
         renderBack(c, dir, { typed: inp.value.trim(), ...checkAnswer(c, dir, inp.value, answer, arts) });
       };
-      document.getElementById("idk").onclick = () => renderBack(c, dir, { typed: "", result: "wrong", expected: dir === "n2t" ? c.t : c.n });
+      document.getElementById("idk").onclick = () => renderBack(c, dir, { typed: "", result: "wrong", expected: gap ? gap.form : dir === "n2t" ? c.t : c.n }, gap);
       const say = document.getElementById("say");
       if (say) say.onclick = () => speak(c.ex || c.t, L.target.tts);
     }
@@ -593,10 +624,12 @@
   function diffHtml(arr, cls) { return arr.map(([ch, bad]) => (bad ? `<span class="${cls}">${esc(ch)}</span>` : esc(ch))).join(""); }
 
   // The card's answer side: word, gender, examples, memory hook.
-  function cardFace(c) {
+  function cardFace(c, gap) {
+    const ex = gap ? `${esc(gap.before)}<b class="gapfill">${esc(gap.form)}</b>${esc(gap.after)}` : esc(c.ex);
+    const exN = gap ? gap.native : c.exN;
     const syns = synonymsOf(c), mine = c.alt || [];
     const extra = [c.plural ? `<div class="small">${T.plural}: ${esc(c.plural)}</div>` : "",
-      c.ex ? `<div class="col" style="gap:4px"><div class="label">${T.examples}</div><div style="font-size:17px">${esc(c.ex)}</div><div class="small">${esc(c.exN || "")}</div></div>` : "",
+      ex ? `<div class="col" style="gap:4px"><div class="label">${T.examples}</div><div style="font-size:17px">${ex}</div><div class="small">${esc(exN || "")}</div></div>` : "",
       c.note ? `<div class="col" style="gap:4px"><div class="label">${T.noteTitle}</div><div class="note">${esc(c.note)}</div></div>` : "",
       syns.length || mine.length ? `<div class="small"><b>${T.sameMeaning}:</b> ${esc([...syns, ...mine].join(", "))}</div>` : ""].join("");
     return `<div class="back ${gClass(c)}">
@@ -610,14 +643,15 @@
       </div>`;
   }
 
-  function renderBack(c, dir, res) {
+  function renderBack(c, dir, res, gap = null) {
+    const spoken = gap ? gap.full : c.ex || c.t;
     const pv = SRS.preview(c);
     let verdict = "", actions = "";
     const g = (k, sug) => `<button class="grade g-${k}${sug ? " suggest" : ""}" data-grade="${k}">${T[k]}<span>${T.inDays(pv[k])}</span></button>`;
     if (!res) {
       actions = `<div class="small" style="text-align:center;font-weight:600">${T.didYouKnow}</div><div class="grades">${g("again")}${g("hard")}${g("good")}${g("easy")}</div>`;
     } else if (res.result === "right") {
-      verdict = `<div class="verdict ok"><div class="title">${icon.check} ${res.syn ? T.alsoRight : T.right}</div>${res.syn ? `<div class="small">${T.synMeant(res.typed, dir === "n2t" ? c.t : c.n)}</div>` : ""}</div>`;
+      verdict = `<div class="verdict ok"><div class="title">${icon.check} ${res.syn ? T.alsoRight : T.right}</div>${res.syn ? `<div class="small">${T.synMeant(res.typed, gap ? gap.form : dir === "n2t" ? c.t : c.n)}</div>` : ""}</div>`;
       actions = `<div class="grades three">${g("hard")}${g("good", true)}${g("easy")}</div>`;
     } else {
       const d = SRS.diff(res.typed, res.matched || res.expected);
@@ -625,12 +659,12 @@
       verdict = `<div class="verdict ${almost ? "almost" : "bad"}"><div class="title">${icon.alert} ${T[res.result]}</div>
         ${res.typed ? `<div class="difflines"><span class="k">${T.you}</span><span>${diffHtml(d.typed, "x")}</span><span class="k">${T.correct}</span><span>${diffHtml(d.expected, "y")}</span></div>` : ""}</div>`;
       actions = almost
-        ? `<button class="btn primary" data-grade="again">${T.countWrong} · ${T.next}</button><button class="btn" data-grade="hard">${T.countRight}</button>`
+        ? `<button class="btn primary" data-grade="again">${T.countWrong} · ${T.next}</button><button class="btn" data-grade="hard">${res.result === "form" ? T.countForm : T.countRight}</button>`
         : `<button class="btn primary" data-grade="again">${T.next}</button>`;
       if (res.typed) actions += `<button class="btn ghost small" id="alsook">${T.alsoOkBtn}</button>`;
     }
     $app.innerHTML = `${topbar()}
-      ${cardFace(c)}
+      ${cardFace(c, gap)}
       ${verdict}
       <div class="col">${actions}<button class="btn ghost small" id="arch" style="color:var(--muted)">${T.archive}</button></div>`;
     document.getElementById("arch").onclick = () => {
@@ -638,17 +672,17 @@
       c.arch = true; sess.queue = sess.queue.filter((id) => id !== c.id); sess.done++;
       persist(); toast(T.archived); renderStudy();
     };
-    document.getElementById("say").onclick = () => speak(c.ex || c.t, L.target.tts);
+    document.getElementById("say").onclick = () => speak(spoken, L.target.tts);
     const ao = document.getElementById("alsook");
     if (ao) ao.onclick = () => {
       // Your answer was a real synonym: accept it on this card from now on.
-      const key = dir === "n2t" ? "alt" : "altN";
+      const key = gap ? "altGap" : dir === "n2t" ? "alt" : "altN";
       c[key] = [...new Set([...(c[key] || []), res.typed])]; persist(); toast(T.alsoOkSaved);
-      renderBack(c, dir, { ...res, result: "right", syn: res.typed });
+      renderBack(c, dir, { ...res, result: "right", syn: res.typed }, gap);
     };
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
     $app.querySelectorAll("[data-grade]").forEach((b) => (b.onclick = () => grade(c, b.dataset.grade)));
-    if (res && res.result === "right") speak(c.ex || c.t, L.target.tts);
+    if (res && res.result === "right") speak(spoken, L.target.tts);
     const first = $app.querySelector(".suggest") || $app.querySelector("[data-grade]");
     if (first) first.focus({ preventScroll: true });
   }
@@ -1217,7 +1251,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       const top = document.getElementById("wtop");
       const practice = list.filter((c) => !c.arch).slice(0, 20);
       top.innerHTML = retired ? `<div class="small" style="margin:4px 0 8px">${list.length ? T.retiredHint : ""}</div>` : wrong ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin:4px 0 8px"><span class="small grow">${list.length ? T.wrongHint : ""}</span>${practice.length ? `<button class="btn small primary" id="wpract">${T.wrongPractice(practice.length)}</button>` : ""}</div>` : "";
-      if (wrong && practice.length) document.getElementById("wpract").onclick = () => startSession(practice.map((c) => c.id), true);
+      if (wrong && practice.length) document.getElementById("wpract").onclick = () => startSession(practice.map((c) => c.id), true, true);
       wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${wrong ? T.wrongN(wrongCount(c)) : c.retired ? T.retiredLabel(fmtDay(c.retired)) : c.arch ? T.archivedLabel : status(c)}</span></button>`).join("") || `<div class="empty">${wrong && !s ? T.wrongNone : retired && !s ? T.retiredNone : "–"}</div>`;
       wl.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => editCard(b.dataset.id, b)));
     }
@@ -1307,7 +1341,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     const rb = document.getElementById("retlist");
     if (rb) rb.onclick = () => { wordTag = RETIRED; go("words"); };
     const pb = document.getElementById("practice");
-    if (pb) pb.onclick = () => startSession(tricky.map((c) => c.id), true);
+    if (pb) pb.onclick = () => startSession(tricky.map((c) => c.id), true, true);
     $app.querySelectorAll("[data-tricky]").forEach((b) => (b.onclick = () => showCardSheet(tricky, +b.dataset.tricky)));
   }
 
@@ -1351,6 +1385,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="field"><label for="region">${T.region}</label><select id="region" class="input">${Object.entries(T.regions).map(([k, v]) => `<option value="${k}" ${k === S.region ? "selected" : ""}>${esc(v)}</option>`).join("")}</select><span class="small">${T.regionHelp}</span></div>
         <div class="field"><label for="npd">${T.newPerDay}</label><input id="npd" class="input soft" type="number" min="0" max="50" inputmode="numeric" value="${S.newPerDay}"></div>
         <div class="field"><label for="goal">${T.dailyGoal}</label><input id="goal" class="input soft" type="number" min="5" max="200" inputmode="numeric" value="${S.goal}"></div>
+        <div class="field"><label for="gaps">${T.gapSetting}</label><select id="gaps" class="input"><option value="1" ${S.gaps ? "selected" : ""}>${T.gapOn}</option><option value="" ${S.gaps ? "" : "selected"}>${T.gapOff}</option></select><span class="small">${T.gapHelp(GAPS.MIN_WRONG, GAPS.STREAK)}</span></div>
       </section>
       <section class="panel">
         <b>${T.ai}</b>
@@ -1374,6 +1409,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
     document.getElementById("npd").onchange = () => { S.newPerDay = num("npd", 0, 50); saveSettings(); };
     document.getElementById("goal").onchange = () => { S.goal = num("goal", 5, 200); saveSettings(); };
+    document.getElementById("gaps").onchange = (e) => { S.gaps = !!e.target.value; saveSettings(); };
     document.getElementById("key").onchange = (e) => { S.apiKey = e.target.value.trim(); saveSettings(); };
     document.getElementById("model").onchange = (e) => { S.model = e.target.value; saveSettings(); };
     document.getElementById("exp").onclick = () => {
