@@ -4215,7 +4215,7 @@
 },
 {
 "t": "ordenar",
-"n": "aufräumen (Ordnung machen); bestellen (Lateinamerika); befehlen (anordnen)",
+"n": "aufräumen (Ordnung machen); bestellen (im Restaurant); befehlen (anordnen)",
 "ex": "Tengo que ordenar mi cuarto.",
 "exN": "Ich muss mein Zimmer aufräumen.",
 "pos": "v"
