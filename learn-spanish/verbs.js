@@ -103,7 +103,7 @@
     const i = Math.max(ie, io);
     return i < 0 ? stem : stem.slice(0, i) + (stem[i] === "e" ? "i" : "u") + stem.slice(i + 1);
   }
-  const vowel = (s) => /[aeiouáéíóú]$/.test(s);
+  const vowel = (s) => /[aeiouáéíóú]$/.test(s) && !/[gq]u$/.test(s); // the u in segu- is silent
 
   function conjugate(inf, opt, tense) {
     if (opt.full && opt.full[tense]) return opt.full[tense].slice();

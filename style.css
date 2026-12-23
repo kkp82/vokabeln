@@ -211,3 +211,15 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 .sheet-in .btn[disabled] { opacity: .4; }
 .sheet-open body { overflow: hidden; }
 @media (min-width: 640px) { .sheet { align-items: center; } }
+
+/* Gap sentences */
+.gapline { font-family: "Space Grotesk", Inter, sans-serif; font-size: clamp(22px, 6.5vw, 26px); font-weight: 600; line-height: 1.4; }
+.gap { display: inline-block; min-width: 3.5em; line-height: 1.1; border-bottom: 3px solid var(--accent); }
+.gapline .filled { color: var(--good); }
+.signal { background: var(--warn-soft); color: var(--warn-deep); border-radius: 5px; padding: 0 4px; }
+details .vmode { margin-top: 8px; }
+.kb .vmode { display: none; }
+.kb .flash:has(.gapline) { justify-content: safe center; overflow-y: auto; }
+.kb .gapline { font-size: 18px; line-height: 1.25; }
+.kb .flash .gapline ~ .small { font-size: 13px !important; line-height: 1.2; }
+.kb #vf label { display: none; }
