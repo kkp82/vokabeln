@@ -14,7 +14,8 @@ To try it locally: `python3 -m http.server` in this folder, then open http://loc
 
 ## Review timing
 New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 → 120 days.
-"Again" restarts at 1 day and repeats the card at the end of the session. "Hard" keeps the gap,
+"Again" restarts the card and repeats it at the end of the session; if you stop before that, it is
+still due the same day. After four misses in one session it waits until tomorrow. "Hard" keeps the gap,
 "Easy" skips a step. Logic is in `srs.js`.
 
 ## Gap sentences
