@@ -50,7 +50,7 @@ recordar|0|No {} su nombre.|Ich erinnere mich nicht an seinen Namen.
 levantarse|0|[Todos los días] {} a las siete.|Ich stehe jeden Tag um sieben auf.
 llamarse|1|¿Cómo {}?|Wie heißt du?
 acostarse|5|Los niños {} [siempre] a las ocho.|Die Kinder gehen immer um acht ins Bett.
-vestirse|2|Pablo [siempre] {} de negro.|Pablo zieht sich immer schwarz an.
+vestirse|2|Pablo [siempre] {} de negro.|Pablo kleidet sich immer schwarz.
 sentirse|0|[Hoy] {} mucho mejor.|Heute fühle ich mich viel besser.
 irse|3|Ya es tarde, {} a casa.|Es ist schon spät, wir gehen nach Hause.
 despertarse|0|[Normalmente] {} sin despertador.|Normalerweise wache ich ohne Wecker auf.
@@ -58,16 +58,16 @@ acordarse|1|¿{} de mí?|Erinnerst du dich an mich?
 preocuparse|2|Mi madre {} por todo.|Meine Mutter macht sich um alles Sorgen.
 ducharse|0|[Siempre] {} por la mañana.|Ich dusche immer morgens.`,
     indefinido: `
-tener|0|[Ayer] {} mucho trabajo.|Gestern hatte ich viel Arbeit.
+tener|0|[Ayer] {} que trabajar [hasta las diez].|Gestern musste ich bis zehn Uhr arbeiten.
 ser|2|La fiesta [del sábado pasado] {} un éxito.|Die Party letzten Samstag war ein Erfolg.
 ir|3|[El verano pasado] {} a México.|Letzten Sommer sind wir nach Mexiko gefahren.
 estar|0|[Anoche] {} en casa de Ana hasta las once.|Gestern Abend war ich bis elf bei Ana.
 haber|2|[Ayer] {} un accidente en la autopista.|Gestern gab es einen Unfall auf der Autobahn.
 hacer|1|¿Qué {} [anoche]?|Was hast du gestern Abend gemacht?
 hacer|2|[De repente] {} un ruido extraño.|Plötzlich machte er ein seltsames Geräusch.
-poder|0|[Anoche] no {} dormir.|Gestern Nacht konnte ich nicht schlafen.
+poder|0|[Anoche] no {} dormir ni un minuto.|Letzte Nacht konnte ich keine Minute schlafen.
 decir|5|Mis padres me {} que no [el lunes pasado].|Meine Eltern haben mir letzten Montag Nein gesagt.
-querer|2|[Ayer] Luis no {} comer nada.|Gestern wollte Luis nichts essen.
+querer|2|[Ayer] le ofrecí mi ayuda a Luis, pero no {} aceptarla.|Gestern bot ich Luis meine Hilfe an, aber er weigerte sich, sie anzunehmen.
 saber|0|[Ayer] {} la respuesta por casualidad.|Gestern erfuhr ich zufällig die Antwort.
 poner|2|¿Quién {} mi abrigo aquí [ayer]?|Wer hat gestern meinen Mantel hierhin gelegt?
 venir|5|Mis primos {} a verme [en 2019].|Meine Cousins kamen mich 2019 besuchen.
@@ -87,7 +87,7 @@ encontrar|3|[Ayer] {} un gato en el jardín.|Gestern haben wir eine Katze im Gar
 perder|0|{} mi cartera [la semana pasada].|Ich habe letzte Woche mein Portemonnaie verloren.
 leer|2|Carmen {} todo el libro [en un día].|Carmen las das ganze Buch an einem Tag.
 creer|5|[Aquel día] nadie me ayudó y no me {}.|An jenem Tag half mir niemand, und sie glaubten mir nicht.
-escribir|2|García Márquez {} esta novela [en 1967].|García Márquez schrieb diesen Roman 1967.
+escribir|2|Mi abuelo me {} esta carta [en 1995].|Mein Opa schrieb mir diesen Brief 1995.
 abrir|5|{} esta tienda [hace diez años].|Sie haben diesen Laden vor zehn Jahren eröffnet.
 llegar|0|[Ayer] {} tarde al trabajo.|Gestern bin ich zu spät zur Arbeit gekommen.
 buscar|0|{} las llaves [durante una hora].|Ich habe die Schlüssel eine Stunde lang gesucht.
@@ -96,7 +96,7 @@ comer|1|¿Qué {} [ayer]?|Was hast du gestern gegessen?
 beber|5|[Anoche] mis amigos {} demasiado.|Gestern Abend haben meine Freunde zu viel getrunken.
 comprar|4|¿Dónde {} este sofá [el año pasado]?|Wo habt ihr letztes Jahr dieses Sofa gekauft?
 entrar|2|[Anoche] {} un ladrón en la casa.|Gestern Nacht ist ein Dieb ins Haus eingebrochen.
-necesitar|3|[Ayer] {} tres horas para llegar.|Gestern haben wir drei Stunden gebraucht, um anzukommen.
+necesitar|3|[Ayer] {} tres horas para llegar.|Gestern haben wir drei Stunden gebraucht, um hinzukommen.
 terminar|2|La guerra {} [en 1945].|Der Krieg endete 1945.
 levantarse|0|[Ayer] {} a las cinco.|Gestern bin ich um fünf aufgestanden.
 acostarse|3|[Anoche] {} muy tarde.|Gestern Abend sind wir sehr spät ins Bett gegangen.
@@ -118,19 +118,19 @@ tener|0|[Cuando] {} diez años, quería ser piloto.|Als ich zehn Jahre alt war, 
 tener|2|Mi abuelo {} [siempre] caramelos en el bolsillo.|Mein Opa hatte immer Bonbons in der Tasche.
 hacer|2|{} mucho frío y no había nadie en la calle.|Es war sehr kalt, und niemand war auf der Straße.
 poder|3|[Antes] {} fumar en los bares.|Früher durften wir in den Kneipen rauchen.
-decir|2|Mi profesora [siempre] {} la misma frase.|Meine Lehrerin sagte immer denselben Satz.
+decir|2|[En aquella época], mi profesora [siempre] {} la misma frase.|Damals sagte meine Lehrerin immer denselben Satz.
 querer|1|[De pequeño] {} ser astronauta, ¿verdad?|Als Kind wolltest du Astronaut werden, oder?
 saber|0|Perdona, no {} que estabas enfermo.|Entschuldige, ich wusste nicht, dass du krank warst.
 venir|5|Mis tíos {} a casa [todas las Navidades].|Meine Onkel und Tanten kamen jedes Jahr zu Weihnachten zu uns.
 ver|3|[De niños] {} dibujos animados [cada tarde].|Als Kinder sahen wir jeden Nachmittag Zeichentrickfilme.
 salir|0|[Antes] {} [todos los fines de semana].|Früher ging ich jedes Wochenende aus.
 conocer|0|[Todavía no] {} a nadie en la ciudad [y] estaba un poco triste.|Ich kannte noch niemanden in der Stadt und war etwas traurig.
-pedir|2|Mi hermana [siempre] {} helado de chocolate.|Meine Schwester bestellte immer Schokoladeneis.
+pedir|2|[De niña], mi hermana [siempre] {} helado de chocolate.|Als Kind bestellte meine Schwester immer Schokoladeneis.
 dormir|2|[Mientras] el bebé {}, yo limpiaba la casa.|Während das Baby schlief, putzte ich das Haus.
 jugar|5|Mis hermanos [siempre] {} en la calle [cuando eran pequeños].|Meine Brüder spielten immer auf der Straße, als sie klein waren.
 volver|3|[Cada noche] {} a casa a las diez.|Jeden Abend kamen wir um zehn nach Hause.
-pensar|0|Perdona, {} que estabas en casa.|Entschuldige, ich dachte, du wärst zu Hause.
-entender|0|[Al principio] no {} nada en clase.|Am Anfang verstand ich im Unterricht nichts.
+pensar|2|[Antes] mi madre {} [siempre] en todo.|Früher dachte meine Mutter immer an alles.
+entender|0|[Antes] [nunca] {} las bromas de mi abuelo.|Früher verstand ich die Witze meines Opas nie.
 leer|2|Mi madre me {} un cuento [cada noche].|Meine Mutter las mir jeden Abend eine Geschichte vor.
 creer|5|[Antes] muchos {} que la Tierra era plana.|Früher glaubten viele, die Erde sei flach.
 escribir|2|Mi abuela me {} [todos los meses].|Meine Oma schrieb mir jeden Monat.
@@ -147,7 +147,7 @@ escuchar|0|[De joven] {} mucho rock.|In meiner Jugend hörte ich viel Rock.
 levantarse|3|[En vacaciones] [siempre] {} tarde.|In den Ferien standen wir immer spät auf.
 llamarse|2|¿Cómo {} aquel actor que tanto te gustaba?|Wie hieß noch der Schauspieler, der dir so gefiel?
 acostarse|1|¿A qué hora {} [de niño]?|Um wie viel Uhr gingst du als Kind ins Bett?
-sentirse|0|[Al principio] {} un poco mal en Berlín.|Am Anfang fühlte ich mich in Berlin etwas unwohl.
+sentirse|3|[Cada verano] {} muy libres en el pueblo.|Jeden Sommer fühlten wir uns im Dorf sehr frei.
 divertirse|3|[Antes] {} mucho [cada verano].|Früher hatten wir jeden Sommer viel Spaß.
 ducharse|0|{} [cuando] sonó el teléfono.|Ich duschte gerade, als das Telefon klingelte.`,
     perfecto: `
@@ -217,9 +217,9 @@ perder|4|Si no corréis, {} el tren.|Wenn ihr nicht rennt, werdet ihr den Zug ve
 recordar|3|[Siempre] {} este viaje.|Wir werden uns immer an diese Reise erinnern.
 escribir|0|Te {} [cuando llegue].|Ich werde dir schreiben, wenn ich ankomme.
 llegar|5|Los paquetes {} [la semana que viene].|Die Pakete werden nächste Woche ankommen.
-hablar|1|[En un año] {} muy bien español.|In einem Jahr wirst du sehr gut Spanisch sprechen.
+hablar|1|[Dentro de un año] {} muy bien español.|In einem Jahr wirst du sehr gut Spanisch sprechen.
 trabajar|0|[A partir de enero] {} desde casa.|Ab Januar werde ich von zu Hause arbeiten.
-vivir|5|[En cien años], las personas {} más tiempo.|In hundert Jahren werden die Menschen länger leben.
+vivir|5|[Dentro de cien años], las personas {} más tiempo.|In hundert Jahren werden die Menschen länger leben.
 esperar|0|Te {} aquí hasta las ocho, lo prometo.|Ich werde hier bis acht auf dich warten, versprochen.
 aprender|3|[Este año] {} a bailar salsa.|Dieses Jahr werden wir Salsa tanzen lernen.
 quedarse|0|[Mañana] {} en casa todo el día.|Morgen werde ich den ganzen Tag zu Hause bleiben.
@@ -286,7 +286,7 @@ dormir|1|[Es importante que] {} ocho horas.|Es ist wichtig, dass du acht Stunden
 sentir|1|[No quiero que] {} miedo.|Ich will nicht, dass du Angst hast.
 seguir|3|El médico [recomienda que] {} la dieta.|Der Arzt empfiehlt, dass wir die Diät befolgen.
 jugar|5|[No quiero que] los niños {} en la calle.|Ich will nicht, dass die Kinder auf der Straße spielen.
-volver|1|Te llamo [cuando] {} de vacaciones.|Ich rufe dich an, wenn du aus dem Urlaub zurückkommst.
+volver|1|Te llamaré [cuando] {} de vacaciones.|Ich werde dich anrufen, wenn du aus dem Urlaub zurückkommst.
 pensar|5|[No quiero que] mis amigos {} mal de mí.|Ich will nicht, dass meine Freunde schlecht von mir denken.
 empezar|2|Tenemos que llegar [antes de que] {} la película.|Wir müssen ankommen, bevor der Film anfängt.
 encontrar|1|[Ojalá] {} tus llaves.|Hoffentlich findest du deine Schlüssel.
@@ -294,9 +294,9 @@ entender|1|Te lo explico otra vez [para que] lo {}.|Ich erkläre es dir noch ein
 perder|3|[Es posible que] {} el avión.|Es ist möglich, dass wir den Flug verpassen.
 leer|5|[Es bueno que] los niños {} mucho.|Es ist gut, dass die Kinder viel lesen.
 creer|1|[No me importa que] no me {}.|Es ist mir egal, dass du mir nicht glaubst.
-llegar|3|Cenamos [cuando] {} a casa.|Wir essen zu Abend, wenn wir nach Hause kommen.
+llegar|3|Cenaremos [cuando] {} a casa.|Wir werden zu Abend essen, wenn wir nach Hause kommen.
 buscar|1|[Te recomiendo que] {} otro trabajo.|Ich empfehle dir, dass du dir eine andere Arbeit suchst.
-hablar|2|Busco a alguien [que] {} chino.|Ich suche jemanden, der Chinesisch spricht.
+hablar|2|Aquí [no hay nadie que] {} chino.|Hier gibt es niemanden, der Chinesisch spricht.
 comer|1|[Es importante que] {} más verdura.|Es ist wichtig, dass du mehr Gemüse isst.
 aprender|1|[Me gusta que] {} español.|Es gefällt mir, dass du Spanisch lernst.
 levantarse|1|[Es hora de que] {}.|Es ist Zeit, dass du aufstehst.
@@ -313,7 +313,7 @@ decir|1|No entiendo lo que {}.|Ich verstehe nicht, was du da gerade sagst.
 poner|0|[En este momento] {} la mesa.|Ich decke gerade den Tisch.
 ver|3|No podemos hablar, {} una película.|Wir können nicht reden, wir sehen gerade einen Film.
 salir|2|¡Mira! {} el sol.|Schau! Die Sonne kommt gerade heraus.
-oír|1|¿{} ese ruido?|Hörst du dieses Geräusch gerade?
+oír|0|Un momento, {} las noticias.|Einen Moment, ich höre gerade die Nachrichten.
 pedir|0|Un momento, {} la comida.|Einen Moment, ich bestelle gerade das Essen.
 dormir|2|Silencio, el bebé {}.|Ruhe, das Baby schläft gerade.
 seguir|2|¡Corre! Un perro nos {}.|Lauf! Ein Hund verfolgt uns gerade.
@@ -330,12 +330,12 @@ comer|3|Te llamo luego, {}.|Ich rufe dich später an, wir essen gerade.
 beber|1|¿Qué {}?|Was trinkst du da gerade?
 mirar|2|¿Por qué me {} ese hombre?|Warum schaut mich dieser Mann gerade an?
 esperar|3|{} el autobús.|Wir warten gerade auf den Bus.
-terminar|0|Ya casi {} el informe.|Ich beende gerade den Bericht.
-aprender|0|{} español [desde hace un mes].|Ich lerne seit einem Monat Spanisch.
+terminar|0|Un momento, {} el informe.|Einen Moment, ich beende gerade den Bericht.
+aprender|0|[Este año] {} español.|Dieses Jahr lerne ich gerade Spanisch.
 comprar|5|Mis padres {} fruta en el mercado.|Meine Eltern kaufen gerade Obst auf dem Markt.
 escuchar|1|¿Me {}?|Hörst du mir gerade zu?
 abrir|5|[En este momento] {} las puertas.|Sie öffnen gerade die Türen.
-ducharse|2|Pablo no puede hablar, {}.|Pablo kann nicht sprechen, er duscht gerade.
+ducharse|2|Pablo no puede hablar, {}.|Pablo kann nicht reden, er duscht gerade.
 vestirse|0|Un minuto, {}.|Eine Minute, ich ziehe mich gerade an.
 lavarse|2|Lola {} los dientes.|Lola putzt sich gerade die Zähne.
 divertirse|4|¿{}?|Habt ihr gerade Spaß?
@@ -366,7 +366,7 @@ empezar|3|Ya estamos todos, ¡{}!|Wir sind alle da, fangen wir an!
 leer|2|{} el texto, por favor, señor Ruiz.|Lesen Sie bitte den Text, Herr Ruiz.
 creer|1|{}, es verdad.|Glaub mir, es ist wahr.|=créeme
 escribir|1|{} cuando llegues.|Schreib mir, wenn du ankommst.|=escríbeme
-abrir|4|Chicos, {} los libros en la página diez.|Leute, schlagt die Bücher auf Seite zehn auf.
+abrir|4|Chicos, {} los libros por la página diez.|Leute, schlagt die Bücher auf Seite zehn auf.
 hablar|2|{} más despacio, por favor.|Sprechen Sie bitte langsamer.
 comer|1|{} más verdura, hijo.|Iss mehr Gemüse, mein Sohn.
 tomar|2|{} la segunda calle a la derecha.|Nehmen Sie die zweite Straße rechts.
@@ -382,7 +382,7 @@ ponerse|1|{} el abrigo, hace frío.|Zieh den Mantel an, es ist kalt.
 quedarse|1|{} un rato más.|Bleib noch ein Weilchen.
 lavarse|1|{} las manos antes de comer.|Wasch dir vor dem Essen die Hände.
 acordarse|1|{} de comprar leche.|Denk daran, Milch zu kaufen.
-divertirse|5|¡{}, señores!|Haben Sie Spaß, meine Herren!
+divertirse|5|¡{}, señores!|Amüsieren Sie sich, meine Herren!
 vestirse|1|{}, que nos vamos.|Zieh dich an, wir gehen los.`,
     imperativoNeg: `
 ser|1|¡No {} tonto!|Sei nicht dumm!
