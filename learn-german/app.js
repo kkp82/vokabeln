@@ -305,6 +305,8 @@
     // Without anything to stop, speak at once: iOS only allows the first sound directly inside a tap.
     if (synth.speaking || synth.pending) restart(false); else say(false);
   }
+  // Only the word itself, not the example sentence; "der / die / das" is read with short pauses.
+  const speakWord = (c) => speak(c.t.replace(/\s*\/\s*/g, ", ").replace(/\s*\.\.\.\s*/g, ", "), L.target.tts);
   function toast(msg) {
     const d = document.createElement("div");
     d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg;
@@ -595,7 +597,7 @@
       };
       document.getElementById("idk").onclick = () => renderBack(c, dir, { typed: "", result: "wrong", expected: dir === "n2t" ? c.t : c.n });
       const say = document.getElementById("say");
-      if (say) say.onclick = () => speak(c.ex || c.t, L.target.tts);
+      if (say) say.onclick = () => speakWord(c);
     }
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
   }
@@ -684,7 +686,7 @@
       c.arch = true; sess.queue = sess.queue.filter((id) => id !== c.id); sess.done++;
       persist(); toast(T.archived); renderStudy();
     };
-    document.getElementById("say").onclick = () => speak(c.ex || c.t, L.target.tts);
+    document.getElementById("say").onclick = () => speakWord(c);
     const ao = document.getElementById("alsook");
     if (ao) ao.onclick = () => {
       // Your answer was a real synonym: accept it on this card from now on.
@@ -694,7 +696,7 @@
     };
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
     $app.querySelectorAll("[data-grade]").forEach((b) => (b.onclick = () => grade(c, b.dataset.grade)));
-    if (res && res.result === "right") speak(c.ex || c.t, L.target.tts);
+    if (res && res.result === "right") speakWord(c);
     const first = $app.querySelector(".suggest") || $app.querySelector("[data-grade]");
     if (first) first.focus({ preventScroll: true });
   }
@@ -1403,7 +1405,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     document.addEventListener("keydown", onKey);
     el.onclick = (e) => { if (e.target === el) close(); };
     el.querySelector("#shx").onclick = close;
-    el.querySelector("#say").onclick = () => speak(c.ex || c.t, L.target.tts);
+    el.querySelector("#say").onclick = () => speakWord(c);
     const p = el.querySelector("#shp"), n = el.querySelector("#shn");
     if (p) p.onclick = () => to(i - 1);
     if (n) n.onclick = () => to(i + 1);
