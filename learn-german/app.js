@@ -267,11 +267,33 @@
   // Reads a text aloud. iOS Safari needs care: it drops an utterance queued right after cancel(),
   // getVoices() lists voices that are not installed (choosing one stays silent), and the synthesizer
   // can stay paused after the app was in the background.
+  // In silent mode iOS mutes speech from web pages. Marking the page as media playback and playing a
+  // short silent clip inside the tap lets it through; the app has its own mute button.
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let silence = null;
+  function allowInSilentMode() {
+    if (!isIOS) return;
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      if (!silence) {
+        // 0.25 s of silence as a WAV file: 8 kHz, 16 bit, mono.
+        const n = 4000, d = new DataView(new ArrayBuffer(44 + n));
+        const str = (o, t) => [...t].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)));
+        str(0, "RIFF"); d.setUint32(4, 36 + n, true); str(8, "WAVEfmt "); d.setUint32(16, 16, true);
+        d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 16000, true);
+        d.setUint16(32, 2, true); d.setUint16(34, 16, true); str(36, "data"); d.setUint32(40, n, true);
+        silence = new Audio(URL.createObjectURL(new Blob([d.buffer], { type: "audio/wav" })));
+      }
+      silence.currentTime = 0;
+      silence.play().catch(() => {});
+    } catch (e) { /* speech still works with the ringer on */ }
+  }
   let speech = null; // current utterance; the reference also keeps it from being garbage-collected
   function speak(text, lang) {
     if (S.mute) return;
     const synth = window.speechSynthesis;
     if (!synth) { toast(T.noSpeech); return; }
+    allowInSilentMode();
     const say = (retry) => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang; u.rate = 0.9;
