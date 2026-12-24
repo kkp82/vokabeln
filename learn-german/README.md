@@ -19,6 +19,10 @@ Locally: `python3 -m http.server` in this folder, then open http://localhost:800
 - `lang/de-en-dict.tsv`: about 30,000 German words with English meanings and genders for "Add word"
   (Wiktionary, CC BY-SA 4.0, see `lang/de-en-dict.LICENSE.txt`).
 - `lang/de-words.txt`: offline spelling list (Wiktionary, CC BY-SA 4.0).
+- `audio/`: recorded pronunciation of all words and verb forms, made with the text-to-speech model
+  Supertonic 3 (see `audio/LICENSE.txt`). `audio.js` plays them and saves them for offline use (about
+  21 MB). Words you add yourself are read by the voice of the device. After changing the word lists,
+  run `scripts/build-audio.py`: it only records what is missing.
 
 ## Review timing
 New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 → 120 days (`srs.js`).
