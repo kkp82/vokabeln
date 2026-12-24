@@ -1,6 +1,6 @@
 // Offline support: serve the app from the cache, refresh it in the background.
 const PREFIX = "learn-german-";
-const CACHE = PREFIX + "v4";
+const CACHE = PREFIX + "v5";
 const FILES = ["./", "index.html", "style.css", "app.js", "srs.js", "lang/de-en.js", "verbs-de.js", "lang/de-words.txt", "lang/de-en-dict.tsv", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {

@@ -6,7 +6,7 @@
   // ---------- UI text ----------
   const TEXT = {
     de: {
-      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
+      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", noSpeech: "Kein Ton möglich. Bitte Lautstärke und installierte Stimmen prüfen.", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
       goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
@@ -47,7 +47,7 @@
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
     en: {
-      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practice these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
+      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practice these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", noSpeech: "No sound available. Please check your volume and the installed voices.", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
       goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
@@ -264,16 +264,46 @@
     document.querySelectorAll(".mute-btn").forEach((x) => (x.outerHTML = muteBtn()));
     toast(S.mute ? T.mutedToast : T.soundToast);
   });
+  // Reads a text aloud. iOS Safari needs care: it drops an utterance queued right after cancel(),
+  // getVoices() lists voices that are not installed (choosing one stays silent), and the synthesizer
+  // can stay paused after the app was in the background.
+  let speech = null; // current utterance; the reference also keeps it from being garbage-collected
   function speak(text, lang) {
-    try {
-      if (S.mute || !("speechSynthesis" in window)) return;
-      speechSynthesis.cancel();
+    if (S.mute) return;
+    const synth = window.speechSynthesis;
+    if (!synth) { toast(T.noSpeech); return; }
+    const say = (retry) => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang; u.rate = 0.9;
-      const v = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
-      if (v) u.voice = v;
-      speechSynthesis.speak(u);
-    } catch (e) { /* no voice available */ }
+      // First let the system pick its voice for the language; only name one if that did not work.
+      if (retry) {
+        const tag = (v) => (v.lang || "").replace("_", "-").toLowerCase();
+        const vs = synth.getVoices().filter((v) => tag(v).startsWith(lang.slice(0, 2)));
+        const v = vs.find((v) => v.localService && tag(v) === lang.toLowerCase()) || vs[0];
+        if (v) u.voice = v;
+      }
+      speech = u;
+      const failed = () => {
+        clearTimeout(timer);
+        if (speech !== u) return; // replaced by a newer text or switched off
+        speech = null;
+        if (S.mute) return;
+        if (retry) { synth.cancel(); toast(T.noSpeech); } else restart(true);
+      };
+      const timer = setTimeout(failed, 2500);
+      u.onstart = () => clearTimeout(timer);
+      u.onend = () => { clearTimeout(timer); if (speech === u) speech = null; };
+      u.onerror = failed;
+      if (synth.paused) synth.resume();
+      synth.speak(u);
+    };
+    const restart = (retry) => {
+      const mark = speech = {};
+      synth.cancel();
+      setTimeout(() => { if (speech === mark && !S.mute) say(retry); }, 80);
+    };
+    // Without anything to stop, speak at once: iOS only allows the first sound directly inside a tap.
+    if (synth.speaking || synth.pending) restart(false); else say(false);
   }
   function toast(msg) {
     const d = document.createElement("div");
