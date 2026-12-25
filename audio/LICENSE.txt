@@ -1,0 +1,4 @@
+The .bin files hold computer-generated speech, not recordings of a person. They were made with the
+text-to-speech model Supertonic 3 by Supertone Inc. (https://github.com/supertone-inc/supertonic),
+preset voice no. 8 in the sherpa-onnx package. The model is licensed under OpenRAIL-M; its makers
+claim no rights in the generated audio. The model itself is not part of this app.

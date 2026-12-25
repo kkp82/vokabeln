@@ -42,6 +42,13 @@ Verbs and conjugation rules are in `verbs.js`, the gap sentences in `verb-senten
 sentence, format explained at the top). Two modes: fill the gap in a sentence, or a form on its own.
 Mistakes are counted per verb and tense and make that pair come up more often.
 
+## Pronunciation
+`audio/` holds recordings of all Spanish words, sentences and verb forms the app reads aloud (Latin
+American accent), made with the text-to-speech model Supertonic 3 (see `audio/LICENSE.txt`). `audio.js`
+plays them and saves them for offline use (about 62 MB). Your own words, edited sentences and other languages
+are read by the voice of the device. After changing word lists or sentences, run
+`scripts/build-audio.py`: it only records what is missing.
+
 ## Wörterbuch / Dictionary
 
 `lang/es-de-dict.tsv` (about 32,000 Spanish words with German translations) is built from FreeDict's
