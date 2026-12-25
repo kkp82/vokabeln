@@ -1,6 +1,6 @@
 // Gap sentences: a sentence with the word missing. No DOM here, so it can be tested in Node.
 // The sentence comes from lang/*-gaps.js (word -> ["Voy a [intentar]lo.", translation]) or,
-// if there is none, from the card's own example sentence.
+// if there is none, from the card's own example sentence. lang/*-gaps-more.js adds further ones.
 (function (root) {
   const V = typeof module !== "undefined" ? require("./verbs.js") : root.VERBS;
   // Shown as a gap sentence after this many mistakes, until known this many times in a row.
@@ -28,11 +28,15 @@
     return [...new Set(out)].sort((a, b) => b.length - a.length);
   }
 
+  const parse = (s) => s.match(/^(.*)\[(.+)\](.*)$/).slice(1);
+  const build = (before, form, after, native, lang) => ({ before, form, after, native, full: before + form + after,
+    article: bare(form, lang.articleWords) !== form,
+    attached: /^\p{L}/u.test(after) }); // "[Cuénta]me": the accent only comes from the ending
+
   // -> { before, form, after, full, native, article, attached } or null if no sentence fits.
   function make(c, lang, list = {}) {
     let before, form, after, native;
-    const own = !c.exMine && Object.hasOwn(list, c.t) && list[c.t][0].match(/^(.*)\[(.+)\](.*)$/);
-    if (own) { [, before, form, after] = own; native = list[c.t][1]; }
+    if (!c.exMine && Object.hasOwn(list, c.t)) { [before, form, after] = parse(list[c.t][0]); native = list[c.t][1]; }
     else {
       if (!c.ex) return null;
       for (const f of forms(c, lang)) {
@@ -54,9 +58,14 @@
         form = art[1] + " " + form;
       }
     }
-    return { before, form, after, native, full: before + form + after,
-      article: bare(form, lang.articleWords) !== form,
-      attached: /^\p{L}/u.test(after) }; // "[Cuénta]me": the accent only comes from the ending
+    return build(before, form, after, native, lang);
+  }
+
+  // Every sentence for a card: the one from make() first, then the further ones.
+  function all(c, lang, list, more = {}) {
+    const first = make(c, lang, list);
+    const rest = Object.hasOwn(more, c.t) ? more[c.t].map(([s, native]) => build(...parse(s), native, lang)) : [];
+    return first ? [first, ...rest] : rest;
   }
 
   const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,]/g, "").replace(/\s+/g, " ").trim();
@@ -76,7 +85,7 @@
     return wrong >= MIN_WRONG && !(tail.length === STREAK && tail.every((x) => x[1] !== "again"));
   }
 
-  const api = { make, forms, otherForm, needs, MIN_WRONG, STREAK };
+  const api = { make, all, forms, otherForm, needs, MIN_WRONG, STREAK };
   if (typeof module !== "undefined") module.exports = api;
   else root.GAPS = api;
 })(typeof window !== "undefined" ? window : globalThis);

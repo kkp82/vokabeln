@@ -19,10 +19,12 @@ still due the same day. After four misses in one session it waits until tomorrow
 "Easy" skips a step. Logic is in `srs.js`.
 
 ## Gap sentences
-Words you got wrong at least twice are asked as a sentence with a gap, until you know them three times
-in a row. "Oft falsch" and "Stolpersteine" always practise this way. Can be turned off in Settings.
-Logic is in `gaps.js`. The sentence is the card's own example; `lang/es-gaps.js` has better ones
-where that example is missing or too short, with the gap marked by `[ ]`.
+"Oft falsch" and "Stolpersteine" have a button "Mit Sätzen üben": the word is asked as a sentence with a
+gap, a different sentence each time. In Settings this can also be switched on for daily learning (off by
+default): words you got wrong at least twice, until you know them three times in a row.
+Logic is in `gaps.js`. The first sentence is the card's own example; `lang/es-gaps.js` has better ones
+where that example is missing or too short, `lang/es-gaps-more.js` adds further ones for the first 400 words
+and Kai's own. The gap is marked by `[ ]`.
 
 ## Languages
 Each language pair is one file in `lang/` (word list, articles, special letters, gender rules).

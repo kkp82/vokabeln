@@ -39,7 +39,7 @@
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
       gapTitle: "Ergänze den Satz", gapWord: "Gesucht", gapAnswer: "Das fehlende Wort", gapAnswers: (n) => `Die fehlenden ${n} Wörter`, gapStarts: (x) => `beginnt mit „${x}“`, form: "Richtiges Wort, aber hier in einer anderen Form", countForm: "Wort gewusst – richtig zählen",
-      gapSetting: "Lückensätze", gapOn: "An", gapOff: "Aus", gapHelp: (n, k) => `Wörter, die du mindestens ${n}× falsch hattest, kommen als Satz mit Lücke, bis du sie ${k}-mal hintereinander wusstest. „Oft falsch“ und „Stolpersteine“ üben immer mit Sätzen.`,
+      gapPractice: "Mit Sätzen üben", gapSetting: "Lückensätze beim täglichen Lernen", gapOn: "An", gapOff: "Aus", gapHelp: (n, k) => `Wenn an: Wörter, die du mindestens ${n}× falsch hattest, kommen auch beim normalen Lernen als Satz mit Lücke, bis du sie ${k}-mal hintereinander wusstest. Bei „Oft falsch“ und „Stolpersteine“ startest du Sätze mit „Mit Sätzen üben“.`,
       topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen", planOrder: "Reihenfolge im Lernplan", planHint: "Neue Wörter kommen in dieser Reihenfolge dran. Mit den Pfeilen verschieben.", ownWords: "Deine eigenen Wörter", ownAll: "alle sofort", moveUp: "Nach oben", moveDown: "Nach unten", inOrder: "Der Reihe nach", mixed: "Abwechselnd", inOrderHint: "Erst das oberste Thema fertig, dann das nächste.", mixedHint: "Jeden Tag ein Wort aus jedem Thema im Wechsel.",
       topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
       tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)", exField: "Beispielsatz (Spanisch)", exNField: "Beispielsatz (Deutsch)",
@@ -84,7 +84,7 @@
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
       gapTitle: "Complete the sentence", gapWord: "Word", gapAnswer: "The missing word", gapAnswers: (n) => `The ${n} missing words`, gapStarts: (x) => `starts with “${x}”`, form: "Right word, but another form here", countForm: "I knew the word – count as right",
-      gapSetting: "Gap sentences", gapOn: "On", gapOff: "Off", gapHelp: (n, k) => `Words you got wrong at least ${n} times come as a sentence with a gap until you know them ${k} times in a row. “Often wrong” and “tricky words” always practise with sentences.`,
+      gapPractice: "Practise with sentences", gapSetting: "Gap sentences in daily learning", gapOn: "On", gapOff: "Off", gapHelp: (n, k) => `When on: words you got wrong at least ${n} times also come as a sentence with a gap in normal learning, until you know them ${k} times in a row. Under “Often wrong” and “tricky words”, start sentences with “Practise with sentences”.`,
       topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics", planOrder: "Order in your plan", planHint: "New words come in this order. Move with the arrows.", ownWords: "Your own words", ownAll: "all right away", moveUp: "Move up", moveDown: "Move down", inOrder: "One after another", mixed: "Alternating", inOrderHint: "Finish the top topic first, then the next.", mixedHint: "One word from each topic in turn.",
       topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
       tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)", exField: "Example sentence", exNField: "Example translation",
@@ -99,7 +99,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false, gaps: true };
+  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false, gapDaily: false };
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
   S = { vMode: "sent", vRefl: true, ...S }; // verb trainer: gap sentences or single forms, with reflexive verbs
@@ -540,9 +540,13 @@
     return S.dir;
   }
 
-  // Often-missed words are asked as a sentence with a gap (always towards the target language).
+  // Asked as a sentence with a gap (always towards the target language): practice "with sentences", and
+  // often-missed words in daily learning if that is switched on.
   function gapOf(c) {
-    return S.gaps && (sess.gaps || GAPS.needs(c)) ? GAPS.make(c, L.target, L.gaps) : null;
+    if (!sess.gaps && !(S.gapDaily && !sess.practice && GAPS.needs(c))) return null;
+    // A different sentence each time, in turn.
+    const list = GAPS.all(c, L.target, L.gaps, L.moreGaps);
+    return list.length ? list[(c.gapN || 0) % list.length] : null;
   }
   function gapFront(c, gap) {
     // Several words mean the same: say which one is meant.
@@ -719,6 +723,7 @@
   const tomorrow = () => SRS.addDays(SRS.today(), 1);
   function grade(c, g) {
     const tl = todayLog();
+    if (gapOf(c)) c.gapN = (c.gapN || 0) + 1; // next time another sentence
     if (!sess.requeued[c.id]) { sess.answered++; if (g !== "again") sess.ok++; }
     tl.n++; if (g !== "again") tl.ok++;
     // Free practice never changes the schedule; other practice only records mistakes.
@@ -1353,8 +1358,11 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
           .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
       const top = document.getElementById("wtop");
       const practice = list.filter((c) => !c.arch).slice(0, 20);
-      top.innerHTML = retired ? `<div class="small" style="margin:4px 0 8px">${list.length ? T.retiredHint : ""}</div>` : wrong ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin:4px 0 8px"><span class="small grow">${list.length ? T.wrongHint : ""}</span>${practice.length ? `<button class="btn small primary" id="wpract">${T.wrongPractice(practice.length)}</button>` : ""}</div>` : "";
-      if (wrong && practice.length) document.getElementById("wpract").onclick = () => startSession(practice.map((c) => c.id), true, true);
+      top.innerHTML = retired ? `<div class="small" style="margin:4px 0 8px">${list.length ? T.retiredHint : ""}</div>` : wrong ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin:4px 0 8px"><span class="small" style="flex:1 0 100%">${list.length ? T.wrongHint : ""}</span>${practice.length ? `<button class="btn small primary" id="wpract">${T.wrongPractice(practice.length)}</button><button class="btn small" id="wgaps">${T.gapPractice}</button>` : ""}</div>` : "";
+      if (wrong && practice.length) {
+        document.getElementById("wpract").onclick = () => startSession(practice.map((c) => c.id), true);
+        document.getElementById("wgaps").onclick = () => startSession(practice.map((c) => c.id), true, true);
+      }
       wl.innerHTML = list.map((c) => `<button class="item ${gClass(c)}" data-id="${esc(c.id)}"><span>${fmtTarget(c)}<br><span class="small">${esc(c.n)}</span></span><span class="r small">${wrong ? T.wrongN(wrongCount(c)) : c.retired ? T.retiredLabel(fmtDay(c.retired)) : c.arch ? T.archivedLabel : status(c)}</span></button>`).join("") || `<div class="empty">${wrong && !s ? T.wrongNone : retired && !s ? T.retiredNone : "–"}</div>`;
       wl.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => editCard(b.dataset.id, b)));
     }
@@ -1456,11 +1464,14 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <div class="panel" style="gap:10px"><div class="row between" style="font-size:14px"><b>${T.last4}</b><span class="small">${T.daysOf(active, 28)}</span></div><div class="heat">${heat.join("")}</div></div>
       <div class="panel" style="gap:10px"><b style="font-size:14px">${T.stumble}</b>
         ${tricky.length ? `<span class="small">${T.tapToView}</span><div class="chips">${tricky.map((c, i) => `<button type="button" class="tag tap" data-tricky="${i}" style="background:var(--bad-soft);color:var(--f-deep);font-size:13px">${esc(c.t)}</button>`).join("")}</div>
-        <button class="btn small" id="practice">${T.practice}</button>` : `<span class="small">${T.noStumble}</span>`}</div>`;
+        <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn small" id="practice">${T.practice}</button><button class="btn small" id="gappractice">${T.gapPractice}</button></div>` : `<span class="small">${T.noStumble}</span>`}</div>`;
     const rb = document.getElementById("retlist");
     if (rb) rb.onclick = () => { wordTag = RETIRED; go("words"); };
     const pb = document.getElementById("practice");
-    if (pb) pb.onclick = () => startSession(tricky.map((c) => c.id), true, true);
+    if (pb) {
+      pb.onclick = () => startSession(tricky.map((c) => c.id), true);
+      document.getElementById("gappractice").onclick = () => startSession(tricky.map((c) => c.id), true, true);
+    }
     $app.querySelectorAll("[data-tricky]").forEach((b) => (b.onclick = () => showCardSheet(tricky, +b.dataset.tricky)));
   }
 
@@ -1504,7 +1515,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="field"><label for="region">${T.region}</label><select id="region" class="input">${Object.entries(T.regions).map(([k, v]) => `<option value="${k}" ${k === S.region ? "selected" : ""}>${esc(v)}</option>`).join("")}</select><span class="small">${T.regionHelp}</span></div>
         <div class="field"><label for="npd">${T.newPerDay}</label><input id="npd" class="input soft" type="number" min="0" max="50" inputmode="numeric" value="${S.newPerDay}"></div>
         <div class="field"><label for="goal">${T.dailyGoal}</label><input id="goal" class="input soft" type="number" min="5" max="200" inputmode="numeric" value="${S.goal}"></div>
-        <div class="field"><label for="gaps">${T.gapSetting}</label><select id="gaps" class="input"><option value="1" ${S.gaps ? "selected" : ""}>${T.gapOn}</option><option value="" ${S.gaps ? "" : "selected"}>${T.gapOff}</option></select><span class="small">${T.gapHelp(GAPS.MIN_WRONG, GAPS.STREAK)}</span></div>
+        <div class="field"><label for="gaps">${T.gapSetting}</label><select id="gaps" class="input"><option value="1" ${S.gapDaily ? "selected" : ""}>${T.gapOn}</option><option value="" ${S.gapDaily ? "" : "selected"}>${T.gapOff}</option></select><span class="small">${T.gapHelp(GAPS.MIN_WRONG, GAPS.STREAK)}</span></div>
       </section>
       <section class="panel">
         <b>${T.ai}</b>
@@ -1528,7 +1539,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
     document.getElementById("npd").onchange = () => { S.newPerDay = num("npd", 0, 50); saveSettings(); };
     document.getElementById("goal").onchange = () => { S.goal = num("goal", 5, 200); saveSettings(); };
-    document.getElementById("gaps").onchange = (e) => { S.gaps = !!e.target.value; saveSettings(); };
+    document.getElementById("gaps").onchange = (e) => { S.gapDaily = !!e.target.value; saveSettings(); };
     document.getElementById("key").onchange = (e) => { S.apiKey = e.target.value.trim(); saveSettings(); };
     document.getElementById("model").onchange = (e) => { S.model = e.target.value; saveSettings(); };
     document.getElementById("exp").onclick = () => {
