@@ -19,10 +19,12 @@ VOICE, SPEED, STEPS = 8, 0.95, 10
 CLIPS_PER_FILE = 100
 # Texts the model gets wrong go here; the voice of the device reads them.
 SKIP = set()
-# Numbers are written out for the model.
+# Numbers, letters and foreign names are spelled the way they are spoken.
 SAY = {"112": "ciento doce", "713": "setecientos trece", "2020": "dos mil veinte", "1961": "mil novecientos sesenta y uno",
        "2019": "dos mil diecinueve", "2015": "dos mil quince", "1995": "mil novecientos noventa y cinco",
-       "2010": "dos mil diez", "2014": "dos mil catorce", "1945": "mil novecientos cuarenta y cinco"}
+       "2010": "dos mil diez", "2014": "dos mil catorce", "1945": "mil novecientos cuarenta y cinco",
+       "XV": "quince", "JF": "jota efe", "ABBA": "aba", "gulasch": "gulash", "Sally": "Sali", "Nenny": "Neni", "Harry": "Jarri",
+       "Hagrid": "Jagrid", "Hogwarts": "Jogwarts", "Hedwig": "Jedwig", "quidditch": "kuidich", "Feierabend": "Faierabent"}
 APP = Path(__file__).resolve().parent.parent
 AUDIO = APP / "audio"
 
@@ -36,12 +38,12 @@ def load_model(folder):
     return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=model, num_threads=1)))
 
 
-def record(tts, text, target):
+def record(tts, text, target, speed=SPEED):
     import numpy as np
     import sherpa_onnx as so
     g = so.GenerationConfig()
-    g.sid, g.speed, g.num_steps, g.extra = VOICE, SPEED, STEPS, {"lang": "es"}
-    spoken = re.sub(r"\d+", lambda m: SAY[m[0]], text.replace("…", ".").replace("«", "").replace("»", ""))
+    g.sid, g.speed, g.num_steps, g.extra = VOICE, speed, STEPS, {"lang": "es"}
+    spoken = re.sub(r"\w+", lambda m: SAY.get(m[0], m[0]), text.replace("…", ".").replace("«", "").replace("»", ""))
     a = tts.generate(spoken if spoken[-1] in ".!?" else spoken + ".", g)
     x, rate = np.array(a.samples), a.sample_rate
     loud = np.where(np.abs(x) > 0.01 * np.abs(x).max())[0]  # cut the silence, same volume for all
