@@ -18,6 +18,12 @@ New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 �
 still due the same day. After four misses in one session it waits until tomorrow. "Hard" keeps the gap,
 "Easy" skips a step. Logic is in `srs.js`.
 
+## Goal for the year
+In 2027 the bar under "Fortschritt" shows the goal for the year: 3,000 words met for the first time that year
+and at the 30-day step or above. The marker shows where the bar should be today. It stays at 0 for the first 25 days
+(1 + 3 + 7 + 14, the time a word needs to get there) and then rises evenly to 3,000 on 31 December.
+On 1 January the number of new words per day is set to 10 once. Numbers are in `YEAR_GOAL` in `srs.js`.
+
 ## Gap sentences
 "Oft falsch" and "Stolpersteine" have a button "Mit Sätzen üben": the word is asked as a sentence with a
 gap, a different sentence each time. In Settings this can also be switched on for daily learning (off by

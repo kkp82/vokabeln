@@ -28,6 +28,9 @@
       chFromDeck: "Aus der Top-Liste übernommen", chNative: (a) => `Übersetzung ergänzt: ${a}`, guessed: "geraten – bitte prüfen",
       exists: "Dieses Wort ist schon in deinen Karten.", dupNew: "noch nicht gelernt", dupLearning: "wird schon gelernt", dupArch: "als „kenne ich“ archiviert", dupQueued: "Kommt in deiner nächsten Runde dran", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
       learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", currentTopic: "Aktuelles Thema",
+      yearGoal: (y) => `Jahresziel ${y}`, yearOf: (a, b) => `${a} von ${b} Wörtern`, yearTarget: (n) => `Soll heute: ${n}`, onWay: (n) => `${n} unterwegs`,
+      yearHint: "Es zählen Wörter, die du in diesem Jahr neu gelernt und mindestens auf das 30-Tage-Level gebracht hast.",
+      yearStart: (d) => `Der Marker läuft am ${d} los, denn ein neues Wort braucht rund 25 Tage bis zum 30-Tage-Level.`,
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", upcoming: "Was steht an?", upcomingHint: "Fällige Wiederholungen in den nächsten 8 Tagen (ohne neue Wörter)", todayShort: "Heute", tmrwShort: "Morgen", newShort: "Neu",
       last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, retiredTab: "Ausgelernt", retiredLabel: (d) => "ausgelernt " + d, retiredToast: "Ausgelernt! Dreimal nach 120 Tagen gewusst – wird nicht mehr abgefragt.", retiredHint: "Wörter, die du dreimal nach 120 Tagen gewusst hast. Sie werden nicht mehr abgefragt. Antippen und „Wieder abfragen“ holt eines zurück.", retiredNone: "Noch keine ausgelernten Wörter. Ein Wort ist ausgelernt, wenn du es dreimal nach 120 Tagen gewusst hast.", retiredShow: "Liste ansehen", stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
       search: "Suchen …", status: { new: "neu", dueToday: "heute fällig", inD: (n) => `in ${n} T.` }, edit: "Bearbeiten", del: "Löschen", reset: "Zurücksetzen", cancel: "Abbrechen",
@@ -73,6 +76,9 @@
       chFromDeck: "Taken from the word list", chNative: (a) => `Translation added: ${a}`, guessed: "guessed – please check",
       exists: "This word is already in your cards.", dupNew: "not learned yet", dupLearning: "already learning", dupArch: "archived as known", dupQueued: "Comes up in your next round", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
       learned: "words learned", streak: "day streak", accuracy: "accuracy", currentTopic: "Current topic",
+      yearGoal: (y) => `Goal for ${y}`, yearOf: (a, b) => `${a} of ${b} words`, yearTarget: (n) => `Target today: ${n}`, onWay: (n) => `${n} on the way`,
+      yearHint: "Counts words you first met this year and brought to at least the 30-day level.",
+      yearStart: (d) => `The marker starts moving on ${d}, because a new word takes about 25 days to reach the 30-day level.`,
       strength: "How well do you know your words?", perInterval: "Cards per review interval", upcoming: "What's coming up?", upcomingHint: "Reviews due over the next 8 days (not counting new words)", todayShort: "Today", tmrwShort: "Tmrw", newShort: "New",
       last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, retiredTab: "Mastered", retiredLabel: (d) => "mastered " + d, retiredToast: "Mastered! Known three times after 120 days – won't be asked again.", retiredHint: "Words you knew three times after 120 days. They are no longer asked. Tap one and choose “Ask again” to bring it back.", retiredNone: "No mastered words yet. A word is mastered once you know it three times after 120 days.", retiredShow: "Show list", stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
       search: "Search …", status: { new: "new", dueToday: "due today", inD: (n) => `in ${n} d` }, edit: "Edit", del: "Delete", reset: "Reset", cancel: "Cancel",
@@ -194,10 +200,20 @@
       if (!o.id.startsWith("t:") || valid.has(o.id) || o.hidden) return true;
       const into = cards.find((c) => c !== o && c.deck === o.deck && valid.has(c.id) && c.t.includes(" / ") && vars(c.t).includes(first(o.t)));
       if (!into) return true;
-      if ((o.step ?? -1) > (into.step ?? -1)) Object.assign(into, { step: o.step, due: o.due, lapses: o.lapses || 0 });
+      if ((o.step ?? -1) > (into.step ?? -1)) Object.assign(into, { step: o.step, due: o.due, lapses: o.lapses || 0, first: SRS.firstSeen(o) });
       return false;
     });
+    stampFirst();
     persist();
+    startGoalYear();
+  }
+  // Keep the date of the first meeting on the card itself: the history only holds the last 30 reviews.
+  const stampFirst = () => { for (const c of cards) if (!c.first && SRS.firstSeen(c)) c.first = SRS.firstSeen(c); };
+  const goalYear = () => L.id === "es-de" && SRS.inGoalYear();
+  // The daily number of new words changes once when the goal year starts; after that your own choice counts.
+  function startGoalYear() {
+    if (!goalYear() || S.goalYear === SRS.YEAR_GOAL.year) return;
+    S.goalYear = SRS.YEAR_GOAL.year; S.newPerDay = SRS.YEAR_GOAL.newPerDay; saveSettings();
   }
   const persist = () => { localStorage.setItem(ck(), JSON.stringify(cards)); localStorage.setItem(lk(), JSON.stringify(log)); };
 
@@ -205,13 +221,13 @@
   // Snapshots of the learning progress, kept on this device: one a day (last 7) and one before
   // every reset, import or restore (last 5). Only cards with progress are stored, plus own words in full.
   const bk = () => `vocab:${L.id}:backups`;
-  const PROG = ["step", "due", "lapses", "reps", "history", "last", "arch", "boost", "top", "retired"];
+  const PROG = ["step", "due", "lapses", "reps", "history", "last", "arch", "boost", "top", "retired", "first"];
   function getBackups() { try { return JSON.parse(localStorage.getItem(bk()) || "[]"); } catch { return []; } }
   function snapshot() {
     const out = [];
     for (const c of cards) {
       if (c.src === "user") { out.push({ ...c }); continue; }
-      if ((c.step ?? -1) < 0 && !c.reps && !c.arch && !c.lapses) continue;
+      if ((c.step ?? -1) < 0 && !c.reps && !c.arch && !c.lapses && !c.first) continue;
       const o = { id: c.id }; for (const k of PROG) if (c[k] != null) o[k] = c[k]; out.push(o);
     }
     return out;
@@ -239,11 +255,12 @@
     for (const c of cards) {
       const s = byId.get(c.id) || byKey.get(cardKey(c.id));
       if (s) { for (const k of PROG) delete c[k]; Object.assign(c, c.src === "user" ? (s.id === c.id ? s : { ...s, id: c.id, t: c.t, n: c.n, note: c.note }) : Object.fromEntries(Object.entries(s).filter(([k]) => k !== "id"))); }
-      else if (!(c.src === "user" && (c.created || 0) > b.at)) Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, arch: false, top: 0, retired: 0 });
+      else if (!(c.src === "user" && (c.created || 0) > b.at)) Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, arch: false, top: 0, retired: 0, first: 0 });
       if (c.step == null) c.step = -1;
     }
     for (const s of b.cards) if (s.src === "user" && !have.has(cardKey(s.id))) cards.push({ ...s });
     log = JSON.parse(JSON.stringify(b.log || {}));
+    stampFirst();
     persist();
   }
   const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -420,6 +437,7 @@
     return [head, tail];
   }
   function newCards() {
+    startGoalYear(); // the app may have stayed open over New Year
     const [head, tail] = newQueue(), left = Math.max(0, S.newPerDay - todayLog().intro);
     return [...head, ...tail.slice(0, left)];
   }
@@ -1439,6 +1457,18 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     const next = newQueue().flat().find((c) => c.src === "deck");
     return next ? deckOf(next) : latest || "top200";
   }
+  // In the goal year the bar shows the year's goal, with a marker for where you should be today.
+  function yearPanel(topicName, deckDone, deckAll) {
+    const G = SRS.YEAR_GOAL, { done, onWay } = SRS.yearProgress(cards), target = SRS.yearTarget();
+    const loc = L.ui === "de" ? "de-DE" : "en-GB", num = (n) => n.toLocaleString(loc);
+    const part = (n) => Math.min(1, n / G.words);
+    const starts = new Date(G.year, 0, 1 + G.lag).toLocaleDateString(loc, { day: "numeric", month: "long" });
+    return `<div class="panel" id="yeargoal" style="gap:10px"><div class="row between" style="font-size:14px"><b>${T.yearGoal(G.year)}</b><span class="small">${T.yearOf(num(done), num(G.words))}</span></div>
+        <div class="goalbar"><div class="bar"><div style="width:${part(done) * 100}%"></div></div><span class="goalmark" style="--at:${part(target)}"></span></div>
+        <div class="row between small"><span class="row" style="gap:6px"><span class="goalmark key"></span>${T.yearTarget(num(target))}</span><span>${T.onWay(num(onWay))}</span></div>
+        <span class="small">${T.yearHint}${target ? "" : " " + T.yearStart(starts)}</span>
+        <div class="row between small goaltopic"><span>${T.currentTopic}<br><b>${esc(topicName)}</b></span><span style="flex:none;align-self:flex-end">${T.learnedOf(deckDone, deckAll)}</span></div></div>`;
+  }
   function renderStats() {
     const learned = cards.filter((c) => c.step >= 0 && !c.hidden);
     let tot = 0, ok = 0;
@@ -1470,8 +1500,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="panel" style="padding:14px;gap:2px"><span class="big" style="font-size:26px">${streak()}</span><span class="small">${T.streak}</span></div>
         <div class="panel" style="padding:14px;gap:2px"><span class="big" style="font-size:26px">${acc}%</span><span class="small">${T.accuracy}</span></div>
       </div>
-      <div class="panel" id="curtopic" style="gap:10px"><span class="small">${T.currentTopic}</span><div class="row between" style="font-size:14px"><b>${esc(topicName)}</b><span class="small">${T.learnedOf(deckDone, deck.length)}</span></div>
-        <div class="bar" style="height:10px"><div style="width:${deck.length ? (deckDone / deck.length) * 100 : 0}%"></div></div></div>
+      ${goalYear() ? yearPanel(topicName, deckDone, deck.length) : `<div class="panel" id="curtopic" style="gap:10px"><span class="small">${T.currentTopic}</span><div class="row between" style="font-size:14px"><b>${esc(topicName)}</b><span class="small">${T.learnedOf(deckDone, deck.length)}</span></div>
+        <div class="bar" style="height:10px"><div style="width:${deck.length ? (deckDone / deck.length) * 100 : 0}%"></div></div></div>`}
       <div class="panel" style="gap:8px"><b style="font-size:14px">${T.strength}</b><span class="small">${T.perInterval}</span>
         <div class="hist">${buckets.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((Math.min(n, max) / max) * 80)}px;${i === 0 ? "background:#9AA6B2" : `opacity:${0.45 + i * 0.08}`}"></div><span class="k">${labels[i]}</span></div>`).join("")}</div></div>
       <div class="panel" style="gap:8px"><div class="row between" style="font-size:14px"><b>${T.retiredTab}</b><span class="small">${nRetired}</span></div>
@@ -1581,7 +1611,9 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
           // Exported before a card was reworded: use the card's current id and text.
           const now = !byId.has(c.id) && byKey.get(cardKey(c.id));
           if (now) c = { ...c, id: now.id, t: now.t, n: now.n, note: now.note };
-          const mine = byId.get(c.id); if (!mine || (c.last || 0) >= (mine.last || 0)) byId.set(c.id, c);
+          const mine = byId.get(c.id), first = Math.min(...[c, mine || c].map((x) => SRS.firstSeen(x) || Infinity));
+          if (!mine || (c.last || 0) >= (mine.last || 0)) byId.set(c.id, c);
+          if (first < Infinity) byId.get(c.id).first = first;
         }
         cards = [...byId.values()];
         for (const [k, v] of Object.entries(data.log || {})) if (!log[k] || v.n > log[k].n) log[k] = v;
@@ -1596,7 +1628,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     document.getElementById("reset").onclick = () => {
       if (!confirm(T.confirmReset)) return;
       const b = makeBackup("reset");
-      cards.forEach((c) => Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, top: 0 }, c.retired ? { retired: 0, arch: false } : {}));
+      cards.forEach((c) => Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, top: 0, first: 0 }, c.retired ? { retired: 0, arch: false } : {}));
       log = {}; persist(); renderSettings();
       if (b) actionToast(T.resetDone, T.undo, () => { restoreBackup(b); toast(T.resetUndone); renderSettings(); }, 15000);
       else toast("✓");
