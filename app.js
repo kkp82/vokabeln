@@ -390,6 +390,15 @@
     if (cards.some((o) => o !== c && o.pos === "n" && o.g && o.g !== c.g && stripArt(o.t, L.target.articleWords)[1].toLowerCase() === w.toLowerCase())) return "";
     return "tint-" + c.g;
   }
+  // Background of a card. Words you often got wrong stand out: strong blue or red for nouns, golden
+  // yellow for everything else (and for nouns that can be both). A noun asked in your own language
+  // stays plain, because the colour would give the article away.
+  function cardClass(c, asked = false) {
+    const often = wrongCount(c) >= GAPS.MIN_WRONG, noun = c.pos === "n" || !!c.g;
+    if (asked && noun) return "";
+    const tint = gClass(c);
+    return often ? (tint || "tint-gold") + " often" : tint;
+  }
   let lastTags = [], wordTag = "";
   // A typed tag name becomes the id of the theme deck with that name, otherwise the name itself.
   function tagId(name) {
@@ -613,7 +622,7 @@
     const front = gap ? gapFront(c, gap) : `<span class="small">${esc(fromName)}</span><span class="prompt">${prompt}</span>`;
     if (S.mode === "flip") {
       $app.innerHTML = `${topbar()}
-        <button class="flash ${dir === "t2n" ? gClass(c) : ""}" id="card">${badge}${src}${front}
+        <button class="flash ${cardClass(c, dir === "n2t")}" id="card">${badge}${src}${front}
           <span class="hint">${icon.flip} ${T.tapToFlip}</span></button>
         <button class="btn primary" id="flipbtn">${T.flip}</button>`;
       const flip = () => renderBack(c, dir, null, gap);
@@ -625,7 +634,7 @@
       const label = gap ? (nWords > 1 ? T.gapAnswers(nWords) : T.gapAnswer) : T.answerIn(toName);
       const chars = dir === "n2t" ? L.target.chars : [];
       $app.innerHTML = `${topbar()}
-        <div class="flash ${dir === "t2n" ? gClass(c) : ""}" style="min-height:240px">${badge}${src}${front}
+        <div class="flash ${cardClass(c, dir === "n2t")}" style="min-height:240px">${badge}${src}${front}
           ${dir === "t2n" ? `<button class="icon-btn" id="say" aria-label="${T.listen}" style="border:1px solid var(--line2);border-radius:999px">${icon.speaker}</button>` : ""}</div>
         <form id="f" class="col" autocomplete="off">
           <label for="ans" class="small" style="font-weight:600">${esc(label)}${needArt ? T.withArticle : ""}</label>
@@ -691,7 +700,7 @@
       ex ? `<div class="col" style="gap:4px"><div class="label">${T.examples}</div><div style="font-size:17px">${ex}</div><div class="small">${esc(exN || "")}</div></div>` : "",
       c.note ? `<div class="col" style="gap:4px"><div class="label">${T.noteTitle}</div><div class="note">${esc(c.note)}</div></div>` : "",
       syns.length || mine.length ? `<div class="small"><b>${T.sameMeaning}:</b> ${esc([...syns, ...mine].join(", "))}</div>` : ""].join("");
-    return `<div class="back ${gClass(c)}">
+    return `<div class="back ${cardClass(c)}">
         <div class="head">
           <div class="small" style="font-size:15px">${esc(c.n)}</div>
           <div class="row" style="justify-content:center;flex-wrap:wrap"><span class="answer">${fmtTarget(c)}</span>
@@ -702,7 +711,7 @@
       </div>`;
   }
 
-  function renderBack(c, dir, res, gap = null) {
+  function renderBack(c, dir, res, gap = null, aloud = true) {
     const spoken = gap ? gap.full : c.ex || c.t;
     const pv = SRS.preview(c);
     let verdict = "", actions = "";
@@ -737,11 +746,11 @@
       // Your answer was a real synonym: accept it on this card from now on.
       const key = gap ? "altGap" : dir === "n2t" ? "alt" : "altN";
       c[key] = [...new Set([...(c[key] || []), res.typed])]; persist(); toast(T.alsoOkSaved);
-      renderBack(c, dir, { ...res, result: "right", syn: res.typed }, gap);
+      renderBack(c, dir, { ...res, result: "right", syn: res.typed }, gap, false);
     };
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
     $app.querySelectorAll("[data-grade]").forEach((b) => (b.onclick = () => grade(c, b.dataset.grade)));
-    if (res && res.result === "right") speak(spoken, L.target.tts);
+    if (res && aloud) speak(spoken, L.target.tts);
     const first = $app.querySelector(".suggest") || $app.querySelector("[data-grade]");
     if (first) first.focus({ preventScroll: true });
   }
@@ -1119,7 +1128,7 @@
         localStorage.setItem(vk(), JSON.stringify(st));
         const tl = todayLog(); tl.n++; if (r.result === "right") tl.ok++; persist();
         renderVerbs();
-        if (r.result === "right") speak(c.sent ? sentenceText(c) : expected, L.target.tts);
+        speak(c.sent ? sentenceText(c) : expected, L.target.tts);
       };
       document.getElementById("vf").onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) answer(inp.value); };
       document.getElementById("vidk").onclick = () => answer("");

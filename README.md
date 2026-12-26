@@ -38,6 +38,11 @@ Each language pair is one file in `lang/` (word list, articles, special letters,
 Add a pair by copying a file, adding a `<script>` line in `index.html` and listing it in `sw.js`.
 The language is chosen in Settings; each pair keeps its own cards.
 
+## Colours
+Cards of nouns have a light blue (el) or red (la) background. Words you got wrong at least twice get a much
+stronger one, golden yellow if they are not nouns. A noun asked in German stays white until the answer is
+shown, because the colour would give the article away.
+
 ## Checking new words
 - Offline: spelling and accents from a Spanish word list (`lang/es-words.txt`, built from the
   LibreOffice Spanish dictionary, MPL 1.1 – see `lang/es-words-LICENSE.txt`), the article from the
