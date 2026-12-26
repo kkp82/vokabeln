@@ -194,6 +194,14 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 :root[data-theme="garden"] { --m-tint: #263445; --f-tint: #3A2A30; }
 .flash.tint-m, .back.tint-m { background: var(--m-tint); border-color: var(--m-soft); }
 .flash.tint-f, .back.tint-f { background: var(--f-tint); border-color: var(--f-soft); }
+/* Words you often got wrong: much stronger background, golden yellow if it is not a noun */
+:root { --m-often: #9CC5F3; --f-often: #F4A3B5; --gold-often: #F6C945; }
+:root[data-theme="garden"] { --m-often: #1F4F86; --f-often: #7E2B42; --gold-often: #705300; }
+.often { --muted: var(--ink); --faint: var(--ink); --ink2: var(--ink); --accent: var(--ink); --line: currentColor; --line2: currentColor; --m: var(--m-deep); --f: var(--f-deep); }
+.often .divider { opacity: .25; }
+.flash.often.tint-m, .back.often.tint-m { background: var(--m-often); border-color: var(--m-often); }
+.flash.often.tint-f, .back.often.tint-f { background: var(--f-often); border-color: var(--f-often); }
+.flash.often.tint-gold, .back.often.tint-gold { background: var(--gold-often); border-color: var(--gold-often); }
 .item.tint-m { background: var(--m-tint); box-shadow: inset 4px 0 0 var(--m); }
 .item.tint-f { background: var(--f-tint); box-shadow: inset 4px 0 0 var(--f); }
 .muted #say { display: none; }

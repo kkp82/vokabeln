@@ -18,6 +18,11 @@ New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 �
 still due the same day. After four misses in one session it waits until tomorrow. "Hard" keeps the gap,
 "Easy" skips a step. Logic is in `srs.js`.
 
+## Colours
+Cards of nouns have a light blue (el) or red (la) background. Words you got wrong at least twice get a much
+stronger one, golden yellow if they are not nouns. A noun asked in German stays white until the answer is
+shown, because the colour would give the article away.
+
 ## Gap sentences
 "Oft falsch" and "Stolpersteine" have a button "Mit Sätzen üben": the word is asked as a sentence with a
 gap, a different sentence each time. In Settings this can also be switched on for daily learning (off by
