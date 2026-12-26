@@ -50,6 +50,13 @@ button { cursor: pointer; }
 .big { font-family: "Space Grotesk", Inter, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.1; }
 .bar { height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
 .bar > div { height: 100%; background: var(--bar, var(--accent)); border-radius: 99px; transition: width .3s; }
+/* Year goal: the marker shows where the bar should be today */
+.goalbar { position: relative; padding: 5px 0; }
+.goalbar .bar { height: 10px; }
+.goalmark { width: 3px; border-radius: 2px; background: var(--ink); }
+.goalbar .goalmark { position: absolute; top: 0; bottom: 0; left: calc((100% - 3px) * var(--at)); box-shadow: 0 0 0 1.5px var(--card); }
+.goalmark.key { height: 12px; flex: none; }
+.goaltopic { border-top: 1px solid var(--track); padding-top: 10px; gap: 10px; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tile { min-height: 88px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 0 16px; font-size: 15px; font-weight: 600; text-align: left; }
 .wotd { background: var(--accent-soft); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }

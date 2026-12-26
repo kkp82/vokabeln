@@ -16,11 +16,34 @@
     return d.getTime();
   }
 
+  // When a card was first met. Cards from before this was stored: their oldest known review.
+  const firstSeen = (card) => card.first || ((card.history || [])[0] || [0])[0];
+
+  // Goal for one year: words met for the first time that year and brought to the 30-day step.
+  const YEAR_GOAL = { year: 2027, words: 3000, step: STEPS.indexOf(30), newPerDay: 10 };
+  // Days a word needs from the first meeting to that step when it is always known (1 + 3 + 7 + 14).
+  YEAR_GOAL.lag = STEPS.slice(0, YEAR_GOAL.step).reduce((a, b) => a + b, 0);
+  const inGoalYear = (t = Date.now()) => new Date(t).getFullYear() === YEAR_GOAL.year;
+  // Where you should be today: 0 until the first words can have arrived, then the same number
+  // every day up to the full goal on 31 December.
+  function yearTarget(now = Date.now()) {
+    const day0 = new Date(YEAR_GOAL.year, 0, 1).getTime(), end = new Date(YEAR_GOAL.year + 1, 0, 1).getTime();
+    const day = Math.round((today(now) - day0) / DAY) + 1, days = Math.round((end - day0) / DAY);
+    return Math.round(YEAR_GOAL.words * Math.max(0, Math.min(1, (day - YEAR_GOAL.lag) / (days - YEAR_GOAL.lag))));
+  }
+  // done: at the 30-day step or above now; onWay: met this year, still below it.
+  function yearProgress(cards) {
+    const met = cards.filter((c) => !c.hidden && c.step >= 0 && inGoalYear(firstSeen(c)));
+    const done = met.filter((c) => c.step >= YEAR_GOAL.step).length;
+    return { done, onWay: met.length - done };
+  }
+
   // grade: "again" | "hard" | "good" | "easy"
   function schedule(card, grade, now = Date.now()) {
     const c = { ...card };
     const last = STEPS.length - 1;
     const isNew = c.step == null || c.step < 0;
+    c.first = firstSeen(c) || now;
     const atTop = !isNew && c.step === last;
     if (grade === "again") {
       c.step = 0;
@@ -144,7 +167,7 @@
     return { typed: outA, expected: outB };
   }
 
-  const api = { STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, isDue, check, diff, norm, stripAccents };
+  const api = { YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, isDue, check, diff, norm, stripAccents };
   if (typeof module !== "undefined") module.exports = api;
   else root.SRS = api;
 })(typeof window !== "undefined" ? window : globalThis);
