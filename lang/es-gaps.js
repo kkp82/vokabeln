@@ -225,7 +225,7 @@ window.LANGS["es-de"].gaps = {
 "sereno / serena": ["Incluso en el peligro se mantuvo [serena].","Selbst in der Gefahr blieb sie gelassen."],
 "acertar": ["[Acertó] todas las respuestas del concurso.","Er hat alle Antworten im Quiz richtig geraten."],
 "la cortesía": ["Me saludó solo por [cortesía].","Er grüßte mich nur aus Höflichkeit."],
-"mocoso / mocosa": ["Ese [mocoso] me ha sacado la lengua.","Diese Rotznase hat mir die Zunge herausgestreckt."],
+"el mocoso / la mocosa": ["Ese [mocoso] me ha sacado la lengua.","Diese Rotznase hat mir die Zunge herausgestreckt."],
 "divorciado / divorciada": ["Sus padres están [divorciados] desde hace años.","Seine Eltern sind seit Jahren geschieden."],
 "el bloqueo": ["El [bloqueo] de la carretera duró tres horas.","Die Blockade der Straße dauerte drei Stunden."],
 "la furia": ["Golpeó la mesa con [furia].","Er schlug voller Zorn auf den Tisch."],
