@@ -7,8 +7,8 @@
   // ---------- UI text ----------
   const TEXT = {
     de: {
-      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongLast: (n, k) => (k === 1 ? "Letztes Mal falsch" : `${n} der letzten ${k} Male falsch`), wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", voiceInfo: (p) => "Aussprache: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + " % der Aufnahmen für offline gespeichert." : "alle Aufnahmen sind offline gespeichert.") + " Die Stimme ist computererzeugt (Supertonic 3).", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
-      goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
+      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongLast: (n, k) => (k === 1 ? "Letztes Mal falsch" : `${n} der letzten ${k} Male falsch`), wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", voiceInfo: (p) => "Aussprache: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + " % der Aufnahmen für offline gespeichert." : "alle Aufnahmen sind offline gespeichert.") + " Die Stimme ist computererzeugt (Supertonic 3).", soundToast: "Ton an", today: "Heute",
+      dayGoal: "Tagesziel", newWords: "neue Wörter", verbForms: "Verbformen", due: "fällig", goalOf: (a, b) => `${a} von ${b}`, stillToday: "Heute noch", minsLeft: (m) => `ca. ${m} Min.`, cardsDone: "Alle Karten für heute geschafft", verbsLeft: (n) => (n === 1 ? "Noch 1 Verbform üben" : `Noch ${n} Verbformen üben`), start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Gemischt", wotd: "Wort des Tages", days: (n) => `${n} ${n === 1 ? "Tag" : "Tage"}`,
@@ -35,7 +35,7 @@
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", upcoming: "Was steht an?", upcomingHint: "Fällige Wiederholungen in den nächsten 8 Tagen (ohne neue Wörter)", todayShort: "Heute", tmrwShort: "Morgen", newShort: "Neu",
       last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, retiredTab: "Ausgelernt", retiredLabel: (d) => "ausgelernt " + d, retiredToast: "Ausgelernt! Dreimal nach 120 Tagen gewusst – wird nicht mehr abgefragt.", retiredHint: "Wörter, die du dreimal nach 120 Tagen gewusst hast. Sie werden nicht mehr abgefragt. Antippen und „Wieder abfragen“ holt eines zurück.", retiredNone: "Noch keine ausgelernten Wörter. Ein Wort ist ausgelernt, wenn du es dreimal nach 120 Tagen gewusst hast.", retiredShow: "Liste ansehen", stumble: "Deine Stolpersteine", stumbleHint: (k) => `Am wenigsten gewusst in den letzten ${k} Wiederholungen, das schwierigste Wort zuerst. Je kräftiger die Farbe, desto öfter falsch.`, practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
       search: "Suchen …", status: { new: "neu", dueToday: "heute fällig", inD: (n) => `in ${n} T.` }, edit: "Bearbeiten", del: "Löschen", reset: "Zurücksetzen", cancel: "Abbrechen",
-      confirmDel: "Diese Karte löschen?", lang: "Sprache", direction: "Abfragerichtung", newPerDay: "Neue Wörter pro Tag (aus der Liste)", dailyGoal: "Tagesziel (Karten)",
+      confirmDel: "Diese Karte löschen?", lang: "Sprache", direction: "Abfragerichtung", newPerDay: "Neue Wörter pro Tag (aus der Liste)", verbGoal: "Verbformen pro Tag",
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
       model: "Modell", data: "Deine Daten", exportBtn: "Exportieren", importBtn: "Importieren", imported: (n) => `${n} Karten importiert.`, importBad: "Diese Datei konnte nicht gelesen werden.",
       resetAll: "Fortschritt löschen", undo: "Rückgängig", resetDone: "Fortschritt gelöscht", resetUndone: "Fortschritt wiederhergestellt", backups: "Sicherungen", backupsHint: "Die App sichert deinen Lernstand automatisch einmal am Tag und vor jedem Löschen, Importieren oder Wiederherstellen. Gespeichert auf diesem Gerät. Löscht das Gerät die Daten der App, sind auch diese Sicherungen weg. Davor schützt nur eine Datei außerhalb der App.", storeFail: "Dein Lernstand lässt sich gerade nicht lesen. Er wurde nicht verändert. Bitte lade die App neu. Hilft das nicht, starte das Gerät neu.", reload: "Neu laden", saveFail: "Dein Lernstand konnte nicht gespeichert werden. Vielleicht ist der Speicher voll. Bitte sichere ihn in den Einstellungen als Datei.", recovered: (d) => `Dein Lernstand fehlte. Er wurde aus der Sicherung vom ${d} wiederhergestellt.`, fileTitle: "Sicherung als Datei", fileWhy: (n) => `Dein Lernstand (${n} Wörter) liegt nur in dieser App. Sichere ihn einmal pro Woche als Datei, zum Beispiel in „Dateien“ oder iCloud.`, fileSave: "Datei sichern", fileLater: "Später", fileLast: (d) => `Zuletzt als Datei gesichert: ${d}`, fileNever: "Noch nie als Datei gesichert.", backupNow: "Jetzt sichern", backupSaved: "Gesichert", restore: "Wiederherstellen", noBackups: "Noch keine Sicherung.", confirmRestore: (d) => `Lernstand vom ${d} wiederherstellen? Der jetzige Stand wird vorher gesichert.`, restored: "Lernstand wiederhergestellt", bkLearned: (n) => `${n} Wörter gelernt`, bkWhy: { daily: "täglich", reset: "vor dem Löschen", import: "vor dem Import", restore: "vor dem Wiederherstellen", manual: "von Hand" }, confirmReset: "Wirklich allen Lernfortschritt löschen? Eigene Wörter bleiben erhalten.",
@@ -55,8 +55,8 @@
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
     en: {
-      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongLast: (n, k) => (k === 1 ? "Wrong last time" : `Wrong ${n} of the last ${k} times`), wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practise these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", voiceInfo: (p) => "Pronunciation: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + "% of the recordings saved for offline use." : "all recordings are saved for offline use.") + " The voice is computer-generated (Supertonic 3).", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
-      goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
+      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongLast: (n, k) => (k === 1 ? "Wrong last time" : `Wrong ${n} of the last ${k} times`), wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practise these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", voiceInfo: (p) => "Pronunciation: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + "% of the recordings saved for offline use." : "all recordings are saved for offline use.") + " The voice is computer-generated (Supertonic 3).", soundToast: "Sound on", today: "Today",
+      dayGoal: "Daily goal", newWords: "new words", verbForms: "verb forms", due: "due", goalOf: (a, b) => `${a} of ${b}`, stillToday: "Left today", minsLeft: (m) => `about ${m} min`, cardsDone: "All cards done for today", verbsLeft: (n) => (n === 1 ? "Practise 1 more verb form" : `Practise ${n} more verb forms`), start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Mixed", wotd: "Word of the day", days: (n) => `${n} ${n === 1 ? "day" : "days"}`,
@@ -83,7 +83,7 @@
       strength: "How well do you know your words?", perInterval: "Cards per review interval", upcoming: "What's coming up?", upcomingHint: "Reviews due over the next 8 days (not counting new words)", todayShort: "Today", tmrwShort: "Tmrw", newShort: "New",
       last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, retiredTab: "Mastered", retiredLabel: (d) => "mastered " + d, retiredToast: "Mastered! Known three times after 120 days – won't be asked again.", retiredHint: "Words you knew three times after 120 days. They are no longer asked. Tap one and choose “Ask again” to bring it back.", retiredNone: "No mastered words yet. A word is mastered once you know it three times after 120 days.", retiredShow: "Show list", stumble: "Your tricky words", stumbleHint: (k) => `Known least in the last ${k} reviews, hardest first. The stronger the colour, the more often wrong.`, practice: "Practise these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
       search: "Search …", status: { new: "new", dueToday: "due today", inD: (n) => `in ${n} d` }, edit: "Edit", del: "Delete", reset: "Reset", cancel: "Cancel",
-      confirmDel: "Delete this card?", lang: "Language", direction: "Direction", newPerDay: "New words per day (from the list)", dailyGoal: "Daily goal (cards)",
+      confirmDel: "Delete this card?", lang: "Language", direction: "Direction", newPerDay: "New words per day (from the list)", verbGoal: "Verb forms per day",
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
       model: "Model", data: "Your data", exportBtn: "Export", importBtn: "Import", imported: (n) => `${n} cards imported.`, importBad: "That file could not be read.",
       resetAll: "Reset progress", undo: "Undo", resetDone: "Progress reset", resetUndone: "Progress restored", backups: "Backups", backupsHint: "The app backs up your progress automatically once a day and before every reset, import or restore. Stored on this device. If the device deletes the app's data, these backups are gone too. Only a file outside the app protects against that.", storeFail: "Your progress can't be read right now. It has not been changed. Please reload the app. If that does not help, restart the device.", reload: "Reload", saveFail: "Your progress could not be saved. The storage may be full. Please save it as a file in Settings.", recovered: (d) => `Your progress was missing. It was restored from the backup of ${d}.`, fileTitle: "Backup as a file", fileWhy: (n) => `Your progress (${n} words) is only stored in this app. Save it as a file once a week, for example in Files or iCloud.`, fileSave: "Save file", fileLater: "Later", fileLast: (d) => `Last saved as a file: ${d}`, fileNever: "Never saved as a file.", backupNow: "Back up now", backupSaved: "Backed up", restore: "Restore", noBackups: "No backup yet.", confirmRestore: (d) => `Restore progress from ${d}? Your current progress is backed up first.`, restored: "Progress restored", bkLearned: (n) => `${n} words learned`, bkWhy: { daily: "daily", reset: "before reset", import: "before import", restore: "before restore", manual: "manual" }, confirmReset: "Really reset all learning progress? Your own words are kept.",
@@ -106,7 +106,7 @@
 
   // ---------- storage ----------
   const SKEY = "vocab:settings";
-  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, goal: 20, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false, gapDaily: false };
+  const defaults = { decks: ["top200"], vTenses: ["presente", "indefinido", "imperfecto", "perfecto", "futuro"], vVos: true, lang: "es-de", mode: "type", dir: "n2t", newPerDay: 10, apiKey: "", model: "claude-opus-5-5", region: "", mute: false, newMix: false, gapDaily: false };
   const settingsLost = !localStorage.getItem(SKEY);
   let S = { ...defaults, ...JSON.parse(localStorage.getItem(SKEY) || "{}") };
   if (!window.LANGS[S.lang]) S.lang = "es-de";
@@ -217,6 +217,7 @@
     stampFirst();
     dedupe();
     if (data.move) await Store.move(); else persist();
+    startDayGoals();
     startGoalYear();
   }
   // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
@@ -229,6 +230,12 @@
   }
   // Keep the date of the first meeting on the card itself: the history only holds the last 30 reviews.
   const stampFirst = () => { for (const c of cards) if (!c.first && SRS.firstSeen(c)) c.first = SRS.firstSeen(c); };
+  // The daily goals: 10 new words, 20 verb forms and every review that is due. Set once on each device,
+  // also where another number was chosen before; after that your own choice counts.
+  function startDayGoals() {
+    if (L.id !== "es-de" || S.verbGoal != null) return;
+    S.newPerDay = 10; S.verbGoal = 20; delete S.goal; saveSettings();
+  }
   const goalYear = () => L.id === "es-de" && SRS.inGoalYear();
   // The daily number of new words changes once when the goal year starts; after that your own choice counts.
   function startGoalYear() {
@@ -258,7 +265,7 @@
     toast(T.saveFail);
     return false;
   }
-  const prefs = () => ({ decks: S.decks, newPerDay: S.newPerDay, goal: S.goal });
+  const prefs = () => ({ decks: S.decks, newPerDay: S.newPerDay, verbGoal: S.verbGoal });
   // Saves what changed. Resolves to false (with a message) if that did not work, never rejects.
   const persist = () => Store.save();
 
@@ -476,7 +483,7 @@
     return true;
   }
   const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-  const todayLog = () => (log[dayKey()] ||= { n: 0, ok: 0, intro: 0 });
+  const todayLog = () => (log[dayKey()] ||= { n: 0, ok: 0, intro: 0, verbs: 0 });
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -681,29 +688,46 @@
     if (b) go(b.dataset.go);
   });
 
+  // ---------- goals of the day ----------
+  const hasVerbs = () => !!window.VERBS && L.target.code === "es";
+  const verbsLeft = () => (hasVerbs() ? Math.max(0, (S.verbGoal ?? 0) - (todayLog().verbs || 0)) : 0);
+  // New words, verb forms and reviews together: how much of the goal is done today. Each part counts up to
+  // its full number only, so extra words don't make up for missing reviews.
+  function dayGoal() {
+    const words = cards.filter((c) => !c.hidden && SRS.metToday(c)).length, open = dueCards(), isOpen = new Set(open);
+    const reviews = cards.filter((c) => !c.hidden && !isOpen.has(c) && SRS.reviewedToday(c)).length;
+    // With fewer new words left in the learning plan than the goal, the goal is what is left.
+    const wordGoal = Math.min(S.newPerDay, words + newCards().length), verbGoal = hasVerbs() ? S.verbGoal ?? 0 : 0;
+    return { done: Math.min(words, wordGoal) + verbGoal - verbsLeft() + reviews, goal: wordGoal + verbGoal + reviews + open.length };
+  }
+  function goalBar() {
+    const { done, goal } = dayGoal(), full = done >= goal, text = T.goalOf(done, goal);
+    if (!goal) return "";
+    return `<div class="daygoal" id="daygoal"><div class="row between"><b>${T.dayGoal}</b><span class="${full ? "reached" : "small"}">${text}${full ? " ✓" : ""}</span></div>
+      <div class="bar" role="progressbar" aria-label="${T.dayGoal}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${done}" aria-valuetext="${text}"><div style="width:${(done / goal) * 100}%"></div></div></div>`;
+  }
+
   // ---------- home ----------
   function renderHome() {
-    const due = dueCards().length, nw = newCards().length, tl = todayLog();
-    const total = due + nw, mins = Math.max(1, Math.round(total * 0.25));
-    const pct = Math.min(100, Math.round((tl.n / S.goal) * 100));
+    const due = dueCards().length, nw = newCards().length, total = due + nw, verbs = verbsLeft();
+    const mins = Math.max(1, Math.round((total + verbs) * 0.25));
     const dirs = [["n2t", T.dirN2T(L.native.name, L.target.name)], ["t2n", T.dirN2T(L.target.name, L.native.name)], ["mix", T.dirMix]];
     $app.innerHTML = `
       <div class="row between"><h1>${esc(T.hello)}</h1><span class="row" style="gap:6px">${muteBtn()}<span class="pill streak">${icon.flame} ${T.days(streak())}</span></span></div>
       <section class="panel" aria-label="${T.today}">
-        <div class="label">${T.today}</div>
+        ${total + verbs ? `<div class="row between"><div class="label">${T.stillToday}</div><span class="small" id="left">${T.minsLeft(mins)}</span></div>
         <div class="stats3">
           <div><div class="big">${nw}</div><div class="small">${T.newWords}</div></div>
+          ${hasVerbs() ? `<div><div class="big">${verbs}</div><div class="small">${T.verbForms}</div></div>` : ""}
           <div><div class="big">${due}</div><div class="small">${T.due}</div></div>
-          <div><div class="big">~${total ? mins : 0}</div><div class="small">${T.minutes}</div></div>
-        </div>
-        <div class="bar"><div style="width:${pct}%"></div></div>
-        <div class="small">${T.goal(S.goal, tl.n)}</div>
-        ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${T.nothing} ✓</div>${doneHint()}${moreButtons()}`}
+        </div>` : `<div class="label">${T.today}</div>`}
+        ${goalBar()}
+        ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${verbs ? T.cardsDone : T.nothing} ✓</div>${verbs ? `<button class="btn primary" data-go="verbs" id="verbsleft">${T.verbsLeft(verbs)}</button>` : ""}${doneHint()}${moreButtons(verbs)}`}
       </section>
       ${fileDue() ? `<section class="panel" id="filebox"><b>${T.fileTitle}</b><div class="small">${T.fileWhy(learnedCount())}</div>
         <div class="row"><button class="btn small grow" id="flater">${T.fileLater}</button><button class="btn small primary grow" id="fsave">${T.fileSave}</button></div></section>` : ""}
       <div class="tiles">
-        ${window.VERBS && L.target.code === "es" ? `<button class="tile" data-go="verbs" style="grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px">${icon.verb}<span class="col" style="gap:2px">${T.verbs}<span class="small" style="font-weight:400">${T.verbsSub}</span></span></button>` : ""}
+        ${hasVerbs() ? `<button class="tile" data-go="verbs" style="grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px">${icon.verb}<span class="col" style="gap:2px">${T.verbs}<span class="small" style="font-weight:400">${T.verbsSub}</span></span></button>` : ""}
         <button class="tile" data-go="add">${icon.plus}${T.addWord}</button>
         <button class="tile" data-go="stats">${icon.chart}${T.progress}</button>
         <button class="tile" data-go="words">${icon.list}${T.words}</button>
@@ -768,9 +792,9 @@
       persist(); box.remove(); toast(T.dupQueued);
     };
   }
-  function moreButtons() {
+  function moreButtons(plain) { // plain: another button is the main one
     const nn = moreNew().length, fp = freePool().length;
-    return `<div class="col">${nn ? `<button class="btn primary" id="morenew">${T.moreNew(nn)}</button>` : ""}
+    return `<div class="col">${nn ? `<button class="btn ${plain ? "" : "primary"}" id="morenew">${T.moreNew(nn)}</button>` : ""}
       ${fp ? `<button class="btn" id="freeprac">${T.freePractice}</button><div class="small">${T.freeHint}</div>` : ""}</div>`;
   }
   function bindMore() {
@@ -1304,7 +1328,8 @@
   const sentenceText = (c) => c.sent.es.replace(/[[\]]/g, "").replace("{}", c.expected);
 
   function renderVerbs() {
-    if (!vs) { vs = { total: 15, done: 0, ok: 0, seen: new Set(), res: null }; vs.cur = pickVerb(); }
+    // A round holds what is missing for the goal of the day; after that 15 forms at a time.
+    if (!vs) { vs = { total: Math.min(verbsLeft(), 20) || 15, done: 0, ok: 0, seen: new Set(), res: null }; vs.cur = pickVerb(); }
     if (vs.done >= vs.total) return verbsDone();
     const V = window.VERBS, c = vs.cur;
     if (c.sent) vs.seen.add(c.sent);
@@ -1380,7 +1405,7 @@
         const st = verbStats(), key = c.inf + "|" + c.tense;
         st[key] = st[key] || { n: 0, ok: 0 }; st[key].n++; if (r.result === "right") { st[key].ok++; vs.ok++; }
         write(vk(), st);
-        const tl = todayLog(); tl.n++; if (r.result === "right") tl.ok++; persist();
+        const tl = todayLog(); tl.n++; tl.verbs = (tl.verbs || 0) + 1; if (r.result === "right") tl.ok++; persist();
         renderVerbs();
         speak(c.sent ? sentenceText(c) : expected, L.target.tts);
       };
@@ -1814,7 +1839,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="field"><label for="lang">${T.lang}</label><select id="lang" class="input">${langs.map((l) => `<option value="${l.id}" ${l.id === S.lang ? "selected" : ""}>${esc(l.title)} (${esc(l.target.name)} · ${esc(l.native.name)})</option>`).join("")}</select></div>
         <div class="field"><label for="region">${T.region}</label><select id="region" class="input">${Object.entries(T.regions).map(([k, v]) => `<option value="${k}" ${k === S.region ? "selected" : ""}>${esc(v)}</option>`).join("")}</select><span class="small">${T.regionHelp}</span></div>
         <div class="field"><label for="npd">${T.newPerDay}</label><input id="npd" class="input soft" type="number" min="0" max="50" inputmode="numeric" value="${S.newPerDay}"></div>
-        <div class="field"><label for="goal">${T.dailyGoal}</label><input id="goal" class="input soft" type="number" min="5" max="200" inputmode="numeric" value="${S.goal}"></div>
+        ${hasVerbs() ? `<div class="field"><label for="vgoal">${T.verbGoal}</label><input id="vgoal" class="input soft" type="number" min="0" max="200" inputmode="numeric" value="${S.verbGoal ?? 0}"></div>` : ""}
         <div class="field"><label for="gaps">${T.gapSetting}</label><select id="gaps" class="input"><option value="1" ${S.gapDaily ? "selected" : ""}>${T.gapOn}</option><option value="" ${S.gapDaily ? "" : "selected"}>${T.gapOff}</option></select><span class="small">${T.gapHelp(GAPS.MIN_WRONG, GAPS.STREAK)}</span></div>
       </section>
       <section class="panel">
@@ -1840,7 +1865,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     document.getElementById("lang").onchange = async (e) => { S.lang = e.target.value; saveSettings(); await load(); renderSettings(); };
     document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
     document.getElementById("npd").onchange = () => { S.newPerDay = num("npd", 0, 50); saveSettings(); };
-    document.getElementById("goal").onchange = () => { S.goal = num("goal", 5, 200); saveSettings(); };
+    if (hasVerbs()) document.getElementById("vgoal").onchange = () => { S.verbGoal = num("vgoal", 0, 200); saveSettings(); };
     document.getElementById("gaps").onchange = (e) => { S.gapDaily = !!e.target.value; saveSettings(); };
     document.getElementById("key").onchange = (e) => { S.apiKey = e.target.value.trim(); saveSettings(); };
     document.getElementById("model").onchange = (e) => { S.model = e.target.value; saveSettings(); };
