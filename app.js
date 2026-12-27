@@ -6,7 +6,7 @@
   // ---------- UI text ----------
   const TEXT = {
     de: {
-      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", voiceInfo: (p) => "Aussprache: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + " % der Aufnahmen für offline gespeichert." : "alle Aufnahmen sind offline gespeichert.") + " Die Stimme ist computererzeugt (Supertonic 3).", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
+      hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongLast: (n, k) => (k === 1 ? "Letztes Mal falsch" : `${n} der letzten ${k} Male falsch`), wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", voiceInfo: (p) => "Aussprache: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + " % der Aufnahmen für offline gespeichert." : "alle Aufnahmen sind offline gespeichert.") + " Die Stimme ist computererzeugt (Supertonic 3).", soundToast: "Ton an", today: "Heute", newWords: "neue Wörter", due: "fällig", minutes: "Minuten",
       goal: (g, d) => `Tagesziel: ${g} Karten · ${d} geschafft`, start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
@@ -32,7 +32,7 @@
       yearHint: "Es zählen Wörter, die du in diesem Jahr neu gelernt und mindestens auf das 30-Tage-Level gebracht hast.",
       yearStart: (d) => `Der Marker läuft am ${d} los, denn ein neues Wort braucht rund 25 Tage bis zum 30-Tage-Level.`,
       strength: "Wie fest sitzen deine Wörter?", perInterval: "Karten je Wiederholungsabstand", upcoming: "Was steht an?", upcomingHint: "Fällige Wiederholungen in den nächsten 8 Tagen (ohne neue Wörter)", todayShort: "Heute", tmrwShort: "Morgen", newShort: "Neu",
-      last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, retiredTab: "Ausgelernt", retiredLabel: (d) => "ausgelernt " + d, retiredToast: "Ausgelernt! Dreimal nach 120 Tagen gewusst – wird nicht mehr abgefragt.", retiredHint: "Wörter, die du dreimal nach 120 Tagen gewusst hast. Sie werden nicht mehr abgefragt. Antippen und „Wieder abfragen“ holt eines zurück.", retiredNone: "Noch keine ausgelernten Wörter. Ein Wort ist ausgelernt, wenn du es dreimal nach 120 Tagen gewusst hast.", retiredShow: "Liste ansehen", stumble: "Deine Stolpersteine", practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
+      last4: "Letzte 4 Wochen", daysOf: (a, b) => `${a} von ${b} Tagen`, retiredTab: "Ausgelernt", retiredLabel: (d) => "ausgelernt " + d, retiredToast: "Ausgelernt! Dreimal nach 120 Tagen gewusst – wird nicht mehr abgefragt.", retiredHint: "Wörter, die du dreimal nach 120 Tagen gewusst hast. Sie werden nicht mehr abgefragt. Antippen und „Wieder abfragen“ holt eines zurück.", retiredNone: "Noch keine ausgelernten Wörter. Ein Wort ist ausgelernt, wenn du es dreimal nach 120 Tagen gewusst hast.", retiredShow: "Liste ansehen", stumble: "Deine Stolpersteine", stumbleHint: (k) => `Am wenigsten gewusst in den letzten ${k} Wiederholungen, das schwierigste Wort zuerst. Je kräftiger die Farbe, desto öfter falsch.`, practice: "Extra üben", noStumble: "Noch keine – weiter so!", tapToView: "Tippe ein Wort an, um seine Karte anzusehen.",
       search: "Suchen …", status: { new: "neu", dueToday: "heute fällig", inD: (n) => `in ${n} T.` }, edit: "Bearbeiten", del: "Löschen", reset: "Zurücksetzen", cancel: "Abbrechen",
       confirmDel: "Diese Karte löschen?", lang: "Sprache", direction: "Abfragerichtung", newPerDay: "Neue Wörter pro Tag (aus der Liste)", dailyGoal: "Tagesziel (Karten)",
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
@@ -54,7 +54,7 @@
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
     },
     en: {
-      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practise these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", voiceInfo: (p) => "Pronunciation: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + "% of the recordings saved for offline use." : "all recordings are saved for offline use.") + " The voice is computer-generated (Supertonic 3).", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
+      hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongLast: (n, k) => (k === 1 ? "Wrong last time" : `Wrong ${n} of the last ${k} times`), wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practise these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", voiceInfo: (p) => "Pronunciation: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + "% of the recordings saved for offline use." : "all recordings are saved for offline use.") + " The voice is computer-generated (Supertonic 3).", soundToast: "Sound on", today: "Today", newWords: "new words", due: "due", minutes: "minutes",
       goal: (g, d) => `Daily goal: ${g} cards · ${d} done`, start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
@@ -80,7 +80,7 @@
       yearHint: "Counts words you first met this year and brought to at least the 30-day level.",
       yearStart: (d) => `The marker starts moving on ${d}, because a new word takes about 25 days to reach the 30-day level.`,
       strength: "How well do you know your words?", perInterval: "Cards per review interval", upcoming: "What's coming up?", upcomingHint: "Reviews due over the next 8 days (not counting new words)", todayShort: "Today", tmrwShort: "Tmrw", newShort: "New",
-      last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, retiredTab: "Mastered", retiredLabel: (d) => "mastered " + d, retiredToast: "Mastered! Known three times after 120 days – won't be asked again.", retiredHint: "Words you knew three times after 120 days. They are no longer asked. Tap one and choose “Ask again” to bring it back.", retiredNone: "No mastered words yet. A word is mastered once you know it three times after 120 days.", retiredShow: "Show list", stumble: "Your tricky words", practice: "Practise these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
+      last4: "Last 4 weeks", daysOf: (a, b) => `${a} of ${b} days`, retiredTab: "Mastered", retiredLabel: (d) => "mastered " + d, retiredToast: "Mastered! Known three times after 120 days – won't be asked again.", retiredHint: "Words you knew three times after 120 days. They are no longer asked. Tap one and choose “Ask again” to bring it back.", retiredNone: "No mastered words yet. A word is mastered once you know it three times after 120 days.", retiredShow: "Show list", stumble: "Your tricky words", stumbleHint: (k) => `Known least in the last ${k} reviews, hardest first. The stronger the colour, the more often wrong.`, practice: "Practise these", noStumble: "None yet – keep going!", tapToView: "Tap a word to see its card.",
       search: "Search …", status: { new: "new", dueToday: "due today", inD: (n) => `in ${n} d` }, edit: "Edit", del: "Delete", reset: "Reset", cancel: "Cancel",
       confirmDel: "Delete this card?", lang: "Language", direction: "Direction", newPerDay: "New words per day (from the list)", dailyGoal: "Daily goal (cards)",
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
@@ -390,14 +390,15 @@
     if (cards.some((o) => o !== c && o.pos === "n" && o.g && o.g !== c.g && stripArt(o.t, L.target.articleWords)[1].toLowerCase() === w.toLowerCase())) return "";
     return "tint-" + c.g;
   }
-  // Background of a card. Words you often got wrong stand out: strong blue or red for nouns, golden
-  // yellow for everything else (and for nouns that can be both). A noun asked in your own language
+  // Background of a card. Words you got wrong in their last reviews stand out: blue or red for nouns,
+  // golden yellow for everything else (and for nouns that can be both), in three strengths that fade
+  // again as you get better (SRS.level). A noun asked in your own language
   // stays plain, because the colour would give the article away.
   function cardClass(c, asked = false) {
-    const often = wrongCount(c) >= GAPS.MIN_WRONG, noun = c.pos === "n" || !!c.g;
+    const level = SRS.level(c), noun = c.pos === "n" || !!c.g;
     if (asked && noun) return "";
     const tint = gClass(c);
-    return often ? (tint || "tint-gold") + " often" : tint;
+    return level ? `${tint || "tint-gold"} often lv${level}` : tint;
   }
   let lastTags = [], wordTag = "";
   // A typed tag name becomes the id of the theme deck with that name, otherwise the name itself.
@@ -772,7 +773,7 @@
     if (gapOf(c)) c.gapN = (c.gapN || 0) + 1; // next time another sentence
     if (!sess.requeued[c.id]) { sess.answered++; if (g !== "again") sess.ok++; }
     tl.n++; if (g !== "again") tl.ok++;
-    // Free practice never changes the schedule; other practice only records mistakes.
+    // Free practice never changes the schedule; other practice only does so after mistakes.
     if (sess.practice !== "free" && (!sess.practice || g === "again")) {
       if (c.step < 0 && !c.boost && (c.src === "deck" || !ownFirst())) tl.intro++;
       const wasRetired = c.retired;
@@ -781,7 +782,7 @@
       // Known three times at 120 days: out of the reviews, but kept in the "Mastered" list.
       if (c.retired && !wasRetired) { c.arch = true; toast(T.retiredToast); }
       else if (wasRetired && !c.retired) c.arch = false;
-    }
+    } else if (c.step >= 0) Object.assign(c, SRS.record(c, g)); // still counts for the colour and the tricky words
     sess.queue.shift();
     if (g === "again") {
       // See it again at the end of this session.
@@ -1460,8 +1461,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     let latest = null, at = 0;
     for (const c of cards) {
       if (c.src !== "deck" || c.hidden || c.step < 0) continue;
-      // The history keeps the last 30 reviews, so its first entry is the first review only up to then.
-      const h = c.history || [], t = h.length && (c.reps || 0) <= h.length ? h[0][0] : 0;
+      const t = SRS.firstSeen(c);
       if (t > at) { at = t; latest = deckOf(c); }
     }
     if (latest && cards.some((c) => c.src === "deck" && deckOf(c) === latest && !c.hidden && !c.arch && c.step < 0)) return latest;
@@ -1503,7 +1503,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       heat.push(`<div class="${n === 0 ? "" : n < 10 ? "l1" : n < 25 ? "l2" : "l3"}" title="${dayKey(d)}: ${n}"></div>`);
     }
     const nRetired = cards.filter((c) => c.retired && !c.hidden).length;
-    const tricky = cards.filter((c) => (c.lapses || 0) > 0 && !c.hidden).sort((a, b) => b.lapses - a.lapses).slice(0, 8);
+    const tricky = cards.filter((c) => !c.hidden && !c.arch && SRS.level(c) > 0).sort((a, b) => SRS.difficulty(b) - SRS.difficulty(a)).slice(0, 8);
     $app.innerHTML = `
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.progress}</h1></div>
       <div class="stats3">
@@ -1521,7 +1521,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="hist" id="fut">${fut.map((n, i) => `<div>${n}<div class="b" style="height:${Math.round((n / futMax) * 80)}px;${i === 0 ? "" : "opacity:.7"}"></div><span class="k">${futLabels[i]}</span></div>`).join("")}</div></div>
       <div class="panel" style="gap:10px"><div class="row between" style="font-size:14px"><b>${T.last4}</b><span class="small">${T.daysOf(active, 28)}</span></div><div class="heat">${heat.join("")}</div></div>
       <div class="panel" style="gap:10px"><b style="font-size:14px">${T.stumble}</b>
-        ${tricky.length ? `<span class="small">${T.tapToView}</span><div class="chips">${tricky.map((c, i) => `<button type="button" class="tag tap" data-tricky="${i}" style="background:var(--bad-soft);color:var(--f-deep);font-size:13px">${esc(c.t)}</button>`).join("")}</div>
+        ${tricky.length ? `<span class="small">${T.stumbleHint(SRS.RECENT)} ${T.tapToView}</span><div class="chips">${tricky.map((c, i) => `<button type="button" class="tag tap ${cardClass(c)}" data-tricky="${i}" style="font-size:13px">${esc(c.t)}</button>`).join("")}</div>
         <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn small" id="practice">${T.practice}</button><button class="btn small" id="gappractice">${T.gapPractice}</button></div>` : `<span class="small">${T.noStumble}</span>`}</div>`;
     const rb = document.getElementById("retlist");
     if (rb) rb.onclick = () => { wordTag = RETIRED; go("words"); };
@@ -1540,7 +1540,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     const el = document.createElement("div");
     el.id = "sheet"; el.className = "sheet";
     el.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-label="${esc(c.t)}">
-        <div class="row between"><span class="small">${list.length > 1 ? `${i + 1} / ${list.length} · ` : ""}${T.wrongN(wrongCount(c))}</span>
+        <div class="row between"><span class="small">${list.length > 1 ? `${i + 1} / ${list.length} · ` : ""}${T.wrongLast(SRS.missed(c), SRS.recent(c).length)}</span>
           <button class="icon-btn" id="shx" aria-label="${T.close}" style="color:var(--ink)">${icon.x}</button></div>
         ${cardFace(c)}
         ${list.length > 1 ? `<div class="row"><button class="btn grow" id="shp" ${i ? "" : "disabled"}>${T.back}</button><button class="btn primary grow" id="shn" ${i < list.length - 1 ? "" : "disabled"}>${T.next}</button></div>` : ""}

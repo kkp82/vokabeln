@@ -41,9 +41,11 @@ Add a pair by copying a file, adding a `<script>` line in `index.html` and listi
 The language is chosen in Settings; each pair keeps its own cards.
 
 ## Colours
-Cards of nouns have a light blue (el) or red (la) background. Words you got wrong at least twice get a much
-stronger one, golden yellow if they are not nouns. A noun asked in German stays white until the answer is
-shown, because the colour would give the article away.
+Cards of nouns have a light blue (el) or red (la) background. Words you got wrong in their last 5 reviews
+get a stronger one, golden yellow if they are not nouns. There are three strengths (1, 2, 3 or more mistakes);
+the colour fades as you get better. The first meeting with a new word does not count, answers in extra
+practice do. A noun asked in German stays white until the answer is shown, because the colour would give the
+article away. "Stolpersteine" lists the 8 hardest words by the same measure (`level` and `difficulty` in `srs.js`).
 
 ## Checking new words
 - Offline: spelling and accents from a Spanish word list (`lang/es-words.txt`, built from the
