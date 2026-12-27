@@ -50,6 +50,11 @@ button { cursor: pointer; }
 .big { font-family: "Space Grotesk", Inter, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.1; }
 .bar { height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
 .bar > div { height: 100%; background: var(--bar, var(--accent)); border-radius: 99px; transition: width .3s; }
+/* Goals of the day on the home screen */
+.daygoal { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.daygoal .bar { height: 10px; }
+.daygoal .small { font-size: 14px; }
+.daygoal .reached { font-size: 14px; font-weight: 600; color: var(--good); }
 /* Year goal: the marker shows where the bar should be today */
 .goalbar { position: relative; padding: 5px 0; }
 .goalbar .bar { height: 10px; }

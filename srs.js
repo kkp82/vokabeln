@@ -19,6 +19,12 @@
   // When a card was first met. Cards from before this was stored: their oldest known review.
   const firstSeen = (card) => card.first || ((card.history || [])[0] || [0])[0];
 
+  // For the goals of the day. A new word you missed today comes back today and then counts as a review too.
+  // Extra practice does not touch "last", so only answers that move the schedule count.
+  const isToday = (t, now) => !!t && today(t) === today(now);
+  const metToday = (card, now = Date.now()) => card.step >= 0 && isToday(firstSeen(card), now);
+  const reviewedToday = (card, now = Date.now()) => card.step >= 0 && isToday(card.last, now) && (!metToday(card, now) || card.reps > 1);
+
   // How hard a word is for you right now: the mistakes in its last 5 reviews. The very first meeting
   // is left out, because nobody can know a new word.
   const RECENT = 5, LEVELS = 3;
@@ -191,7 +197,7 @@
     return { typed: outA, expected: outB };
   }
 
-  const api = { RECENT, recent, missed, level, difficulty, record, YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, daysUntil, isDue, check, onlyArticle, diff, norm, stripAccents };
+  const api = { RECENT, recent, missed, level, difficulty, record, YEAR_GOAL, firstSeen, metToday, reviewedToday, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, daysUntil, isDue, check, onlyArticle, diff, norm, stripAccents };
   if (typeof module !== "undefined") module.exports = api;
   else root.SRS = api;
 })(typeof window !== "undefined" ? window : globalThis);
