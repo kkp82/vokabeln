@@ -13,7 +13,7 @@
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Gemischt", wotd: "Wort des Tages", days: (n) => `${n} ${n === 1 ? "Tag" : "Tage"}`,
       close: "Schließen", back: "Zurück", isNew: "NEU", tapToFlip: "Tippen zum Umdrehen", flip: "Umdrehen",
-      answerIn: (t) => `Auf ${t}`, withArticle: ", mit Artikel", dontKnow: "Weiß nicht", check: "Prüfen",
+      answerIn: (t) => `Auf ${t}`, withArticle: ", mit Artikel", dontKnow: "Weiß nicht", onlyArt: "Das war erst der Artikel – tippe einfach weiter", onlyPron: "Das Verb fehlt noch – tippe einfach weiter", check: "Prüfen",
       right: "Richtig!", accent: "Fast! Nur der Akzent fehlt", article: "Fast! Der Artikel stimmt nicht", typo: "Fast! Ein kleiner Tippfehler", wrong: "Leider falsch",
       you: "Du", correct: "Richtig", countWrong: "Als Fehler zählen", countRight: "War nur ein Tippfehler – richtig zählen", next: "Weiter",
       didYouKnow: "Wusstest du es?", again: "Nochmal", hard: "Schwer", good: "Gut", easy: "Leicht",
@@ -61,7 +61,7 @@
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Mixed", wotd: "Word of the day", days: (n) => `${n} ${n === 1 ? "day" : "days"}`,
       close: "Close", back: "Back", isNew: "NEW", tapToFlip: "Tap to flip", flip: "Flip",
-      answerIn: (t) => `In ${t}`, withArticle: ", with article", dontKnow: "Don't know", check: "Check",
+      answerIn: (t) => `In ${t}`, withArticle: ", with article", dontKnow: "Don't know", onlyArt: "That was only the article – just keep typing", onlyPron: "The verb is still missing – just keep typing", check: "Check",
       right: "Correct!", accent: "Almost! Only the accent/umlaut is missing", article: "Almost! Wrong article", typo: "Almost! A small typo", wrong: "Not quite",
       you: "You", correct: "Correct", countWrong: "Count as mistake", countRight: "Just a typo – count as correct", next: "Next",
       didYouKnow: "Did you know it?", again: "Again", hard: "Hard", good: "Good", easy: "Easy",
@@ -838,6 +838,14 @@
       <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(sess.done + 1, sess.total)}/${sess.total}</span>${muteBtn()}</div>`;
   }
 
+  // Sent too early (return key next to the space bar): add the space and let them go on typing.
+  function keepTyping(inp, msg) {
+    inp.value = inp.value.trim() + " ";
+    inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+    const label = $app.querySelector(`label[for="${inp.id}"]`);
+    label.textContent = msg; label.setAttribute("role", "status"); label.style.color = "var(--warn-deep)";
+  }
+
   function renderStudy() {
     if (!sess || !sess.queue.length) return go("done");
     const c = cardById(sess.queue[0]);
@@ -883,9 +891,10 @@
       document.getElementById("f").onsubmit = (e) => {
         e.preventDefault();
         if (!inp.value.trim()) return;
-        if (gap) return renderBack(c, dir, { typed: inp.value.trim(), ...checkGap(c, gap, inp.value) }, gap);
-        const answer = dir === "n2t" ? c.t : c.n;
+        const answer = gap ? gap.form : dir === "n2t" ? c.t : c.n;
         const arts = dir === "n2t" ? L.target.articleWords : L.native.articleWords;
+        if (SRS.onlyArticle(inp.value, answer, arts)) return keepTyping(inp, T.onlyArt);
+        if (gap) return renderBack(c, dir, { typed: inp.value.trim(), ...checkGap(c, gap, inp.value) }, gap);
         renderBack(c, dir, { typed: inp.value.trim(), ...checkAnswer(c, dir, inp.value, answer, arts) });
       };
       document.getElementById("idk").onclick = () => renderBack(c, dir, { typed: "", result: "wrong", expected: gap ? gap.form : dir === "n2t" ? c.t : c.n }, gap);
@@ -1270,6 +1279,11 @@
     if (result === "typo") result = "wrong";
     return { typed: t, result, note: T.vIs(low, V.TENSES[is.tense].name, V.personName(is.tense, is.person)) };
   }
+  // Only a pronoun or "no" typed so far ("me" for "me levanto")? Sent too early, not an answer.
+  function onlyPronoun(c, typed) {
+    return /^((yo|tú|tu|él|el|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes|no|me|te|se|nos|os)( |$))+$/.test(SRS.norm(typed))
+      && !["right", "accent"].includes(checkVerb(c, typed).result);
+  }
   // The sentence with a gap, or with the form filled in and the signal words marked.
   function sentenceHtml(s, fill) {
     const [a, b] = s.es.split("{}");
@@ -1361,7 +1375,7 @@
         renderVerbs();
         speak(c.sent ? sentenceText(c) : expected, L.target.tts);
       };
-      document.getElementById("vf").onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) answer(inp.value); };
+      document.getElementById("vf").onsubmit = (e) => { e.preventDefault(); if (!inp.value.trim()) return; if (onlyPronoun(c, inp.value)) return keepTyping(inp, T.onlyPron); answer(inp.value); };
       document.getElementById("vidk").onclick = () => answer("");
     } else {
       const nb = document.getElementById("vnext");

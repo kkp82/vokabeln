@@ -164,6 +164,13 @@
     return best;
   }
 
+  // Only the article typed so far ("el" for "el libro", also a wrong one)? On the phone the return key sits next
+  // to the space bar, so this is a slip and not an answer. Cards that ask for an article itself are not affected.
+  function onlyArticle(typed, answer, articles = []) {
+    return articles.includes(norm(typed)) && variants(answer).some((o) => splitArticle(o, articles)[0])
+      && !["right", "accent"].includes(check(typed, answer, articles).result);
+  }
+
   // Letter-by-letter diff for showing what went wrong.
   function diff(typed, expected) {
     const a = typed, b = expected;
@@ -184,7 +191,7 @@
     return { typed: outA, expected: outB };
   }
 
-  const api = { RECENT, recent, missed, level, difficulty, record, YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, daysUntil, isDue, check, diff, norm, stripAccents };
+  const api = { RECENT, recent, missed, level, difficulty, record, YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, daysUntil, isDue, check, onlyArticle, diff, norm, stripAccents };
   if (typeof module !== "undefined") module.exports = api;
   else root.SRS = api;
 })(typeof window !== "undefined" ? window : globalThis);
