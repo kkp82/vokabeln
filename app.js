@@ -443,13 +443,25 @@
   }
 
   // ---------- router ----------
-  let view = "home", updatePending = false;
+  let view = "home", updatePending = false, shownDay = "";
   function go(v, arg) {
     if (v === "verbs" && view !== "verbs") vs = null;
     if (updatePending && v === "home") return location.reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
+    shownDay = dayKey();
     ({ topics: renderTopics, verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
+  // The phone keeps the app open in the background: once a new day has begun, show its words and numbers.
+  // Study rounds and screens with input stay untouched; the home screen is drawn afresh after them anyway.
+  function checkNewDay() {
+    if (document.hidden || shownDay === dayKey()) return;
+    if (view === "home" || view === "done") go("home");
+    else if (view === "stats" && !document.getElementById("sheet")) render();
+  }
+  document.addEventListener("visibilitychange", checkNewDay);
+  window.addEventListener("pageshow", checkNewDay);
+  window.addEventListener("focus", checkNewDay);
+  setInterval(checkNewDay, 30000);
   $app.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]");
     if (b) go(b.dataset.go);

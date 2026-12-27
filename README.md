@@ -17,6 +17,7 @@ New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 �
 "Again" restarts the card and repeats it at the end of the session; if you stop before that, it is
 still due the same day. After four misses in one session it waits until tomorrow. "Hard" keeps the gap,
 "Easy" skips a step. Logic is in `srs.js`.
+A new day starts at midnight, local time. An app left open notices this by itself (`checkNewDay` in `app.js`).
 
 ## Goal for the year
 In 2027 the bar under "Fortschritt" shows the goal for the year: 3,000 words met for the first time that year
