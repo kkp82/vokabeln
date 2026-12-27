@@ -34,6 +34,11 @@ still due the same day. After four misses in one session it waits until tomorrow
 A new day starts at midnight, local time. An app left open notices this by itself (`checkNewDay` in `app.js`).
 Due dates count by calendar day, also after travelling to another time zone (`daysUntil` in `srs.js`).
 
+## Sent too early
+On the phone the return key sits next to the space bar. If only the article is typed and the answer has more
+(`onlyArticle` in `srs.js`), or only a pronoun or "no" in the verb trainer (`onlyPronoun` in `app.js`), nothing
+is graded: the app adds the space and you go on typing.
+
 ## Goal for the year
 In 2027 the bar under "Fortschritt" shows the goal for the year: 3,000 words met for the first time that year
 and at the 30-day step or above. The marker shows where the bar should be today. It stays at 0 for the first 25 days
