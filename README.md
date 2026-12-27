@@ -12,14 +12,19 @@ A small installable web app (PWA). No server, no account: cards and progress liv
 
 To try it locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
-## Backups
-Progress lives in the browser storage of this one device. The daily backups (Settings) sit in the same
-storage, so they are gone too if the browser clears it, e.g. when the phone runs low on space. The app asks
-for persistent storage (`navigator.storage.persist`) and reminds you once a week to save a file outside the
-app (`saveFile` in `app.js`). "Import" in Settings reads it back, with the learning plan if the file holds
-more learned words than the app.
-If the cards are missing at start but backups exist, `load()` restores the newest daily one instead of starting over.
-Browsers allow about 5 MB; when it is full, `write()` drops the oldest backups in favour of the current progress.
+## Storage and backups
+Everything lives in the browser of this one device. Cards and the daily log are in IndexedDB (database
+`vokabeln`, one record per card, `Store` in `app.js`): every answer writes only the cards that changed.
+Settings and backups are in localStorage. Until December 2026 the cards were one large text there; the app
+copies them over at the first start, reads the copy back and compares it, and keeps the old text for a week.
+If the database can't be read, the app says so and does not start with an empty state.
+
+The daily backups (Settings) are gone too if the browser clears the whole site, e.g. when the phone runs low
+on space. The app asks for persistent storage (`navigator.storage.persist`) and reminds you once a week to save
+a file outside the app (`saveFile`). "Import" in Settings reads it back, with the learning plan if the file
+holds more learned words than the app. If the cards are missing at start but backups exist, `load()` restores
+the newest daily one instead of starting over. localStorage holds about 5 MB; when it is full, the oldest
+backups are dropped first.
 
 ## Review timing
 New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 → 120 days.
