@@ -161,7 +161,7 @@
       const [t0, n0] = idText(old.id);
       if (old.t === t0) Object.assign(old, { t: d.t, pos: d.pos, g: d.g || "" });
       if (old.n === n0) old.n = d.n;
-      if (!old.exMine) old.note = d.note || old.note || "";
+      if (!old.exMine) { old.note = d.note || old.note || ""; if (d.ex) Object.assign(old, { ex: d.ex, exN: d.exN }); }
       old.id = id;
     };
     const byKey = new Map();
@@ -906,17 +906,26 @@
 
   // Exact synonyms (from the word list) and answers you marked as "also right" count as right.
   var synMap = null;
+  // "local" and "el local" are two cards: the plain form means the adjective, and the noun beside it only gets
+  // the synonyms listed with its article.
   function synonymsOf(c) {
+    const first = (t) => t.split(" / ")[0].trim().toLowerCase();
+    const bare = (t) => stripArt(first(t), L.target.articleWords)[1];
     if (!synMap) {
-      const bare = (t) => stripArt(t.split(" / ")[0].trim(), L.target.articleWords)[1].toLowerCase();
-      const forms = new Map();
-      for (const x of cards) if (!x.hidden) { const b = bare(x.t); if (!forms.has(b) || x.src === "deck") forms.set(b, x.t); }
-      synMap = new Map(); synMap.bare = bare;
-      for (const g of L.synonyms || []) for (const w of g) { const b = bare(w); synMap.set(b, [...new Set([...(synMap.get(b) || []), ...g.map(bare).filter((o) => o !== b).map((o) => forms.get(o) || o)])]); }
+      const forms = new Map(), isBare = (t) => first(t) === bare(t);
+      for (const x of cards) if (!x.hidden) {
+        const b = bare(x.t), o = forms.get(b);
+        if (!o || (x.src === "deck" && (isBare(x.t) || !isBare(o)))) forms.set(b, x.t);
+      }
+      synMap = new Map(); synMap.forms = forms;
+      const add = (key, words) => synMap.set(key, [...new Set([...(synMap.get(key) || []), ...words])]);
+      const form = (w) => (first(w) === bare(w) ? forms.get(bare(w)) || w : w);
+      for (const g of L.synonyms || []) for (const w of g) add(first(w), g.filter((o) => bare(o) !== bare(w)).map(form));
       // One-way: the other word has more meanings, so it counts here but not the other way round.
-      for (const [w, also] of Object.entries(L.alsoRight || {})) synMap.set(bare(w), [...new Set([...(synMap.get(bare(w)) || []), ...also.map(bare).map((o) => forms.get(o) || o)])]);
+      for (const [w, also] of Object.entries(L.alsoRight || {})) add(first(w), also.map(form));
     }
-    return synMap.get(synMap.bare(c.t)) || [];
+    const b = bare(c.t), twin = first(c.t) !== b && first(synMap.forms.get(b) || c.t) === b;
+    return (twin ? synMap.get(first(c.t)) : synMap.get(b) || synMap.get(first(c.t))) || [];
   }
   function checkAnswer(c, dir, typed, answer, arts) {
     const r = SRS.check(typed, answer, arts);
