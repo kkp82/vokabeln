@@ -133,6 +133,7 @@
     // Daily and manual backups first: the others hold the state from before a reset, import or restore.
     const all = getBackups(), lost = !Array.isArray(cards) && (all.find((b) => b.why === "daily" || b.why === "manual") || all[0]);
     if (!Array.isArray(cards)) cards = [];
+    fillLostDay();
     // Merged theme decks (e.g. the food sub-decks became one): move cards, tags and plan entries over.
     const merged = L.mergedTopics || {};
     if (Object.keys(merged).length) {
@@ -215,6 +216,14 @@
       recoveredFrom = lost.at;
     } else { stampFirst(); persist(); }
     startGoalYear();
+  }
+  // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
+  // Counts that day as studied so the streak goes on. Only where exactly this happened: every day from
+  // 19 to 25 Dec has reviews, the 26th has none, and there was a restore. The real numbers are unknown, so it is one card.
+  function fillLostDay() {
+    const day = (d) => log["2026-12-" + d];
+    if (L.id !== "es-de" || day(26) || ![19, 20, 21, 22, 23, 24, 25].every((d) => day(d) && day(d).n)) return;
+    if (getBackups().some((b) => b.why === "restore" && b.at >= Date.UTC(2026, 11, 27))) log["2026-12-26"] = { n: 1, ok: 1, intro: 0, filled: true };
   }
   // Keep the date of the first meeting on the card itself: the history only holds the last 30 reviews.
   const stampFirst = () => { for (const c of cards) if (!c.first && SRS.firstSeen(c)) c.first = SRS.firstSeen(c); };
