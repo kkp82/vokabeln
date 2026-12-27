@@ -239,3 +239,7 @@ details .vmode { margin-top: 8px; }
 .kb .gapline { font-size: 18px; line-height: 1.25; }
 .kb .flash .gapline ~ .small { font-size: 13px !important; line-height: 1.2; }
 .kb #vf label { display: none; }
+/* Online backup */
+#cloud:empty { display: none; }
+#cloud .panel { box-shadow: none; }
+.linkbtn { display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; }

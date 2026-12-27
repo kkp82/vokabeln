@@ -39,6 +39,13 @@
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
       model: "Modell", data: "Deine Daten", exportBtn: "Exportieren", importBtn: "Importieren", imported: (n) => `${n} Karten importiert.`, importBad: "Diese Datei konnte nicht gelesen werden.",
       resetAll: "Fortschritt löschen", undo: "Rückgängig", resetDone: "Fortschritt gelöscht", resetUndone: "Fortschritt wiederhergestellt", backups: "Sicherungen", backupsHint: "Die App sichert deinen Lernstand automatisch einmal am Tag und vor jedem Löschen, Importieren oder Wiederherstellen. Gespeichert auf diesem Gerät. Löscht das Gerät die Daten der App, sind auch diese Sicherungen weg. Davor schützt nur eine Datei außerhalb der App.", storeFail: "Dein Lernstand lässt sich gerade nicht lesen. Er wurde nicht verändert. Bitte lade die App neu. Hilft das nicht, starte das Gerät neu.", reload: "Neu laden", saveFail: "Dein Lernstand konnte nicht gespeichert werden. Vielleicht ist der Speicher voll. Bitte sichere ihn in den Einstellungen als Datei.", recovered: (d) => `Dein Lernstand fehlte. Er wurde aus der Sicherung vom ${d} wiederhergestellt.`, fileTitle: "Sicherung als Datei", fileWhy: (n) => `Dein Lernstand (${n} Wörter) liegt nur in dieser App. Sichere ihn einmal pro Woche als Datei, zum Beispiel in „Dateien“ oder iCloud.`, fileSave: "Datei sichern", fileLater: "Später", fileLast: (d) => `Zuletzt als Datei gesichert: ${d}`, fileNever: "Noch nie als Datei gesichert.", backupNow: "Jetzt sichern", backupSaved: "Gesichert", restore: "Wiederherstellen", noBackups: "Noch keine Sicherung.", confirmRestore: (d) => `Lernstand vom ${d} wiederherstellen? Der jetzige Stand wird vorher gesichert.`, restored: "Lernstand wiederhergestellt", bkLearned: (n) => `${n} Wörter gelernt`, bkWhy: { daily: "täglich", reset: "vor dem Löschen", import: "vor dem Import", restore: "vor dem Wiederherstellen", manual: "von Hand" }, confirmReset: "Wirklich allen Lernfortschritt löschen? Eigene Wörter bleiben erhalten.",
+      cloud: "Online-Sicherung", cloudWhy: "Sichert deinen Lernstand von selbst in einem privaten Ordner in deinem GitHub-Konto, einem sogenannten Repository. Für andere ist er nicht sichtbar. So bekommst du ihn auch auf einem neuen Gerät zurück.",
+      cloudStep1: "1. Privaten Ordner anlegen", cloudStep1Why: "Einmalig. Die Seite ist schon ausgefüllt, tippe unten auf „Create repository“. Gibt es den Ordner schon, überspringe das.", cloudStep2: "2. Schlüssel erstellen", cloudStep2Why: (r) => `Wähle bei „Repository access“ die Option „Only select repositories“ und dort nur „${r}“. Tippe dann auf „Generate token“ und kopiere den Schlüssel. Bewahre ihn in der App „Passwörter“ auf.`,
+      cloudKey: "3. Schlüssel einfügen", cloudRepo: "Ordner (Konto/Name)", cloudConnect: "Verbinden", cloudBusy: "Einen Moment …", cloudBad: "Bitte Ordner und Schlüssel eintragen.",
+      cloudOk: (d, n) => `Zuletzt gesichert: ${d}, ${n} Wörter gelernt.`, cloudEmpty: "Verbunden. Gesichert wird, sobald du etwas gelernt hast.", cloudNow: "Jetzt sichern", cloudOff: "Trennen", cloudOffAsk: "Online-Sicherung auf diesem Gerät trennen? Was online liegt, bleibt dort.",
+      cloudAsk: "Online liegt ein anderer Lernstand", cloudAskWhy: (r, rd, l) => `Online: ${r} Wörter gelernt, gesichert ${rd}. Hier: ${l} Wörter gelernt. Bis du dich entscheidest, wird online nichts überschrieben.`, cloudGet: "Online-Stand holen", cloudKeep: "Stand von hier behalten", cloudKeepAsk: (r, l) => `Den Online-Stand (${r} Wörter) durch den von hier (${l} Wörter) ersetzen? Der alte bleibt unter „Ältere Stände“.`, cloudGot: (n) => `Online-Stand geholt: ${n} Wörter gelernt`,
+      cloudOld: "Ältere Stände", cloudNone: "Noch keine älteren Stände.", cloudOldAsk: (d, n) => `Online-Stand vom ${d} (${n} Wörter) holen? Der jetzige Stand wird vorher gesichert.`, cloudFail: "Online-Sicherung klappt gerade nicht", cloudLast: (d) => `Zuletzt gesichert: ${d}.`, cloudHint: "Schon einmal gelernt? Online-Stand holen",
+      cloudErr: { offline: "Keine Verbindung zu GitHub. Die App versucht es später wieder.", later: "GitHub antwortet gerade nicht richtig. Die App versucht es später wieder.", conflict: "Der Online-Stand hat sich gerade geändert. Die App versucht es später wieder.", key: "Der Schlüssel ist ungültig oder abgelaufen. Trenne die Verbindung in den Einstellungen und erstelle einen neuen.", rights: "Der Schlüssel darf dort nicht schreiben. Er braucht bei „Contents“ das Recht „Read and write“.", repo: "Der Ordner wurde nicht gefunden, oder der Schlüssel gilt nicht für ihn.", public: "Dieser Ordner ist öffentlich. Dort wird nichts gesichert. Stelle ihn auf GitHub auf „Private“ um.", broken: "Der Online-Stand lässt sich nicht lesen. Er wird nicht überschrieben." },
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
@@ -87,6 +94,13 @@
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
       model: "Model", data: "Your data", exportBtn: "Export", importBtn: "Import", imported: (n) => `${n} cards imported.`, importBad: "That file could not be read.",
       resetAll: "Reset progress", undo: "Undo", resetDone: "Progress reset", resetUndone: "Progress restored", backups: "Backups", backupsHint: "The app backs up your progress automatically once a day and before every reset, import or restore. Stored on this device. If the device deletes the app's data, these backups are gone too. Only a file outside the app protects against that.", storeFail: "Your progress can't be read right now. It has not been changed. Please reload the app. If that does not help, restart the device.", reload: "Reload", saveFail: "Your progress could not be saved. The storage may be full. Please save it as a file in Settings.", recovered: (d) => `Your progress was missing. It was restored from the backup of ${d}.`, fileTitle: "Backup as a file", fileWhy: (n) => `Your progress (${n} words) is only stored in this app. Save it as a file once a week, for example in Files or iCloud.`, fileSave: "Save file", fileLater: "Later", fileLast: (d) => `Last saved as a file: ${d}`, fileNever: "Never saved as a file.", backupNow: "Back up now", backupSaved: "Backed up", restore: "Restore", noBackups: "No backup yet.", confirmRestore: (d) => `Restore progress from ${d}? Your current progress is backed up first.`, restored: "Progress restored", bkLearned: (n) => `${n} words learned`, bkWhy: { daily: "daily", reset: "before reset", import: "before import", restore: "before restore", manual: "manual" }, confirmReset: "Really reset all learning progress? Your own words are kept.",
+      cloud: "Online backup", cloudWhy: "Saves your progress by itself to a private folder in your GitHub account, called a repository. Others cannot see it. This also brings it back on a new device.",
+      cloudStep1: "1. Create a private folder", cloudStep1Why: "Once only. The page is already filled in, tap “Create repository” at the bottom. Skip this if the folder exists.", cloudStep2: "2. Create a key", cloudStep2Why: (r) => `Under “Repository access” choose “Only select repositories” and pick only “${r}”. Then tap “Generate token” and copy the key. Keep it in your password app.`,
+      cloudKey: "3. Paste the key", cloudRepo: "Folder (account/name)", cloudConnect: "Connect", cloudBusy: "One moment …", cloudBad: "Please enter the folder and the key.",
+      cloudOk: (d, n) => `Last backup: ${d}, ${n} words learned.`, cloudEmpty: "Connected. The first backup is made once you have learned something.", cloudNow: "Back up now", cloudOff: "Disconnect", cloudOffAsk: "Disconnect the online backup on this device? What is online stays there.",
+      cloudAsk: "There is different progress online", cloudAskWhy: (r, rd, l) => `Online: ${r} words learned, saved ${rd}. Here: ${l} words learned. Nothing online is overwritten until you decide.`, cloudGet: "Get online progress", cloudKeep: "Keep progress from here", cloudKeepAsk: (r, l) => `Replace the online progress (${r} words) with the one from here (${l} words)? The old one stays under “Older versions”.`, cloudGot: (n) => `Online progress loaded: ${n} words learned`,
+      cloudOld: "Older versions", cloudNone: "No older versions yet.", cloudOldAsk: (d, n) => `Get the online progress from ${d} (${n} words)? Your current progress is backed up first.`, cloudFail: "The online backup is not working", cloudLast: (d) => `Last backup: ${d}.`, cloudHint: "Learned here before? Get online progress",
+      cloudErr: { offline: "No connection to GitHub. The app will try again later.", later: "GitHub is not responding properly. The app will try again later.", conflict: "The online progress just changed. The app will try again later.", key: "The key is invalid or has expired. Disconnect in Settings and create a new one.", rights: "The key may not write there. It needs “Read and write” for “Contents”.", repo: "The folder was not found, or the key is not valid for it.", public: "This folder is public. Nothing is saved there. Set it to “Private” on GitHub.", broken: "The online progress can't be read. It will not be overwritten." },
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
@@ -183,7 +197,6 @@
       if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
-    const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
     const mineBare = new Set(cards.filter((c) => c.src === "user").map((c) => bareT(c.t)));
     (L.topics || []).forEach((tp) => tp.words.forEach((d, i) => {
       const id = "t:" + tp.id + ":" + d.t + "|" + d.n;
@@ -219,6 +232,7 @@
     if (data.move) await Store.move(); else persist();
     startGoalYear();
   }
+  const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
   // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
   // Counts that day as studied so the streak goes on. Only where exactly this happened: every day from
   // 19 to 25 Dec has reviews, the 26th has none, and there was a restore. The real numbers are unknown, so it is one card.
@@ -457,7 +471,7 @@
   const FILE_EVERY = 7 * SRS.DAY, FILE_LATER = 2 * SRS.DAY, FILE_MIN = 20;
   const learnedCount = (list = cards) => list.filter((c) => (c.step ?? -1) >= 0 && !c.hidden).length;
   const fileSavedAt = () => (S.fileSaved || {})[L.id] || 0;
-  const fileDue = () => learnedCount() >= FILE_MIN && Date.now() - fileSavedAt() > FILE_EVERY && Date.now() > (S.fileLater || 0);
+  const fileDue = () => !cloudGood() && learnedCount() >= FILE_MIN && Date.now() - fileSavedAt() > FILE_EVERY && Date.now() > (S.fileLater || 0);
   // Resolves to true once the file was handed over. Call it inside a tap, the share sheet needs that.
   async function saveFile() {
     const data = { app: "vocab", version: 1, lang: L.id, exported: new Date().toISOString(), decks: S.decks, cards, log };
@@ -475,6 +489,141 @@
     S.fileSaved = { ...S.fileSaved, [L.id]: Date.now() }; saveSettings();
     return true;
   }
+  // ---------- online backup ----------
+  // Talks to GitHub in cloud.js. The key stays in localStorage on this device: it is in no export and no backup.
+  const CLOUDKEY = "vocab:cloud", CLOUD_REPO = "vokabeln-sicherung", CLOUD_GAP = 2 * 60000, CLOUD_QUIET = 3 * SRS.DAY;
+  // Settings that come back with the progress. Never add the API key here.
+  const SHARED = ["decks", "vTenses", "vVos", "mode", "dir", "newPerDay", "goal", "region", "mute", "newMix", "gapDaily", "vMode", "vRefl", "goalYear"];
+  const Cloud = CLOUD.create({
+    read() { try { return JSON.parse(localStorage.getItem(CLOUDKEY)); } catch { return null; } },
+    write(cfg) { if (cfg) write(CLOUDKEY, cfg); else localStorage.removeItem(CLOUDKEY); },
+    lang: () => L.id,
+    payload: cloudState,
+    changed: () => showCloud(),
+  });
+  // Every card that differs in any way from the supplied word lists, in full; the rest comes with the app.
+  function cloudState() {
+    const listed = new Map(), add = (id, d, tags) => listed.set(id, [d.t, d.n, d.pos || "", d.g || "", d.note || "", d.ex || "", d.exN || "", tags].join("\n"));
+    L.deck.forEach((d) => add("d:" + d.t + "|" + d.n, d, ""));
+    (L.topics || []).forEach((tp) => tp.words.forEach((d) => add("t:" + tp.id + ":" + d.t + "|" + d.n, d, tp.id)));
+    const plain = new Set(["id", "src", "deck", "order", "tags", "t", "n", "pos", "g", "note", "ex", "exN", "step", "due", "created"]);
+    const untouched = (c) => c.src === "deck" && (c.step ?? -1) < 0 && !Object.entries(c).some(([k, v]) => !plain.has(k) && (Array.isArray(v) ? v.length : v)) &&
+      listed.get(c.id) === [c.t, c.n, c.pos || "", c.g || "", c.note || "", c.ex || "", c.exN || "", (c.tags || []).join()].join("\n");
+    return { app: "vocab", version: 1, lang: L.id, cards: cards.filter((c) => !untouched(c)), log, settings: Object.fromEntries(SHARED.map((k) => [k, S[k]])), verbs: verbStats() };
+  }
+  // Takes over an online state completely. Learning plan, settings and verb statistics only come along
+  // when it holds more than this device, i.e. after a loss or on a new device.
+  function applyCloud(b) {
+    const fuller = learnedCount() < learnedCount(b.cards), ids = new Set(cards.map((c) => c.id)), left = new Set(b.cards);
+    // Cards that were reworded since: matched without the German text, but only if the old id is really gone.
+    const byId = new Map(b.cards.map((c) => [c.id, c])), byKey = new Map(b.cards.filter((c) => !ids.has(c.id)).map((c) => [cardKey(c.id), c]));
+    cards = cards.map((c) => {
+      const s = byId.get(c.id) || byKey.get(cardKey(c.id));
+      if (s) {
+        left.delete(s);
+        const text = s.id !== c.id ? { id: c.id, t: c.t, n: c.n, note: c.note } : {};
+        // The word list may have better examples by now; your own edits win.
+        if (s.src === "deck" && !s.exMine) Object.assign(text, { pos: c.pos, g: c.g, note: c.note, ex: c.ex, exN: c.exN });
+        return { ...s, ...text };
+      }
+      if (c.src === "user" && (c.created || 0) > b.at) return c; // added here afterwards
+      const fresh = { ...c, step: -1, due: null }; for (const k of PROG) if (k !== "step" && k !== "due") delete fresh[k];
+      return fresh;
+    });
+    cards.push(...left);
+    // Theme words that are among your own words are not learned twice (as in load()).
+    const mine = new Set(cards.filter((c) => c.src === "user").map((c) => bareT(c.t)));
+    cards = cards.filter((c) => !(c.deck && !byId.has(c.id) && (c.step ?? -1) < 0 && mine.has(bareT(c.t))));
+    log = JSON.parse(JSON.stringify(b.log || {}));
+    if (fuller) {
+      for (const k of SHARED) if (b.settings && b.settings[k] !== undefined) S[k] = b.settings[k];
+      saveSettings();
+      if (b.verbs) write(vk(), b.verbs);
+    }
+    stampFirst(); dedupe();
+  }
+  async function getCloud(commit) {
+    const online = Cloud.state.sha; // when asked: the state shown to the person
+    try {
+      const b = await Cloud.fetchState(commit);
+      makeBackup("restore"); applyCloud(b);
+      if (!(await persist())) return;
+      if (commit) { const now = await Cloud.fetchState(); await Cloud.sync(now.sha || online); }
+      else { Cloud.adopted(b); await Cloud.sync(); }
+      toast(T.cloudGot(learnedCount()));
+    } catch (e) { toast(T.cloudErr[e.code] || T.cloudErr.later); if (!e.code) console.error(e); return; }
+    render();
+  }
+  // Saves by itself: at start, on the home and result screens, when the app is put away, when the connection
+  // returns and every few minutes in between, if anything changed.
+  let cloudAt = 0;
+  function autoCloud(now) {
+    if (!L || !cards || !Cloud.on || (!now && Date.now() - cloudAt < CLOUD_GAP)) return;
+    cloudAt = Date.now(); Cloud.sync();
+  }
+  document.addEventListener("visibilitychange", () => autoCloud(document.hidden));
+  window.addEventListener("online", () => autoCloud());
+  setInterval(autoCloud, 5 * 60000);
+  const cloudGood = () => Cloud.on && ["ok", ""].includes(Cloud.state.code);
+  // On the home screen only what needs the person: a decision, a broken connection, or days without a backup.
+  function cloudBox() {
+    const s = Cloud.state;
+    if (s.code === "ask") return cloudAsk(s);
+    if (s.code === "error" && (!["offline", "later", "conflict"].includes(s.why) || Date.now() - s.last > CLOUD_QUIET))
+      return `<section class="panel" role="status"><b>${T.cloudFail}</b><div class="small">${s.last ? T.cloudLast(esc(fmtWhen(s.last))) + " " : ""}${T.cloudErr[s.why]}</div><button class="btn small" data-go="settings">${T.settings}</button></section>`;
+    if (!Cloud.on && !learnedCount()) return `<button class="btn small" data-go="settings">${T.cloudHint}</button>`;
+    return "";
+  }
+  const cloudAsk = (s) => `<section class="panel" role="status"><b>${T.cloudAsk}</b><div class="small">${T.cloudAskWhy(s.remote.learned, esc(fmtWhen(s.remote.at)), s.local.learned)}</div>
+    <button class="btn small ${s.remote.learned >= s.local.learned ? "primary" : ""}" data-cloud="get">${T.cloudGet}</button><button class="btn small" data-cloud="keep">${T.cloudKeep}</button></section>`;
+  function cloudPanel() {
+    const s = Cloud.state, owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
+    const link = (href, text) => `<a class="btn small linkbtn" href="${href}" target="_blank" rel="noopener">${text}</a>`;
+    if (!Cloud.on) return `<b>${T.cloud}</b><div class="small">${T.cloudWhy}</div>
+      ${link(`https://github.com/new?name=${CLOUD_REPO}&visibility=private`, T.cloudStep1)}<div class="small">${T.cloudStep1Why}</div>
+      ${link(`https://github.com/settings/personal-access-tokens/new?name=${CLOUD_REPO}&expires_in=none&contents=write`, T.cloudStep2)}<div class="small">${T.cloudStep2Why(CLOUD_REPO)}</div>
+      <div class="field"><label for="ckey">${T.cloudKey}</label><input id="ckey" class="input soft" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+      <div class="field"><label for="crepo">${T.cloudRepo}</label><input id="crepo" class="input soft" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(owner && owner + "/" + CLOUD_REPO)}"></div>
+      <button class="btn small primary" data-cloud="connect">${T.cloudConnect}</button>`;
+    const text = { ok: () => T.cloudOk(esc(fmtWhen(s.at)), s.learned), empty: () => T.cloudEmpty, error: () => T.cloudErr[s.why] + (s.last ? " " + T.cloudLast(esc(fmtWhen(s.last))) : "") }[s.code];
+    return `<b>${T.cloud}</b>${s.code === "ask" ? cloudAsk(s) : `<div class="small" role="status">${text ? text() : T.cloudBusy}</div>`}
+      <div class="row"><button class="btn small grow" data-cloud="now">${T.cloudNow}</button><button class="btn small grow" data-cloud="old">${T.cloudOld}</button></div>
+      <div class="list" id="cold" hidden></div>
+      <button class="btn small" data-cloud="off">${T.cloudOff}</button>`;
+  }
+  // Redraws only its own part, so a running round or an open field is never disturbed.
+  function showCloud() {
+    const box = document.getElementById("cloud"); if (!box) return;
+    box.innerHTML = view === "home" ? cloudBox() : cloudPanel();
+  }
+  $app.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-cloud]"); if (!b) return;
+    const s = Cloud.state, busy = () => { b.disabled = true; b.textContent = T.cloudBusy; };
+    const act = b.dataset.cloud;
+    if (act === "connect") {
+      const token = document.getElementById("ckey").value.trim(), repo = document.getElementById("crepo").value.trim();
+      if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repo)) return toast(T.cloudBad);
+      busy(); const r = await Cloud.connect(repo, token);
+      // Not usable like this: show the fields again with the reason, instead of staying half connected.
+      if (r.code === "error" && !["offline", "later"].includes(r.why)) {
+        Cloud.disconnect(); toast(T.cloudErr[r.why]);
+        const k = document.getElementById("ckey"); if (k) { k.value = token; document.getElementById("crepo").value = repo; }
+      }
+    } else if (act === "now") { busy(); await Cloud.sync(); showCloud(); }
+    else if (act === "off") { if (confirm(T.cloudOffAsk)) Cloud.disconnect(); }
+    else if (act === "get") { busy(); await getCloud(); showCloud(); }
+    else if (act === "keep") { if (confirm(T.cloudKeepAsk(s.remote.learned, s.local.learned))) { busy(); await Cloud.sync(s.sha); showCloud(); } }
+    else if (act === "version") { if (confirm(T.cloudOldAsk(fmtWhen(+b.dataset.at), b.dataset.n))) { busy(); await getCloud(b.dataset.commit); showCloud(); } }
+    else if (act === "old") {
+      const list = document.getElementById("cold"); b.disabled = true;
+      try {
+        const vs = await Cloud.versions();
+        list.innerHTML = vs.map((v) => `<div class="item"><span>${esc(fmtWhen(v.at))}<br><span class="small">${T.bkLearned(v.learned)}</span></span><button class="btn small" style="flex:none" data-cloud="version" data-commit="${esc(v.commit)}" data-at="${v.at}" data-n="${v.learned}">${T.restore}</button></div>`).join("") || `<div class="empty small">${T.cloudNone}</div>`;
+        list.hidden = false;
+      } catch (err) { toast(T.cloudErr[err.code] || T.cloudErr.later); }
+      b.disabled = false;
+    }
+  });
   const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const todayLog = () => (log[dayKey()] ||= { n: 0, ok: 0, intro: 0 });
 
@@ -662,6 +811,7 @@
     if (updatePending && v === "home") return reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
     shownDay = dayKey();
+    if (["home", "done", "settings"].includes(view)) autoCloud();
     ({ topics: renderTopics, verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
   // The phone keeps the app open in the background: once a new day has begun, show its words and numbers.
@@ -700,6 +850,7 @@
         <div class="small">${T.goal(S.goal, tl.n)}</div>
         ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${T.nothing} ✓</div>${doneHint()}${moreButtons()}`}
       </section>
+      <div id="cloud" class="col">${cloudBox()}</div>
       ${fileDue() ? `<section class="panel" id="filebox"><b>${T.fileTitle}</b><div class="small">${T.fileWhy(learnedCount())}</div>
         <div class="row"><button class="btn small grow" id="flater">${T.fileLater}</button><button class="btn small primary grow" id="fsave">${T.fileSave}</button></div></section>` : ""}
       <div class="tiles">
@@ -1806,6 +1957,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="small">${fileSavedAt() ? T.fileLast(fmtDay(fileSavedAt())) : T.fileNever}</div>
         <button class="btn small" id="reset" style="color:var(--bad)">${T.resetAll}</button>
       </section>
+      <section class="panel" id="cloud">${cloudPanel()}</section>
       <section class="panel" id="bkp">
         <div class="row"><b class="grow">${T.backups}</b><button class="btn small" id="bknow">${T.backupNow}</button></div>
         <div class="small">${T.backupsHint}</div>
@@ -1814,7 +1966,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <p class="small">${T.install} ${T.offline}</p>
       ${Recordings.progress() ? `<p class="small" id="voice">${T.voiceInfo(Recordings.progress())}</p>` : ""}`;
     const num = (id, lo, hi) => Math.max(lo, Math.min(hi, parseInt(document.getElementById(id).value, 10) || lo));
-    document.getElementById("lang").onchange = async (e) => { S.lang = e.target.value; saveSettings(); await load(); renderSettings(); };
+    document.getElementById("lang").onchange = async (e) => { S.lang = e.target.value; saveSettings(); await load(); renderSettings(); autoCloud(true); };
     document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
     document.getElementById("npd").onchange = () => { S.newPerDay = num("npd", 0, 50); saveSettings(); };
     document.getElementById("goal").onchange = () => { S.goal = num("goal", 5, 200); saveSettings(); };
