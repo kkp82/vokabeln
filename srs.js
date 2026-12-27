@@ -19,6 +19,18 @@
   // When a card was first met. Cards from before this was stored: their oldest known review.
   const firstSeen = (card) => card.first || ((card.history || [])[0] || [0])[0];
 
+  // How hard a word is for you right now: the mistakes in its last 5 reviews. The very first meeting
+  // is left out, because nobody can know a new word.
+  const RECENT = 5, LEVELS = 3;
+  const recent = (card) => (card.history || []).filter((h) => h[0] !== firstSeen(card)).slice(-RECENT);
+  const missed = (card) => recent(card).filter((h) => h[1] === "again").length;
+  // 0 = no recent mistake, then 1, 2, and 3 for three or more.
+  const level = (card) => Math.min(missed(card), LEVELS);
+  // For sorting: the number of mistakes; if equal, the word whose mistakes are more recent is harder.
+  const difficulty = (card) => recent(card).reverse().reduce((sum, h, ago) => sum + (h[1] === "again" ? 1 + (RECENT - ago) / 100 : 0), 0);
+  // Adds an answer that does not change the schedule (a right one in extra practice).
+  const record = (card, grade, now = Date.now()) => ({ ...card, history: [...(card.history || []), [now, grade]].slice(-30) });
+
   // Goal for one year: words met for the first time that year and brought to the 30-day step.
   const YEAR_GOAL = { year: 2027, words: 3000, step: STEPS.indexOf(30), newPerDay: 10 };
   // Days a word needs from the first meeting to that step when it is always known (1 + 3 + 7 + 14).
@@ -172,7 +184,7 @@
     return { typed: outA, expected: outB };
   }
 
-  const api = { YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, daysUntil, isDue, check, diff, norm, stripAccents };
+  const api = { RECENT, recent, missed, level, difficulty, record, YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, daysUntil, isDue, check, diff, norm, stripAccents };
   if (typeof module !== "undefined") module.exports = api;
   else root.SRS = api;
 })(typeof window !== "undefined" ? window : globalThis);

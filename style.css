@@ -201,14 +201,15 @@ select.input { font-size: 16px; border: 1px solid var(--line2); }
 :root[data-theme="garden"] { --m-tint: #263445; --f-tint: #3A2A30; }
 .flash.tint-m, .back.tint-m { background: var(--m-tint); border-color: var(--m-soft); }
 .flash.tint-f, .back.tint-f { background: var(--f-tint); border-color: var(--f-soft); }
-/* Words you often got wrong: much stronger background, golden yellow if it is not a noun */
-:root { --m-often: #9CC5F3; --f-often: #F4A3B5; --gold-often: #F6C945; }
-:root[data-theme="garden"] { --m-often: #1F4F86; --f-often: #7E2B42; --gold-often: #705300; }
+/* Words you got wrong in their last reviews: three strengths, golden yellow if it is not a noun */
+:root { --m-1: #D0E3FA; --m-2: #ABCDF6; --m-3: #82B5F0; --f-1: #FAD5DD; --f-2: #F5B3C2; --f-3: #EF8DA3; --gold-1: #FDEFC0; --gold-2: #FADA78; --gold-3: #F4BD27; }
+:root[data-theme="garden"] { --m-1: #24405F; --m-2: #224874; --m-3: #1F4F86; --f-1: #532A37; --f-2: #692B3D; --f-3: #7E2B42; --gold-1: #453B1C; --gold-2: #5B470E; --gold-3: #705300; }
 .often { --muted: var(--ink); --faint: var(--ink); --ink2: var(--ink); --accent: var(--ink); --line: currentColor; --line2: currentColor; --m: var(--m-deep); --f: var(--f-deep); }
 .often .divider { opacity: .25; }
-.flash.often.tint-m, .back.often.tint-m { background: var(--m-often); border-color: var(--m-often); }
-.flash.often.tint-f, .back.often.tint-f { background: var(--f-often); border-color: var(--f-often); }
-.flash.often.tint-gold, .back.often.tint-gold { background: var(--gold-often); border-color: var(--gold-often); }
+.often.tint-m.lv1 { --often: var(--m-1); } .often.tint-m.lv2 { --often: var(--m-2); } .often.tint-m.lv3 { --often: var(--m-3); }
+.often.tint-f.lv1 { --often: var(--f-1); } .often.tint-f.lv2 { --often: var(--f-2); } .often.tint-f.lv3 { --often: var(--f-3); }
+.often.tint-gold.lv1 { --often: var(--gold-1); } .often.tint-gold.lv2 { --often: var(--gold-2); } .often.tint-gold.lv3 { --often: var(--gold-3); }
+.flash.often, .back.often, .tag.often { background: var(--often); border-color: var(--often); color: var(--ink); }
 .item.tint-m { background: var(--m-tint); box-shadow: inset 4px 0 0 var(--m); }
 .item.tint-f { background: var(--f-tint); box-shadow: inset 4px 0 0 var(--f); }
 .muted #say { display: none; }
