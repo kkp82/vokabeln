@@ -8,7 +8,7 @@
   const TEXT = {
     de: {
       hello: "¡Hola!", archive: "Kenne ich sicher – nicht mehr abfragen", archiveShort: "Nicht mehr abfragen", archived: "Wird nicht mehr abgefragt. Rückgängig in der Wortliste.", archivedLabel: "kenne ich", oftWrong: "Oft falsch", wrongN: (n) => n + "× falsch", wrongLast: (n, k) => (k === 1 ? "Letztes Mal falsch" : `${n} der letzten ${k} Male falsch`), wrongHint: "Wörter, die du am häufigsten falsch hattest – die häufigsten zuerst.", wrongNone: "Noch keine falschen Antworten. Gut so!", wrongPractice: (n) => "Diese " + n + " üben", unarchive: "Wieder abfragen", unarchived: "Wird wieder abgefragt", soundOff: "Ton aus", soundOn: "Ton an", mutedToast: "Ton aus – nichts wird vorgelesen", voiceInfo: (p) => "Aussprache: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + " % der Aufnahmen für offline gespeichert." : "alle Aufnahmen sind offline gespeichert.") + " Die Stimme ist computererzeugt (Supertonic 3).", soundToast: "Ton an", today: "Heute",
-      goals: { words: "Neue Wörter", verbs: "Verbformen", reviews: "Wiederholungen" }, goalOf: (a, b) => `${a} von ${b}`, noReviews: "heute keine", cardsLeft: (n, m) => `noch ${n} ${n === 1 ? "Karte" : "Karten"} · ca. ${m} Min.`, cardsDone: "Alle Karten für heute geschafft", verbsLeft: (n) => (n === 1 ? "Noch 1 Verbform üben" : `Noch ${n} Verbformen üben`), start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
+      dayGoal: "Tagesziel", newWords: "neue Wörter", verbForms: "Verbformen", due: "fällig", goalOf: (a, b) => `${a} von ${b}`, stillToday: "Heute noch", minsLeft: (m) => `ca. ${m} Min.`, cardsDone: "Alle Karten für heute geschafft", verbsLeft: (n) => (n === 1 ? "Noch 1 Verbform üben" : `Noch ${n} Verbformen üben`), start: "Lernen starten", nothing: "Alles erledigt für heute", limitHit: (n) => `Heute ${n === 1 ? "kam 1 neues Wort" : `kamen ${n} neue Wörter`} dran – das ist dein Tageslimit.`, tomorrow: (n, d) => `Morgen: ${n} neue, ${d} zum Wiederholen.`, noPlan: "Kein Thema im Lernplan. Unter „Themen“ kannst du eins einschalten.", planDone: "Alle Wörter im Lernplan sind gelernt. Unter „Themen“ kannst du weitere einschalten.",
       addWord: "Wort hinzufügen", progress: "Fortschritt", words: "Wörter", settings: "Einstellungen",
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Gemischt", wotd: "Wort des Tages", days: (n) => `${n} ${n === 1 ? "Tag" : "Tage"}`,
@@ -56,7 +56,7 @@
     },
     en: {
       hello: "Hallo!", archive: "I know this – stop asking", archiveShort: "Stop asking", archived: "Won't be asked again. Undo in the word list.", archivedLabel: "known", oftWrong: "Often wrong", wrongN: (n) => n + "× wrong", wrongLast: (n, k) => (k === 1 ? "Wrong last time" : `Wrong ${n} of the last ${k} times`), wrongHint: "Words you got wrong most often – most frequent first.", wrongNone: "No wrong answers yet. Nice!", wrongPractice: (n) => "Practise these " + n, unarchive: "Ask again", unarchived: "Will be asked again", soundOff: "Mute", soundOn: "Sound on", mutedToast: "Sound off – nothing is read aloud", voiceInfo: (p) => "Pronunciation: " + (p.saved < p.total ? Math.floor(100 * p.saved / p.total) + "% of the recordings saved for offline use." : "all recordings are saved for offline use.") + " The voice is computer-generated (Supertonic 3).", soundToast: "Sound on", today: "Today",
-      goals: { words: "New words", verbs: "Verb forms", reviews: "Reviews" }, goalOf: (a, b) => `${a} of ${b}`, noReviews: "none today", cardsLeft: (n, m) => `${n} ${n === 1 ? "card" : "cards"} left · about ${m} min`, cardsDone: "All cards done for today", verbsLeft: (n) => (n === 1 ? "Practise 1 more verb form" : `Practise ${n} more verb forms`), start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
+      dayGoal: "Daily goal", newWords: "new words", verbForms: "verb forms", due: "due", goalOf: (a, b) => `${a} of ${b}`, stillToday: "Left today", minsLeft: (m) => `about ${m} min`, cardsDone: "All cards done for today", verbsLeft: (n) => (n === 1 ? "Practise 1 more verb form" : `Practise ${n} more verb forms`), start: "Start learning", nothing: "All done for today", limitHit: (n) => `${n} new ${n === 1 ? "word" : "words"} today – that's your daily limit.`, tomorrow: (n, d) => `Tomorrow: ${n} new, ${d} to review.`, noPlan: "No topic in your plan. Turn one on under “Topics”.", planDone: "Every word in your plan is learned. Turn on more under “Topics”.",
       addWord: "Add a word", progress: "Progress", words: "Words", settings: "Settings",
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Mixed", wotd: "Word of the day", days: (n) => `${n} ${n === 1 ? "day" : "days"}`,
@@ -691,34 +691,37 @@
   // ---------- goals of the day ----------
   const hasVerbs = () => !!window.VERBS && L.target.code === "es";
   const verbsLeft = () => (hasVerbs() ? Math.max(0, (S.verbGoal ?? 0) - (todayLog().verbs || 0)) : 0);
-  // What is done today and what the goal is, for words, verb forms and reviews.
-  function dayGoals() {
-    const words = cards.filter((c) => !c.hidden && SRS.metToday(c)).length, open = dueCards();
-    const isOpen = new Set(open), reviews = cards.filter((c) => !c.hidden && !isOpen.has(c) && SRS.reviewedToday(c)).length;
-    const out = [
-      // With fewer new words left in the learning plan than the goal, the goal is what is left.
-      { id: "words", done: words, goal: Math.min(S.newPerDay, words + newCards().length) },
-      { id: "verbs", done: todayLog().verbs || 0, goal: hasVerbs() ? S.verbGoal ?? 0 : 0 },
-      { id: "reviews", done: reviews, goal: reviews + open.length },
-    ];
-    return out.filter((g) => g.goal || g.done || g.id === "reviews");
+  // New words, verb forms and reviews together: how much of the goal is done today. Each part counts up to
+  // its full number only, so extra words don't make up for missing reviews.
+  function dayGoal() {
+    const words = cards.filter((c) => !c.hidden && SRS.metToday(c)).length, open = dueCards(), isOpen = new Set(open);
+    const reviews = cards.filter((c) => !c.hidden && !isOpen.has(c) && SRS.reviewedToday(c)).length;
+    // With fewer new words left in the learning plan than the goal, the goal is what is left.
+    const wordGoal = Math.min(S.newPerDay, words + newCards().length), verbGoal = hasVerbs() ? S.verbGoal ?? 0 : 0;
+    return { done: Math.min(words, wordGoal) + verbGoal - verbsLeft() + reviews, goal: wordGoal + verbGoal + reviews + open.length };
   }
-  function goalRow({ id, done, goal }) {
-    const full = done >= goal, text = goal || done ? T.goalOf(done, goal) : T.noReviews;
-    const pct = goal ? Math.min(100, (done / goal) * 100) : 100;
-    return `<div class="daygoal" id="goal-${id}"><div class="row between"><b>${T.goals[id]}</b><span class="${full ? "reached" : "small"}">${text}${full ? " ✓" : ""}</span></div>
-      <div class="bar" role="progressbar" aria-label="${T.goals[id]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-valuetext="${text}"><div style="width:${pct}%"></div></div></div>`;
+  function goalBar() {
+    const { done, goal } = dayGoal(), full = done >= goal, text = T.goalOf(done, goal);
+    if (!goal) return "";
+    return `<div class="daygoal" id="daygoal"><div class="row between"><b>${T.dayGoal}</b><span class="${full ? "reached" : "small"}">${text}${full ? " ✓" : ""}</span></div>
+      <div class="bar" role="progressbar" aria-label="${T.dayGoal}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${done}" aria-valuetext="${text}"><div style="width:${(done / goal) * 100}%"></div></div></div>`;
   }
 
   // ---------- home ----------
   function renderHome() {
-    const total = dueCards().length + newCards().length, verbs = verbsLeft(), mins = Math.max(1, Math.round(total * 0.25));
+    const due = dueCards().length, nw = newCards().length, total = due + nw, verbs = verbsLeft();
+    const mins = Math.max(1, Math.round((total + verbs) * 0.25));
     const dirs = [["n2t", T.dirN2T(L.native.name, L.target.name)], ["t2n", T.dirN2T(L.target.name, L.native.name)], ["mix", T.dirMix]];
     $app.innerHTML = `
       <div class="row between"><h1>${esc(T.hello)}</h1><span class="row" style="gap:6px">${muteBtn()}<span class="pill streak">${icon.flame} ${T.days(streak())}</span></span></div>
       <section class="panel" aria-label="${T.today}">
-        <div class="row between"><div class="label">${T.today}</div>${total ? `<span class="small" id="left">${T.cardsLeft(total, mins)}</span>` : ""}</div>
-        ${dayGoals().map(goalRow).join("")}
+        ${total + verbs ? `<div class="row between"><div class="label">${T.stillToday}</div><span class="small" id="left">${T.minsLeft(mins)}</span></div>
+        <div class="stats3">
+          <div><div class="big">${nw}</div><div class="small">${T.newWords}</div></div>
+          ${hasVerbs() ? `<div><div class="big">${verbs}</div><div class="small">${T.verbForms}</div></div>` : ""}
+          <div><div class="big">${due}</div><div class="small">${T.due}</div></div>
+        </div>` : `<div class="label">${T.today}</div>`}
+        ${goalBar()}
         ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${verbs ? T.cardsDone : T.nothing} ✓</div>${verbs ? `<button class="btn primary" data-go="verbs" id="verbsleft">${T.verbsLeft(verbs)}</button>` : ""}${doneHint()}${moreButtons(verbs)}`}
       </section>
       ${fileDue() ? `<section class="panel" id="filebox"><b>${T.fileTitle}</b><div class="small">${T.fileWhy(learnedCount())}</div>
