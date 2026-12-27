@@ -1,4 +1,5 @@
-// Vocabulary flashcards. Everything is stored on this device (localStorage).
+// Vocabulary flashcards. Everything is stored on this device: cards and the daily log in
+// IndexedDB (one record per card), settings and backups in localStorage.
 (function () {
   "use strict";
   const $app = document.getElementById("app");
@@ -37,7 +38,7 @@
       confirmDel: "Diese Karte löschen?", lang: "Sprache", direction: "Abfragerichtung", newPerDay: "Neue Wörter pro Tag (aus der Liste)", dailyGoal: "Tagesziel (Karten)",
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
       model: "Modell", data: "Deine Daten", exportBtn: "Exportieren", importBtn: "Importieren", imported: (n) => `${n} Karten importiert.`, importBad: "Diese Datei konnte nicht gelesen werden.",
-      resetAll: "Fortschritt löschen", undo: "Rückgängig", resetDone: "Fortschritt gelöscht", resetUndone: "Fortschritt wiederhergestellt", backups: "Sicherungen", backupsHint: "Die App sichert deinen Lernstand automatisch einmal am Tag und vor jedem Löschen, Importieren oder Wiederherstellen. Gespeichert auf diesem Gerät. Löscht das Gerät die Daten der App, sind auch diese Sicherungen weg. Davor schützt nur eine Datei außerhalb der App.", saveFail: "Speicher voll: Dein Lernstand wurde nicht gespeichert. Bitte sichere ihn in den Einstellungen als Datei.", recovered: (d) => `Dein Lernstand fehlte. Er wurde aus der Sicherung vom ${d} wiederhergestellt.`, fileTitle: "Sicherung als Datei", fileWhy: (n) => `Dein Lernstand (${n} Wörter) liegt nur in dieser App. Sichere ihn einmal pro Woche als Datei, zum Beispiel in „Dateien“ oder iCloud.`, fileSave: "Datei sichern", fileLater: "Später", fileLast: (d) => `Zuletzt als Datei gesichert: ${d}`, fileNever: "Noch nie als Datei gesichert.", backupNow: "Jetzt sichern", backupSaved: "Gesichert", restore: "Wiederherstellen", noBackups: "Noch keine Sicherung.", confirmRestore: (d) => `Lernstand vom ${d} wiederherstellen? Der jetzige Stand wird vorher gesichert.`, restored: "Lernstand wiederhergestellt", bkLearned: (n) => `${n} Wörter gelernt`, bkWhy: { daily: "täglich", reset: "vor dem Löschen", import: "vor dem Import", restore: "vor dem Wiederherstellen", manual: "von Hand" }, confirmReset: "Wirklich allen Lernfortschritt löschen? Eigene Wörter bleiben erhalten.",
+      resetAll: "Fortschritt löschen", undo: "Rückgängig", resetDone: "Fortschritt gelöscht", resetUndone: "Fortschritt wiederhergestellt", backups: "Sicherungen", backupsHint: "Die App sichert deinen Lernstand automatisch einmal am Tag und vor jedem Löschen, Importieren oder Wiederherstellen. Gespeichert auf diesem Gerät. Löscht das Gerät die Daten der App, sind auch diese Sicherungen weg. Davor schützt nur eine Datei außerhalb der App.", storeFail: "Dein Lernstand lässt sich gerade nicht lesen. Er wurde nicht verändert. Bitte lade die App neu. Hilft das nicht, starte das Gerät neu.", reload: "Neu laden", saveFail: "Dein Lernstand konnte nicht gespeichert werden. Vielleicht ist der Speicher voll. Bitte sichere ihn in den Einstellungen als Datei.", recovered: (d) => `Dein Lernstand fehlte. Er wurde aus der Sicherung vom ${d} wiederhergestellt.`, fileTitle: "Sicherung als Datei", fileWhy: (n) => `Dein Lernstand (${n} Wörter) liegt nur in dieser App. Sichere ihn einmal pro Woche als Datei, zum Beispiel in „Dateien“ oder iCloud.`, fileSave: "Datei sichern", fileLater: "Später", fileLast: (d) => `Zuletzt als Datei gesichert: ${d}`, fileNever: "Noch nie als Datei gesichert.", backupNow: "Jetzt sichern", backupSaved: "Gesichert", restore: "Wiederherstellen", noBackups: "Noch keine Sicherung.", confirmRestore: (d) => `Lernstand vom ${d} wiederherstellen? Der jetzige Stand wird vorher gesichert.`, restored: "Lernstand wiederhergestellt", bkLearned: (n) => `${n} Wörter gelernt`, bkWhy: { daily: "täglich", reset: "vor dem Löschen", import: "vor dem Import", restore: "vor dem Wiederherstellen", manual: "von Hand" }, confirmReset: "Wirklich allen Lernfortschritt löschen? Eigene Wörter bleiben erhalten.",
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
@@ -85,7 +86,7 @@
       confirmDel: "Delete this card?", lang: "Language", direction: "Direction", newPerDay: "New words per day (from the list)", dailyGoal: "Daily goal (cards)",
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
       model: "Model", data: "Your data", exportBtn: "Export", importBtn: "Import", imported: (n) => `${n} cards imported.`, importBad: "That file could not be read.",
-      resetAll: "Reset progress", undo: "Undo", resetDone: "Progress reset", resetUndone: "Progress restored", backups: "Backups", backupsHint: "The app backs up your progress automatically once a day and before every reset, import or restore. Stored on this device. If the device deletes the app's data, these backups are gone too. Only a file outside the app protects against that.", saveFail: "Storage is full: your progress was not saved. Please save it as a file in Settings.", recovered: (d) => `Your progress was missing. It was restored from the backup of ${d}.`, fileTitle: "Backup as a file", fileWhy: (n) => `Your progress (${n} words) is only stored in this app. Save it as a file once a week, for example in Files or iCloud.`, fileSave: "Save file", fileLater: "Later", fileLast: (d) => `Last saved as a file: ${d}`, fileNever: "Never saved as a file.", backupNow: "Back up now", backupSaved: "Backed up", restore: "Restore", noBackups: "No backup yet.", confirmRestore: (d) => `Restore progress from ${d}? Your current progress is backed up first.`, restored: "Progress restored", bkLearned: (n) => `${n} words learned`, bkWhy: { daily: "daily", reset: "before reset", import: "before import", restore: "before restore", manual: "manual" }, confirmReset: "Really reset all learning progress? Your own words are kept.",
+      resetAll: "Reset progress", undo: "Undo", resetDone: "Progress reset", resetUndone: "Progress restored", backups: "Backups", backupsHint: "The app backs up your progress automatically once a day and before every reset, import or restore. Stored on this device. If the device deletes the app's data, these backups are gone too. Only a file outside the app protects against that.", storeFail: "Your progress can't be read right now. It has not been changed. Please reload the app. If that does not help, restart the device.", reload: "Reload", saveFail: "Your progress could not be saved. The storage may be full. Please save it as a file in Settings.", recovered: (d) => `Your progress was missing. It was restored from the backup of ${d}.`, fileTitle: "Backup as a file", fileWhy: (n) => `Your progress (${n} words) is only stored in this app. Save it as a file once a week, for example in Files or iCloud.`, fileSave: "Save file", fileLater: "Later", fileLast: (d) => `Last saved as a file: ${d}`, fileNever: "Never saved as a file.", backupNow: "Back up now", backupSaved: "Backed up", restore: "Restore", noBackups: "No backup yet.", confirmRestore: (d) => `Restore progress from ${d}? Your current progress is backed up first.`, restored: "Progress restored", bkLearned: (n) => `${n} words learned`, bkWhy: { daily: "daily", reset: "before reset", import: "before import", restore: "before restore", manual: "manual" }, confirmReset: "Really reset all learning progress? Your own words are kept.",
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
@@ -121,15 +122,15 @@
   // The key leaves out what may be reworded later, so progress can still be matched to the card.
   const cardKey = (id) => (id.includes("|") ? id.slice(0, id.indexOf("|")).split(" / ")[0].trim() : id);
   const idText = (id) => { const i = id.indexOf("|"); return [id.slice(0, i).replace(/^(t:[^:]*:|[dx]:)/, ""), id.slice(i + 1)]; };
-  function load() {
+  async function load() {
+    const data = await Store.start(S.lang);
     L = window.LANGS[S.lang]; synMap = null;
     T = TEXT[L.ui] || TEXT.en;
     document.documentElement.lang = L.ui;
     document.title = L.title;
     // Cards missing or unreadable although there are backups: the storage lost them. Never start over
     // silently in that case, take the newest backup (below, once the listed words are in place).
-    const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-    cards = read(ck()); log = read(lk()) || {};
+    cards = data.cards; log = data.log || {};
     // Daily and manual backups first: the others hold the state from before a reset, import or restore.
     const all = getBackups(), lost = !Array.isArray(cards) && (all.find((b) => b.why === "daily" || b.why === "manual") || all[0]);
     if (!Array.isArray(cards)) cards = [];
@@ -210,11 +211,12 @@
       if ((o.step ?? -1) > (into.step ?? -1)) Object.assign(into, { step: o.step, due: o.due, lapses: o.lapses || 0, first: SRS.firstSeen(o) });
       return false;
     });
-    if (lost) {
-      restoreBackup(lost);
-      if (settingsLost && lost.prefs) { Object.assign(S, lost.prefs); saveSettings(); }
-      recoveredFrom = lost.at;
-    } else { stampFirst(); persist(); }
+    if (lost) { applyBackup(lost); recoveredFrom = lost.at; }
+    const known = data.prefs || (lost && lost.prefs);
+    if (settingsLost && known) { Object.assign(S, known); saveSettings(); }
+    stampFirst();
+    dedupe();
+    if (data.move) await Store.move(); else persist();
     startGoalYear();
   }
   // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
@@ -233,6 +235,12 @@
     if (!goalYear() || S.goalYear === SRS.YEAR_GOAL.year) return;
     S.goalYear = SRS.YEAR_GOAL.year; S.newPerDay = SRS.YEAR_GOAL.newPerDay; saveSettings();
   }
+  // One record per id: if a card is there twice (two merged decks), the better progress stays.
+  function dedupe() {
+    const best = new Map(), rank = (c) => (c.step ?? -1) * 1e14 + (c.last || 0);
+    for (const c of cards) { const o = best.get(c.id); if (!o || rank(c) > rank(o)) best.set(c.id, c); }
+    if (best.size < cards.length) cards = cards.filter((c) => best.get(c.id) === c);
+  }
   // Browsers allow about 5 MB per site. Safari counts two bytes per character as soon as a text holds one
   // character outside Latin-1 (such as "–"), so those are written as \uXXXX; JSON.parse reads them back.
   const pack = (value) => JSON.stringify(value).replace(/[^\x00-\xff]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
@@ -250,7 +258,153 @@
     toast(T.saveFail);
     return false;
   }
-  const persist = () => { const ok = write(ck(), cards); return write(lk(), log) && ok; };
+  const prefs = () => ({ decks: S.decks, newPerDay: S.newPerDay, goal: S.goal });
+  // Saves what changed. Resolves to false (with a message) if that did not work, never rejects.
+  const persist = () => Store.save();
+
+  // Cards and log in IndexedDB. Every save writes only the cards that changed, in one transaction: it is
+  // stored completely or not at all. Until December 2026 they were two large texts in localStorage; start()
+  // reads those and move() takes them over. The old texts stay untouched for KEEP_OLD as a second copy.
+  const Store = (() => {
+    const KEEP_OLD = 7 * 86400000, OPEN_WAIT = 5000;
+    // db: IndexedDB. local: the old way, only if IndexedDB does not work and was never used here.
+    let mode = "local", db = null, lang = "", saved = new Map(), next = 0, savedMeta = {};
+    const pending = new Set();
+    const track = (p) => { pending.add(p); const done = () => pending.delete(p); p.then(done, done); return p; };
+    const oldKey = (what) => `vocab:${lang}:${what}`;
+    const readOld = (what) => { try { return JSON.parse(localStorage.getItem(oldKey(what))); } catch { return null; } };
+    const range = () => IDBKeyRange.bound([lang], [lang, []]);
+
+    function openOnce() {
+      return new Promise((resolve, reject) => {
+        let late = false;
+        const timer = setTimeout(() => { late = true; reject(new Error("IndexedDB does not answer")); }, OPEN_WAIT);
+        const q = indexedDB.open("vokabeln", 1);
+        q.onupgradeneeded = () => { q.result.createObjectStore("cards"); q.result.createObjectStore("meta"); };
+        q.onerror = () => { clearTimeout(timer); reject(q.error); };
+        q.onsuccess = () => {
+          clearTimeout(timer);
+          if (late) return q.result.close();
+          db = q.result; db.onclose = () => { db = null; };
+          resolve();
+        };
+      });
+    }
+    // iOS sometimes loses the connection or does not answer the first time: always try twice.
+    async function open() {
+      if (db) { try { db.close(); } catch { /* already gone */ } db = null; }
+      try { await openOnce(); } catch { await openOnce(); }
+    }
+    // Runs fn in one transaction; resolves once everything is really written.
+    function tx(kind, fn) {
+      return new Promise((resolve, reject) => {
+        if (!db) throw new Error("no connection");
+        const t = db.transaction(["cards", "meta"], kind);
+        t.oncomplete = () => resolve();
+        t.onabort = t.onerror = () => reject(t.error || new Error("aborted"));
+        fn(t.objectStore("cards"), t.objectStore("meta"));
+        if (kind === "readwrite" && t.commit) t.commit();
+      });
+    }
+    async function readAll() {
+      let rows, moved, logText, prefsText;
+      await tx("readonly", (c, m) => {
+        c.getAll(range()).onsuccess = (e) => { rows = e.target.result; };
+        m.get(lang + ":moved").onsuccess = (e) => { moved = e.target.result; };
+        m.get(lang + ":log").onsuccess = (e) => { logText = e.target.result; };
+        m.get(lang + ":prefs").onsuccess = (e) => { prefsText = e.target.result; };
+      });
+      rows.sort((a, b) => a.i - b.i); // the order they were added in
+      return { rows, moved, logText, prefsText };
+    }
+    function remember({ rows, logText, prefsText }) {
+      saved = new Map(rows.map((r) => [r.c.id, { text: JSON.stringify(r.c), i: r.i }]));
+      next = rows.length ? rows[rows.length - 1].i + 1 : 0;
+      savedMeta = { log: logText, prefs: prefsText };
+    }
+
+    // Returns { cards, log, prefs, move }. cards is null if there are none or they got lost.
+    async function start(id) {
+      await idle();
+      lang = id; saved = new Map(); next = 0; savedMeta = {};
+      const marker = readOld("store"); // set once the cards live in IndexedDB
+      let d;
+      try { await open(); d = await readAll(); }
+      catch (e) {
+        // Never go back to the old texts once they are outdated: that would look like lost progress.
+        if (marker) throw e;
+        mode = "local";
+        return { cards: readOld("cards"), log: readOld("log") };
+      }
+      mode = "db";
+      if (d.moved && d.rows.length) {
+        remember(d);
+        if (!marker) setMarker();
+        else if (Date.now() - marker.at > KEEP_OLD) for (const k of ["cards", "log"]) localStorage.removeItem(oldKey(k));
+        return { cards: d.rows.map((r) => r.c), log: d.logText && JSON.parse(d.logText), prefs: d.prefsText && JSON.parse(d.prefsText) };
+      }
+      // Not moved yet (or interrupted on the way): the old texts count. If the cards were already moved and
+      // are gone, the old texts only count when no backup is newer.
+      const backups = (readOld("backups") || []).map((b) => b.at), stale = marker && Math.max(0, ...backups) > marker.at;
+      return { cards: stale ? null : readOld("cards"), log: stale ? null : readOld("log"), move: true };
+    }
+    const setMarker = () => { try { localStorage.setItem(oldKey("store"), JSON.stringify({ at: Date.now() })); } catch { /* "moved" in the database counts too */ } };
+
+    // First copies everything, then reads it back and compares, and only then declares the copy valid.
+    const move = () => track((async () => {
+      const texts = cards.map((c) => JSON.stringify(c)), logText = JSON.stringify(log), prefsText = JSON.stringify(prefs());
+      try {
+        await tx("readwrite", (c, m) => {
+          m.delete(lang + ":moved"); c.delete(range());
+          texts.forEach((t, i) => { const card = JSON.parse(t); c.put({ i, c: card }, [lang, card.id]); });
+          m.put(logText, lang + ":log"); m.put(prefsText, lang + ":prefs");
+        });
+        const d = await readAll();
+        if (d.rows.length !== texts.length || d.logText !== logText || d.rows.some((r, i) => JSON.stringify(r.c) !== texts[i])) throw new Error("copy differs");
+        await tx("readwrite", (c, m) => { m.put(Date.now(), lang + ":moved"); });
+        remember(d);
+        setMarker();
+      } catch {
+        mode = "local"; // stay with the old way, try again at the next start
+        try { localStorage.removeItem(oldKey("store")); } catch { /* nothing to undo */ }
+        save();
+      }
+    })());
+
+    function save(again = false) {
+      if (mode === "local") { const ok = write(ck(), cards); return Promise.resolve(write(lk(), log) && ok); }
+      const puts = [], gone = [], now = new Set(), before = new Map(), metaBefore = { ...savedMeta }, mine = lang;
+      for (const c of cards) {
+        now.add(c.id);
+        const text = JSON.stringify(c), old = saved.get(c.id);
+        if (old && old.text === text) continue;
+        const i = old ? old.i : next++;
+        puts.push({ i, c: JSON.parse(text) }); before.set(c.id, i); saved.set(c.id, { text, i });
+      }
+      for (const [id, old] of saved) if (!now.has(id)) { gone.push(id); before.set(id, old.i); }
+      gone.forEach((id) => saved.delete(id));
+      const meta = Object.entries({ log: JSON.stringify(log), prefs: JSON.stringify(prefs()) }).filter(([k, v]) => savedMeta[k] !== v);
+      if (!puts.length && !gone.length && !meta.length) return Promise.resolve(true);
+      Object.assign(savedMeta, Object.fromEntries(meta));
+      return track(tx("readwrite", (c, m) => {
+        for (const row of puts) c.put(row, [mine, row.c.id]);
+        for (const id of gone) c.delete([mine, id]);
+        for (const [k, v] of meta) m.put(v, mine + ":" + k);
+      }).then(() => true, async () => {
+        // Not written: count these as unsaved again, get a fresh connection and save the current state.
+        if (mine !== lang) return false;
+        for (const [id, i] of before) saved.set(id, { text: "", i });
+        for (const [k] of meta) savedMeta[k] = metaBefore[k] === undefined ? null : "";
+        if (!again) { try { await open(); return await save(true); } catch { /* reported below */ } }
+        toast(T.saveFail);
+        return false;
+      }));
+    }
+    // Resolves when nothing is being written any more; wait for it before leaving the page.
+    async function idle() { while (pending.size) await Promise.allSettled([...pending]); }
+    return { start, move, save, idle, get mode() { return mode; } };
+  })();
+  const reload = () => Store.idle().then(() => location.reload());
 
   // ---------- backups ----------
   // Snapshots of the learning progress, kept on this device: one a day (last 7) and one before
@@ -270,7 +424,7 @@
   function makeBackup(why) {
     const snap = snapshot();
     if (!snap.some((c) => (c.step ?? -1) >= 0 || c.reps || c.arch)) return null; // nothing worth keeping
-    const list = getBackups(), b = { at: Date.now(), why, learned: cards.filter((c) => c.step >= 0).length, cards: snap, log, prefs: { decks: S.decks, newPerDay: S.newPerDay, goal: S.goal } };
+    const list = getBackups(), b = { at: Date.now(), why, learned: cards.filter((c) => c.step >= 0).length, cards: snap, log, prefs: prefs() };
     list.unshift(b);
     const daily = list.filter((x) => x.why === "daily").slice(0, 7), other = list.filter((x) => x.why !== "daily").slice(0, 5);
     const keep = list.filter((x) => daily.includes(x) || other.includes(x));
@@ -283,7 +437,8 @@
     const last = getBackups().find((x) => x.why === "daily");
     if (!last || Date.now() - last.at > 20 * 3600 * 1000) makeBackup("daily");
   }
-  function restoreBackup(b) {
+  const restoreBackup = (b) => { applyBackup(b); return persist(); };
+  function applyBackup(b) {
     // Backups may be older than a rewording of the cards, so fall back to the key without the German text.
     const byId = new Map(b.cards.map((c) => [c.id, c])), byKey = new Map(b.cards.map((c) => [cardKey(c.id), c]));
     const have = new Set(cards.map((c) => cardKey(c.id)));
@@ -296,7 +451,6 @@
     for (const s of b.cards) if (s.src === "user" && !have.has(cardKey(s.id))) cards.push({ ...s });
     log = JSON.parse(JSON.stringify(b.log || {}));
     stampFirst();
-    return persist();
   }
   // A file outside the app is the only copy that survives when the device deletes the app's storage:
   // the browser always drops everything of a site at once, cards and backups alike.
@@ -505,7 +659,7 @@
   let view = "home", updatePending = false, shownDay = "";
   function go(v, arg) {
     if (v === "verbs" && view !== "verbs") vs = null;
-    if (updatePending && v === "home") return location.reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
+    if (updatePending && v === "home") return reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
     shownDay = dayKey();
     ({ topics: renderTopics, verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
@@ -513,7 +667,8 @@
   // The phone keeps the app open in the background: once a new day has begun, show its words and numbers.
   // Study rounds and screens with input stay untouched; the home screen is drawn afresh after them anyway.
   function checkNewDay() {
-    if (document.hidden || shownDay === dayKey()) return;
+    if (!shownDay || document.hidden || shownDay === dayKey()) return;
+    dailyBackup();
     if (view === "home" || view === "done") go("home");
     else if (view === "stats" && !document.getElementById("sheet")) render();
   }
@@ -1659,7 +1814,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <p class="small">${T.install} ${T.offline}</p>
       ${Recordings.progress() ? `<p class="small" id="voice">${T.voiceInfo(Recordings.progress())}</p>` : ""}`;
     const num = (id, lo, hi) => Math.max(lo, Math.min(hi, parseInt(document.getElementById(id).value, 10) || lo));
-    document.getElementById("lang").onchange = (e) => { S.lang = e.target.value; saveSettings(); load(); renderSettings(); };
+    document.getElementById("lang").onchange = async (e) => { S.lang = e.target.value; saveSettings(); await load(); renderSettings(); };
     document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
     document.getElementById("npd").onchange = () => { S.newPerDay = num("npd", 0, 50); saveSettings(); };
     document.getElementById("goal").onchange = () => { S.goal = num("goal", 5, 200); saveSettings(); };
@@ -1673,7 +1828,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         const data = JSON.parse(await f.text());
         if (!Array.isArray(data.cards)) throw new Error();
         makeBackup("import");
-        if (data.lang && data.lang !== L.id && window.LANGS[data.lang]) { S.lang = data.lang; saveSettings(); load(); }
+        if (data.lang && data.lang !== L.id && window.LANGS[data.lang]) { S.lang = data.lang; saveSettings(); await load(); }
         const before = learnedCount();
         // Merge: for each card keep whichever copy was reviewed most recently.
         const byId = new Map(cards.map((c) => [c.id, c])), byKey = new Map(cards.map((c) => [cardKey(c.id), c]));
@@ -1690,13 +1845,13 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         // A fuller state than the one here (e.g. after the storage was lost): bring its learning plan too.
         const known = new Set(["top200", OWN, ...(L.topics || []).map((t) => t.id)]);
         if (Array.isArray(data.decks) && before < learnedCount(data.cards)) { S.decks = data.decks.filter((d) => known.has(d)); saveSettings(); }
-        persist(); toast(T.imported(data.cards.length)); renderSettings();
+        dedupe(); if (await persist()) toast(T.imported(data.cards.length)); renderSettings();
       } catch { toast(T.importBad); }
     };
     document.getElementById("bknow").onclick = () => { makeBackup("manual") ? toast(T.backupSaved) : toast(T.noBackups); renderSettings(); };
-    $app.querySelectorAll("[data-restore]").forEach((btn) => (btn.onclick = () => {
+    $app.querySelectorAll("[data-restore]").forEach((btn) => (btn.onclick = async () => {
       const b = getBackups()[+btn.dataset.restore]; if (!b || !confirm(T.confirmRestore(fmtWhen(b.at)))) return;
-      makeBackup("restore"); if (restoreBackup(b)) toast(T.restored); renderSettings();
+      makeBackup("restore"); if (await restoreBackup(b)) toast(T.restored); renderSettings();
     }));
     document.getElementById("reset").onclick = () => {
       if (!confirm(T.confirmReset)) return;
@@ -1717,10 +1872,17 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     else if ((e.key === " " || e.key === "Enter") && document.getElementById("card")) { e.preventDefault(); document.getElementById("card").click(); }
   });
 
-  load();
-  dailyBackup();
-  render();
-  if (recoveredFrom) toast(T.recovered(fmtWhen(recoveredFrom)));
+  load().then(() => {
+    dailyBackup();
+    render();
+    if (recoveredFrom) toast(T.recovered(fmtWhen(recoveredFrom)));
+  }).catch((e) => {
+    // The cards are there but can't be read now. Don't start with an empty state, that would overwrite them.
+    console.error(e);
+    T = TEXT[window.LANGS[S.lang].ui] || TEXT.en;
+    $app.innerHTML = `<section class="panel" role="alert"><div>${T.storeFail}</div><button class="btn primary" id="again">${T.reload}</button></section>`;
+    document.getElementById("again").onclick = () => location.reload();
+  });
 
   // Ask the browser not to clear this app's storage when the device runs low on space.
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -1731,8 +1893,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     // A new version was installed: reload once you are back on the home screen.
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!hadController) return;
-      if (view === "home") location.reload(); else updatePending = true;
+      if (view === "home") reload(); else updatePending = true;
     });
   }
-  window.__vocab = { get cards() { return cards; }, get settings() { return S; }, newCards: () => newCards(), moreNew: () => moreNew() };
+  window.__vocab = { get cards() { return cards; }, get settings() { return S; }, get log() { return log; }, Store, newCards: () => newCards(), moreNew: () => moreNew() };
 })();
