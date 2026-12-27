@@ -78,8 +78,13 @@
     return out;
   }
 
+  // Calendar days from today to a due date. Due dates are stored as local midnight, so after a flight
+  // they lie a few hours before or after midnight here; rounding brings them back to their day.
+  function daysUntil(due, now = Date.now()) {
+    return Math.round((due - today(now)) / DAY);
+  }
   function isDue(card, now = Date.now()) {
-    return card.step >= 0 && card.due != null && card.due <= today(now);
+    return card.step >= 0 && card.due != null && daysUntil(card.due, now) <= 0;
   }
 
   // ---- answer checking ----
@@ -167,7 +172,7 @@
     return { typed: outA, expected: outB };
   }
 
-  const api = { YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, isDue, check, diff, norm, stripAccents };
+  const api = { YEAR_GOAL, firstSeen, inGoalYear, yearTarget, yearProgress, STEPS, RETIRE_AFTER, DAY, today, addDays, schedule, preview, daysUntil, isDue, check, diff, norm, stripAccents };
   if (typeof module !== "undefined") module.exports = api;
   else root.SRS = api;
 })(typeof window !== "undefined" ? window : globalThis);

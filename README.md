@@ -18,6 +18,7 @@ New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 �
 still due the same day. After four misses in one session it waits until tomorrow. "Hard" keeps the gap,
 "Easy" skips a step. Logic is in `srs.js`.
 A new day starts at midnight, local time. An app left open notices this by itself (`checkNewDay` in `app.js`).
+Due dates count by calendar day, also after travelling to another time zone (`daysUntil` in `srs.js`).
 
 ## Goal for the year
 In 2027 the bar under "Fortschritt" shows the goal for the year: 3,000 words met for the first time that year
