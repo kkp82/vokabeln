@@ -346,7 +346,7 @@
   }
   const fmtDay = (t) => new Date(t).toLocaleDateString(L.ui === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
   const fmtWhen = (t) => new Date(t).toLocaleString(L.ui === "de" ? "de-DE" : "en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  const daysUntil = (due) => Math.round((due - SRS.today()) / SRS.DAY);
+  const daysUntil = (due) => SRS.daysUntil(due);
 
   // ---------- stats ----------
   function streak() {
@@ -525,8 +525,7 @@
       const msg = plan.length ? T.planDone : T.noPlan;
       return `<div class="small">${msg}</div><button class="btn small" data-go="topics">${T.topics}</button>`;
     }
-    const end = new Date(); end.setHours(0, 0, 0, 0); end.setDate(end.getDate() + 2);
-    const dueTmrw = cards.filter((c) => !c.hidden && !c.arch && c.step >= 0 && c.due && c.due < end.getTime()).length;
+    const dueTmrw = cards.filter((c) => !c.hidden && !c.arch && c.step >= 0 && c.due && daysUntil(c.due) <= 1).length;
     const newTmrw = head.length + Math.min(S.newPerDay, tail.length);
     const intro = todayLog().intro;
     return `<div class="small">${intro && tail.length ? T.limitHit(intro) + " " : ""}${T.tomorrow(newTmrw, dueTmrw)}</div>`;
@@ -1493,7 +1492,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     const max = Math.max(1, ...buckets.slice(1), Math.min(buckets[0], Math.max(...buckets.slice(1), 1) * 2));
     // Reviews due per day for the next 8 days; today includes anything overdue.
     const t0 = SRS.today(), fut = Array(8).fill(0);
-    for (const c of learned) { if (c.arch || !c.due) continue; const i = Math.max(0, Math.round((c.due - t0) / SRS.DAY)); if (i < 8) fut[i]++; }
+    for (const c of learned) { if (c.arch || !c.due) continue; const i = Math.max(0, daysUntil(c.due)); if (i < 8) fut[i]++; }
     const futMax = Math.max(1, ...fut);
     const futLabels = fut.map((_, i) => i === 0 ? T.todayShort : i === 1 ? T.tmrwShort : ((d) => (d.setDate(d.getDate() + i), d))(new Date(t0)).toLocaleDateString(L.ui === "de" ? "de-DE" : "en-GB", { weekday: "short" }).replace(".", ""));
     const heat = [];
