@@ -75,8 +75,8 @@ la psicología|die Psychologie|n|f|Das p am Anfang ist stumm.|Elena estudia [psi
     words.push({ t, n, pos, g, note, ex: ex.replace(/[[\]]/g, ""), exN });
     L.gaps[t] = [ex, exN];
   }
-  // The id is part of the saved cards, plans and backups: changing it would lose their progress.
-  L.lessons = "babbel";
+  // The id is part of the saved cards, plans and backups. `renameLessons` in app.js takes over data with the earlier id.
+  L.lessons = "lessons";
   L.topics.push({ id: L.lessons, name: "Lektionen", words });
   L.synonyms.push(["de pronto", "de repente"], ["la presión sanguínea", "la tensión"], ["frecuentemente", "a menudo"]);
 })();
