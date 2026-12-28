@@ -169,6 +169,7 @@
         saveSettings();
       }
     }
+    cards = renameLessons(cards);
     const tOrder = new Map((L.topics || []).flatMap((tp) => tp.words.map((d, i) => ["t:" + tp.id + ":" + d.t + "|" + d.n, i])));
     for (const c of cards) if (tOrder.has(c.id)) c.order = tOrder.get(c.id);
     // Add deck words that are not yet in the store (keeps progress on existing ones).
@@ -197,9 +198,6 @@
       const id = "d:" + d.t + "|" + d.n;
       // Word list updated (e.g. clearer translation): keep the progress, take the new text.
       renamed(d, id);
-      // Fill in example sentences added later, without touching your own edits.
-      const mine = cards.find((c) => c.id === id);
-      if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
     const mineBare = new Set(cards.filter((c) => c.src === "user").map((c) => bareT(c.t)));
@@ -214,10 +212,13 @@
       const id = "x:" + d.t + "|" + d.n;
       renamed(d, id);
       const mine = cards.find((c) => c.id === id);
-      if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (mine && d.tags && !mine.tags) mine.tags = d.tags;
       if (!have.has(id)) cards.push({ id, src: "user", tags: d.tags || [], t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() + i });
     });
+    // Take example sentences that were added or changed later, without touching your own edits.
+    const listed = new Map([...L.deck.map((d) => ["d:" + d.t + "|" + d.n, d]), ...(L.extra || []).map((d) => ["x:" + d.t + "|" + d.n, d]),
+      ...(L.topics || []).flatMap((tp) => tp.words.map((d) => ["t:" + tp.id + ":" + d.t + "|" + d.n, d]))]);
+    for (const c of cards) { const d = listed.get(c.id); if (d && d.ex && !c.exMine && (c.ex !== d.ex || c.exN !== (d.exN || ""))) Object.assign(c, { ex: d.ex, exN: d.exN || "" }); }
     // A theme word that was merged into another card ("quizás" into "quizá / quizás"): keep the
     // better progress on the merged card and drop the old one.
     const valid = new Set((L.topics || []).flatMap((tp) => tp.words.map((d) => "t:" + tp.id + ":" + d.t + "|" + d.n)));
@@ -239,24 +240,45 @@
     startGoalYear();
     if (addNew()) saveSettings();
   }
-  // Added in December 2026: the words from Kai's Babbel lessons (in the plan right after the own words) and more
+  // Added in December 2026: the lesson words (in the plan right after the own words) and more
   // tenses. For them only S.off decides: on, unless switched off by hand. So a synced state from a device that still
   // runs an older version can't remove them by accident, and one that was just updated can't bring them back.
   const NEW_TENSES = ["pluscuam", "condPerf", "subjPerf", "subjImp", "subjPluscuam"], ADDED = ["condicional", "subjuntivo", ...NEW_TENSES];
   function addNew() {
     if (L.id !== "es-de") return;
-    const off = S.off || [], before = JSON.stringify([S.decks, S.vTenses]);
-    if (off.includes("babbel")) S.decks = S.decks.filter((d) => d !== "babbel");
-    else if (!S.decks.includes("babbel")) { const at = S.decks.indexOf("_own") + 1; S.decks = [...S.decks.slice(0, at), "babbel", ...S.decks.slice(at)]; }
+    const before = JSON.stringify([S.decks, S.vTenses, S.off]);
+    S.decks = lessonIds(S.decks); if (S.off) S.off = lessonIds(S.off);
+    const off = S.off || [];
+    if (off.includes(L.lessons)) S.decks = S.decks.filter((d) => d !== L.lessons);
+    else if (!S.decks.includes(L.lessons)) { const at = S.decks.indexOf("_own") + 1; S.decks = [...S.decks.slice(0, at), L.lessons, ...S.decks.slice(at)]; }
     S.vTenses = [...new Set([...S.vTenses, ...ADDED])].filter((t) => !off.includes(t));
-    return JSON.stringify([S.decks, S.vTenses]) !== before;
+    return JSON.stringify([S.decks, S.vTenses, S.off]) !== before;
+  }
+  const lessonIds = (ids) => [...new Set(ids.map((id) => ((S.oldLessons || []).includes(id) ? L.lessons : id)))];
+  // The lesson topic had another id at first. Cards on the device, backups, exported files and the online copy may
+  // still have it, also later, from a device with an older version. It is recognised by the words, remembered in
+  // S.oldLessons (for tags and the plan) and replaced. If a card is there under both ids, the better progress stays.
+  function renameLessons(list) {
+    if (!L.lessons) return list;
+    const topics = new Set([...L.topics.map((t) => t.id), ...Object.keys(L.mergedTopics || {})]), found = {}, out = new Map();
+    const words = new Set(L.topics.find((t) => t.id === L.lessons).words.map((d) => cardKey(d.t + "|" + d.n)));
+    const topicOf = (id) => (/^t:([^:]+):/.exec(id) || [])[1], isOld = (id) => { const t = topicOf(id); return !!t && !topics.has(t) && words.has(cardKey(id.slice(t.length + 3))); };
+    for (const c of list) if (isOld(c.id)) found[topicOf(c.id)] = (found[topicOf(c.id)] || 0) + 1;
+    const olds = new Set([...(S.oldLessons || []), ...Object.keys(found).filter((t) => found[t] >= 10)]); // fewer may be a leftover of another topic
+    if (olds.size > (S.oldLessons || []).length) { S.oldLessons = [...olds]; write(SKEY, S); }
+    const rank = (c) => (c.step ?? -1) * 1e14 + (c.last || 0);
+    for (const c of list) {
+      if (isOld(c.id)) { const t = topicOf(c.id); c.id = "t:" + L.lessons + ":" + c.id.slice(t.length + 3); if (c.deck) c.deck = L.lessons; if (c.tags) c.tags = c.tags.map((x) => (x === t ? L.lessons : x)); }
+      if (c.tags && c.tags.some((t) => olds.has(t))) c.tags = [...new Set(c.tags.map((t) => (olds.has(t) ? L.lessons : t)))];
+      const o = out.get(c.id); if (!o || rank(c) > rank(o)) out.set(c.id, c);
+    }
+    return [...out.values()];
   }
   // After a change to the plan or the tenses: remember which of the additions are switched off.
-  function noteOff() { if (L.id === "es-de") S.off = [...(S.decks.includes("babbel") ? [] : ["babbel"]), ...ADDED.filter((t) => !S.vTenses.includes(t))]; }
+  function noteOff() { if (L.id === "es-de") S.off = [...(S.decks.includes(L.lessons) ? [] : [L.lessons]), ...ADDED.filter((t) => !S.vTenses.includes(t))]; }
   const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
-  // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
-  // Counts that day as studied so the streak goes on. Only where exactly this happened: every day from
-  // 19 to 25 Dec has reviews, the 26th has none, and there was a restore. The real numbers are unknown, so it is one card.
+  // Counts one day that is missing after a restore as studied, so the streak goes on. Only where all the
+  // conditions below hold. The real numbers are unknown, so it is one card.
   function fillLostDay() {
     const day = (d) => log["2026-12-" + d];
     if (L.id !== "es-de" || day(26) || ![19, 20, 21, 22, 23, 24, 25].every((d) => day(d) && day(d).n)) return;
@@ -481,6 +503,7 @@
   }
   const restoreBackup = (b) => { applyBackup(b); newEpoch(); return persist(); };
   function applyBackup(b) {
+    b = { ...b, cards: renameLessons(b.cards) };
     // Backups may be older than a rewording of the cards, so fall back to the key without the German text.
     const byId = new Map(b.cards.map((c) => [c.id, c])), byKey = new Map(b.cards.map((c) => [cardKey(c.id), c]));
     const have = new Set(cards.map((c) => cardKey(c.id)));
@@ -552,6 +575,11 @@
   // Cards from a device with an older or newer word list: matched without the German text, but only if the id is
   // really unknown here. They get the id and the text they have on this device.
   function alignCards(state) {
+    state = { ...state, cards: renameLessons(state.cards) };
+    if (state.settings) {
+      const s = state.settings = { ...state.settings };
+      for (const k of ["decks", "off"]) if (s[k]) s[k] = lessonIds(s[k]);
+    }
     const here = new Set(cards.map((c) => c.id)), there = new Set(state.cards.map((c) => c.id));
     const free = new Map(cards.filter((c) => !there.has(c.id) && c.id.includes("|")).map((c) => [cardKey(c.id), c]));
     return { ...state, cards: state.cards.map((s) => {
@@ -2186,6 +2214,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         if (!Array.isArray(data.cards)) throw new Error();
         makeBackup("import");
         if (data.lang && data.lang !== L.id && window.LANGS[data.lang]) { S.lang = data.lang; saveSettings(); await load(); }
+        data.cards = renameLessons(data.cards);
         const before = learnedCount();
         // Merge: for each card keep whichever copy was reviewed most recently.
         const byId = new Map(cards.map((c) => [c.id, c])), byKey = new Map(cards.map((c) => [cardKey(c.id), c]));
@@ -2201,7 +2230,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         for (const [k, v] of Object.entries(data.log || {})) if (!log[k] || v.n > log[k].n) log[k] = v;
         // A fuller state than the one here (e.g. after the storage was lost): bring its learning plan too.
         const known = new Set(["top200", OWN, ...(L.topics || []).map((t) => t.id)]);
-        if (Array.isArray(data.decks) && before < learnedCount(data.cards)) { S.decks = data.decks.filter((d) => known.has(d)); addNew(); saveSettings(); }
+        if (Array.isArray(data.decks) && before < learnedCount(data.cards)) { S.decks = lessonIds(data.decks).filter((d) => known.has(d)); addNew(); saveSettings(); }
         dedupe(); if (await persist()) toast(T.imported(data.cards.length)); renderSettings();
       } catch { toast(T.importBad); }
     };

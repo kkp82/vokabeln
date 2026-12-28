@@ -2628,7 +2628,7 @@
     ] },
     { id: "reisen", name: "Travel, news & politics", words: [
       {"t":"die Fahrkarte","n":"ticket","ex":"Ich brauche eine Hin- und Rückfahrkarte.","exN":"I need a round-trip ticket.","pos":"n","g":"f"},
-      {"t":"die Reservierung","n":"reservation","ex":"Ich habe eine Reservierung auf den Namen Kai.","exN":"I have a reservation under the name Kai.","pos":"n","g":"f"},
+      {"t":"die Reservierung","n":"reservation","ex":"Ich habe eine Reservierung auf den Namen Marta.","exN":"I have a reservation under the name Marta.","pos":"n","g":"f"},
       {"t":"geradeaus","n":"straight ahead","ex":"Gehen Sie geradeaus.","exN":"Keep going straight.","pos":"phr"},
       {"t":"in der Nähe","n":"near; nearby","ex":"Gibt es einen Geldautomaten in der Nähe?","exN":"Is there an ATM nearby?","pos":"adv"},
       {"t":"weit weg","n":"far; far away","ex":"Die Burg ist weit weg.","exN":"The castle is far away.","pos":"adv"},

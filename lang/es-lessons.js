@@ -1,4 +1,4 @@
-// Words and phrases from Kai's Babbel lessons that no other list has. One line per card:
+// Words and phrases that no other list has. One line per card:
 // Spanish|German|part of speech|gender|note|example with the [gap] marked|example in German
 (function () {
   const L = window.LANGS["es-de"], words = [];
@@ -75,6 +75,8 @@ la psicología|die Psychologie|n|f|Das p am Anfang ist stumm.|Elena estudia [psi
     words.push({ t, n, pos, g, note, ex: ex.replace(/[[\]]/g, ""), exN });
     L.gaps[t] = [ex, exN];
   }
-  L.topics.push({ id: "babbel", name: "Babbel-Lektionen", words });
+  // The id is part of the saved cards, plans and backups. `renameLessons` in app.js takes over data with the earlier id.
+  L.lessons = "lessons";
+  L.topics.push({ id: L.lessons, name: "Lektionen", words });
   L.synonyms.push(["de pronto", "de repente"], ["la presión sanguínea", "la tensión"], ["frecuentemente", "a menudo"]);
 })();

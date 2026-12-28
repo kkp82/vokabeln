@@ -1,6 +1,6 @@
 [hidden] { display: none !important; }
 :root {
-  /* "Fjord" (Kai's palette) with yellow/green highlights */
+  /* "Fjord" palette with yellow/green highlights */
   --bg: #F7F9FB; --card: #FFFFFF; --ink: #1E3A4C; --ink2: #2C4556; --muted: #5C6B58; --faint: #687864;
   --line: #DCE6EE; --line2: #C3D3DF; --track: #E3EDF5;
   --accent: #31708E; --accent-ink: #FFFFFF; --accent-soft: #D3E7F5; --accent-deep: #1F4A60;
@@ -97,7 +97,7 @@ button.flash { font: inherit; color: inherit; }
 .g-easy { background: var(--m-soft); color: var(--m-deep); }
 .grade.suggest { outline: 3px solid currentColor; outline-offset: 1px; }
 
-/* Colour themes to compare (Kai's palettes) */
+/* Colour themes to compare */
 :root[data-theme="cyanotype"] {
   --bg: #EDF2F6; --card: #F8FBFD; --ink: #13365C; --muted: #3E5874; --faint: #56708B;
   --line: #D4E2EE; --line2: #B9CCDD; --track: #D4E2EE;
