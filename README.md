@@ -47,6 +47,19 @@ still due the same day. After four misses in one session it waits until tomorrow
 A new day starts at midnight, local time. An app left open notices this by itself (`checkNewDay` in `app.js`).
 Due dates count by calendar day, also after travelling to another time zone (`daysUntil` in `srs.js`).
 
+## Sent too early
+On the phone the return key sits next to the space bar. If only the article is typed and the answer has more
+(`onlyArticle` in `srs.js`), or only a pronoun or "no" in the verb trainer (`onlyPronoun` in `app.js`), nothing
+is graded: the app adds the space and you go on typing.
+
+## Goal of the day
+10 new words, 20 verb forms and all reviews due today. The home screen shows what is left of each and one bar for
+everything together (`dayGoal` in `app.js`). Each part counts up to its full number only.
+Every word met for the first time today counts, also your own and extra ones, and every verb form you answered,
+right or wrong. A review counts once the card is no longer due today; a new word you missed comes back the same day
+and then counts as a review too. The first two numbers can be changed in Settings. They were set once on every
+device in December 2026 (`startDayGoals`). A round in the verb trainer holds the forms still missing for the goal.
+
 ## Goal for the year
 In 2027 the bar under "Fortschritt" shows the goal for the year: 3,000 words met for the first time that year
 and at the 30-day step or above. The marker shows where the bar should be today. It stays at 0 for the first 25 days
