@@ -106,8 +106,8 @@ Mistakes are counted per verb and tense and make that pair come up more often.
 "Grammatik" on the home screen has short rules with examples and gap sentences (`lang/es-grammar.js`, format at the
 top). Sentences you got wrong come first. The counts are stored with those of the verb trainer, so they are synced;
 they don't count towards the goal of the day. A wrong ending or the other word of a pair ("tu" for "tú") is a mistake here.
-Words from Kai's Babbel lessons that no other list had are the topic "Babbel-Lektionen" (`lang/es-lessons.js`). It was
-put into the learning plan once, right after the own words (`planLessons` in `app.js`).
+Words from Kai's Babbel lessons that no other list had are the topic "Babbel-Lektionen" (`lang/es-lessons.js`). It is
+in the learning plan right after the own words unless switched off (`addNew` in `app.js`).
 
 ## Pronunciation
 `audio/` holds recordings of all Spanish words, sentences and verb forms the app reads aloud (Latin

@@ -131,7 +131,6 @@
   S = { vMode: "sent", vRefl: true, ...S }; // verb trainer: gap sentences or single forms, with reflexive verbs
   // Verb forms added later are switched on once; after that your own choice counts.
   if (!S.vNewForms) { S.vNewForms = 1; S.vTenses = [...new Set([...S.vTenses, "gerundio", "imperativo", "imperativoNeg"])]; try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch { /* full: saved with the next change */ } }
-  if (S.vNewForms < 2) { S.vNewForms = 2; S.vTenses = [...new Set([...S.vTenses, "condicional", "subjuntivo", "pluscuam", "condPerf", "subjPerf", "subjImp", "subjPluscuam"])]; try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch { /* full: saved with the next change */ } }
   const saveSettings = () => { touchCloud(); return write(SKEY, S); };
 
   let L, T, cards, log, recoveredFrom = 0;
@@ -238,15 +237,22 @@
     if (data.move) await Store.move(); else persist();
     startDayGoals();
     startGoalYear();
-    planLessons();
+    if (addNew()) saveSettings();
   }
-  // The words from Kai's Babbel lessons join the plan once, right after the own words; after that the plan counts as set.
-  function planLessons() {
-    if (L.id !== "es-de" || S.lessonsPlanned) return;
-    S.lessonsPlanned = true;
-    if (!S.decks.includes("babbel")) S.decks.splice(S.decks.indexOf("_own") + 1, 0, "babbel");
-    saveSettings();
+  // Added in December 2026: the words from Kai's Babbel lessons (in the plan right after the own words) and more
+  // tenses. For them only S.off decides: on, unless switched off by hand. So a synced state from a device that still
+  // runs an older version can't remove them by accident, and one that was just updated can't bring them back.
+  const NEW_TENSES = ["pluscuam", "condPerf", "subjPerf", "subjImp", "subjPluscuam"], ADDED = ["condicional", "subjuntivo", ...NEW_TENSES];
+  function addNew() {
+    if (L.id !== "es-de") return;
+    const off = S.off || [], before = JSON.stringify([S.decks, S.vTenses]);
+    if (off.includes("babbel")) S.decks = S.decks.filter((d) => d !== "babbel");
+    else if (!S.decks.includes("babbel")) { const at = S.decks.indexOf("_own") + 1; S.decks = [...S.decks.slice(0, at), "babbel", ...S.decks.slice(at)]; }
+    S.vTenses = [...new Set([...S.vTenses, ...ADDED])].filter((t) => !off.includes(t));
+    return JSON.stringify([S.decks, S.vTenses]) !== before;
   }
+  // After a change to the plan or the tenses: remember which of the additions are switched off.
+  function noteOff() { if (L.id === "es-de") S.off = [...(S.decks.includes("babbel") ? [] : ["babbel"]), ...ADDED.filter((t) => !S.vTenses.includes(t))]; }
   const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
   // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
   // Counts that day as studied so the streak goes on. Only where exactly this happened: every day from
@@ -517,7 +523,7 @@
   const CLOUDKEY = "vocab:cloud", CLOUD_REPO = "vokabeln-sicherung", CLOUD_WAIT = 45000, CLOUD_GAP = 20000, CLOUD_QUIET = 3 * SRS.DAY;
   // Settings that are the same on all devices. Never add the API key here. Sound, typing or flipping and the
   // direction are up to each device.
-  const SHARED = ["decks", "vTenses", "vVos", "newPerDay", "verbGoal", "region", "newMix", "gapDaily", "vMode", "vRefl", "goalYear", "lessonsPlanned"];
+  const SHARED = ["decks", "vTenses", "vVos", "newPerDay", "verbGoal", "region", "newMix", "gapDaily", "vMode", "vRefl", "goalYear", "off"];
   const Cloud = CLOUD.create({
     read() { try { return JSON.parse(localStorage.getItem(CLOUDKEY)); } catch { return null; } },
     write(cfg) { if (cfg) write(CLOUDKEY, cfg); else localStorage.removeItem(CLOUDKEY); },
@@ -531,6 +537,8 @@
   });
   // Reset or restored on purpose: this state counts on the other devices too, instead of being merged with theirs.
   function newEpoch() { if (base.sha) base = { ...base, epoch: Date.now() }; }
+  // An older version can't conjugate the tenses it doesn't know. They are left out; addNew puts them back from "off".
+  const sharedSettings = () => ({ ...Object.fromEntries(SHARED.map((k) => [k, S[k]])), vTenses: S.vTenses.filter((t) => !NEW_TENSES.includes(t)) });
   // Every card that differs in any way from the supplied word lists, in full; the rest comes with the app.
   function cloudState() {
     const listed = new Map(), add = (id, d, tags) => listed.set(id, [d.t, d.n, d.pos || "", d.g || "", d.note || "", d.ex || "", d.exN || "", tags].join("\n"));
@@ -539,7 +547,7 @@
     const plain = new Set(["id", "src", "deck", "order", "tags", "t", "n", "pos", "g", "note", "ex", "exN", "step", "due", "created"]);
     const untouched = (c) => c.src === "deck" && (c.step ?? -1) < 0 && !Object.entries(c).some(([k, v]) => !plain.has(k) && (Array.isArray(v) ? v.length : v)) &&
       listed.get(c.id) === [c.t, c.n, c.pos || "", c.g || "", c.note || "", c.ex || "", c.exN || "", (c.tags || []).join()].join("\n");
-    return { app: "vocab", version: 1, lang: L.id, cards: cards.filter((c) => !untouched(c)), log, settings: Object.fromEntries(SHARED.map((k) => [k, S[k]])), verbs: verbStats(), epoch: base.epoch || 0 };
+    return { app: "vocab", version: 1, lang: L.id, cards: cards.filter((c) => !untouched(c)), log, settings: sharedSettings(), verbs: verbStats(), epoch: base.epoch || 0 };
   }
   // Cards from a device with an older or newer word list: matched without the German text, but only if the id is
   // really unknown here. They get the id and the text they have on this device.
@@ -568,7 +576,7 @@
     const mine = new Set(cards.filter((c) => c.src === "user" && !c.hidden).map((c) => bareT(c.t))), came = new Set(state.cards.map((c) => c.id));
     cards = cards.filter((c) => !(c.deck && !came.has(c.id) && mine.has(bareT(c.t))));
     log = JSON.parse(JSON.stringify(state.log || {}));
-    if (state.settings) { for (const k of SHARED) if (state.settings[k] !== undefined) S[k] = state.settings[k]; write(SKEY, S); }
+    if (state.settings) { for (const k of SHARED) if (state.settings[k] !== undefined) S[k] = state.settings[k]; addNew(); write(SKEY, S); }
     write(vk(), state.verbs || {});
     stampFirst(); dedupe();
     base = { ...base, ...patch, epoch: state.epoch || 0 };
@@ -1422,7 +1430,7 @@
     $app.querySelectorAll("[data-deck]").forEach((b) => (b.onclick = () => {
       const id = b.dataset.deck;
       S.decks = S.decks.includes(id) ? S.decks.filter((x) => x !== id) : [...S.decks, id];
-      saveSettings(); renderTopics();
+      noteOff(); saveSettings(); renderTopics();
     }));
     $app.querySelectorAll("[data-mv]").forEach((b) => (b.onclick = () => {
       const ids = planIds(), i = ids.indexOf(b.dataset.id), j = i + +b.dataset.mv;
@@ -1569,6 +1577,7 @@
       const k = b.dataset.t;
       S.vTenses = S.vTenses.includes(k) ? S.vTenses.filter((x) => x !== k) : [...S.vTenses, k];
       if (!S.vTenses.length) S.vTenses = [k];
+      noteOff();
       changed(true);
     }));
     $app.querySelectorAll("[data-vmode]").forEach((b) => (b.onclick = () => { S.vMode = b.dataset.vmode; changed($app.querySelector("details").open); }));
@@ -2192,7 +2201,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         for (const [k, v] of Object.entries(data.log || {})) if (!log[k] || v.n > log[k].n) log[k] = v;
         // A fuller state than the one here (e.g. after the storage was lost): bring its learning plan too.
         const known = new Set(["top200", OWN, ...(L.topics || []).map((t) => t.id)]);
-        if (Array.isArray(data.decks) && before < learnedCount(data.cards)) { S.decks = data.decks.filter((d) => known.has(d)); saveSettings(); }
+        if (Array.isArray(data.decks) && before < learnedCount(data.cards)) { S.decks = data.decks.filter((d) => known.has(d)); addNew(); saveSettings(); }
         dedupe(); if (await persist()) toast(T.imported(data.cards.length)); renderSettings();
       } catch { toast(T.importBad); }
     };
