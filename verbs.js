@@ -12,6 +12,11 @@
     gerundio: { name: "Estar + gerundio", de: "Verlaufsform (gerade dabei sein)", why: "Passiert genau in diesem Moment oder gerade in dieser Zeit." },
     imperativo: { name: "Imperativo", de: "Befehlsform (Komm!)", why: "Aufforderung an jemanden. Pronomen hängen hinten dran." },
     imperativoNeg: { name: "Imperativo negativo", de: "Verneinte Befehlsform (Komm nicht!)", why: "Verbot oder Abraten: no + Subjuntivo. Pronomen stehen davor." },
+    pluscuam: { name: "Pluscuamperfecto", de: "Vorvergangenheit (hatte getan)", why: "Was schon vor etwas anderem in der Vergangenheit passiert war: había + Partizip." },
+    condPerf: { name: "Condicional perfecto", de: "Konditional der Vergangenheit (hätte getan)", why: "Was hätte sein können, aber nicht so war: habría + Partizip." },
+    subjPerf: { name: "Subjuntivo perfecto", de: "Subjunktiv Perfekt (getan habe)", why: "Subjuntivo für etwas, das dann schon abgeschlossen ist: haya + Partizip." },
+    subjImp: { name: "Subjuntivo imperfecto", de: "Subjunktiv Vergangenheit (wenn ich täte)", why: "Unwahrscheinliche Bedingung nach „si“ oder Wunsch in der Vergangenheit. Aus der ellos-Form des Indefinido: tuvieron, tuviera." },
+    subjPluscuam: { name: "Subjuntivo pluscuamperfecto", de: "Subjunktiv Vorvergangenheit (wenn ich getan hätte)", why: "Unerfüllte Bedingung in der Vergangenheit, meist nach „si“: hubiera + Partizip." },
   };
   // The imperative has no yo-form and addresses usted/ustedes directly.
   const IMP_PERSONS = ["", "tú", "usted", "nosotros", "vosotros", "ustedes"];
@@ -103,6 +108,8 @@
     ["acordarse", "sich erinnern (de: an)", { refl: true, stem: "ue" }],
     ["divertirse", "Spaß haben", { refl: true, stem: "ie" }],
     ["preocuparse", "sich Sorgen machen", { refl: true }],
+    ["ayudar", "helfen", {}], ["deber", "müssen; sollen; schulden", { not: NO_CMD_GER }], ["acabar", "beenden; (de) gerade getan haben", {}],
+    ["conducir", "fahren (Auto)", { yo: "conduzco", pret: "conduj" }],
   ];
 
   const END = {
@@ -118,6 +125,15 @@
   const ESTAR = ["estoy", "estás", "está", "estamos", "estáis", "están"];
   const REFL = ["me", "te", "se", "nos", "os", "se"];
   const HABER = ["he", "has", "ha", "hemos", "habéis", "han"];
+  // haber + participle: the forms of haber for each compound tense
+  const COMPOUND = {
+    perfecto: HABER,
+    pluscuam: ["había", "habías", "había", "habíamos", "habíais", "habían"],
+    condPerf: ["habría", "habrías", "habría", "habríamos", "habríais", "habrían"],
+    subjPerf: ["haya", "hayas", "haya", "hayamos", "hayáis", "hayan"],
+    subjPluscuam: ["hubiera", "hubieras", "hubiera", "hubiéramos", "hubierais", "hubieran"],
+  };
+  const toSe = (s) => s.replace(/r(a|as|ais|an)$/, (m, e) => "s" + e.replace("a", "e")).replace(/ramos$/, "semos"); // tuviera -> tuviese
   const STRONG = ["e", "iste", "o", "imos", "isteis", "ieron"];
 
   // Change the last stem vowel: pensar -> piens-, poder -> pued-, pedir -> pid-, jugar -> jueg-
@@ -165,6 +181,10 @@
       const g = gerund(inf.slice(0, -2), { ...opt, refl: false });
       return [ESTAR[person] + " " + g.replace(/ando$/, "ándo").replace(/endo$/, "éndo") + REFL[person]];
     }
+    const form = () => conjugate(inf, opt, tense)[person];
+    if (tense === "subjImp") return [toSe(form())];
+    if (tense === "subjPluscuam") return [form().replace(/hub\S+/, toSe)];
+    if (tense === "condPerf") return [form().replace(/habr\S+/, COMPOUND.subjPluscuam[person])]; // "hubiera ido" is just as good
     if (inf === "irse" && tense === "imperativo" && person === 3) return ["vayámonos"];
     if (inf === "irse" && tense === "imperativo" && person === 4) return ["iros"];
     if (inf === "ir" && tense === "imperativo" && person === 3) return ["vayamos"];
@@ -209,8 +229,13 @@
         return FUT.map((e) => (opt.fut || inf.replace("í", "i")) + e);
       case "condicional":
         return COND.map((e) => (opt.fut || inf.replace("í", "i")) + e);
-      case "perfecto":
-        return HABER.map((h) => h + " " + participle(inf, opt));
+      case "perfecto": case "pluscuam": case "condPerf": case "subjPerf": case "subjPluscuam":
+        return COMPOUND[tense].map((h) => h + " " + participle(inf, opt));
+      case "subjImp": {
+        // From the ellos-form of the indefinido: tuvieron -> tuviera, tuviéramos
+        const b = conjugate(inf, opt, "indefinido")[5].slice(0, -3);
+        return ["ra", "ras", "ra", "ramos", "rais", "ran"].map((e, i) => (i === 3 ? b.slice(0, -1) + { a: "á", e: "é" }[b.slice(-1)] : b) + e);
+      }
       case "gerundio":
         return ESTAR.map((e) => e + " " + gerund(inf, opt));
       case "imperativo": {

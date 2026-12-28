@@ -1,5 +1,5 @@
 // Offline support: serve the app from the cache, refresh it in the background.
-const CACHE = "vocab-v54";
+const CACHE = "vocab-v55";
 const FILES = ["./", "index.html", "style.css", "app.js", "srs.js", "verbs.js", "gaps.js", "audio.js", "cloud.js", "audio/index.json", "lang/es-de.js", "lang/es-gaps.js", "lang/de-en.js", "lang/es-words.txt", "lang/es-de-dict.tsv", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
@@ -7,6 +7,7 @@ self.addEventListener("activate", (e) => {
 });
 FILES.push("verb-sentences.js"); // gap sentences for the verb trainer
 FILES.push("lang/es-gaps-more.js"); // further gap sentences for often-missed words
+FILES.push("lang/es-lessons.js", "lang/es-grammar.js"); // words and grammar from the Babbel lessons
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;

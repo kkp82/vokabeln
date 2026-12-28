@@ -56,7 +56,14 @@ irse|3|Ya es tarde, {} a casa.|Es ist schon spät, wir gehen nach Hause.
 despertarse|0|[Normalmente] {} sin despertador.|Normalerweise wache ich ohne Wecker auf.
 acordarse|1|¿{} de mí?|Erinnerst du dich an mich?
 preocuparse|2|Mi madre {} por todo.|Meine Mutter macht sich um alles Sorgen.
-ducharse|0|[Siempre] {} por la mañana.|Ich dusche immer morgens.`,
+ducharse|0|[Siempre] {} por la mañana.|Ich dusche immer morgens.
+deber|0|Le {} 5000 euros al banco.|Ich schulde der Bank 5000 Euro.
+deber|2|¿Cuánto te {} Claudia?|Wie viel schuldet dir Claudia?
+acabar|2|Pedro {} de desayunar.|Pedro hat gerade gefrühstückt.
+acabar|0|{} de terminar todas mis tareas.|Ich habe gerade alle meine Aufgaben erledigt.
+seguir|0|{} sin pagar el recibo del teléfono.|Ich habe die Telefonrechnung immer noch nicht bezahlt.
+conducir|0|[Normalmente] {} yo, pero hoy no.|Normalerweise fahre ich, aber heute nicht.
+ayudar|1|¿Me {} con la cena?|Hilfst du mir beim Abendessen?`,
     indefinido: `
 tener|0|[Ayer] {} que trabajar [hasta las diez].|Gestern musste ich bis zehn Uhr arbeiten.
 ser|2|La fiesta [del sábado pasado] {} un éxito.|Die Party letzten Samstag war ein Erfolg.
@@ -106,7 +113,10 @@ quedarse|0|[El domingo pasado] {} en casa.|Letzten Sonntag bin ich zu Hause gebl
 ponerse|2|Lucía {} muy contenta [cuando recibió la carta].|Lucía wurde sehr froh, als sie den Brief bekam.
 despertarse|1|¿A qué hora {} [ayer]?|Um wie viel Uhr bist du gestern aufgewacht?
 vestirse|2|Ana {} [en dos minutos] y salió corriendo.|Ana zog sich in zwei Minuten an und rannte hinaus.
-sentarse|2|El hombre entró, {} [y] empezó a hablar.|Der Mann kam herein, setzte sich und fing an zu reden.`,
+sentarse|2|El hombre entró, {} [y] empezó a hablar.|Der Mann kam herein, setzte sich und fing an zu reden.
+acabar|2|La crisis {} con la carrera de muchos banqueros [en 2008].|Die Krise beendete 2008 die Karriere vieler Banker.
+conducir|0|[Anoche] {} yo a casa.|Gestern Abend bin ich nach Hause gefahren.
+ayudar|5|[Ayer] mis amigos me {} con la mudanza.|Gestern haben mir meine Freunde beim Umzug geholfen.`,
     imperfecto: `
 ser|2|[Antes] mi barrio {} muy tranquilo.|Früher war mein Viertel sehr ruhig.
 ser|5|{} las tres de la mañana cuando sonó el teléfono.|Es war drei Uhr nachts, als das Telefon klingelte.
@@ -149,7 +159,12 @@ llamarse|2|¿Cómo {} aquel actor que tanto te gustaba?|Wie hieß noch der Schau
 acostarse|1|¿A qué hora {} [de niño]?|Um wie viel Uhr gingst du als Kind ins Bett?
 sentirse|3|[Cada verano] {} muy libres en el pueblo.|Jeden Sommer fühlten wir uns im Dorf sehr frei.
 divertirse|3|[Antes] {} mucho [cada verano].|Früher hatten wir jeden Sommer viel Spaß.
-ducharse|0|{} [cuando] sonó el teléfono.|Ich duschte gerade, als das Telefon klingelte.`,
+ducharse|0|{} [cuando] sonó el teléfono.|Ich duschte gerade, als das Telefon klingelte.
+llevar|3|[A los 16 años] todos {} el pelo largo.|Mit 16 hatten wir alle lange Haare.
+ver|3|[De niños] {} dibujos animados juntos.|Als Kinder sahen wir zusammen Zeichentrickfilme.
+pensar|0|[Mientras] el profesor hablaba, yo {} solo en Ana.|Während der Lehrer sprach, dachte ich nur an Ana.
+estar|2|Cuando apuntó al arco, {} rodeada de jugadoras.|Als sie aufs Tor zielte, war sie von Spielerinnen umgeben.
+vivir|3|Mi padre ganaba mucho y {} en una casa grande.|Mein Vater verdiente viel und wir wohnten in einem großen Haus.`,
     perfecto: `
 ser|2|~[Hoy] {} un día muy largo.|Heute war ein sehr langer Tag.
 estar|1|¿{} [alguna vez] en Perú?|Bist du schon einmal in Peru gewesen?
@@ -260,7 +275,12 @@ quedarse|0|[En tu lugar], {} en la cama.|An deiner Stelle würde ich im Bett ble
 irse|3|[Si pudiéramos], {} mañana mismo de vacaciones.|Wenn wir könnten, würden wir gleich morgen in den Urlaub fahren.
 sentirse|1|[Con más deporte] {} mejor.|Mit mehr Sport würdest du dich besser fühlen.
 ponerse|0|[Yo que tú], {} una chaqueta.|Ich an deiner Stelle würde eine Jacke anziehen.
-preocuparse|0|[En tu lugar], no {} tanto.|An deiner Stelle würde ich mir nicht so viele Sorgen machen.`,
+preocuparse|0|[En tu lugar], no {} tanto.|An deiner Stelle würde ich mir nicht so viele Sorgen machen.
+deber|1|{} ir al médico.|Du solltest zum Arzt gehen.
+ser|2|¿{} usted tan amable de ayudarme?|Wären Sie so nett, mir zu helfen?
+dar|2|¿Me {} usted su número, por favor?|Würden Sie mir bitte Ihre Nummer geben?
+quedarse|2|Si no tuviera novio, Clara {} en Cancún.|Wenn sie keinen Freund hätte, würde Clara in Cancún bleiben.
+vivir|5|Ellas no {} en una casa así.|Sie würden nicht in so einem Haus wohnen.`,
     subjuntivo: `
 ser|2|[Ojalá] {} verdad.|Hoffentlich ist es wahr.
 estar|1|[Espero que] {} bien.|Ich hoffe, dass es dir gut geht.
@@ -306,7 +326,13 @@ sentirse|1|[Espero que] {} mejor mañana.|Ich hoffe, dass du dich morgen besser 
 acostarse|5|[Quiero que] los niños {} ya.|Ich will, dass die Kinder jetzt ins Bett gehen.
 vestirse|1|[Quiero que] {} rápido.|Ich will, dass du dich schnell anziehst.
 preocuparse|1|[No quiero que] {} por mí.|Ich will nicht, dass du dir um mich Sorgen machst.
-quedarse|3|Mis abuelos [quieren que] {} a comer.|Meine Großeltern wollen, dass wir zum Essen bleiben.`,
+quedarse|3|Mis abuelos [quieren que] {} a comer.|Meine Großeltern wollen, dass wir zum Essen bleiben.
+ayudar|1|[Quiero que] me {} con la fiesta.|Ich möchte, dass du mir bei der Party hilfst.
+beber|5|[Espero que] todos {} cerveza.|Ich hoffe, dass alle Bier trinken.
+llegar|1|¿Me llamas [cuando] {} a casa?|Rufst du mich an, wenn du zu Hause ankommst?
+comer|2|[Por mucho que] {}, mi hermano no engorda.|Egal wie viel mein Bruder isst, er nimmt nicht zu.
+dormir|2|[Por poco que] {}, nunca está cansado.|Egal wie wenig er schläft, er ist nie müde.
+abrir|3|¿Prefieres que no {} el vino?|Ist es dir lieber, dass wir den Wein nicht öffnen?`,
     gerundio: `
 hacer|1|¿Qué {} [ahora mismo]?|Was machst du gerade?
 decir|1|No entiendo lo que {}.|Ich verstehe nicht, was du da gerade sagst.
@@ -383,7 +409,8 @@ quedarse|1|{} un rato más.|Bleib noch ein Weilchen.
 lavarse|1|{} las manos antes de comer.|Wasch dir vor dem Essen die Hände.
 acordarse|1|{} de comprar leche.|Denk daran, Milch zu kaufen.
 divertirse|5|¡{}, señores!|Amüsieren Sie sich, meine Herren!
-vestirse|1|{}, que nos vamos.|Zieh dich an, wir gehen los.`,
+vestirse|1|{}, que nos vamos.|Zieh dich an, wir gehen los.
+traer|1|{} un postre a mi casa, por favor.|Bring bitte einen Nachtisch zu mir mit.`,
     imperativoNeg: `
 ser|1|¡No {} tonto!|Sei nicht dumm!
 estar|1|No {} triste.|Sei nicht traurig.
@@ -416,7 +443,65 @@ levantarse|2|No {}, por favor, señor.|Stehen Sie bitte nicht auf.
 sentarse|1|No {} ahí, está mojado.|Setz dich nicht dahin, es ist nass.
 quedarse|4|No {} en la puerta, chicos.|Bleibt nicht in der Tür stehen, Leute.
 acostarse|1|No {} tan tarde.|Geh nicht so spät ins Bett.
-ponerse|1|No {} nervioso.|Werd nicht nervös.`,
+ponerse|1|No {} nervioso.|Werd nicht nervös.
+conducir|1|¡No {} tan rápido!|Fahr nicht so schnell!
+estar|4|¡No {} tristes, chicos!|Seid nicht traurig, Leute!
+tener|4|¡No {} miedo, niños!|Habt keine Angst, Kinder!`,
+    pluscuam: `
+hacer|2|Era una sorpresa: mi hermana lo {} todo en secreto.|Es war eine Überraschung: Meine Schwester hatte alles heimlich gemacht.
+empezar|2|[Cuando llegamos], la película [ya] {}.|Als wir ankamen, hatte der Film schon angefangen.
+comer|0|No tenía hambre porque [ya] {}.|Ich hatte keinen Hunger, weil ich schon gegessen hatte.
+ver|0|[Nunca antes] {} el mar.|Ich hatte noch nie zuvor das Meer gesehen.
+decir|1|Me {} que venías solo.|Du hattest mir gesagt, dass du allein kommst.
+irse|5|[Cuando llamé], mis padres [ya] {}.|Als ich anrief, waren meine Eltern schon weggegangen.
+escribir|3|Le {} una carta, pero nunca contestó.|Wir hatten ihm einen Brief geschrieben, aber er antwortete nie.
+perder|0|No pude entrar porque {} las llaves.|Ich konnte nicht hinein, weil ich die Schlüssel verloren hatte.
+levantarse|1|¿[Ya] {} cuando te llamé?|Warst du schon aufgestanden, als ich dich anrief?
+estar|4|¿Vosotros [ya] {} en Sevilla [antes]?|Wart ihr vorher schon einmal in Sevilla gewesen?`,
+    condPerf: `
+ser|0|Con Paula {} muy feliz.|Mit Paula wäre ich sehr glücklich gewesen.
+ir|0|{} a la fiesta [si Felipe me hubiera invitado].|Ich wäre auf die Party gegangen, wenn Felipe mich eingeladen hätte.
+vivir|4|Seguramente vosotros {} en el campo.|Sicherlich hättet ihr auf dem Land gewohnt.
+hacer|1|¿Tú qué {} en mi lugar?|Was hättest du an meiner Stelle getan?
+llegar|3|[Sin tu ayuda], no {} a tiempo.|Ohne deine Hilfe wären wir nicht rechtzeitig angekommen.
+comprar|0|Lo {}, pero era demasiado caro.|Ich hätte es gekauft, aber es war zu teuer.
+decir|2|Ana te {} la verdad.|Ana hätte dir die Wahrheit gesagt.
+quedarse|0|{} más tiempo, pero tenía que trabajar.|Ich wäre länger geblieben, aber ich musste arbeiten.
+poder|5|Ellos {} llamar, al menos.|Sie hätten wenigstens anrufen können.
+divertirse|1|{} mucho en la playa.|Du hättest am Strand viel Spaß gehabt.`,
+    subjPerf: `
+terminar|0|[Cuando] {} los exámenes, haré una fiesta.|Wenn ich die Prüfungen hinter mir habe, mache ich eine Party.
+decir|2|[Me ralla que] Luis no me {} la verdad.|Es nervt mich, dass Luis mir nicht die Wahrheit gesagt hat.
+llegar|5|[Espero que] mis padres {} bien.|Ich hoffe, dass meine Eltern gut angekommen sind.
+hacer|1|[No creo que] tú {} eso.|Ich glaube nicht, dass du das getan hast.
+venir|4|[Me alegro de que] {} todos.|Ich freue mich, dass ihr alle gekommen seid.
+perder|3|[Es una pena que] {} el partido.|Es ist schade, dass wir das Spiel verloren haben.
+ver|1|[Es imposible que] {} a mi hermano, está en Perú.|Es ist unmöglich, dass du meinen Bruder gesehen hast, er ist in Peru.
+irse|2|[Siento que] Marta {} tan pronto.|Es tut mir leid, dass Marta so früh gegangen ist.
+comer|4|[Cuando] {}, podéis jugar.|Wenn ihr gegessen habt, könnt ihr spielen.`,
+    subjImp: `
+tener|2|[Si] no {} novio, Clara se quedaría en Cancún.|Wenn sie keinen Freund hätte, würde Clara in Cancún bleiben.
+tener|0|[Si] {} más tiempo, aprendería otro idioma.|Wenn ich mehr Zeit hätte, würde ich noch eine Sprache lernen.
+ser|0|[Si] yo {} rico, viajaría por todo el mundo.|Wenn ich reich wäre, würde ich um die ganze Welt reisen.
+poder|3|[Si] {}, iríamos contigo.|Wenn wir könnten, würden wir mit dir gehen.
+saber|1|[Si] {} la verdad, no dirías eso.|Wenn du die Wahrheit wüsstest, würdest du das nicht sagen.
+hacer|2|[Si] {} buen tiempo, comeríamos fuera.|Wenn das Wetter gut wäre, würden wir draußen essen.
+estar|1|[Si] {} aquí, todo sería más fácil.|Wenn du hier wärst, wäre alles einfacher.
+vivir|4|[Si] {} más cerca, nos veríamos más.|Wenn ihr näher wohnen würdet, würden wir uns öfter sehen.
+venir|1|Quería [que] {} a mi fiesta.|Ich wollte, dass du zu meiner Party kommst.
+hablar|3|El profesor quería [que] {} más en clase.|Der Lehrer wollte, dass wir im Unterricht mehr sprechen.
+dormir|5|[Si] los niños {} más, no estarían tan cansados.|Wenn die Kinder mehr schlafen würden, wären sie nicht so müde.
+irse|1|[Si] {} ahora, llegarías a tiempo.|Wenn du jetzt gehen würdest, kämst du rechtzeitig an.`,
+    subjPluscuam: `
+ir|0|[Si] {} a tu fiesta temática, me habría disfrazado de ogro.|Wenn ich auf deine Mottoparty gegangen wäre, hätte ich mich als Oger verkleidet.
+saber|0|[Si] lo {}, te habría llamado.|Wenn ich es gewusst hätte, hätte ich dich angerufen.
+venir|1|[Si] {} ayer, habrías visto a Ana.|Wenn du gestern gekommen wärst, hättest du Ana gesehen.
+llegar|3|[Si] {} antes, habríamos cogido el tren.|Wenn wir früher angekommen wären, hätten wir den Zug bekommen.
+tener|5|[Si] {} dinero, mis padres habrían comprado la casa.|Wenn sie Geld gehabt hätten, hätten meine Eltern das Haus gekauft.
+decir|1|[Si] me lo {}, te habría ayudado.|Wenn du es mir gesagt hättest, hätte ich dir geholfen.
+hacer|2|[Si] {} mejor tiempo, habríamos ido a la playa.|Wenn das Wetter besser gewesen wäre, wären wir an den Strand gegangen.
+levantarse|0|[Si] {} antes, no habría perdido el autobús.|Wenn ich früher aufgestanden wäre, hätte ich den Bus nicht verpasst.
+comer|4|[Si] {} menos, no os dolería la barriga.|Wenn ihr weniger gegessen hättet, täte euch nicht der Bauch weh.`,
   };
 
   const LIST = [];
