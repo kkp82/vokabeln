@@ -26,18 +26,21 @@ holds more learned words than the app. If the cards are missing at start but bac
 the newest daily one instead of starting over. localStorage holds about 5 MB; when it is full, the oldest
 backups are dropped first.
 
-## Online backup (optional)
-Settings → "Online-Sicherung" saves the progress by itself to a private GitHub repository (`cloud.js`; what is
-saved: `cloudState` in `app.js`). Setup, also on a phone: create a private repository `vokabeln-sicherung`, create a
-fine-grained token that may only access this repository ("Contents: Read and write"), paste it in the app. Both
-links in the app are pre-filled. The token stays in the storage of the device; it is in no export, backup or upload.
-Public repositories are refused.
-- **When:** at start, on the home and result screens, when the app is put away and every few minutes, if anything changed.
-- **Never overwritten silently:** if the online copy was written by another device, or holds more answers or clearly
-  more words than this device, the app asks (`decide` in `cloud.js`). Every upload is a commit, so older states can
-  be fetched under "Ältere Stände".
-- **New device or lost storage:** connect with the same token (or a new one), then "Online-Stand holen".
-- Meant for one device at a time. Two devices are not merged; the app asks which state counts.
+## Sync between devices, also the online backup (optional)
+Settings → "Abgleich und Online-Sicherung" keeps the progress of several devices the same through a private GitHub
+repository (`cloud.js`; what is shared: `cloudState` in `app.js`). Setup: create a private repository
+`vokabeln-sicherung` and a fine-grained token that may only access this repository ("Contents: Read and write"), then
+paste the token on each device. Both links in the app are pre-filled. The token stays on the device; it is in no
+export, backup or upload. Public repositories are refused.
+- **When:** at start, when the app comes back to the front, under a minute after a change, after a round, and when
+  the app is put away. Studying never waits for it and works offline.
+- **How it merges** (`merge` in `cloud.js`): both sides are compared with their last common state. For a card reviewed on
+  both, the later review sets the schedule. Answers of one day add up. Deletions and edits carry over; a card deleted
+  here but changed there stays. Without a common state (new device, lost storage) both sides are united, so an empty
+  device never removes anything.
+- **Reset or restore on purpose** counts for all devices (`newEpoch` in `app.js`); what was learned elsewhere after that is kept.
+- **Older states:** every upload is a commit. "Ältere Stände" shows the last one of each day.
+- Sound, typing or flipping, direction and the AI key are per device.
 
 ## Review timing
 New words show up in the next session, then 1 → 3 → 7 → 14 → 30 → 60 → 120 days.
