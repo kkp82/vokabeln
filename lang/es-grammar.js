@@ -1,4 +1,4 @@
-// Grammar topics from Kai's Babbel lessons: a short rule, examples and gap sentences to practise.
+// Grammar topics from Kai's Babbel lessons and course handouts: a short rule, examples and gap sentences to practise.
 // Tasks, one per line: sentence with the [gap]|German|hint shown next to the gap|other correct answers, comma separated
 // Two or more words in the hint, separated by " / ", are the choice; typing the wrong one is a mistake, not a typo.
 // Progress is stored by topic id and line number (`gk` in app.js): add new tasks at the end, never in between.
@@ -25,6 +25,28 @@ Mientras la delantera avanzaba, la defensa se [compactaba].|Während die Stürme
 Ayer no [pude] dormir.|Gestern konnte ich nicht schlafen.|poder, yo
 Antes mi abuela [vivía] en el campo.|Früher wohnte meine Oma auf dem Land.|vivir
 Cuando llegué a casa, mi hermano [estaba] en la cocina.|Als ich nach Hause kam, war mein Bruder in der Küche.|estar`);
+
+  topic("meaning", "sabía oder supe? Verben mit zwei Bedeutungen", [
+    "Imperfecto = Zustand, Indefinido = Ereignis. Bei diesen Verben ändert sich dadurch die Übersetzung.",
+    "saber: sabía = wusste, supe = erfuhr. conocer: conocía = kannte, conocí = lernte kennen.",
+    "poder: podía = konnte (war in der Lage), pude = schaffte es, no pude = schaffte es nicht.",
+    "querer: quería = wollte, quise = versuchte, no quise = weigerte mich.",
+    "tener que: tenía que = sollte eigentlich (offen, ob es passiert ist), tuve que = musste und tat es.",
+  ], `
+Conocía a muchos españoles. A Luis lo conocí ayer.|Ich kannte viele Spanier. Luis habe ich gestern kennengelernt.
+No quería viajar, pero tuve que ir.|Ich wollte nicht verreisen, aber ich musste hin.`, `
+No [sabía] que eras de España.|Ich wusste nicht, dass du aus Spanien bist.|sabía / supe
+Ayer [supe] que Ana se casa.|Gestern habe ich erfahren, dass Ana heiratet.|sabía / supe
+[Conocí] a mi novia en una fiesta el año pasado.|Ich habe meine Freundin letztes Jahr auf einer Party kennengelernt.|conocía / conocí
+Cuando llegué a Madrid, ya [conocía] a mucha gente.|Als ich nach Madrid kam, kannte ich schon viele Leute.|conocía / conocí
+De niño no [podía] montar en bicicleta.|Als Kind konnte ich nicht Fahrrad fahren.|podía / pude
+Después de tres intentos, por fin [pude] abrir la puerta.|Nach drei Versuchen schaffte ich es endlich, die Tür zu öffnen.|podía / pude
+De pequeña siempre [quería] ser médica.|Als Kind wollte ich immer Ärztin werden.|quería / quise
+Le ofrecí ayuda, pero no [quiso] aceptarla.|Ich bot ihm Hilfe an, aber er weigerte sich, sie anzunehmen.|quería / quiso
+[Tenía que] llamar a mi familia, pero se me olvidó.|Ich sollte eigentlich meine Familie anrufen, habe es aber vergessen.|tenía que / tuve que
+Perdimos el tren y [tuvimos que] tomar un taxi.|Wir verpassten den Zug und mussten ein Taxi nehmen.|teníamos que / tuvimos que
+[Quise] abrir la ventana, pero no se movía.|Ich versuchte, das Fenster zu öffnen, aber es bewegte sich nicht.|quería / quise
+Había tanto ruido que no [pude] dormir en toda la noche.|Es war so laut, dass ich es die ganze Nacht nicht schaffte zu schlafen.|podía / pude`);
 
   topic("si", "Bedingungen mit si", [
     "Möglich: si + Presente, dann Presente oder Futuro.",
@@ -157,6 +179,50 @@ Aquella casa de allí es muy grande.|Das Haus dort drüben ist sehr groß.`, `
 [Aquellos] árboles de allí son castaños.|Die Bäume dort drüben sind Kastanien.|aquel
 ¿Qué es [ese] libro que tienes ahí?|Was ist das für ein Buch, das du da hast?|ese
 [Esta] semana tengo mucho trabajo.|Diese Woche habe ich viel Arbeit.|este`);
+
+  topic("relative", "Relativpronomen: que, quien, donde", [
+    "que: der, die, das. Für Personen und Dinge, mit und ohne Komma. Es darf nie wegfallen.",
+    "quien, Plural quienes: nur für Personen. Nach Präposition (con quien), nach ser oder nach Komma.",
+    "Bei Dingen nach con, de, en: que, oft mit Artikel. La pintura con (la) que pinto.",
+    "donde: wo, für Orte. Ohne Akzent.",
+    "Mit Komma ist es nur eine Zusatzinformation, ohne Komma sagt der Satz, wer oder was gemeint ist.",
+  ], `
+Los invitados que estaban cansados se fueron.|Die Gäste, die müde waren, gingen. (nur diese)
+Los invitados, que estaban cansados, se fueron.|Die Gäste gingen, sie waren müde. (alle)`, `
+El libro [que] terminé ayer es muy interesante.|Das Buch, das ich gestern ausgelesen habe, ist sehr interessant.|que / quien
+La mujer para [quien] trabajo es de Bogotá.|Die Frau, für die ich arbeite, ist aus Bogotá.|que / quien|la que,la cual
+Ella es [quien] me llamó ayer.|Sie ist diejenige, die mich gestern angerufen hat.|que / quien|la que
+Las personas [que] van a la fiesta son de muchos países.|Die Leute, die zur Party gehen, kommen aus vielen Ländern.|que / quienes
+Los amigos con [quienes] viajo viven en Boston.|Die Freunde, mit denen ich reise, wohnen in Boston.|que / quien / quienes|los que,los cuales
+Ese es el barrio [donde] vivo.|Das ist das Viertel, wo ich wohne.|que / donde|en el que,en que,en el cual
+Esta es la pintura con [que] pinto.|Das ist die Farbe, mit der ich male.|que / quien|la que,la cual
+Prefiero las fiestas [donde] hay música latina.|Mir sind Partys lieber, auf denen es lateinamerikanische Musik gibt.|que / donde|en las que,en que,en las cuales
+Mi hermana, [que] vive en Lima, viene mañana.|Meine Schwester, die in Lima wohnt, kommt morgen.|que / donde|quien,la cual
+El chico a [quien] quiero ver no está aquí.|Der Junge, den ich sehen will, ist nicht hier.|que / quien
+Me gusta la canción [que] estás escuchando.|Mir gefällt das Lied, das du gerade hörst.|que / quien
+¿Cómo se llama el restaurante [donde] cenamos ayer?|Wie heißt das Restaurant, in dem wir gestern zu Abend gegessen haben?|que / donde|en el que,en que,en el cual`);
+
+  topic("loque", "Relativpronomen: lo que, lo cual, cuyo", [
+    "lo que: was, das was. Lo que dijiste, es lo que me molesta, a lo que me refiero.",
+    "Nach Komma, auf den ganzen Satz bezogen (…, was mich freut): lo que oder, förmlicher, lo cual. Nur que geht hier nicht.",
+    "lo cual steht nie am Satzanfang und nie nach ser.",
+    "cuyo, cuya, cuyos, cuyas: dessen, deren. Richtet sich nach dem Wort dahinter. Eher schriftlich.",
+    "In Fragen nicht cuyo, sondern de quién: ¿De quién es?",
+  ], `
+Lo que dijiste no es cierto.|Was du gesagt hast, stimmt nicht.
+Es un escritor cuyas novelas son famosas.|Er ist ein Schriftsteller, dessen Romane berühmt sind.`, `
+[Lo que] más me gustó fue la música.|Was mir am besten gefiel, war die Musik.|lo que / lo cual
+Tu actitud es [lo que] me molesta.|Deine Haltung ist das, was mich stört.|lo que / lo cual
+Marta llegó tarde, [lo cual] me sorprendió mucho.|Marta kam zu spät, was mich sehr überraschte.|que / lo cual|lo que
+El autor [cuyos] libros leo vive en México.|Der Autor, dessen Bücher ich lese, wohnt in Mexiko.|cuyo / cuya / cuyos / cuyas
+La vecina [cuya] hija estudia conmigo es médica.|Die Nachbarin, deren Tochter mit mir studiert, ist Ärztin.|cuyo / cuya / cuyos / cuyas
+Esto es a [lo que] me refiero.|Das ist es, worauf ich mich beziehe.|lo que / lo cual
+¿De [quién] es este libro?|Wem gehört dieses Buch?|quien / quién
+Es una ciudad [cuyas] playas son famosas.|Es ist eine Stadt, deren Strände berühmt sind.|cuyo / cuya / cuyos / cuyas
+Bajaron la música, [lo que] alegró a los vecinos.|Sie machten die Musik leiser, was die Nachbarn freute.|que / lo que|lo cual
+La novela, [cuyo] autor es colombiano, es muy larga.|Der Roman, dessen Autor Kolumbianer ist, ist sehr lang.|cuyo / cuya / cuyos / cuyas
+No creo [lo que] dicen.|Ich glaube nicht, was sie sagen.|que / lo que
+No sé de [quién] es esa chaqueta.|Ich weiß nicht, wem die Jacke da gehört.|quien / quién`);
 
   topic("compare", "Vergleichen: más, menos, tan, tanto", [
     "más … que und menos … que: mehr und weniger als.",
