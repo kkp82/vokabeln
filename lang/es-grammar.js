@@ -1,5 +1,6 @@
 // Grammar topics from Kai's Babbel lessons and course handouts: a short rule, examples and gap sentences to practise.
 // Tasks, one per line: sentence with the [gap]|German|hint shown next to the gap|other correct answers, comma separated
+// The hint may be empty where it would give the answer away ("llevar oder traer?").
 // Two or more words in the hint, separated by " / ", are the choice; typing the wrong one is a mistake, not a typo.
 // Progress is stored by topic id and line number (`gk` in app.js): add new tasks at the end, never in between.
 (function () {
@@ -140,13 +141,13 @@ Tenemos que acabar [con] este problema.|Wir müssen mit diesem Problem Schluss m
   ], `
 Nos van a traer la comida a casa.|Sie werden uns das Essen nach Hause bringen.
 ¿Llevo algo de comida? – No, trae solo algo de beber.|Soll ich etwas zu essen mitbringen? – Nein, bring nur etwas zu trinken mit.`, `
-Estoy en casa. ¿Me puedes [traer] un vaso de agua?|Ich bin zu Hause. Kannst du mir ein Glas Wasser bringen?|llevar / traer
-Voy a [llevar] a los niños al colegio.|Ich bringe die Kinder zur Schule.|llevar / traer
-Voy a tu fiesta. ¿[Llevo] algo de comida?|Ich komme zu deiner Party. Soll ich etwas zu essen mitbringen?|llevo / traigo
-Ven a mi casa y [trae] algo de beber.|Komm zu mir und bring etwas zu trinken mit.|lleva / trae
-Camarero, ¿nos [trae] la cuenta, por favor?|Herr Ober, bringen Sie uns bitte die Rechnung?|lleva / trae
-[Llévate] el paraguas, va a llover.|Nimm den Regenschirm mit, es wird regnen.|llevarse, tú
-Yo [traigo] pan para todos, ¡aquí está!|Ich bringe Brot für alle mit, hier ist es!|traer, yo`);
+Estoy en casa. ¿Me puedes [traer] un vaso de agua?|Ich bin zu Hause. Kannst du mir ein Glas Wasser bringen?|
+Voy a [llevar] a los niños al colegio.|Ich bringe die Kinder zur Schule.|
+Voy a tu fiesta. ¿[Llevo] algo de comida?|Ich komme zu deiner Party. Soll ich etwas zu essen mitbringen?|
+Ven a mi casa y [trae] algo de beber.|Komm zu mir und bring etwas zu trinken mit.||tráete
+Camarero, ¿nos [trae] la cuenta, por favor?|Herr Ober, bringen Sie uns bitte die Rechnung?||puede traer
+[Llévate] el paraguas, va a llover.|Nimm den Regenschirm mit, es wird regnen.||lleva
+Yo [traigo] pan para todos, ¡aquí está!|Ich bringe Brot für alle mit, hier ist es!|`);
 
   topic("porpara", "por oder para?", [
     "para: Ziel, Zweck, Empfänger, Frist. Es para ti. Trabajo para vivir.",

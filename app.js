@@ -1674,7 +1674,7 @@
       <div class="flash" style="min-height:200px;flex:0 0 auto;padding:28px 22px">
         <span class="gapline" lang="${L.target.code}">${esc(before)}${r ? `<b class="filled">${esc(word)}</b>` : `<span class="gap" role="img" aria-label="${T.gap}">&nbsp;</span>`}${esc(after)}</span>
         <span class="small" style="font-size:15px">${esc(task.de)}</span>
-        <div class="chips" style="justify-content:center">${tag("m", task.hint)}</div></div>
+        ${task.hint ? `<div class="chips" style="justify-content:center">${tag("m", task.hint)}</div>` : ""}</div>
       ${bottom}`;
     document.getElementById("gquit").onclick = () => { gs = gs.topic ? { topic: gs.topic } : null; renderGrammar(); window.scrollTo(0, 0); };
     if (r) {
