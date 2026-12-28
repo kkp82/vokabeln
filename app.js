@@ -39,6 +39,13 @@
       ai: "KI-Prüfung (optional)", apiKey: "Anthropic-API-Schlüssel", apiKeyHelp: "Bleibt nur auf diesem Gerät. Ohne Schlüssel funktioniert alles außer der KI-Prüfung.",
       model: "Modell", data: "Deine Daten", exportBtn: "Exportieren", importBtn: "Importieren", imported: (n) => `${n} Karten importiert.`, importBad: "Diese Datei konnte nicht gelesen werden.",
       resetAll: "Fortschritt löschen", undo: "Rückgängig", resetDone: "Fortschritt gelöscht", resetUndone: "Fortschritt wiederhergestellt", backups: "Sicherungen", backupsHint: "Die App sichert deinen Lernstand automatisch einmal am Tag und vor jedem Löschen, Importieren oder Wiederherstellen. Gespeichert auf diesem Gerät. Löscht das Gerät die Daten der App, sind auch diese Sicherungen weg. Davor schützt nur eine Datei außerhalb der App.", storeFail: "Dein Lernstand lässt sich gerade nicht lesen. Er wurde nicht verändert. Bitte lade die App neu. Hilft das nicht, starte das Gerät neu.", reload: "Neu laden", saveFail: "Dein Lernstand konnte nicht gespeichert werden. Vielleicht ist der Speicher voll. Bitte sichere ihn in den Einstellungen als Datei.", recovered: (d) => `Dein Lernstand fehlte. Er wurde aus der Sicherung vom ${d} wiederhergestellt.`, fileTitle: "Sicherung als Datei", fileWhy: (n) => `Dein Lernstand (${n} Wörter) liegt nur in dieser App. Sichere ihn einmal pro Woche als Datei, zum Beispiel in „Dateien“ oder iCloud.`, fileSave: "Datei sichern", fileLater: "Später", fileLast: (d) => `Zuletzt als Datei gesichert: ${d}`, fileNever: "Noch nie als Datei gesichert.", backupNow: "Jetzt sichern", backupSaved: "Gesichert", restore: "Wiederherstellen", noBackups: "Noch keine Sicherung.", confirmRestore: (d) => `Lernstand vom ${d} wiederherstellen? Der jetzige Stand wird vorher gesichert.`, restored: "Lernstand wiederhergestellt", bkLearned: (n) => `${n} Wörter gelernt`, bkWhy: { daily: "täglich", reset: "vor dem Löschen", import: "vor dem Import", restore: "vor dem Wiederherstellen", manual: "von Hand" }, confirmReset: "Wirklich allen Lernfortschritt löschen? Eigene Wörter bleiben erhalten.",
+      cloud: "Abgleich und Online-Sicherung", cloudWhy: "Hält deinen Lernstand auf iPhone und iPad gleich und sichert ihn zugleich online: in einem privaten Ordner in deinem GitHub-Konto, einem sogenannten Repository. Für andere ist er nicht sichtbar. Richte es auf jedem Gerät einmal ein, mit demselben Ordner und Schlüssel.",
+      cloudStep1: "1. Privaten Ordner anlegen", cloudStep1Why: "Einmalig. Die Seite ist schon ausgefüllt, tippe unten auf „Create repository“. Auf dem zweiten Gerät überspringst du das.", cloudStep2: "2. Schlüssel erstellen", cloudStep2Why: (r) => `Wähle bei „Repository access“ die Option „Only select repositories“ und dort nur „${r}“. Tippe dann auf „Generate token“ und kopiere den Schlüssel. Bewahre ihn in der App „Passwörter“ auf, dann kannst du ihn auf dem zweiten Gerät einfach einfügen.`,
+      cloudKey: "3. Schlüssel einfügen", cloudRepo: "Ordner (Konto/Name)", cloudConnect: "Verbinden", cloudBusy: "Einen Moment …", cloudBad: "Bitte Ordner und Schlüssel eintragen.",
+      cloudOk: (d, n) => `Zuletzt abgeglichen: ${d}, ${n} Wörter gelernt.`, cloudEmpty: "Verbunden. Abgeglichen wird, sobald du etwas gelernt hast.", cloudNow: "Jetzt abgleichen", cloudOff: "Trennen", cloudOffAsk: "Abgleich auf diesem Gerät trennen? Was online liegt, bleibt dort.",
+      cloudAll: "Das gilt dann auch für deine anderen Geräte.", cloudGot: (n) => `Abgeglichen: ${n} Wörter gelernt`, cloudRuns: "Abgleich läuft …", cloudDone: "Abgeglichen ✓", cloudAway: "Kein Abgleich möglich, du kannst trotzdem lernen",
+      cloudOld: "Ältere Stände", cloudNone: "Noch keine älteren Stände.", cloudOldAsk: (d, n) => `Online-Stand vom ${d} (${n} Wörter) holen? Der jetzige Stand wird vorher gesichert.`, cloudFail: "Der Abgleich klappt gerade nicht", cloudLast: (d) => `Zuletzt abgeglichen: ${d}.`, cloudHint: "Lernst du schon auf einem anderen Gerät? Abgleich einrichten",
+      cloudErr: { offline: "Keine Verbindung zu GitHub. Die App versucht es später wieder.", later: "GitHub antwortet gerade nicht richtig. Die App versucht es später wieder.", conflict: "Der Online-Stand hat sich gerade geändert. Die App versucht es später wieder.", key: "Der Schlüssel ist ungültig oder abgelaufen. Trenne die Verbindung in den Einstellungen und erstelle einen neuen.", rights: "Der Schlüssel darf dort nicht schreiben. Er braucht bei „Contents“ das Recht „Read and write“.", repo: "Der Ordner wurde nicht gefunden, oder der Schlüssel gilt nicht für ihn.", public: "Dieser Ordner ist öffentlich. Dort wird nichts gespeichert. Stelle ihn auf GitHub auf „Private“ um.", broken: "Der Online-Stand lässt sich nicht lesen. Er wird nicht überschrieben.", update: "Auf dem anderen Gerät läuft eine neuere Version der App. Schließ die App hier ganz und öffne sie wieder.", store: "Der Lernstand konnte auf diesem Gerät nicht gespeichert werden." },
       install: "Als App installieren: Im Browser-Menü „Zum Startbildschirm“ oder „App installieren“ wählen.",
       offline: "Funktioniert auch offline.", practiceDone: "Übung beendet.", aiFail: "KI-Prüfung fehlgeschlagen: ",
       examples: "Beispiel", plural: "Plural",
@@ -87,6 +94,13 @@
       ai: "AI check (optional)", apiKey: "Anthropic API key", apiKeyHelp: "Stays on this device only. Everything except the AI check works without it.",
       model: "Model", data: "Your data", exportBtn: "Export", importBtn: "Import", imported: (n) => `${n} cards imported.`, importBad: "That file could not be read.",
       resetAll: "Reset progress", undo: "Undo", resetDone: "Progress reset", resetUndone: "Progress restored", backups: "Backups", backupsHint: "The app backs up your progress automatically once a day and before every reset, import or restore. Stored on this device. If the device deletes the app's data, these backups are gone too. Only a file outside the app protects against that.", storeFail: "Your progress can't be read right now. It has not been changed. Please reload the app. If that does not help, restart the device.", reload: "Reload", saveFail: "Your progress could not be saved. The storage may be full. Please save it as a file in Settings.", recovered: (d) => `Your progress was missing. It was restored from the backup of ${d}.`, fileTitle: "Backup as a file", fileWhy: (n) => `Your progress (${n} words) is only stored in this app. Save it as a file once a week, for example in Files or iCloud.`, fileSave: "Save file", fileLater: "Later", fileLast: (d) => `Last saved as a file: ${d}`, fileNever: "Never saved as a file.", backupNow: "Back up now", backupSaved: "Backed up", restore: "Restore", noBackups: "No backup yet.", confirmRestore: (d) => `Restore progress from ${d}? Your current progress is backed up first.`, restored: "Progress restored", bkLearned: (n) => `${n} words learned`, bkWhy: { daily: "daily", reset: "before reset", import: "before import", restore: "before restore", manual: "manual" }, confirmReset: "Really reset all learning progress? Your own words are kept.",
+      cloud: "Sync and online backup", cloudWhy: "Keeps your progress the same on all your devices and backs it up online, in a private folder in your GitHub account called a repository. Others cannot see it. Set it up once on each device, with the same folder and key.",
+      cloudStep1: "1. Create a private folder", cloudStep1Why: "Once only. The page is already filled in, tap “Create repository” at the bottom. Skip this on your second device.", cloudStep2: "2. Create a key", cloudStep2Why: (r) => `Under “Repository access” choose “Only select repositories” and pick only “${r}”. Then tap “Generate token” and copy the key. Keep it in your password app, so you can paste it on your second device.`,
+      cloudKey: "3. Paste the key", cloudRepo: "Folder (account/name)", cloudConnect: "Connect", cloudBusy: "One moment …", cloudBad: "Please enter the folder and the key.",
+      cloudOk: (d, n) => `Last sync: ${d}, ${n} words learned.`, cloudEmpty: "Connected. The first sync happens once you have learned something.", cloudNow: "Sync now", cloudOff: "Disconnect", cloudOffAsk: "Disconnect this device? What is online stays there.",
+      cloudAll: "This then applies to your other devices too.", cloudGot: (n) => `Synced: ${n} words learned`, cloudRuns: "Syncing …", cloudDone: "Synced ✓", cloudAway: "Can't sync now, you can study anyway",
+      cloudOld: "Older versions", cloudNone: "No older versions yet.", cloudOldAsk: (d, n) => `Get the online progress from ${d} (${n} words)? Your current progress is backed up first.`, cloudFail: "Syncing is not working", cloudLast: (d) => `Last sync: ${d}.`, cloudHint: "Already learning on another device? Set up sync",
+      cloudErr: { offline: "No connection to GitHub. The app will try again later.", later: "GitHub is not responding properly. The app will try again later.", conflict: "The online progress just changed. The app will try again later.", key: "The key is invalid or has expired. Disconnect in Settings and create a new one.", rights: "The key may not write there. It needs “Read and write” for “Contents”.", repo: "The folder was not found, or the key is not valid for it.", public: "This folder is public. Nothing is saved there. Set it to “Private” on GitHub.", broken: "The online progress can't be read. It will not be overwritten.", update: "Your other device has a newer version of the app. Close the app here completely and open it again.", store: "The progress could not be saved on this device." },
       install: "Install as an app: choose “Add to Home Screen” or “Install app” in your browser menu.",
       offline: "Works offline too.", practiceDone: "Practice finished.", aiFail: "AI check failed: ",
       examples: "Example", plural: "Plural",
@@ -113,9 +127,10 @@
   S = { vMode: "sent", vRefl: true, ...S }; // verb trainer: gap sentences or single forms, with reflexive verbs
   // Verb forms added later are switched on once; after that your own choice counts.
   if (!S.vNewForms) { S.vNewForms = 1; S.vTenses = [...new Set([...S.vTenses, "gerundio", "imperativo", "imperativoNeg"])]; try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch { /* full: saved with the next change */ } }
-  const saveSettings = () => write(SKEY, S);
+  const saveSettings = () => { touchCloud(); return write(SKEY, S); };
 
   let L, T, cards, log, recoveredFrom = 0;
+  let base = {}; // what this device last had in common with the online copy (cloud.js)
   const ck = () => `vocab:${L.id}:cards`;
   const lk = () => `vocab:${L.id}:log`;
   // Ids of listed words contain the Spanish and the German text ("t:freq2:loco / loca|verrückt").
@@ -130,7 +145,7 @@
     document.title = L.title;
     // Cards missing or unreadable although there are backups: the storage lost them. Never start over
     // silently in that case, take the newest backup (below, once the listed words are in place).
-    cards = data.cards; log = data.log || {};
+    cards = data.cards; log = data.log || {}; base = (Array.isArray(cards) && data.base) || {};
     // Daily and manual backups first: the others hold the state from before a reset, import or restore.
     const all = getBackups(), lost = !Array.isArray(cards) && (all.find((b) => b.why === "daily" || b.why === "manual") || all[0]);
     if (!Array.isArray(cards)) cards = [];
@@ -183,7 +198,6 @@
       if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
-    const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
     const mineBare = new Set(cards.filter((c) => c.src === "user").map((c) => bareT(c.t)));
     (L.topics || []).forEach((tp) => tp.words.forEach((d, i) => {
       const id = "t:" + tp.id + ":" + d.t + "|" + d.n;
@@ -220,6 +234,7 @@
     startDayGoals();
     startGoalYear();
   }
+  const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
   // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
   // Counts that day as studied so the streak goes on. Only where exactly this happened: every day from
   // 19 to 25 Dec has reviews, the 26th has none, and there was a restore. The real numbers are unknown, so it is one card.
@@ -267,7 +282,7 @@
   }
   const prefs = () => ({ decks: S.decks, newPerDay: S.newPerDay, verbGoal: S.verbGoal });
   // Saves what changed. Resolves to false (with a message) if that did not work, never rejects.
-  const persist = () => Store.save();
+  const persist = () => { touchCloud(); return Store.save(); };
 
   // Cards and log in IndexedDB. Every save writes only the cards that changed, in one transaction: it is
   // stored completely or not at all. Until December 2026 they were two large texts in localStorage; start()
@@ -314,20 +329,21 @@
       });
     }
     async function readAll() {
-      let rows, moved, logText, prefsText;
+      let rows, moved, logText, prefsText, baseText;
       await tx("readonly", (c, m) => {
         c.getAll(range()).onsuccess = (e) => { rows = e.target.result; };
         m.get(lang + ":moved").onsuccess = (e) => { moved = e.target.result; };
         m.get(lang + ":log").onsuccess = (e) => { logText = e.target.result; };
         m.get(lang + ":prefs").onsuccess = (e) => { prefsText = e.target.result; };
+        m.get(lang + ":base").onsuccess = (e) => { baseText = e.target.result; };
       });
       rows.sort((a, b) => a.i - b.i); // the order they were added in
-      return { rows, moved, logText, prefsText };
+      return { rows, moved, logText, prefsText, baseText };
     }
-    function remember({ rows, logText, prefsText }) {
+    function remember({ rows, logText, prefsText, baseText }) {
       saved = new Map(rows.map((r) => [r.c.id, { text: JSON.stringify(r.c), i: r.i }]));
       next = rows.length ? rows[rows.length - 1].i + 1 : 0;
-      savedMeta = { log: logText, prefs: prefsText };
+      savedMeta = { log: logText, prefs: prefsText, base: baseText };
     }
 
     // Returns { cards, log, prefs, move }. cards is null if there are none or they got lost.
@@ -341,14 +357,14 @@
         // Never go back to the old texts once they are outdated: that would look like lost progress.
         if (marker) throw e;
         mode = "local";
-        return { cards: readOld("cards"), log: readOld("log") };
+        return { cards: readOld("cards"), log: readOld("log"), base: readOld("base") };
       }
       mode = "db";
       if (d.moved && d.rows.length) {
         remember(d);
         if (!marker) setMarker();
         else if (Date.now() - marker.at > KEEP_OLD) for (const k of ["cards", "log"]) localStorage.removeItem(oldKey(k));
-        return { cards: d.rows.map((r) => r.c), log: d.logText && JSON.parse(d.logText), prefs: d.prefsText && JSON.parse(d.prefsText) };
+        return { cards: d.rows.map((r) => r.c), log: d.logText && JSON.parse(d.logText), prefs: d.prefsText && JSON.parse(d.prefsText), base: d.baseText && JSON.parse(d.baseText) };
       }
       // Not moved yet (or interrupted on the way): the old texts count. If the cards were already moved and
       // are gone, the old texts only count when no backup is newer.
@@ -364,7 +380,7 @@
         await tx("readwrite", (c, m) => {
           m.delete(lang + ":moved"); c.delete(range());
           texts.forEach((t, i) => { const card = JSON.parse(t); c.put({ i, c: card }, [lang, card.id]); });
-          m.put(logText, lang + ":log"); m.put(prefsText, lang + ":prefs");
+          m.put(logText, lang + ":log"); m.put(prefsText, lang + ":prefs"); m.delete(lang + ":base");
         });
         const d = await readAll();
         if (d.rows.length !== texts.length || d.logText !== logText || d.rows.some((r, i) => JSON.stringify(r.c) !== texts[i])) throw new Error("copy differs");
@@ -379,7 +395,7 @@
     })());
 
     function save(again = false) {
-      if (mode === "local") { const ok = write(ck(), cards); return Promise.resolve(write(lk(), log) && ok); }
+      if (mode === "local") { const ok = write(ck(), cards); return Promise.resolve(write(lk(), log) && write(oldKey("base"), base) && ok); }
       const puts = [], gone = [], now = new Set(), before = new Map(), metaBefore = { ...savedMeta }, mine = lang;
       for (const c of cards) {
         now.add(c.id);
@@ -390,7 +406,7 @@
       }
       for (const [id, old] of saved) if (!now.has(id)) { gone.push(id); before.set(id, old.i); }
       gone.forEach((id) => saved.delete(id));
-      const meta = Object.entries({ log: JSON.stringify(log), prefs: JSON.stringify(prefs()) }).filter(([k, v]) => savedMeta[k] !== v);
+      const meta = Object.entries({ log: JSON.stringify(log), prefs: JSON.stringify(prefs()), base: JSON.stringify(base) }).filter(([k, v]) => savedMeta[k] !== v);
       if (!puts.length && !gone.length && !meta.length) return Promise.resolve(true);
       Object.assign(savedMeta, Object.fromEntries(meta));
       return track(tx("readwrite", (c, m) => {
@@ -444,7 +460,7 @@
     const last = getBackups().find((x) => x.why === "daily");
     if (!last || Date.now() - last.at > 20 * 3600 * 1000) makeBackup("daily");
   }
-  const restoreBackup = (b) => { applyBackup(b); return persist(); };
+  const restoreBackup = (b) => { applyBackup(b); newEpoch(); return persist(); };
   function applyBackup(b) {
     // Backups may be older than a rewording of the cards, so fall back to the key without the German text.
     const byId = new Map(b.cards.map((c) => [c.id, c])), byKey = new Map(b.cards.map((c) => [cardKey(c.id), c]));
@@ -464,7 +480,7 @@
   const FILE_EVERY = 7 * SRS.DAY, FILE_LATER = 2 * SRS.DAY, FILE_MIN = 20;
   const learnedCount = (list = cards) => list.filter((c) => (c.step ?? -1) >= 0 && !c.hidden).length;
   const fileSavedAt = () => (S.fileSaved || {})[L.id] || 0;
-  const fileDue = () => learnedCount() >= FILE_MIN && Date.now() - fileSavedAt() > FILE_EVERY && Date.now() > (S.fileLater || 0);
+  const fileDue = () => !cloudGood() && learnedCount() >= FILE_MIN && Date.now() - fileSavedAt() > FILE_EVERY && Date.now() > (S.fileLater || 0);
   // Resolves to true once the file was handed over. Call it inside a tap, the share sheet needs that.
   async function saveFile() {
     const data = { app: "vocab", version: 1, lang: L.id, exported: new Date().toISOString(), decks: S.decks, cards, log };
@@ -482,6 +498,156 @@
     S.fileSaved = { ...S.fileSaved, [L.id]: Date.now() }; saveSettings();
     return true;
   }
+  // ---------- sync between devices, also the online backup ----------
+  // Talks to GitHub and merges in cloud.js. The key stays in localStorage on this device: it is in no export and
+  // no backup.
+  const CLOUDKEY = "vocab:cloud", CLOUD_REPO = "vokabeln-sicherung", CLOUD_WAIT = 45000, CLOUD_GAP = 20000, CLOUD_QUIET = 3 * SRS.DAY;
+  // Settings that are the same on all devices. Never add the API key here. Sound, typing or flipping and the
+  // direction are up to each device.
+  const SHARED = ["decks", "vTenses", "vVos", "newPerDay", "verbGoal", "region", "newMix", "gapDaily", "vMode", "vRefl", "goalYear"];
+  const Cloud = CLOUD.create({
+    read() { try { return JSON.parse(localStorage.getItem(CLOUDKEY)); } catch { return null; } },
+    write(cfg) { if (cfg) write(CLOUDKEY, cfg); else localStorage.removeItem(CLOUDKEY); },
+    lang: () => L.id,
+    payload: cloudState,
+    base: () => base,
+    setBase(patch) { base = { ...base, ...patch }; return Store.save(); },
+    align: alignCards,
+    apply: applyCloud,
+    changed: () => showCloud(),
+  });
+  // Reset or restored on purpose: this state counts on the other devices too, instead of being merged with theirs.
+  function newEpoch() { if (base.sha) base = { ...base, epoch: Date.now() }; }
+  // Every card that differs in any way from the supplied word lists, in full; the rest comes with the app.
+  function cloudState() {
+    const listed = new Map(), add = (id, d, tags) => listed.set(id, [d.t, d.n, d.pos || "", d.g || "", d.note || "", d.ex || "", d.exN || "", tags].join("\n"));
+    L.deck.forEach((d) => add("d:" + d.t + "|" + d.n, d, ""));
+    (L.topics || []).forEach((tp) => tp.words.forEach((d) => add("t:" + tp.id + ":" + d.t + "|" + d.n, d, tp.id)));
+    const plain = new Set(["id", "src", "deck", "order", "tags", "t", "n", "pos", "g", "note", "ex", "exN", "step", "due", "created"]);
+    const untouched = (c) => c.src === "deck" && (c.step ?? -1) < 0 && !Object.entries(c).some(([k, v]) => !plain.has(k) && (Array.isArray(v) ? v.length : v)) &&
+      listed.get(c.id) === [c.t, c.n, c.pos || "", c.g || "", c.note || "", c.ex || "", c.exN || "", (c.tags || []).join()].join("\n");
+    return { app: "vocab", version: 1, lang: L.id, cards: cards.filter((c) => !untouched(c)), log, settings: Object.fromEntries(SHARED.map((k) => [k, S[k]])), verbs: verbStats(), epoch: base.epoch || 0 };
+  }
+  // Cards from a device with an older or newer word list: matched without the German text, but only if the id is
+  // really unknown here. They get the id and the text they have on this device.
+  function alignCards(state) {
+    const here = new Set(cards.map((c) => c.id)), there = new Set(state.cards.map((c) => c.id));
+    const free = new Map(cards.filter((c) => !there.has(c.id) && c.id.includes("|")).map((c) => [cardKey(c.id), c]));
+    return { ...state, cards: state.cards.map((s) => {
+      const c = !here.has(s.id) && s.id.includes("|") && free.get(cardKey(s.id));
+      return c ? { ...s, id: c.id, ...(s.exMine ? {} : { t: c.t, n: c.n, pos: c.pos, g: c.g, note: c.note, ex: c.ex, exN: c.exN }) } : s;
+    }) };
+  }
+  // Makes this device hold exactly the given state. Cards are changed in place, a running round keeps using them.
+  function applyCloud(state, patch) {
+    if (S.lang !== L.id) return Promise.resolve(false); // the language is being switched right now
+    const learned = learnedCount(), next = new Map(state.cards.map((c) => [c.id, c])), touched = new Set(cloudState().cards.map((c) => c.id));
+    const fill = (c, s) => { for (const k of Object.keys(c)) if (!(k in s)) delete c[k]; Object.assign(c, JSON.parse(JSON.stringify(s))); };
+    cards = cards.filter((c) => {
+      const s = next.get(c.id);
+      if (s) { next.delete(c.id); if (!CLOUD.same(s, c)) fill(c, s); return true; }
+      if (c.src === "user") return false; // deleted on another device
+      if (touched.has(c.id)) { for (const k of [...PROG, "hidden"]) delete c[k]; c.step = -1; c.due = null; }
+      return true;
+    });
+    for (const s of next.values()) cards.push(JSON.parse(JSON.stringify(s)));
+    // Theme words that are among your own words are not learned twice (as in load()).
+    const mine = new Set(cards.filter((c) => c.src === "user" && !c.hidden).map((c) => bareT(c.t))), came = new Set(state.cards.map((c) => c.id));
+    cards = cards.filter((c) => !(c.deck && !came.has(c.id) && mine.has(bareT(c.t))));
+    log = JSON.parse(JSON.stringify(state.log || {}));
+    if (state.settings) { for (const k of SHARED) if (state.settings[k] !== undefined) S[k] = state.settings[k]; write(SKEY, S); }
+    write(vk(), state.verbs || {});
+    stampFirst(); dedupe();
+    base = { ...base, ...patch, epoch: state.epoch || 0 };
+    // Words already done on the other device are not asked again in the round that is open here.
+    if (sess && !sess.practice) {
+      const left = sess.queue.filter((id, i) => { const c = cardById(id); return !i || sess.requeued[id] || (c && !c.hidden && !c.arch && ((c.step ?? -1) < 0 || SRS.isDue(c))); });
+      sess.total -= sess.queue.length - left.length; sess.queue = left;
+    }
+    const saved = Store.save();
+    if (learnedCount() !== learned) toast(T.cloudGot(learnedCount()));
+    if (view === "home" || view === "topics" || (view === "stats" && !document.getElementById("sheet"))) render();
+    return saved;
+  }
+  // When to sync: at start and whenever the app comes back to the front (the other device may have been used), soon
+  // after a change, at the end of a round, and when the app is put away.
+  let cloudAt = 0, cloudDirty = false, cloudTimer = 0;
+  async function syncCloud() {
+    if (!L || !cards || !Cloud.on) return;
+    clearTimeout(cloudTimer); cloudTimer = 0; cloudAt = Date.now(); cloudDirty = false;
+    const r = await Cloud.sync();
+    if (r.code === "error") cloudDirty = true; // tried again with the next occasion
+    return r;
+  }
+  // Several changes shortly after each other go up together.
+  function touchCloud() {
+    if (!L || cloudTimer) return;
+    cloudDirty = true; cloudTimer = setTimeout(syncCloud, CLOUD_WAIT);
+  }
+  const checkCloud = () => { if (!document.hidden && Date.now() - cloudAt > CLOUD_GAP) syncCloud(); };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkCloud(); else if (cloudDirty) syncCloud(); });
+  window.addEventListener("pageshow", checkCloud);
+  window.addEventListener("online", checkCloud);
+  const cloudGood = () => Cloud.on && ["ok", ""].includes(Cloud.state.code);
+  // On the home screen: one line, or a box if the connection is broken or there was no sync for days.
+  function cloudBox() {
+    const s = Cloud.state;
+    if (!Cloud.on) return learnedCount() ? "" : `<button class="btn small" data-go="settings">${T.cloudHint}</button>`;
+    if (s.code === "error" && (!["offline", "later", "conflict"].includes(s.why) || Date.now() - s.last > CLOUD_QUIET))
+      return `<section class="panel" role="status"><b>${T.cloudFail}</b><div class="small">${T.cloudErr[s.why]}${s.last ? " " + T.cloudLast(esc(fmtWhen(s.last))) : ""}</div><button class="btn small" data-go="settings">${T.settings}</button></section>`;
+    return `<div class="small" role="status" style="text-align:center">${s.code === "error" ? T.cloudAway : s.code ? T.cloudDone : T.cloudRuns}</div>`;
+  }
+  function cloudPanel() {
+    const s = Cloud.state, owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
+    const link = (href, text) => `<a class="btn small linkbtn" href="${href}" target="_blank" rel="noopener">${text}</a>`;
+    if (!Cloud.on) return `<b>${T.cloud}</b><div class="small">${T.cloudWhy}</div>
+      ${link(`https://github.com/new?name=${CLOUD_REPO}&visibility=private`, T.cloudStep1)}<div class="small">${T.cloudStep1Why}</div>
+      ${link(`https://github.com/settings/personal-access-tokens/new?name=${CLOUD_REPO}&expires_in=none&contents=write`, T.cloudStep2)}<div class="small">${T.cloudStep2Why(CLOUD_REPO)}</div>
+      <div class="field"><label for="ckey">${T.cloudKey}</label><input id="ckey" class="input soft" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+      <div class="field"><label for="crepo">${T.cloudRepo}</label><input id="crepo" class="input soft" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(owner && owner + "/" + CLOUD_REPO)}"></div>
+      <button class="btn small primary" data-cloud="connect">${T.cloudConnect}</button>`;
+    const text = { ok: () => T.cloudOk(esc(fmtWhen(s.at)), s.learned), empty: () => T.cloudEmpty, error: () => T.cloudErr[s.why] + (s.last ? " " + T.cloudLast(esc(fmtWhen(s.last))) : "") }[s.code];
+    return `<b>${T.cloud}</b><div class="small" role="status">${text ? text() : T.cloudBusy}</div>
+      <div class="row"><button class="btn small grow" data-cloud="now">${T.cloudNow}</button><button class="btn small grow" data-cloud="old">${T.cloudOld}</button></div>
+      <div class="list" id="cold" hidden></div>
+      <button class="btn small" data-cloud="off">${T.cloudOff}</button>`;
+  }
+  // Redraws only its own part, so a running round or an open field is never disturbed.
+  function showCloud() {
+    const box = document.getElementById("cloud"); if (!box) return;
+    box.innerHTML = view === "home" ? cloudBox() : cloudPanel();
+  }
+  $app.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-cloud]"); if (!b) return;
+    const busy = () => { b.disabled = true; b.textContent = T.cloudBusy; };
+    const act = b.dataset.cloud;
+    if (act === "connect") {
+      const token = document.getElementById("ckey").value.trim(), repo = document.getElementById("crepo").value.trim();
+      if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repo)) return toast(T.cloudBad);
+      busy(); const r = await Cloud.connect(repo, token);
+      // Not usable like this: show the fields again with the reason, instead of staying half connected.
+      if (r.code === "error" && !["offline", "later"].includes(r.why)) {
+        Cloud.disconnect(); toast(T.cloudErr[r.why]);
+        const k = document.getElementById("ckey"); if (k) { k.value = token; document.getElementById("crepo").value = repo; }
+      }
+    } else if (act === "now") { busy(); await syncCloud(); showCloud(); }
+    else if (act === "off") { if (confirm(T.cloudOffAsk)) Cloud.disconnect(); }
+    else if (act === "version") {
+      if (!confirm(`${T.cloudOldAsk(fmtWhen(+b.dataset.at), b.dataset.n)} ${T.cloudAll}`)) return;
+      busy(); makeBackup("restore");
+      try { await Cloud.restore(b.dataset.commit); } catch (err) { toast(T.cloudErr[err.code] || T.cloudErr.later); if (!err.code) console.error(err); }
+      showCloud();
+    }
+    else if (act === "old") {
+      const list = document.getElementById("cold"); b.disabled = true;
+      try {
+        const vs = await Cloud.versions();
+        list.innerHTML = vs.map((v) => `<div class="item"><span>${esc(fmtWhen(v.at))}<br><span class="small">${T.bkLearned(v.learned)}</span></span><button class="btn small" style="flex:none" data-cloud="version" data-commit="${esc(v.commit)}" data-at="${v.at}" data-n="${v.learned}">${T.restore}</button></div>`).join("") || `<div class="empty small">${T.cloudNone}</div>`;
+        list.hidden = false;
+      } catch (err) { toast(T.cloudErr[err.code] || T.cloudErr.later); }
+      b.disabled = false;
+    }
+  });
   const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const todayLog = () => (log[dayKey()] ||= { n: 0, ok: 0, intro: 0, verbs: 0 });
 
@@ -669,6 +835,7 @@
     if (updatePending && v === "home") return reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
     shownDay = dayKey();
+    if (cloudDirty && ["home", "done"].includes(view)) syncCloud(); else if (view === "home" || view === "settings") checkCloud();
     ({ topics: renderTopics, verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
   // The phone keeps the app open in the background: once a new day has begun, show its words and numbers.
@@ -724,6 +891,7 @@
         ${goalBar()}
         ${total ? `<button class="btn primary" id="start">${T.start}</button>` : `<div class="small" style="font-weight:600;color:var(--good)">${verbs ? T.cardsDone : T.nothing} ✓</div>${verbs ? `<button class="btn primary" data-go="verbs" id="verbsleft">${T.verbsLeft(verbs)}</button>` : ""}${doneHint()}${moreButtons(verbs)}`}
       </section>
+      <div id="cloud" class="col">${cloudBox()}</div>
       ${fileDue() ? `<section class="panel" id="filebox"><b>${T.fileTitle}</b><div class="small">${T.fileWhy(learnedCount())}</div>
         <div class="row"><button class="btn small grow" id="flater">${T.fileLater}</button><button class="btn small primary grow" id="fsave">${T.fileSave}</button></div></section>` : ""}
       <div class="tiles">
@@ -1854,6 +2022,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="small">${fileSavedAt() ? T.fileLast(fmtDay(fileSavedAt())) : T.fileNever}</div>
         <button class="btn small" id="reset" style="color:var(--bad)">${T.resetAll}</button>
       </section>
+      <section class="panel" id="cloud">${cloudPanel()}</section>
       <section class="panel" id="bkp">
         <div class="row"><b class="grow">${T.backups}</b><button class="btn small" id="bknow">${T.backupNow}</button></div>
         <div class="small">${T.backupsHint}</div>
@@ -1862,7 +2031,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       <p class="small">${T.install} ${T.offline}</p>
       ${Recordings.progress() ? `<p class="small" id="voice">${T.voiceInfo(Recordings.progress())}</p>` : ""}`;
     const num = (id, lo, hi) => Math.max(lo, Math.min(hi, parseInt(document.getElementById(id).value, 10) || lo));
-    document.getElementById("lang").onchange = async (e) => { S.lang = e.target.value; saveSettings(); await load(); renderSettings(); };
+    document.getElementById("lang").onchange = async (e) => { S.lang = e.target.value; saveSettings(); await load(); renderSettings(); syncCloud(); };
     document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
     document.getElementById("npd").onchange = () => { S.newPerDay = num("npd", 0, 50); saveSettings(); };
     if (hasVerbs()) document.getElementById("vgoal").onchange = () => { S.verbGoal = num("vgoal", 0, 200); saveSettings(); };
@@ -1898,14 +2067,14 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     };
     document.getElementById("bknow").onclick = () => { makeBackup("manual") ? toast(T.backupSaved) : toast(T.noBackups); renderSettings(); };
     $app.querySelectorAll("[data-restore]").forEach((btn) => (btn.onclick = async () => {
-      const b = getBackups()[+btn.dataset.restore]; if (!b || !confirm(T.confirmRestore(fmtWhen(b.at)))) return;
+      const b = getBackups()[+btn.dataset.restore]; if (!b || !confirm(T.confirmRestore(fmtWhen(b.at)) + (Cloud.on ? " " + T.cloudAll : ""))) return;
       makeBackup("restore"); if (await restoreBackup(b)) toast(T.restored); renderSettings();
     }));
     document.getElementById("reset").onclick = () => {
-      if (!confirm(T.confirmReset)) return;
+      if (!confirm(T.confirmReset + (Cloud.on ? " " + T.cloudAll : ""))) return;
       const b = makeBackup("reset");
       cards.forEach((c) => Object.assign(c, { step: -1, due: null, lapses: 0, reps: 0, history: [], last: 0, top: 0, first: 0 }, c.retired ? { retired: 0, arch: false } : {}));
-      log = {}; persist(); renderSettings();
+      log = {}; newEpoch(); persist(); renderSettings();
       if (b) actionToast(T.resetDone, T.undo, () => { restoreBackup(b); toast(T.resetUndone); renderSettings(); }, 15000);
       else toast("✓");
     };
