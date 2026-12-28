@@ -75,7 +75,7 @@ gap, a different sentence each time. In Settings this can also be switched on fo
 default): words you got wrong at least twice, until you know them three times in a row.
 Logic is in `gaps.js`. The first sentence is the card's own example; `lang/es-gaps.js` has better ones
 where that example is missing or too short, `lang/es-gaps-more.js` adds further ones for the first 400 words
-and Kai's own. The gap is marked by `[ ]`.
+and the added ones. The gap is marked by `[ ]`.
 
 ## Languages
 Each language pair is one file in `lang/` (word list, articles, special letters, gender rules).
@@ -102,11 +102,11 @@ Verbs and conjugation rules are in `verbs.js`, the gap sentences in `verb-senten
 sentence, format explained at the top). Two modes: fill the gap in a sentence, or a form on its own.
 Mistakes are counted per verb and tense and make that pair come up more often.
 
-## Grammar and the Babbel lessons
+## Grammar and lessons
 "Grammatik" on the home screen has short rules with examples and gap sentences (`lang/es-grammar.js`, format at the
 top). Sentences you got wrong come first. The counts are stored with those of the verb trainer, so they are synced;
 they don't count towards the goal of the day. A wrong ending or the other word of a pair ("tu" for "tú") is a mistake here.
-Words from Kai's Babbel lessons that no other list had are the topic "Babbel-Lektionen" (`lang/es-lessons.js`). It is
+Further words that no other list had are the topic "Lektionen" (`lang/es-lessons.js`). It is
 in the learning plan right after the own words unless switched off (`addNew` in `app.js`).
 
 ## Pronunciation

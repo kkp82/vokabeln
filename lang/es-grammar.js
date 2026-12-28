@@ -1,4 +1,4 @@
-// Grammar topics from Kai's Babbel lessons and course handouts: a short rule, examples and gap sentences to practise.
+// Grammar topics: a short rule, examples and gap sentences to practise.
 // Tasks, one per line: sentence with the [gap]|German|hint shown next to the gap|other correct answers, comma separated
 // The hint may be empty where it would give the answer away ("llevar oder traer?").
 // Two or more words in the hint, separated by " / ", are the choice; typing the wrong one is a mistake, not a typo.

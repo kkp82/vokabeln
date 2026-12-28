@@ -34,7 +34,7 @@
     }
     return ["m", "", false];
   },
-  // Words added for Kai. They appear as new words in the next session, then follow the normal timing.
+  // Words added later. They appear as new words in the next session, then follow the normal timing.
   extra: [
 {
 "t": "el alcalde",
@@ -25062,8 +25062,8 @@
 "n": "Freut mich (beim Kennenlernen, 2 Wörter)",
 "pos": "phr",
 "note": "Beim Kennenlernen. Antwort: Igualmente.",
-"ex": "—Soy Kai. —Mucho gusto, yo soy Lucía.",
-"exN": "„Ich bin Kai.“ – „Freut mich, ich bin Lucía.“"
+"ex": "—Soy Marta. —Mucho gusto, yo soy Lucía.",
+"exN": "„Ich bin Marta.“ – „Freut mich, ich bin Lucía.“"
 },
 {
 "t": "Encantado / Encantada",
@@ -25085,8 +25085,8 @@
 "t": "Me llamo (…)",
 "n": "Ich heiße …",
 "pos": "phr",
-"ex": "Me llamo Kai y soy de Alemania.",
-"exN": "Ich heiße Kai und komme aus Deutschland."
+"ex": "Me llamo Marta y soy de Alemania.",
+"exN": "Ich heiße Marta und komme aus Deutschland."
 },
 {
 "t": "¿Cuántos años tienes?",
@@ -25558,8 +25558,8 @@
 "t": "Tengo una reserva",
 "n": "Ich habe eine Reservierung",
 "pos": "phr",
-"ex": "Tengo una reserva a nombre de Kai.",
-"exN": "Ich habe eine Reservierung auf den Namen Kai."
+"ex": "Tengo una reserva a nombre de Marta.",
+"exN": "Ich habe eine Reservierung auf den Namen Marta."
 },
 {
 "t": "Estoy perdido / Estoy perdida",
@@ -26799,8 +26799,8 @@
 "t": "la reserva",
 "n": "die Reservierung",
 "pos": "n",
-"ex": "Tengo una reserva a nombre de Kai.",
-"exN": "Ich habe eine Reservierung auf den Namen Kai.",
+"ex": "Tengo una reserva a nombre de Marta.",
+"exN": "Ich habe eine Reservierung auf den Namen Marta.",
 "g": "f"
 },
 {
@@ -29368,8 +29368,8 @@
 "t": "yo",
 "n": "ich",
 "pos": "pron",
-"ex": "Yo me llamo Kai.",
-"exN": "Ich heiße Kai."
+"ex": "Yo me llamo Marta.",
+"exN": "Ich heiße Marta."
 },
 {
 "t": "también",

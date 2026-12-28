@@ -197,9 +197,6 @@
       const id = "d:" + d.t + "|" + d.n;
       // Word list updated (e.g. clearer translation): keep the progress, take the new text.
       renamed(d, id);
-      // Fill in example sentences added later, without touching your own edits.
-      const mine = cards.find((c) => c.id === id);
-      if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (!have.has(id)) cards.push({ id, src: "deck", order: i, t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() });
     });
     const mineBare = new Set(cards.filter((c) => c.src === "user").map((c) => bareT(c.t)));
@@ -214,10 +211,13 @@
       const id = "x:" + d.t + "|" + d.n;
       renamed(d, id);
       const mine = cards.find((c) => c.id === id);
-      if (mine && d.ex && !mine.ex && !mine.exMine) Object.assign(mine, { ex: d.ex, exN: d.exN });
       if (mine && d.tags && !mine.tags) mine.tags = d.tags;
       if (!have.has(id)) cards.push({ id, src: "user", tags: d.tags || [], t: d.t, n: d.n, pos: d.pos, g: d.g || "", note: d.note || "", ex: d.ex || "", exN: d.exN || "", step: -1, due: null, created: Date.now() + i });
     });
+    // Take example sentences that were added or changed later, without touching your own edits.
+    const listed = new Map([...L.deck.map((d) => ["d:" + d.t + "|" + d.n, d]), ...(L.extra || []).map((d) => ["x:" + d.t + "|" + d.n, d]),
+      ...(L.topics || []).flatMap((tp) => tp.words.map((d) => ["t:" + tp.id + ":" + d.t + "|" + d.n, d]))]);
+    for (const c of cards) { const d = listed.get(c.id); if (d && d.ex && !c.exMine && (c.ex !== d.ex || c.exN !== (d.exN || ""))) Object.assign(c, { ex: d.ex, exN: d.exN || "" }); }
     // A theme word that was merged into another card ("quizás" into "quizá / quizás"): keep the
     // better progress on the merged card and drop the old one.
     const valid = new Set((L.topics || []).flatMap((tp) => tp.words.map((d) => "t:" + tp.id + ":" + d.t + "|" + d.n)));
@@ -239,24 +239,23 @@
     startGoalYear();
     if (addNew()) saveSettings();
   }
-  // Added in December 2026: the words from Kai's Babbel lessons (in the plan right after the own words) and more
+  // Added in December 2026: the lesson words (in the plan right after the own words) and more
   // tenses. For them only S.off decides: on, unless switched off by hand. So a synced state from a device that still
   // runs an older version can't remove them by accident, and one that was just updated can't bring them back.
   const NEW_TENSES = ["pluscuam", "condPerf", "subjPerf", "subjImp", "subjPluscuam"], ADDED = ["condicional", "subjuntivo", ...NEW_TENSES];
   function addNew() {
     if (L.id !== "es-de") return;
     const off = S.off || [], before = JSON.stringify([S.decks, S.vTenses]);
-    if (off.includes("babbel")) S.decks = S.decks.filter((d) => d !== "babbel");
-    else if (!S.decks.includes("babbel")) { const at = S.decks.indexOf("_own") + 1; S.decks = [...S.decks.slice(0, at), "babbel", ...S.decks.slice(at)]; }
+    if (off.includes(L.lessons)) S.decks = S.decks.filter((d) => d !== L.lessons);
+    else if (!S.decks.includes(L.lessons)) { const at = S.decks.indexOf("_own") + 1; S.decks = [...S.decks.slice(0, at), L.lessons, ...S.decks.slice(at)]; }
     S.vTenses = [...new Set([...S.vTenses, ...ADDED])].filter((t) => !off.includes(t));
     return JSON.stringify([S.decks, S.vTenses]) !== before;
   }
   // After a change to the plan or the tenses: remember which of the additions are switched off.
-  function noteOff() { if (L.id === "es-de") S.off = [...(S.decks.includes("babbel") ? [] : ["babbel"]), ...ADDED.filter((t) => !S.vTenses.includes(t))]; }
+  function noteOff() { if (L.id === "es-de") S.off = [...(S.decks.includes(L.lessons) ? [] : [L.lessons]), ...ADDED.filter((t) => !S.vTenses.includes(t))]; }
   const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
-  // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
-  // Counts that day as studied so the streak goes on. Only where exactly this happened: every day from
-  // 19 to 25 Dec has reviews, the 26th has none, and there was a restore. The real numbers are unknown, so it is one card.
+  // Counts one day that is missing after a restore as studied, so the streak goes on. Only where all the
+  // conditions below hold. The real numbers are unknown, so it is one card.
   function fillLostDay() {
     const day = (d) => log["2026-12-" + d];
     if (L.id !== "es-de" || day(26) || ![19, 20, 21, 22, 23, 24, 25].every((d) => day(d) && day(d).n)) return;
