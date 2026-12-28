@@ -248,3 +248,7 @@ details .vmode { margin-top: 8px; }
 #cloud:empty { display: none; }
 #cloud .panel { box-shadow: none; }
 .linkbtn { display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; }
+
+/* Grammar rules */
+.rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--ink2, #33414F); }
+.item[data-gt] { font: inherit; font-size: 15px; color: inherit; cursor: pointer; align-items: center; }

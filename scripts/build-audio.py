@@ -23,6 +23,7 @@ SKIP = set()
 SAY = {"112": "ciento doce", "713": "setecientos trece", "2020": "dos mil veinte", "1961": "mil novecientos sesenta y uno",
        "2019": "dos mil diecinueve", "2015": "dos mil quince", "1995": "mil novecientos noventa y cinco",
        "2010": "dos mil diez", "2014": "dos mil catorce", "1945": "mil novecientos cuarenta y cinco",
+       "16": "dieciséis", "18": "dieciocho", "2008": "dos mil ocho", "5000": "cinco mil",
        "XV": "quince", "JF": "jota efe", "ABBA": "aba", "gulasch": "gulash", "Sally": "Sali", "Nenny": "Neni", "Harry": "Jarri",
        "Hagrid": "Jagrid", "Hogwarts": "Jogwarts", "Hedwig": "Jedwig", "quidditch": "kuidich", "Feierabend": "Faierabent"}
 APP = Path(__file__).resolve().parent.parent

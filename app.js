@@ -57,6 +57,8 @@
       verbs: "Verben üben", verbsSub: "Im Satz oder einzeln, mit Imperativ und reflexiven Verben", verbForm: "Verbform", vos: "mit vosotros",
       vSent: "Im Satz", vForm: "Nur Formen", vRefl: "reflexive Verben", vPick: (n, m) => `Zeiten und Formen (${n} von ${m})`, vFill: "Was fehlt im Satz?", vHint: "Zeit zeigen", gap: "Lücke",
       vIs: (w, t, p) => `„${w}“ ist ${t}, ${p}.`, vPron: (p) => `Das Pronomen „${p}“ fehlt.`, vAlso: (f) => `Auch möglich: ${f}`, vLatam: (f) => `So sagt man es vor allem in Lateinamerika. In Spanien meist: ${f}`,
+      grammar: "Grammatik", grammarSub: "Kurze Regeln mit Beispielen und Lückensätzen", grammarIntro: "Regel lesen, Beispiele ansehen, dann üben. Unsichere Sätze kommen zuerst.", gMixed: "Alles gemischt üben", gPractise: "Üben", gRules: "Regeln", gExamples: "Beispiele",
+      gSure: (n, m) => `${n} von ${m} sicher`, gTopics: "Zurück zu den Themen", gAlso: (f) => `Auch möglich: ${f}`,
       verbDone: (n, k) => `${k} von ${n} richtig.`, again2: "Noch eine Runde", allForms: "Alle Formen",
       moreNew: (n) => `${n} weitere neue Wörter`, freePractice: "Freies Üben", freeHint: "Wiederholt gelernte Wörter, die schwächsten zuerst. Ändert deinen Lernplan nicht.",
       chSpell: (a, b) => `Rechtschreibung: ${a} → ${b}`, notFound: (w) => `„${w}“ steht nicht im Wörterbuch – bitte prüfen`, spellGuess: "Korrektur vorgeschlagen – bitte prüfen",
@@ -112,6 +114,8 @@
       verbs: "Practise verbs", verbsSub: "In a sentence or on their own, with imperative and reflexive verbs", verbForm: "Verb form", vos: "with vosotros",
       vSent: "In a sentence", vForm: "Forms only", vRefl: "reflexive verbs", vPick: (n, m) => `Tenses and forms (${n} of ${m})`, vFill: "What is missing?", vHint: "Show tense", gap: "gap",
       vIs: (w, t, p) => `“${w}” is ${t}, ${p}.`, vPron: (p) => `The pronoun “${p}” is missing.`, vAlso: (f) => `Also possible: ${f}`, vLatam: (f) => `This is mostly how it is said in Latin America. In Spain usually: ${f}`,
+      grammar: "Grammar", grammarSub: "Short rules with examples and gap sentences", grammarIntro: "Read the rule, look at the examples, then practise. Unsure sentences come first.", gMixed: "Practise everything mixed", gPractise: "Practise", gRules: "Rules", gExamples: "Examples",
+      gSure: (n, m) => `${n} of ${m} known`, gTopics: "Back to the topics", gAlso: (f) => `Also possible: ${f}`,
       verbDone: (n, k) => `${k} of ${n} correct.`, again2: "Another round", allForms: "All forms",
       moreNew: (n) => `${n} more new words`, freePractice: "Free practice", freeHint: "Repeats words you have learned, weakest first. Does not change your schedule.",
       chSpell: (a, b) => `Spelling: ${a} → ${b}`, notFound: (w) => `“${w}” is not in the dictionary – please check`, spellGuess: "Correction suggested – please check",
@@ -233,7 +237,22 @@
     if (data.move) await Store.move(); else persist();
     startDayGoals();
     startGoalYear();
+    if (addNew()) saveSettings();
   }
+  // Added in December 2026: the words from Kai's Babbel lessons (in the plan right after the own words) and more
+  // tenses. For them only S.off decides: on, unless switched off by hand. So a synced state from a device that still
+  // runs an older version can't remove them by accident, and one that was just updated can't bring them back.
+  const NEW_TENSES = ["pluscuam", "condPerf", "subjPerf", "subjImp", "subjPluscuam"], ADDED = ["condicional", "subjuntivo", ...NEW_TENSES];
+  function addNew() {
+    if (L.id !== "es-de") return;
+    const off = S.off || [], before = JSON.stringify([S.decks, S.vTenses]);
+    if (off.includes("babbel")) S.decks = S.decks.filter((d) => d !== "babbel");
+    else if (!S.decks.includes("babbel")) { const at = S.decks.indexOf("_own") + 1; S.decks = [...S.decks.slice(0, at), "babbel", ...S.decks.slice(at)]; }
+    S.vTenses = [...new Set([...S.vTenses, ...ADDED])].filter((t) => !off.includes(t));
+    return JSON.stringify([S.decks, S.vTenses]) !== before;
+  }
+  // After a change to the plan or the tenses: remember which of the additions are switched off.
+  function noteOff() { if (L.id === "es-de") S.off = [...(S.decks.includes("babbel") ? [] : ["babbel"]), ...ADDED.filter((t) => !S.vTenses.includes(t))]; }
   const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
   // Kai's progress was lost on 27 Dec 2026 and restored from a backup made before that day's study on 26 Dec.
   // Counts that day as studied so the streak goes on. Only where exactly this happened: every day from
@@ -504,7 +523,7 @@
   const CLOUDKEY = "vocab:cloud", CLOUD_REPO = "vokabeln-sicherung", CLOUD_WAIT = 45000, CLOUD_GAP = 20000, CLOUD_QUIET = 3 * SRS.DAY;
   // Settings that are the same on all devices. Never add the API key here. Sound, typing or flipping and the
   // direction are up to each device.
-  const SHARED = ["decks", "vTenses", "vVos", "newPerDay", "verbGoal", "region", "newMix", "gapDaily", "vMode", "vRefl", "goalYear"];
+  const SHARED = ["decks", "vTenses", "vVos", "newPerDay", "verbGoal", "region", "newMix", "gapDaily", "vMode", "vRefl", "goalYear", "off"];
   const Cloud = CLOUD.create({
     read() { try { return JSON.parse(localStorage.getItem(CLOUDKEY)); } catch { return null; } },
     write(cfg) { if (cfg) write(CLOUDKEY, cfg); else localStorage.removeItem(CLOUDKEY); },
@@ -518,6 +537,8 @@
   });
   // Reset or restored on purpose: this state counts on the other devices too, instead of being merged with theirs.
   function newEpoch() { if (base.sha) base = { ...base, epoch: Date.now() }; }
+  // An older version can't conjugate the tenses it doesn't know. They are left out; addNew puts them back from "off".
+  const sharedSettings = () => ({ ...Object.fromEntries(SHARED.map((k) => [k, S[k]])), vTenses: S.vTenses.filter((t) => !NEW_TENSES.includes(t)) });
   // Every card that differs in any way from the supplied word lists, in full; the rest comes with the app.
   function cloudState() {
     const listed = new Map(), add = (id, d, tags) => listed.set(id, [d.t, d.n, d.pos || "", d.g || "", d.note || "", d.ex || "", d.exN || "", tags].join("\n"));
@@ -526,7 +547,7 @@
     const plain = new Set(["id", "src", "deck", "order", "tags", "t", "n", "pos", "g", "note", "ex", "exN", "step", "due", "created"]);
     const untouched = (c) => c.src === "deck" && (c.step ?? -1) < 0 && !Object.entries(c).some(([k, v]) => !plain.has(k) && (Array.isArray(v) ? v.length : v)) &&
       listed.get(c.id) === [c.t, c.n, c.pos || "", c.g || "", c.note || "", c.ex || "", c.exN || "", (c.tags || []).join()].join("\n");
-    return { app: "vocab", version: 1, lang: L.id, cards: cards.filter((c) => !untouched(c)), log, settings: Object.fromEntries(SHARED.map((k) => [k, S[k]])), verbs: verbStats(), epoch: base.epoch || 0 };
+    return { app: "vocab", version: 1, lang: L.id, cards: cards.filter((c) => !untouched(c)), log, settings: sharedSettings(), verbs: verbStats(), epoch: base.epoch || 0 };
   }
   // Cards from a device with an older or newer word list: matched without the German text, but only if the id is
   // really unknown here. They get the id and the text they have on this device.
@@ -555,7 +576,7 @@
     const mine = new Set(cards.filter((c) => c.src === "user" && !c.hidden).map((c) => bareT(c.t))), came = new Set(state.cards.map((c) => c.id));
     cards = cards.filter((c) => !(c.deck && !came.has(c.id) && mine.has(bareT(c.t))));
     log = JSON.parse(JSON.stringify(state.log || {}));
-    if (state.settings) { for (const k of SHARED) if (state.settings[k] !== undefined) S[k] = state.settings[k]; write(SKEY, S); }
+    if (state.settings) { for (const k of SHARED) if (state.settings[k] !== undefined) S[k] = state.settings[k]; addNew(); write(SKEY, S); }
     write(vk(), state.verbs || {});
     stampFirst(); dedupe();
     base = { ...base, ...patch, epoch: state.epoch || 0 };
@@ -666,6 +687,7 @@
     speaker: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
     verb: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/></svg>',
     tag: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+    book: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke:var(--f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>',
     check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
     alert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
   };
@@ -832,11 +854,12 @@
   let view = "home", updatePending = false, shownDay = "";
   function go(v, arg) {
     if (v === "verbs" && view !== "verbs") vs = null;
+    if (v === "grammar") gs = null;
     if (updatePending && v === "home") return reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
     shownDay = dayKey();
     if (cloudDirty && ["home", "done"].includes(view)) syncCloud(); else if (view === "home" || view === "settings") checkCloud();
-    ({ topics: renderTopics, verbs: renderVerbs, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
+    ({ topics: renderTopics, verbs: renderVerbs, grammar: renderGrammar, home: renderHome, study: renderStudy, add: renderAdd, words: renderWords, stats: renderStats, settings: renderSettings, done: renderDone }[view])(arg);
   }
   // The phone keeps the app open in the background: once a new day has begun, show its words and numbers.
   // Study rounds and screens with input stay untouched; the home screen is drawn afresh after them anyway.
@@ -896,6 +919,7 @@
         <div class="row"><button class="btn small grow" id="flater">${T.fileLater}</button><button class="btn small primary grow" id="fsave">${T.fileSave}</button></div></section>` : ""}
       <div class="tiles">
         ${hasVerbs() ? `<button class="tile" data-go="verbs" style="grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px">${icon.verb}<span class="col" style="gap:2px">${T.verbs}<span class="small" style="font-weight:400">${T.verbsSub}</span></span></button>` : ""}
+        ${L.grammar ? `<button class="tile" data-go="grammar">${icon.book}${T.grammar}</button>` : ""}
         <button class="tile" data-go="add">${icon.plus}${T.addWord}</button>
         <button class="tile" data-go="stats">${icon.chart}${T.progress}</button>
         <button class="tile" data-go="words">${icon.list}${T.words}</button>
@@ -1406,7 +1430,7 @@
     $app.querySelectorAll("[data-deck]").forEach((b) => (b.onclick = () => {
       const id = b.dataset.deck;
       S.decks = S.decks.includes(id) ? S.decks.filter((x) => x !== id) : [...S.decks, id];
-      saveSettings(); renderTopics();
+      noteOff(); saveSettings(); renderTopics();
     }));
     $app.querySelectorAll("[data-mv]").forEach((b) => (b.onclick = () => {
       const ids = planIds(), i = ids.indexOf(b.dataset.id), j = i + +b.dataset.mv;
@@ -1553,6 +1577,7 @@
       const k = b.dataset.t;
       S.vTenses = S.vTenses.includes(k) ? S.vTenses.filter((x) => x !== k) : [...S.vTenses, k];
       if (!S.vTenses.length) S.vTenses = [k];
+      noteOff();
       changed(true);
     }));
     $app.querySelectorAll("[data-vmode]").forEach((b) => (b.onclick = () => { S.vMode = b.dataset.vmode; changed($app.querySelector("details").open); }));
@@ -1591,6 +1616,121 @@
       <div class="big" style="font-size:40px">${T.doneTitle}</div><div style="font-size:17px;color:var(--muted)">${T.verbDone(n, k)}</div></div>
       <button class="btn primary" id="vagain">${T.again2}</button><button class="btn" data-go="home">${T.home}</button>`;
     document.getElementById("vagain").onclick = () => { vs = null; renderVerbs(); };
+  }
+
+  // ---------- grammar ----------
+  // Topics with rules, examples and gap sentences (L.grammar). The counts sit next to those of the verb trainer
+  // ("g|topic|line"), so they are synced and backed up with them.
+  let gs = null; // null: list of topics, { topic }: one topic, { queue … }: a round
+  const gk = (t, i) => `g|${t.id}|${i}`;
+  const gSure = (st, t, i) => { const s = st[gk(t, i)]; return !!s && s.ok > s.n - s.ok; };
+  function startGrammar(topic) {
+    const st = verbStats(), all = (topic ? [topic] : L.grammar).flatMap((t) => t.tasks.map((task, i) => ({ t, i, task })));
+    // Most mistakes first, then new ones, then those you know; shuffled within each group.
+    const rank = (x) => { const s = st[gk(x.t, x.i)]; return !s ? 1 : gSure(st, x.t, x.i) ? 2 : 0; };
+    const queue = all.map((x) => [x, rank(x) + Math.random()]).sort((a, b) => a[1] - b[1]).slice(0, topic ? 8 : 12).map((x) => x[0]);
+    gs = { topic, queue, done: 0, ok: 0, res: null };
+    renderGrammar(); window.scrollTo(0, 0);
+  }
+  const gParts = (task) => { const m = task.es.match(/^(.*)\[(.+)\](.*)$/); return { before: m[1], word: m[2], after: m[3] }; };
+  function checkGrammar(task, typed) {
+    const t = typed.trim().replace(/^[¡¿]+|[.!?]+$/g, ""), want = gParts(task).word, low = SRS.norm(t);
+    if (task.alt.some((a) => SRS.norm(a) === low)) return { typed: t, result: "right", note: T.gAlso(want) };
+    let { result } = SRS.check(t, want, []);
+    // One of the other choices ("tu" for "tú") or another ending ("muchos" for "muchas") is a mistake, not a slip.
+    if (result !== "right" && task.hint.split(" / ").some((h) => SRS.norm(h) === low)) result = "wrong";
+    if (result === "typo") {
+      const w = SRS.norm(want); let same = 0;
+      while (same < w.length && w[same] === low[same]) same++;
+      if (same >= w.length - 2) result = "wrong";
+    }
+    return { typed: t, result };
+  }
+  const ruleList = (t) => `<ul class="rules">${t.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
+  function renderGrammar() {
+    if (!gs) return grammarList();
+    if (!gs.queue) return grammarTopic(gs.topic);
+    if (gs.done >= gs.queue.length) return grammarDone();
+    const { t, i, task } = gs.queue[gs.done], { before, word, after } = gParts(task), r = gs.res;
+    const tag = (cls, text) => `<span class="tag ${cls}" style="font-size:14px;padding:8px 12px">${esc(text)}</span>`;
+    let bottom;
+    if (!r) {
+      bottom = `<form id="gf" class="col" autocomplete="off">
+        <label for="gans" class="small" style="font-weight:600">${T.vFill}</label>
+        <input id="gans" class="input" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" lang="${L.target.code}">
+        <div class="keys">${L.target.chars.slice(0, 6).map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>
+        <div class="row"><button type="button" class="btn" id="gidk" style="flex:1">${T.dontKnow}</button><button class="btn primary" style="flex:2">${T.check}</button></div></form>`;
+    } else {
+      const d = SRS.diff(r.typed, word), cls = r.result === "right" ? "ok" : r.result === "wrong" ? "bad" : "almost";
+      bottom = `<div class="verdict ${cls}"><div class="title">${r.result === "right" ? icon.check : icon.alert} ${T[r.result]}</div>
+        ${r.result !== "right" && r.typed ? `<div class="difflines"><span class="k">${T.you}</span><span>${diffHtml(d.typed, "x")}</span><span class="k">${T.correct}</span><span>${diffHtml(d.expected, "y")}</span></div>` : ""}
+        ${r.result !== "right" && !r.typed ? `<div class="difflines"><span class="k">${T.correct}</span><span>${esc(word)}</span></div>` : ""}
+        ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</div>
+        <div class="panel" id="grule" style="gap:8px"><b>${esc(t.title)}</b>${ruleList(t)}</div>
+        <button class="btn primary" id="gnext">${T.next}</button>`;
+    }
+    $app.innerHTML = `<div class="topbar"><button class="icon-btn" id="gquit" aria-label="${T.close}">${icon.x}</button>
+        <div class="bar"><div style="width:${Math.round((gs.done / gs.queue.length) * 100)}%"></div></div><span class="count">${gs.done + 1}/${gs.queue.length}</span>${muteBtn()}</div>
+      <div class="flash" style="min-height:200px;flex:0 0 auto;padding:28px 22px">
+        <span class="gapline" lang="${L.target.code}">${esc(before)}${r ? `<b class="filled">${esc(word)}</b>` : `<span class="gap" role="img" aria-label="${T.gap}">&nbsp;</span>`}${esc(after)}</span>
+        <span class="small" style="font-size:15px">${esc(task.de)}</span>
+        <div class="chips" style="justify-content:center">${tag("m", task.hint)}</div></div>
+      ${bottom}`;
+    document.getElementById("gquit").onclick = () => { gs = gs.topic ? { topic: gs.topic } : null; renderGrammar(); window.scrollTo(0, 0); };
+    if (r) {
+      const nb = document.getElementById("gnext");
+      nb.focus({ preventScroll: true });
+      nb.onclick = () => { gs.done++; gs.res = null; renderGrammar(); window.scrollTo(0, 0); };
+      return;
+    }
+    const inp = document.getElementById("gans");
+    setTimeout(() => inp.focus(), 50);
+    $app.querySelectorAll("[data-ch]").forEach((b) => (b.onclick = () => {
+      const s = inp.selectionStart ?? inp.value.length;
+      inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(inp.selectionEnd ?? s);
+      inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+    }));
+    const answer = (typed) => {
+      gs.res = checkGrammar(task, typed);
+      const st = verbStats(), key = gk(t, i), right = gs.res.result === "right";
+      st[key] = st[key] || { n: 0, ok: 0 }; st[key].n++; if (right) { st[key].ok++; gs.ok++; }
+      write(vk(), st); touchCloud();
+      renderGrammar();
+      speak(before + word + after, L.target.tts);
+    };
+    document.getElementById("gf").onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) answer(inp.value); };
+    document.getElementById("gidk").onclick = () => answer("");
+  }
+  function grammarList() {
+    const st = verbStats();
+    $app.innerHTML = `
+      <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.grammar}</h1></div>
+      <p class="small" style="margin:0">${T.grammarIntro}</p>
+      <button class="btn primary" id="gmixed">${T.gMixed}</button>
+      <div class="list">${L.grammar.map((t) => {
+        const n = t.tasks.filter((_, i) => gSure(st, t, i)).length;
+        return `<button class="item" data-gt="${t.id}"><span style="font-weight:600">${esc(t.title)}</span><span class="r small" style="flex:none">${T.gSure(n, t.tasks.length)}</span></button>`;
+      }).join("")}</div>`;
+    document.getElementById("gmixed").onclick = () => startGrammar(null);
+    $app.querySelectorAll("[data-gt]").forEach((b) => (b.onclick = () => { gs = { topic: L.grammar.find((t) => t.id === b.dataset.gt) }; renderGrammar(); window.scrollTo(0, 0); }));
+  }
+  function grammarTopic(t) {
+    $app.innerHTML = `
+      <div class="row"><button class="icon-btn" data-go="grammar" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1 style="font-size:24px">${esc(t.title)}</h1></div>
+      <section class="panel" style="gap:8px"><div class="label">${T.gRules}</div>${ruleList(t)}</section>
+      <section class="panel" style="gap:12px"><div class="label">${T.gExamples}</div>
+        ${t.ex.map(([es, de], i) => `<div class="row between" style="flex-wrap:nowrap"><div><div lang="${L.target.code}" style="font-weight:600">${esc(es)}</div><div class="small">${esc(de)}</div></div>
+          <button class="icon-btn" data-say="${i}" aria-label="${T.listen}" style="flex:none">${icon.speaker}</button></div>`).join("")}</section>
+      <button class="btn primary" id="gstart">${T.gPractise}</button>`;
+    $app.querySelectorAll("[data-say]").forEach((b) => (b.onclick = () => speak(t.ex[+b.dataset.say][0], L.target.tts)));
+    document.getElementById("gstart").onclick = () => startGrammar(t);
+  }
+  function grammarDone() {
+    const { topic } = gs;
+    $app.innerHTML = `<div class="col" style="flex:1;justify-content:center;align-items:center;text-align:center;gap:16px">
+      <div class="big" style="font-size:40px">${T.doneTitle}</div><div style="font-size:17px;color:var(--muted)">${T.verbDone(gs.queue.length, gs.ok)}</div></div>
+      <button class="btn primary" id="gagain">${T.again2}</button><button class="btn" data-go="grammar">${T.gTopics}</button><button class="btn" data-go="home">${T.home}</button>`;
+    document.getElementById("gagain").onclick = () => startGrammar(topic);
   }
 
   // ---------- add a word ----------
@@ -2061,7 +2201,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         for (const [k, v] of Object.entries(data.log || {})) if (!log[k] || v.n > log[k].n) log[k] = v;
         // A fuller state than the one here (e.g. after the storage was lost): bring its learning plan too.
         const known = new Set(["top200", OWN, ...(L.topics || []).map((t) => t.id)]);
-        if (Array.isArray(data.decks) && before < learnedCount(data.cards)) { S.decks = data.decks.filter((d) => known.has(d)); saveSettings(); }
+        if (Array.isArray(data.decks) && before < learnedCount(data.cards)) { S.decks = data.decks.filter((d) => known.has(d)); addNew(); saveSettings(); }
         dedupe(); if (await persist()) toast(T.imported(data.cards.length)); renderSettings();
       } catch { toast(T.importBad); }
     };
