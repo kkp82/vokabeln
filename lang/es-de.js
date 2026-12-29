@@ -16,6 +16,8 @@
     chaqueta: "Esp.", chamarra: "Méx.", bolígrafo: "Esp.", pluma: "Méx.", "plátano": "Esp.", banana: "Am.", melocotón: "Esp.", durazno: "Am.", aguacate: "Esp.", palta: "Chile",
     frijol: "Am.", judía: "Esp.", chamba: "Méx.", lana: "Méx.", chamaco: "Méx.", platicar: "Méx.", tío: "Esp.", güey: "Méx.", madero: "Esp.", poli: "Esp." },
   biUrl: "lang/es-de-dict.tsv", // Spanish -> German word list (FreeDict: Ding es-de + Wiktionary, see es-de-dict.LICENSE.txt)
+  pluralOnly: ["vacaciones", "gafas", "tijeras", "afueras", "celos", "alrededores", "víveres", "modales"], // las vacaciones, not la
+  phrasesUrl: "lang/es-phrases.txt", // expressions of several words ("dispuesto a"), see phrases.js
   wordsUrl: "lang/es-words.txt", // offline spelling list (from the LibreOffice Spanish dictionary, MPL 1.1)
   // Guess the gender of a Spanish noun from its ending. Returns [gender, reason, reliable].
   guessGender(word) {

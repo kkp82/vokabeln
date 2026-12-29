@@ -127,3 +127,8 @@ are read by the voice of the device. After changing word lists or sentences, run
 `spa-deu` (Ding es-de, GPL v2+) and `deu-spa` (Wiktionary via DBnary, CC BY-SA 3.0).
 See `lang/es-de-dict.LICENSE.txt`. It suggests translations and articles when you add a word,
 in both directions, and works offline.
+
+Expressions of several words ("dispuesto a", "tener ganas de", "a lo mejor") are in `lang/es-phrases.txt`, one per line,
+format at the top. With a verb after them ("dispuesto a llegar") `phrases.js` puts the translation together
+("bereit anzukommen") and also offers the expression alone. For anything else that is not in the list the app shows
+the meaning of the parts it knows.

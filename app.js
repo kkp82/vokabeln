@@ -27,7 +27,7 @@
       aiHint: "Tipp: Mit einem Anthropic-API-Schlüssel in den Einstellungen prüft die App auch Rechtschreibung und ergänzt Beispiele.",
       chAccent: (a, b) => `Schreibweise: ${a} → ${b}`, chArticle: (a, why) => `Artikel ergänzt: ${a}${why ? ` (nach Endung ${why})` : ""}`,
       chFromDeck: "Aus der Top-Liste übernommen", chNative: (a) => `Übersetzung ergänzt: ${a}`, guessed: "geraten – bitte prüfen",
-      exists: "Dieses Wort ist schon in deinen Karten.", dupNew: "noch nicht gelernt", dupLearning: "wird schon gelernt", dupArch: "als „kenne ich“ archiviert", dupQueued: "Kommt in deiner nächsten Runde dran", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.",
+      exists: "Dieses Wort ist schon in deinen Karten.", dupNew: "noch nicht gelernt", dupLearning: "wird schon gelernt", dupArch: "als „kenne ich“ archiviert", dupQueued: "Kommt in deiner nächsten Runde dran", needBoth: "Bitte das Wort und die Übersetzung eingeben.", meanings: "Bedeutungen aus dem Wörterbuch – antippen zum Auswählen", meant: "Meinst du eines davon? Antippen übernimmt es.", recommended: "Empfohlen", alsoMeans: "auch:", more: (n) => `Weitere (${n}) – selten oder regional`, region: "Spanisch-Variante", regions: { "": "Alle", es: "Spanien", latam: "Lateinamerika", mx: "Mexiko" }, regionHelp: "Bestimmt, welche Wörter das Wörterbuch zuerst vorschlägt.", savePick: "Empfohlenes Wort übernommen", typeEither: (a, b) => `${a}es oder ${b}es Wort`, isNative: (l) => `Das ist ${l}. Meinst du eines dieser Wörter? Antippen übernimmt es.`, fromBi: "Übersetzung aus dem Wörterbuch vorgeschlagen", noBi: "Nicht im Wörterbuch – bitte Übersetzung selbst eingeben.", composed: (a, b) => `Zusammengesetzt aus „${a}“ und „${b}“ – bitte kurz prüfen`, onlyBase: "Oder nur den Baustein lernen", partsOf: "Die einzelnen Teile",
       learned: "Wörter gelernt", streak: "Tage am Stück", accuracy: "Trefferquote", currentTopic: "Aktuelles Thema",
       yearGoal: (y) => `Jahresziel ${y}`, yearOf: (a, b) => `${a} von ${b} Wörtern`, yearTarget: (n) => `Soll heute: ${n}`, onWay: (n) => `${n} unterwegs`,
       yearHint: "Es zählen Wörter, die du in diesem Jahr neu gelernt und mindestens auf das 30-Tage-Level gebracht hast.",
@@ -84,7 +84,7 @@
       aiHint: "Tip: with an Anthropic API key in Settings, the app also checks spelling and adds examples.",
       chAccent: (a, b) => `Spelling: ${a} → ${b}`, chArticle: (a, why) => `Article added: ${a}${why ? ` (from ending ${why})` : ""}`,
       chFromDeck: "Taken from the word list", chNative: (a) => `Translation added: ${a}`, guessed: "guessed – please check",
-      exists: "This word is already in your cards.", dupNew: "not learned yet", dupLearning: "already learning", dupArch: "archived as known", dupQueued: "Comes up in your next round", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.",
+      exists: "This word is already in your cards.", dupNew: "not learned yet", dupLearning: "already learning", dupArch: "archived as known", dupQueued: "Comes up in your next round", needBoth: "Please enter the word and its translation.", meanings: "Meanings from the dictionary – tap to choose", meant: "Did you mean one of these? Tap to use it.", recommended: "Recommended", alsoMeans: "also:", more: (n) => `More (${n}) – rare or regional`, region: "Variety", regions: { "": "All", es: "Spain", latam: "Latin America", mx: "Mexico" }, regionHelp: "Decides which words the dictionary suggests first.", savePick: "Recommended word used", typeEither: (a, b) => `${a} or ${b} word`, isNative: (l) => `That is ${l}. Did you mean one of these? Tap to use it.`, fromBi: "Translation suggested from the dictionary", noBi: "Not in the dictionary – please type the translation.", composed: (a, b) => `Put together from “${a}” and “${b}” – please check`, onlyBase: "Or learn just the building block", partsOf: "The parts",
       learned: "words learned", streak: "day streak", accuracy: "accuracy", currentTopic: "Current topic",
       yearGoal: (y) => `Goal for ${y}`, yearOf: (a, b) => `${a} of ${b} words`, yearTarget: (n) => `Target today: ${n}`, onWay: (n) => `${n} on the way`,
       yearHint: "Counts words you first met this year and brought to at least the 30-day level.",
@@ -1348,7 +1348,46 @@
       }
       for (const l of rev.values()) l.sort((a, b) => a[0] - b[0]);
       bi = { byT, byBare, rev, bareN };
+      if (L.phrasesUrl) await loadPhrases(await (await fetch(L.phrasesUrl)).text());
     } catch (e) { bi = null; biFor = null; }
+  }
+  // Expressions of several words (phrases.js): added to the word list, ahead of its own entries.
+  function loadPhrases(txt) {
+    const list = PHRASES.parse(txt), low = (s) => SRS.stripAccents(s.toLowerCase()), words = new Set(), own = new Map(), verbs = new Set(["langen", "tun", "visieren", "rangieren"]);
+    // "acabar de + Inf." is also found as "acabar de".
+    for (const e of [...bi.byT.values()]) {
+      const k = PHRASES.plainKey(e.w.toLowerCase());
+      if (k.includes(" ") && !bi.byT.has(k)) { bi.byT.set(k, { ...e, w: k }); if (!bi.byBare.has(low(k))) bi.byBare.set(low(k), bi.byT.get(k)); }
+      if (e.w.includes(" ")) for (const w of k.split(" ")) words.add(w);
+      if (/^(v|)$/.test(e.pos)) for (const d of e.tr) if (/^[a-zäöüß]{4,}n$/.test(d)) verbs.add(d);
+    }
+    for (const p of list) {
+      for (const w of p.es.split(" ")) words.add(w);
+      if (p.only) continue;
+      const e = { w: p.es, g: "", pos: "phr", tr: p.de, labs: p.de.map(() => []), rank: 2500 };
+      bi.byT.set(p.es, e); bi.byBare.set(low(p.es), e);
+      p.de.forEach((d, i) => { const r = bi.bareN(d); bi.rev.set(r, [[i, e], ...(bi.rev.get(r) || []).filter((x) => x[1].w !== p.es)]); });
+    }
+    // The meanings on the app's own cards come first: they are the ones being learned.
+    for (const d of L.deck.concat(...(L.topics || []).map((t) => t.words))) {
+      const w = stripArt(d.t.split(" / ")[0], L.target.articleWords)[1].toLowerCase();
+      if (!own.has(w)) own.set(w, d.n.split(/;\s*/).map((x) => x.replace(/\s*\(.*?\)/g, "").trim()).filter(Boolean));
+    }
+    // Conjugated forms of the verbs in the verb trainer: "estoy" -> estar.
+    const V = window.VERBS, forms = new Map();
+    for (const v of V.VERBS) for (const t of Object.keys(V.TENSES)) if (V.has(v, t)) for (const f of V.conjugate(v[0], v[2], t) || []) if (f && !forms.has(f)) forms.set(f, v[0]);
+    const exact = (w) => { const e = biLookup(w); return [...new Set([...(own.get(w) || []), ...(e ? e.tr : [])])]; };
+    const mean = (w) => {
+      let m = exact(w);
+      if (!m.length && forms.has(w)) m = exact(forms.get(w));
+      for (const one of [w.replace(/s$/, ""), w.replace(/es$/, ""), w.replace(/(as|a|os)$/, "o")]) if (!m.length && one !== w) m = exact(one);
+      const lo = w.match(/^(.+[aeií]r)lo$/); // hacerlo -> es machen
+      if (!m.length && lo) m = (mean(SRS.stripAccents(lo[1])) || []).filter((x) => /^[a-zäöüß]+n$/.test(x)).map((x) => "es " + x);
+      return m.length ? m : null;
+    };
+    bi.phr = PHRASES.make(list, { mean, verbs, bare: low });
+    bi.known = (w) => words.has(w) || own.has(w) || bi.byT.has(w) || forms.has(w)
+      || (/[aeiáéí]r((me|te|se|nos)?(lo|la|le|los|las|les)|me|te|se|nos)$/.test(w) && bi.byT.has(SRS.stripAccents(w.replace(/((me|te|se|nos)?(lo|la|le|los|las|les)|me|te|se|nos)$/, ""))));
   }
   const biLookup = (word) => bi && (bi.byT.get(word.toLowerCase()) || bi.byBare.get(SRS.stripAccents(word.toLowerCase())));
   // Native word -> target words that translate it, e.g. "Schmetterling" -> la mariposa.
@@ -1431,7 +1470,7 @@
   function spell(word) {
     if (!dict || !word) return [word, "", []];
     const w = word.toLowerCase();
-    if (dict.set.has(w)) return [word, "", []];
+    if (dict.set.has(w) || (bi && bi.known && bi.known(w))) return [word, "", []];
     const bare = SRS.stripAccents(w);
     if (dict.byBare.has(bare)) return [dict.byBare.get(bare), "accent", []];
     // Likely typing slips first: swapped letters, a missing letter, a wrong letter, an extra letter.
@@ -1802,6 +1841,9 @@
     let t = tIn.trim().replace(/\s+/g, " "), n = nIn.trim().replace(/\s+/g, " ");
     let [art, word] = stripArt(t, L.target.articleWords);
     if (L.target.code !== "de") word = word.toLowerCase();
+    // "la mayoría de", "un montón de": the article belongs to the expression.
+    const withArt = art && bi && bi.phr ? bi.phr.find((art + " " + word).toLowerCase()) : null;
+    if (withArt) { word = art + " " + word; art = ""; }
     let g = art ? genderFromArticle(art) : "", guessed = false, why = "", pos = "", warn = "", alts = [], sure = true;
     const bare = (s) => SRS.stripAccents(stripArt(s, L.target.articleWords)[1].toLowerCase());
     const hit = L.deck.find((d) => bare(d.t) === SRS.stripAccents(word.toLowerCase()));
@@ -1813,16 +1855,24 @@
       if (!n || hit.n.toLowerCase().split(/;\s*/).map(bareN).includes(bareN(n))) { if (n !== hit.n) changes.push(T.chNative(hit.n)); n = hit.n; }
       changes.push(T.chFromDeck);
     } else if (dict && word !== keep) {
-      const fixed = word.split(" ").map((p) => {
+      const fixed = word.split(" ").map((p, i, all) => {
         const [f, kind, more] = spell(p);
-        if (kind === "accent" || kind === "typo") { changes.push(T.chSpell(p, f)); if (kind === "typo") { warn = T.spellGuess; alts = [p, ...more]; } }
+        if (kind === "accent" || kind === "typo") { changes.push(T.chSpell(p, f)); if (kind === "typo") { warn = T.spellGuess; alts = [p, ...more].map((x) => all.map((o, j) => (j === i ? x : o)).join(" ")); } }
         if (kind === "unknown") warn = T.notFound(p);
         return f;
       });
       word = fixed.join(" ");
     }
     let tr = [], fromBi = false;
-    const be = !hit && biLookup(word);
+    let be = !hit && biLookup(word), comp = null, parts = [];
+    if (!hit && !be && bi && bi.phr && word.includes(" ")) {
+      const p = bi.phr.find(word); // dispuesta a, estar dispuestos a
+      if (p) be = { ...biLookup(p.es), w: word };
+      else if ((comp = bi.phr.compose(word))) {
+        tr = comp.tr;
+        if (!n) { n = tr[0]; fromBi = true; }
+      } else parts = bi.phr.parts(word);
+    }
     if (be) {
       if (be.w !== word && SRS.stripAccents(be.w.toLowerCase()) === SRS.stripAccents(word.toLowerCase())) { changes.push(T.chSpell(word, be.w)); word = be.w; }
       warn = ""; alts = [];
@@ -1833,17 +1883,18 @@
     }
     // Native side tells us it is a noun if it has an article (die Stadt) or, in German, a capital letter.
     const [nArt, nWord] = stripArt(n, L.native.articleWords);
-    const looksNoun = pos === "n" || !!art || !!nArt || (L.native.code === "de" && /^[A-ZÄÖÜ]/.test(nWord) && !/\s/.test(nWord)) || (L.target.code === "de" && /^[A-ZÄÖÜ]/.test(word));
+    const phrase = !!comp || (!!be && word.includes(" ") && (be.pos === "phr" || be.pos === "v" || (!be.pos && !be.g && /^\S+([aei]r|ír)(se)? /.test(word))));
+    const looksNoun = phrase ? false : pos === "n" || !!art || !!nArt || (L.native.code === "de" && /^[A-ZÄÖÜ]/.test(nWord) && !/\s/.test(nWord)) || (L.target.code === "de" && /^[A-ZÄÖÜ]/.test(word));
     if (gChoice === "none") g = "";
     else if (gChoice) g = gChoice;
     else if (looksNoun && !g) { [g, why, sure] = L.guessGender(word); guessed = !sure; }
     if (g) pos = "n";
-    const newArt = g ? articleOf(g) : "";
+    const newArt = !g ? "" : (L.pluralOnly || []).includes(word) ? { m: "los", f: "las" }[g] : articleOf(g);
     if (g && newArt !== art) changes.push(T.chArticle(newArt, why));
     // German translation: keep the noun capitalised.
     if (L.native.code === "de" && nWord && looksNoun) n = (nArt ? nArt.toLowerCase() + " " : "") + nWord.charAt(0).toUpperCase() + nWord.slice(1);
     const finalT = (g ? newArt + " " : art && !g ? art + " " : "") + word;
-    return { t: finalT.trim(), n, g, pos: pos || (looksNoun ? "n" : ""), guessed, warn, alts, changes, note: hit && hit.note ? hit.note : "", deckHit: !!hit, tr, fromBi, noBi: !hit && !be && !n };
+    return { t: finalT.trim(), n, g, pos: pos || (looksNoun ? "n" : phrase ? "phr" : ""), guessed, warn, alts, changes, note: hit && hit.note ? hit.note : "", deckHit: !!hit, tr, fromBi, noBi: !hit && !be && !n, comp, parts };
   }
 
   async function aiCheck(t, n) {
@@ -1943,9 +1994,11 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="${r.guessed || r.warn ? "warn-line" : "ok-line"}">${r.guessed || r.warn ? icon.alert : icon.check} ${esc(r.warn || (r.guessed ? T.guessed : T.checked))}</div>
         <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700">${fmtTarget(card)} <span style="font-family:Inter,sans-serif;font-size:16px;font-weight:400;color:var(--muted)">· ${esc(r.n)}</span></div>
         ${r.changes.length ? `<ul class="changes">${r.changes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-        ${r.fromBi ? `<div class="small">${T.fromBi}</div>` : ""}${r.noBi ? `<div class="small">${T.noBi}</div>` : ""}
+        ${r.comp ? `<div class="small">${T.composed(r.comp.head, r.comp.tail)}</div>` : r.fromBi ? `<div class="small">${T.fromBi}</div>` : ""}${r.noBi ? `<div class="small">${T.noBi}</div>` : ""}
         ${r.tr && r.tr.length > 1 ? `<div class="small" style="font-weight:600">${T.meanings}</div>${(() => { const chip = (d) => `<button type="button" class="chip" data-tr="${esc(d)}" aria-pressed="${nParts.includes(d.toLowerCase())}">${esc(d)}</button>`;
           return `<div class="chips">${r.tr.slice(0, 4).map(chip).join("")}</div>${r.tr.length > 4 ? `<details><summary class="small" style="font-weight:600;cursor:pointer;min-height:32px">${T.more(r.tr.length - 4)}</summary><div class="chips" style="margin-top:6px">${r.tr.slice(4).map(chip).join("")}</div></details>` : ""}`; })()}` : ""}
+        ${r.noBi && r.parts.length ? `<div class="small" style="font-weight:600">${T.partsOf}</div><ul class="changes">${r.parts.map(([a, b]) => `<li><b>${esc(a)}</b> = ${esc(b)}</li>`).join("")}</ul>` : ""}
+        ${r.comp && !r.comp.base.only ? `<div class="small" style="font-weight:600">${T.onlyBase}</div><div class="chips"><button type="button" class="chip" data-pick="${esc(r.comp.base.es)}" data-n="${esc(r.comp.base.de[0])}">${esc(r.comp.base.es)} = ${esc(r.comp.base.de[0])}</button></div>` : ""}
         ${r.alts && r.alts.length ? `<div class="chips">${r.alts.map((a) => `<button type="button" class="chip" data-alt="${esc(a)}">${esc(a)}</button>`).join("")}</div>` : ""}
         ${r.ex ? `<div class="small"><i>${esc(r.ex)}</i> – ${esc(r.exN)}</div>` : ""}
       </div>`;
