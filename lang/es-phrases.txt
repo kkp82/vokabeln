@@ -1,0 +1,767 @@
+# Fixed expressions for "Neues Wort" (es-de), one per line: Spanish = German | further German = pattern
+# The pattern (optional) translates the expression together with a verb: "dispuesto a llegar" -> "bereit anzukommen".
+#   {zu} infinitive with zu · {inf} infinitive · {Inf} as a noun (only single verbs)
+# A line starting with ~ only gives the pattern, because the word itself is in the dictionary.
+# Adjectives in the masculine form: the app also finds dispuesta a, dispuestos a, dispuestas a.
+~ para = um {zu}
+~ sin = ohne {zu}
+~ poder = {inf} können
+~ querer = {inf} wollen
+~ deber = {inf} sollen | {inf} müssen
+~ saber = {inf} können
+~ soler = gewöhnlich {inf} | normalerweise {inf}
+~ necesitar = {inf} müssen
+~ preferir = lieber {inf}
+~ intentar = versuchen {zu}
+~ decidir = beschließen {zu}
+~ esperar = hoffen {zu}
+~ prometer = versprechen {zu}
+~ lograr = es schaffen {zu}
+~ conseguir = es schaffen {zu}
+~ evitar = vermeiden {zu}
+~ al = beim {Inf}
+# adjective + preposition
+dispuesto a = bereit zu | gewillt zu = bereit {zu}
+estar dispuesto a = bereit sein zu | gewillt sein zu = bereit sein {zu}
+decidido a = entschlossen zu = entschlossen {zu}
+estar decidido a = entschlossen sein zu = entschlossen sein {zu}
+resuelto a = entschlossen zu = entschlossen {zu}
+acostumbrado a = gewöhnt an = daran gewöhnt {zu}
+estar acostumbrado a = gewöhnt sein an = daran gewöhnt sein {zu}
+obligado a = gezwungen zu | verpflichtet zu = gezwungen {zu} | verpflichtet {zu}
+estar obligado a = verpflichtet sein zu = verpflichtet sein {zu}
+condenado a = verurteilt zu = dazu verurteilt {zu}
+destinado a = bestimmt für | bestimmt zu = dazu bestimmt {zu}
+a punto de = kurz davor zu | im Begriff zu = kurz davor {zu}
+estar a punto de = kurz davor sein zu | im Begriff sein zu = kurz davor sein {zu}
+listo para = bereit für | fertig für = bereit {zu}
+estar listo para = bereit sein für = bereit sein {zu}
+preparado para = vorbereitet auf | bereit für = darauf vorbereitet {zu}
+capaz de = fähig zu | imstande zu = fähig {zu}
+ser capaz de = fähig sein zu | imstande sein zu = fähig sein {zu}
+incapaz de = unfähig zu | nicht imstande zu = unfähig {zu}
+harto de = etwas satt haben | überdrüssig = es satt haben {zu}
+estar harto de = etwas satt haben | die Nase voll haben von = es satt haben {zu}
+cansado de = müde von | etwas leid sein = es leid sein {zu}
+estar cansado de = etwas leid sein | müde sein von = es leid sein {zu}
+encantado de = erfreut zu = erfreut {zu}
+estar encantado de = sehr gern tun | sich freuen über = sich freuen {zu}
+contento con = zufrieden mit
+contento de = froh über = froh {zu}
+satisfecho con = zufrieden mit
+orgulloso de = stolz auf = stolz darauf {zu}
+estar orgulloso de = stolz sein auf = stolz darauf sein {zu}
+seguro de = sicher (einer Sache) = sicher {zu}
+consciente de = sich bewusst (einer Sache)
+ser consciente de = sich bewusst sein (einer Sache)
+enamorado de = verliebt in
+estar enamorado de = verliebt sein in
+celoso de = eifersüchtig auf
+enfadado con = böse auf | verärgert über
+enojado con = böse auf | verärgert über
+molesto con = verärgert über
+preocupado por = besorgt um | beunruhigt über
+estar preocupado por = sich Sorgen machen um
+interesado en = interessiert an = daran interessiert {zu}
+estar interesado en = interessiert sein an = daran interessiert sein {zu}
+responsable de = verantwortlich für = dafür verantwortlich {zu}
+culpable de = schuldig (einer Sache) | schuld an
+encargado de = zuständig für | beauftragt mit = dafür zuständig {zu}
+estar encargado de = zuständig sein für = dafür zuständig sein {zu}
+libre de = frei von
+lleno de = voll von | voller
+cubierto de = bedeckt mit
+rodeado de = umgeben von
+acompañado de = begleitet von
+hecho de = gemacht aus
+compuesto de = zusammengesetzt aus
+basado en = basierend auf
+relacionado con = verbunden mit | im Zusammenhang mit
+estar relacionado con = zusammenhängen mit
+casado con = verheiratet mit
+estar casado con = verheiratet sein mit
+parecido a = ähnlich wie
+similar a = ähnlich wie
+igual que = genauso wie
+igual a = gleich
+distinto de = anders als
+diferente de = anders als | verschieden von
+diferente a = anders als
+superior a = höher als | überlegen
+inferior a = niedriger als | unterlegen
+anterior a = früher als | vor
+posterior a = später als | nach
+contrario a = gegen | entgegen
+opuesto a = entgegengesetzt zu | gegen
+debido a = wegen | aufgrund von
+dedicado a = gewidmet
+aficionado a = begeistert von
+adicto a = süchtig nach
+alérgico a = allergisch gegen
+expuesto a = ausgesetzt
+sujeto a = abhängig von | unterworfen
+unido a = verbunden mit
+cercano a = nahe bei
+ajeno a = fremd | unbeteiligt an
+fiel a = treu
+propio de = typisch für
+típico de = typisch für
+digno de = würdig (einer Sache) = es wert {zu}
+fácil de = leicht zu = leicht {zu}
+difícil de = schwer zu = schwer {zu}
+imposible de = unmöglich zu = unmöglich {zu}
+apto para = geeignet für
+adecuado para = geeignet für
+experto en = Experte für
+especializado en = spezialisiert auf
+convencido de = überzeugt von = überzeugt {zu}
+estar convencido de = überzeugt sein von = überzeugt sein {zu}
+rico en = reich an
+pobre en = arm an
+muerto de hambre = halb verhungert
+muerto de miedo = zu Tode erschrocken
+muerto de cansancio = todmüde
+estar a favor de = für etwas sein = dafür sein {zu}
+estar en contra de = gegen etwas sein = dagegen sein {zu}
+estar de acuerdo con = einverstanden sein mit | jemandem zustimmen
+# verb + preposition + infinitive
+ir a = werden (nahe Zukunft) | gehen zu = {inf} werden | {inf} gehen
+venir a = kommen, um zu = kommen, um {zu}
+volver a = etwas wieder tun = wieder {inf} | noch einmal {inf}
+empezar a = anfangen zu = anfangen {zu}
+comenzar a = beginnen zu = beginnen {zu}
+ponerse a = anfangen zu | sich daranmachen zu = anfangen {zu}
+echarse a = plötzlich anfangen zu = plötzlich anfangen {zu}
+romper a = plötzlich anfangen zu | ausbrechen in = plötzlich anfangen {zu}
+aprender a = lernen zu = lernen {zu}
+enseñar a = beibringen zu = beibringen {zu}
+ayudar a = helfen zu | helfen bei = helfen {zu}
+atreverse a = sich trauen zu | wagen zu = sich trauen {zu}
+animarse a = sich aufraffen zu | sich trauen zu = sich aufraffen {zu}
+animar a = ermutigen zu = dazu ermutigen {zu}
+invitar a = einladen zu = dazu einladen {zu}
+obligar a = zwingen zu = zwingen {zu}
+forzar a = zwingen zu = zwingen {zu}
+negarse a = sich weigern zu = sich weigern {zu}
+decidirse a = sich entschließen zu = sich entschließen {zu}
+comprometerse a = sich verpflichten zu = sich verpflichten {zu}
+dedicarse a = sich widmen | beruflich machen = sich damit beschäftigen {zu}
+acostumbrarse a = sich gewöhnen an = sich daran gewöhnen {zu}
+resignarse a = sich abfinden mit = sich damit abfinden {zu}
+prepararse para = sich vorbereiten auf = sich darauf vorbereiten {zu}
+renunciar a = verzichten auf = darauf verzichten {zu}
+contribuir a = beitragen zu = dazu beitragen {zu}
+aspirar a = anstreben = danach streben {zu}
+oponerse a = sich widersetzen | gegen etwas sein
+alcanzar a = es schaffen zu = es schaffen {zu}
+llegar a = ankommen in | schließlich etwas tun | werden = es schaffen {zu}
+limitarse a = sich beschränken auf = sich darauf beschränken {zu}
+disponerse a = sich anschicken zu = sich anschicken {zu}
+arriesgarse a = riskieren zu = riskieren {zu}
+acabar de = gerade etwas getan haben
+acabar por = schließlich etwas tun = schließlich {inf}
+terminar de = etwas fertig machen | aufhören zu = aufhören {zu}
+terminar por = schließlich etwas tun = schließlich {inf}
+dejar de = aufhören zu = aufhören {zu}
+no dejar de = nicht aufhören zu = nicht aufhören {zu}
+parar de = aufhören zu = aufhören {zu}
+cesar de = aufhören zu = aufhören {zu}
+tratar de = versuchen zu | handeln von = versuchen {zu}
+tratarse de = sich handeln um
+olvidarse de = vergessen = vergessen {zu}
+acordarse de = sich erinnern an | daran denken = daran denken {zu}
+encargarse de = sich kümmern um = sich darum kümmern {zu}
+ocuparse de = sich kümmern um = sich darum kümmern {zu}
+alegrarse de = sich freuen über = sich freuen {zu}
+arrepentirse de = bereuen = bereuen {zu}
+cansarse de = müde werden von | genug bekommen von = es leid werden {zu}
+hartarse de = etwas satt bekommen = es satt bekommen {zu}
+aburrirse de = sich langweilen mit
+quejarse de = sich beschweren über
+avergonzarse de = sich schämen für = sich schämen {zu}
+haber de = sollen | müssen = {inf} sollen | {inf} müssen
+deber de = wohl müssen (Vermutung)
+tener que = müssen = {inf} müssen
+hay que = man muss = man muss {inf}
+no hay que = man darf nicht | man muss nicht = man darf nicht {inf} | man muss nicht {inf}
+no tener que = nicht müssen = nicht {inf} müssen
+insistir en = bestehen auf = darauf bestehen {zu}
+pensar en = denken an = daran denken {zu}
+quedar en = vereinbaren zu | verbleiben = vereinbaren {zu}
+tardar en = (Zeit) brauchen, um zu = lange brauchen, um {zu}
+dudar en = zögern zu = zögern {zu}
+consistir en = bestehen aus | bestehen in = darin bestehen {zu}
+concentrarse en = sich konzentrieren auf
+empeñarse en = darauf beharren zu = darauf beharren {zu}
+soñar con = träumen von = davon träumen {zu}
+amenazar con = drohen mit = damit drohen {zu}
+contar con = rechnen mit | zählen auf
+conformarse con = sich zufriedengeben mit = sich damit zufriedengeben {zu}
+bastar con = ausreichen, wenn = es reicht {zu}
+estar para = kurz davor sein zu | da sein für = kurz davor sein {zu}
+estar por = noch zu tun sein | Lust haben zu = Lust haben {zu}
+luchar por = kämpfen für | kämpfen um = darum kämpfen {zu}
+esforzarse por = sich bemühen um = sich bemühen {zu}
+preocuparse por = sich Sorgen machen um
+optar por = sich entscheiden für = sich dafür entscheiden {zu}
+servir para = dienen zu | nützlich sein für = dazu dienen {zu}
+bastar para = ausreichen für = ausreichen, um {zu}
+# verb + preposition + noun
+depender de = abhängen von | ankommen auf
+enamorarse de = sich verlieben in
+despedirse de = sich verabschieden von
+burlarse de = sich lustig machen über
+reírse de = lachen über | auslachen
+fiarse de = vertrauen
+desconfiar de = misstrauen
+confiar en = vertrauen
+creer en = glauben an
+fijarse en = achten auf | bemerken
+entrar en = hineingehen in | eintreten in
+participar en = teilnehmen an
+convertirse en = werden zu | sich verwandeln in
+transformarse en = sich verwandeln in
+especializarse en = sich spezialisieren auf
+influir en = beeinflussen
+carecer de = nicht haben | mangeln an
+disponer de = verfügen über
+gozar de = genießen
+disfrutar de = genießen
+aprovecharse de = ausnutzen
+abusar de = missbrauchen
+apoderarse de = sich bemächtigen
+deshacerse de = loswerden
+librarse de = loswerden | davonkommen
+enterarse de = erfahren von | mitbekommen
+hablar de = sprechen über
+hablar con = sprechen mit
+constar de = bestehen aus
+proceder de = stammen aus
+provenir de = stammen aus | kommen von
+salir de = verlassen | herauskommen aus
+salir con = ausgehen mit | zusammen sein mit
+alejarse de = sich entfernen von
+acercarse a = sich nähern
+referirse a = sich beziehen auf | meinen
+parecerse a = ähneln
+pertenecer a = gehören zu
+asistir a = teilnehmen an | besuchen
+jugar a = (etwas) spielen
+oler a = riechen nach
+saber a = schmecken nach
+sonar a = klingen nach
+unirse a = sich anschließen
+enfrentarse a = sich stellen | gegenüberstehen
+adaptarse a = sich anpassen an
+cuidar de = sich kümmern um | aufpassen auf
+preguntar por = fragen nach
+interesarse por = sich interessieren für
+casarse con = heiraten
+encontrarse con = sich treffen mit | zufällig treffen
+quedar con = sich verabreden mit
+cumplir con = erfüllen | einhalten
+acabar con = Schluss machen mit | beenden
+romper con = Schluss machen mit | brechen mit
+meterse con = sich anlegen mit | ärgern
+meterse en = sich einmischen in | hineingeraten in
+llevarse bien con = sich gut verstehen mit
+llevarse mal con = sich schlecht verstehen mit
+enfadarse con = böse werden auf
+enojarse con = böse werden auf
+equivocarse de = sich irren in | etwas verwechseln
+cambiar de = wechseln
+cambiar de opinión = die Meinung ändern
+cambiar de idea = es sich anders überlegen
+morir de = sterben an
+morirse de = umkommen vor | sterben vor
+morirse por = etwas unbedingt wollen = unbedingt wollen {zu}
+# tener, estar, dar, hacer ...
+tener ganas de = Lust haben auf | Lust haben zu = Lust haben {zu}
+no tener ganas de = keine Lust haben auf = keine Lust haben {zu}
+tener miedo de = Angst haben vor = Angst haben {zu}
+tener miedo a = Angst haben vor = Angst haben {zu}
+tener la intención de = die Absicht haben zu = die Absicht haben {zu}
+tener intención de = beabsichtigen zu = beabsichtigen {zu}
+tener la oportunidad de = die Gelegenheit haben zu = die Gelegenheit haben {zu}
+tener el derecho de = das Recht haben zu = das Recht haben {zu}
+tener derecho a = ein Recht haben auf = das Recht haben {zu}
+tener tiempo de = Zeit haben zu = Zeit haben {zu}
+tener tiempo para = Zeit haben für = Zeit haben {zu}
+tener la costumbre de = die Angewohnheit haben zu = die Angewohnheit haben {zu}
+tener la culpa de = schuld sein an
+tener la culpa = schuld sein
+tener razón = recht haben
+no tener razón = unrecht haben
+tener prisa = es eilig haben
+tener hambre = Hunger haben
+tener sed = Durst haben
+tener sueño = müde sein
+tener frío = frieren
+tener calor = schwitzen | jemandem ist heiß
+tener suerte = Glück haben
+tener mala suerte = Pech haben
+tener éxito = Erfolg haben
+tener cuidado = vorsichtig sein | aufpassen
+tener cuidado con = aufpassen auf | sich in Acht nehmen vor
+tener en cuenta = berücksichtigen
+tener lugar = stattfinden
+tener sentido = Sinn ergeben
+no tener sentido = keinen Sinn ergeben
+tener que ver con = zu tun haben mit
+no tener nada que ver con = nichts zu tun haben mit
+tener algo que ver con = etwas zu tun haben mit
+tener por costumbre = gewohnt sein = gewohnt sein {zu}
+tener pinta de = aussehen wie
+tener buena pinta = gut aussehen (Essen, Sache)
+tener vergüenza = sich schämen
+tener paciencia = Geduld haben
+tener ... años = ... Jahre alt sein
+estar a gusto = sich wohlfühlen
+estar de buen humor = gute Laune haben
+estar de mal humor = schlechte Laune haben
+estar de viaje = auf Reisen sein
+estar de vuelta = zurück sein
+estar de moda = in Mode sein
+estar de paso = auf der Durchreise sein
+estar en forma = fit sein
+estar en paro = arbeitslos sein
+estar en peligro = in Gefahr sein
+estar al tanto de = auf dem Laufenden sein über
+estar al día = auf dem Laufenden sein
+estar hecho polvo = fix und fertig sein
+estar hasta las narices de = die Nase voll haben von = die Nase voll davon haben {zu}
+estar seguro de = sicher sein (einer Sache) = sicher sein {zu}
+estar pendiente de = achten auf | warten auf
+estar embarazada = schwanger sein
+estar resfriado = erkältet sein
+darse cuenta de = bemerken | merken
+darse prisa = sich beeilen
+darse por vencido = sich geschlagen geben | aufgeben
+dar igual = egal sein
+me da igual = es ist mir egal
+dar miedo = Angst machen
+dar vergüenza = peinlich sein
+me da vergüenza = es ist mir peinlich = es ist mir peinlich {zu}
+dar pena = leidtun
+dar asco = eklig sein
+dar las gracias = sich bedanken
+dar un paseo = einen Spaziergang machen
+dar una vuelta = eine Runde drehen
+dar a luz = zur Welt bringen
+dar con = finden | stoßen auf
+dar por hecho = für selbstverständlich halten
+dar la vuelta = umdrehen | umkehren
+dar en el clavo = den Nagel auf den Kopf treffen
+dar clase = unterrichten
+dar de comer = füttern
+hacer falta = nötig sein | fehlen = nötig sein {zu}
+no hace falta = es ist nicht nötig = es ist nicht nötig {zu}
+hacer caso = beachten | hören auf
+hacer caso a = hören auf
+hacer daño = wehtun | schaden
+hacer cola = Schlange stehen
+hacer la compra = einkaufen
+hacer la maleta = den Koffer packen
+hacer la cama = das Bett machen
+hacer una pregunta = eine Frage stellen
+hacer deporte = Sport treiben
+hacer trampa = schummeln
+hacer ilusión = Freude machen
+me hace ilusión = ich freue mich darauf = ich freue mich darauf {zu}
+hacer el ridículo = sich lächerlich machen
+hacer las paces = sich versöhnen
+hacerse daño = sich wehtun
+hacerse tarde = spät werden
+hacerse el tonto = sich dumm stellen
+hacer como si = so tun, als ob
+hace buen tiempo = es ist schönes Wetter
+hace mal tiempo = es ist schlechtes Wetter
+hace frío = es ist kalt
+hace calor = es ist heiß
+hace mucho = vor langer Zeit
+hace poco = vor Kurzem
+desde hace = seit
+desde hace mucho = seit Langem
+hace un año = vor einem Jahr
+hacer la vista gorda = ein Auge zudrücken
+echar de menos = vermissen
+echar una mano = helfen | zur Hand gehen
+echar un vistazo a = einen Blick werfen auf
+echar la culpa a = die Schuld geben
+echar a perder = verderben | ruinieren
+echar la siesta = Mittagsschlaf halten
+llevar a cabo = durchführen
+llevar puesto = anhaben | tragen
+llevar razón = recht haben
+llevar la contraria = widersprechen
+poner la mesa = den Tisch decken
+poner en marcha = in Gang setzen
+poner de los nervios = auf die Nerven gehen
+ponerse de acuerdo = sich einigen
+ponerse de pie = aufstehen
+ponerse enfermo = krank werden
+ponerse nervioso = nervös werden
+ponerse rojo = rot werden
+quedarse dormido = einschlafen
+quedarse en casa = zu Hause bleiben
+quedarse sin = nicht mehr haben | ohne dastehen
+quedarse con = behalten
+quedar bien = gut passen | gut ankommen
+volverse loco = verrückt werden
+tomar una decisión = eine Entscheidung treffen
+tomar el pelo = auf den Arm nehmen
+tomar en serio = ernst nehmen
+tomar el sol = sich sonnen
+tomar algo = etwas trinken (gehen)
+tomar parte en = teilnehmen an
+prestar atención = aufpassen | Aufmerksamkeit schenken
+prestar atención a = achten auf
+pedir perdón = um Verzeihung bitten
+pedir prestado = sich ausleihen
+pedir cita = einen Termin vereinbaren
+echar una siesta = einen Mittagsschlaf machen
+perder el tiempo = Zeit verschwenden
+perder de vista = aus den Augen verlieren
+pasar por alto = übersehen
+pasar de moda = aus der Mode kommen
+pasarlo bien = Spaß haben
+pasarla bien = Spaß haben (Lateinamerika)
+pasarlo mal = eine schlimme Zeit haben
+valer la pena = sich lohnen = sich lohnen {zu}
+vale la pena = es lohnt sich = es lohnt sich {zu}
+no vale la pena = es lohnt sich nicht = es lohnt sich nicht {zu}
+merecer la pena = sich lohnen = sich lohnen {zu}
+costar trabajo = schwerfallen = schwerfallen {zu}
+salir bien = gut ausgehen | gelingen
+salir mal = schiefgehen
+salir adelante = zurechtkommen | es schaffen
+seguir adelante = weitermachen
+llamar la atención = auffallen | Aufmerksamkeit erregen
+llamar por teléfono = anrufen
+caer bien = sympathisch sein
+caer mal = unsympathisch sein
+caerse de sueño = todmüde sein
+echar gasolina = tanken
+ir de compras = einkaufen gehen
+ir de vacaciones = in Urlaub fahren
+ir de viaje = verreisen
+ir a pie = zu Fuß gehen
+ir al grano = zur Sache kommen
+irse de = weggehen von
+venir bien = gelegen kommen
+venir mal = ungelegen kommen
+ser hora de = Zeit sein zu = Zeit sein {zu}
+es hora de = es ist Zeit zu = es ist Zeit {zu}
+ser cuestión de = eine Frage sein (von)
+ser testigo de = Zeuge sein von
+ser aficionado a = Fan sein von
+sentar bien = guttun | gut stehen
+sentar mal = nicht bekommen | übel nehmen
+saber de memoria = auswendig können
+aprender de memoria = auswendig lernen
+guardar silencio = schweigen
+guardar un secreto = ein Geheimnis bewahren
+meter la pata = ins Fettnäpfchen treten
+correr el riesgo de = Gefahr laufen zu = Gefahr laufen {zu}
+tener en común = gemeinsam haben
+formar parte de = gehören zu | Teil sein von
+sacar una foto = ein Foto machen
+sacar buenas notas = gute Noten bekommen
+sacar la basura = den Müll rausbringen
+# noun + de
+la posibilidad de = die Möglichkeit zu = die Möglichkeit {zu}
+la oportunidad de = die Gelegenheit zu = die Gelegenheit {zu}
+la necesidad de = die Notwendigkeit zu = die Notwendigkeit {zu}
+la capacidad de = die Fähigkeit zu = die Fähigkeit {zu}
+la intención de = die Absicht zu = die Absicht {zu}
+el derecho a = das Recht auf = das Recht {zu}
+la mayoría de = die meisten | die Mehrheit von
+la mayor parte de = der größte Teil von
+la mitad de = die Hälfte von
+el resto de = der Rest von
+un montón de = ein Haufen | jede Menge
+un par de = ein paar
+una especie de = eine Art (von)
+una serie de = eine Reihe von
+un poco de = ein bisschen
+un sinfín de = unzählige
+# with que
+a menos que = es sei denn
+a no ser que = es sei denn
+a pesar de que = obwohl
+antes de que = bevor
+después de que = nachdem
+desde que = seit | seitdem
+hasta que = bis
+para que = damit
+sin que = ohne dass
+con tal de que = vorausgesetzt, dass
+siempre que = immer wenn | vorausgesetzt, dass
+siempre y cuando = vorausgesetzt, dass
+en caso de que = falls
+de modo que = sodass
+de manera que = sodass
+de forma que = sodass
+así que = also | sodass
+ya que = da | weil
+puesto que = da | weil
+dado que = da | weil
+mientras que = während (Gegensatz)
+una vez que = sobald | wenn erst einmal
+en cuanto = sobald
+tan pronto como = sobald
+cada vez que = jedes Mal, wenn
+por mucho que = so sehr auch
+por más que = so sehr auch
+aun así = trotzdem
+aun cuando = selbst wenn
+como si = als ob
+ni siquiera = nicht einmal
+es que = nämlich | es ist so, dass
+lo que = das, was
+el hecho de que = die Tatsache, dass
+menos mal que = zum Glück
+resulta que = es stellt sich heraus, dass
+puede que = vielleicht | es kann sein, dass
+ojalá que = hoffentlich
+más que nada = vor allem
+# prepositional expressions
+a pesar de = trotz
+a causa de = wegen
+a través de = durch | über
+a partir de = ab | von ... an
+a cambio de = im Austausch gegen
+a favor de = für | zugunsten von
+a finales de = Ende (+ Zeitangabe)
+a mediados de = Mitte (+ Zeitangabe)
+a principios de = Anfang (+ Zeitangabe)
+a fuerza de = durch viel
+a lo largo de = im Laufe von | entlang
+a excepción de = mit Ausnahme von
+a diferencia de = im Unterschied zu
+a costa de = auf Kosten von
+a base de = auf der Basis von
+a bordo de = an Bord von
+a cargo de = verantwortlich für
+a eso de = gegen (Uhrzeit)
+a menos de = weniger als
+a la hora de = wenn es darum geht zu | beim = wenn es darum geht {zu}
+al lado de = neben
+al cabo de = nach (Ablauf von)
+al borde de = am Rande von
+al final de = am Ende von
+al principio de = am Anfang von
+al contrario de = im Gegensatz zu
+alrededor de = um ... herum | ungefähr
+además de = außer | zusätzlich zu = außer {zu}
+antes de = vor | bevor = vor dem {Inf}
+después de = nach | nachdem = nach dem {Inf}
+luego de = nach = nach dem {Inf}
+cerca de = in der Nähe von | fast
+lejos de = weit weg von = weit davon entfernt {zu}
+delante de = vor (örtlich)
+detrás de = hinter
+debajo de = unter
+encima de = auf | über
+enfrente de = gegenüber von
+dentro de = in | innerhalb von
+fuera de = außerhalb von
+junto a = neben
+junto con = zusammen mit
+frente a = gegenüber | angesichts
+gracias a = dank
+en vez de = statt | anstatt zu = anstatt {zu}
+en lugar de = anstelle von | anstatt zu = anstatt {zu}
+en contra de = gegen
+en torno a = um ... herum
+en busca de = auf der Suche nach
+en medio de = mitten in
+en cuanto a = was ... betrifft
+en caso de = im Falle von
+en función de = abhängig von
+en relación con = im Zusammenhang mit
+en comparación con = im Vergleich zu
+en nombre de = im Namen von
+en virtud de = kraft | aufgrund von
+en vista de = angesichts
+en compañía de = in Begleitung von
+con respecto a = in Bezug auf
+con motivo de = anlässlich
+con el fin de = um zu | mit dem Ziel zu = mit dem Ziel {zu}
+con tal de = nur um zu = nur um {zu}
+con ganas de = mit Lust auf = mit der Lust {zu}
+de acuerdo con = gemäß | einverstanden mit
+por culpa de = wegen (Schuld)
+por medio de = mittels
+por parte de = vonseiten
+por encima de = über
+por debajo de = unter
+por delante de = vor (örtlich)
+por falta de = aus Mangel an
+por miedo a = aus Angst vor = aus Angst {zu}
+respecto a = in Bezug auf
+rumbo a = unterwegs nach
+sin necesidad de = ohne die Notwendigkeit zu = ohne die Notwendigkeit {zu}
+aparte de = abgesehen von
+acerca de = über (Thema)
+# adverbs and fixed expressions
+a lo mejor = vielleicht
+a lo lejos = in der Ferne
+a menudo = oft
+a veces = manchmal
+a la vez = gleichzeitig
+a tiempo = rechtzeitig
+a tiempo completo = Vollzeit
+a tiempo parcial = Teilzeit
+a mano = von Hand | griffbereit
+a pie = zu Fuß
+a solas = allein (unter vier Augen)
+a ciegas = blindlings
+a escondidas = heimlich
+a propósito = absichtlich | übrigens
+a primera vista = auf den ersten Blick
+a gusto = gern | behaglich
+a medias = halb | halbe-halbe
+a mitad de camino = auf halbem Weg
+a corto plazo = kurzfristig
+a largo plazo = langfristig
+a diario = täglich
+a toda costa = um jeden Preis
+a más tardar = spätestens
+a ver = mal sehen
+a la derecha = rechts
+a la izquierda = links
+a la larga = auf die Dauer
+a duras penas = mit Mühe und Not
+a fondo = gründlich
+al aire libre = im Freien
+al azar = aufs Geratewohl | zufällig
+al contrario = im Gegenteil
+al fin = endlich
+al fin y al cabo = letzten Endes
+al final = am Ende | schließlich
+al menos = wenigstens | mindestens
+al mismo tiempo = gleichzeitig
+al parecer = anscheinend
+al pie de la letra = wortwörtlich | haargenau
+al principio = am Anfang
+al revés = umgekehrt | verkehrt herum
+ante todo = vor allem
+bajo ningún concepto = auf keinen Fall
+cada vez más = immer mehr
+cada vez menos = immer weniger
+cada vez mejor = immer besser
+cada vez peor = immer schlechter
+con frecuencia = häufig
+con mucho gusto = sehr gern
+con razón = zu Recht | kein Wunder
+con cuidado = vorsichtig
+cuanto antes = so bald wie möglich
+de antemano = im Voraus
+de costumbre = gewöhnlich
+de golpe = plötzlich | auf einmal
+de hecho = tatsächlich
+de memoria = auswendig
+de momento = im Moment | vorläufig
+de moda = in Mode
+de nada = gern geschehen
+de ninguna manera = auf keinen Fall
+de nuevo = wieder | erneut
+de pronto = plötzlich
+de repente = plötzlich
+de segunda mano = gebraucht | aus zweiter Hand
+de sobra = mehr als genug
+de todas formas = jedenfalls | trotzdem
+de todas maneras = jedenfalls | trotzdem
+de todos modos = jedenfalls | trotzdem
+de una vez = endlich | auf einmal
+de vez en cuando = ab und zu
+de verdad = wirklich
+de buena gana = gern
+de mala gana = widerwillig
+del todo = ganz | völlig
+desde luego = selbstverständlich
+desde siempre = schon immer
+en absoluto = überhaupt nicht
+en breve = in Kürze
+en cambio = dagegen | hingegen
+en concreto = konkret
+en cualquier caso = auf jeden Fall | jedenfalls
+en efecto = tatsächlich
+en el fondo = im Grunde
+en general = im Allgemeinen
+en marcha = in Gang
+en ninguna parte = nirgends
+en otras palabras = mit anderen Worten
+en principio = im Prinzip
+en punto = Punkt (Uhrzeit)
+en realidad = in Wirklichkeit | eigentlich
+en resumen = zusammengefasst
+en seguida = sofort
+en serio = im Ernst
+en todas partes = überall
+en todo caso = auf jeden Fall
+en vano = vergeblich
+en voz alta = laut
+en voz baja = leise
+hasta ahora = bis jetzt | bis gleich
+hoy en día = heutzutage
+hoy por hoy = heutzutage
+lo antes posible = so bald wie möglich
+lo de siempre = das Übliche
+lo mismo = dasselbe
+lo siento = es tut mir leid
+los demás = die anderen
+más bien = eher
+más o menos = mehr oder weniger | ungefähr
+más vale = besser ist es = besser {inf}
+mejor dicho = besser gesagt
+menos mal = zum Glück
+ni hablar = kommt nicht infrage
+ni idea = keine Ahnung
+no tener ni idea = keine Ahnung haben
+no obstante = dennoch
+no poder más = nicht mehr können
+nunca más = nie wieder
+o sea = das heißt | also
+otra vez = noch einmal | wieder
+poco a poco = nach und nach
+por adelantado = im Voraus
+por ahora = vorläufig | vorerst
+por casualidad = zufällig
+por cierto = übrigens
+por completo = völlig
+por desgracia = leider
+por ejemplo = zum Beispiel
+por eso = deshalb
+por favor = bitte
+por fin = endlich
+por lo general = im Allgemeinen
+por lo menos = mindestens | wenigstens
+por lo tanto = daher | folglich
+por lo visto = anscheinend
+por otro lado = andererseits
+por un lado = einerseits
+por si acaso = für alle Fälle
+por suerte = zum Glück
+por supuesto = selbstverständlich
+por último = zuletzt | schließlich
+por primera vez = zum ersten Mal
+por última vez = zum letzten Mal
+rara vez = selten
+sano y salvo = wohlbehalten
+sin duda = zweifellos
+sin embargo = jedoch | trotzdem
+sin falta = unbedingt
+sin parar = ununterbrochen
+sin querer = aus Versehen
+sobre todo = vor allem
+tal vez = vielleicht
+tal como = so wie
+tanto ... como = sowohl ... als auch
+todavía no = noch nicht
+todo el mundo = alle | jeder
+todo recto = geradeaus
+una y otra vez = immer wieder
+unos cuantos = einige | ein paar
+ya no = nicht mehr
