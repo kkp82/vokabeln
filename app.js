@@ -51,7 +51,7 @@
       examples: "Beispiel", plural: "Plural",
       gapTitle: "Ergänze den Satz", gapWord: "Gesucht", gapAnswer: "Das fehlende Wort", gapAnswers: (n) => `Die fehlenden ${n} Wörter`, gapStarts: (x) => `beginnt mit „${x}“`, form: "Richtiges Wort, aber hier in einer anderen Form", countForm: "Wort gewusst – richtig zählen",
       gapPractice: "Mit Sätzen üben", gapSetting: "Lückensätze beim täglichen Lernen", gapOn: "An", gapOff: "Aus", gapHelp: (n, k) => `Wenn an: Wörter, die du mindestens ${n}× falsch hattest, kommen auch beim normalen Lernen als Satz mit Lücke, bis du sie ${k}-mal hintereinander wusstest. Bei „Oft falsch“ und „Stolpersteine“ startest du Sätze mit „Mit Sätzen üben“.`,
-      podcast: "Podcast-Lektionen", episodes: "Folgen", podcastHint: "Eine Lektion je Folge des Intermediate Spanish Podcast (1 bis 100). Tippe auf den Titel, um die Wörter zu sehen. In deine tägliche Runde kommen sie nur, wenn du „Im Lernplan“ einschaltest.",
+      podcast: "Podcast-Lektionen", episodes: "Folgen", podcastHint: "Eine Lektion je Folge des Intermediate Spanish Podcast (1 bis 100), dazu je zehn Folgen eine mit den häufigen Redewendungen. Tippe auf den Titel, um die Wörter zu sehen. In deine tägliche Runde kommen sie nur, wenn du „Im Lernplan“ einschaltest.",
       topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen", planOrder: "Reihenfolge im Lernplan", planHint: "Neue Wörter kommen in dieser Reihenfolge dran. Mit den Pfeilen verschieben.", ownWords: "Deine eigenen Wörter", ownAll: "alle sofort", moveUp: "Nach oben", moveDown: "Nach unten", inOrder: "Der Reihe nach", mixed: "Abwechselnd", inOrderHint: "Erst das oberste Thema fertig, dann das nächste.", mixedHint: "Jeden Tag ein Wort aus jedem Thema im Wechsel.",
       topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
       tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)", exField: "Beispielsatz (Spanisch)", exNField: "Beispielsatz (Deutsch)",
@@ -109,7 +109,7 @@
       examples: "Example", plural: "Plural",
       gapTitle: "Complete the sentence", gapWord: "Word", gapAnswer: "The missing word", gapAnswers: (n) => `The ${n} missing words`, gapStarts: (x) => `starts with “${x}”`, form: "Right word, but another form here", countForm: "I knew the word – count as right",
       gapPractice: "Practise with sentences", gapSetting: "Gap sentences in daily learning", gapOn: "On", gapOff: "Off", gapHelp: (n, k) => `When on: words you got wrong at least ${n} times also come as a sentence with a gap in normal learning, until you know them ${k} times in a row. Under “Often wrong” and “tricky words”, start sentences with “Practise with sentences”.`,
-      podcast: "Podcast lessons", episodes: "Episodes", podcastHint: "One lesson for each episode. Tap the title to see the words. They only join your daily round if you switch on “In my plan”.",
+      podcast: "Podcast lessons", episodes: "Episodes", podcastHint: "One lesson for each episode, and one with the common phrases for every ten. Tap the title to see the words. They only join your daily round if you switch on “In my plan”.",
       topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics", planOrder: "Order in your plan", planHint: "New words come in this order. Move with the arrows.", ownWords: "Your own words", ownAll: "all right away", moveUp: "Move up", moveDown: "Move down", inOrder: "One after another", mixed: "Alternating", inOrderHint: "Finish the top topic first, then the next.", mixedHint: "One word from each topic in turn.",
       topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
       tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)", exField: "Example sentence", exNField: "Example translation",
@@ -852,7 +852,7 @@
   }
   // Topics with a "group" (the podcast lessons) are too many for the lists of themes. They have their own section
   // under "Themen", and their new words stay out of the way until they are learned or put in the plan.
-  const lessonOf = (id) => (/^pod\d/.test(id || "") && (L.topics || []).find((t) => t.group && t.id === id)) || null;
+  const lessonOf = (id) => (/^podp?\d/.test(id || "") && (L.topics || []).find((t) => t.group && t.id === id)) || null;
   const shelved = (c) => c.step < 0 && !c.boost && !S.decks.includes(c.deck) && !!lessonOf(c.deck);
   // Names of all themes and tags: theme decks first, then your own tags. Without the lessons if they are to be picked from.
   function allTags(pick = false) {
@@ -1519,20 +1519,20 @@
       <span class="small">${S.newMix ? T.mixedHint : T.inOrderHint}</span></section>`;
   }
   // The podcast lessons: one line per episode, ten at a time.
-  const lessonName = (t) => t.no + " · " + t.title;
+  const lessonName = (t) => (t.ten ? t.name : t.no + " · " + t.title);
   let podOpen = false, podPage = -1;
   function podcastPanel() {
-    const list = (L.topics || []).filter((t) => t.group === "podcast");
+    const every = (L.topics || []).filter((t) => t.group === "podcast"), list = every.filter((t) => !t.ten);
     if (!list.length) return "";
-    const n = new Map(list.map((t) => [t.id, [0, 0, 0]])); // all, learned, last answer
+    const n = new Map(every.map((t) => [t.id, [0, 0, 0]])); // all, learned, last answer
     for (const c of cards) { const x = !c.hidden && n.get(c.deck); if (x) { x[0]++; if (c.step >= 0) x[1]++; x[2] = Math.max(x[2], c.last || 0); } }
     // Opens where you learned last.
-    if (podPage < 0) podPage = Math.floor(list.reduce((best, t, i) => (n.get(t.id)[2] > n.get(list[best].id)[2] ? i : best), 0) / 10);
+    if (podPage < 0) { const t = every.reduce((best, t) => (n.get(t.id)[2] > n.get(best.id)[2] ? t : best)); podPage = t.ten ? t.ten - 1 : Math.floor((t.no - 1) / 10); }
     const sum = (i) => [...n.values()].reduce((a, x) => a + x[i], 0);
     return `<details class="panel" id="pod" ${podOpen ? "open" : ""}><summary><b>${T.podcast}</b> <span class="small">${T.learnedOf(sum(1), sum(0))}</span></summary>
       <p class="small" style="margin:10px 0">${T.podcastHint}</p>
       <div class="chips" role="group" aria-label="${T.episodes}">${Array.from({ length: Math.ceil(list.length / 10) }, (_, i) => `<button class="chip" data-page="${i}" aria-pressed="${i === podPage}">${list[i * 10].no}–${list[Math.min(i * 10 + 9, list.length - 1)].no}</button>`).join("")}</div>
-      <ul class="lessons">${list.slice(podPage * 10, podPage * 10 + 10).map((t) => { const [all, done] = n.get(t.id); return `<li>
+      <ul class="lessons">${[...list.slice(podPage * 10, podPage * 10 + 10), ...every.filter((t) => t.ten === podPage + 1)].map((t) => { const [all, done] = n.get(t.id); return `<li>
         <button class="lname" data-lesson="${t.id}"><b>${esc(lessonName(t))}</b><span class="small">${T.learnedOf(done, all)}</span></button>
         <div class="row"><button class="chip" data-deck="${t.id}" aria-pressed="${S.decks.includes(t.id)}">${T.inPlan}</button><span class="grow"></span>
         <button class="btn small" data-learn="${t.id}" ${all ? "" : "disabled"}>${T.learnNow}</button></div></li>`; }).join("")}</ul></details>`;

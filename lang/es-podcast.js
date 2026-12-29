@@ -1,6 +1,7 @@
 // One lesson for each of the first 100 episodes of the Intermediate Spanish Podcast (Spanish Language Coach).
 // Each holds the words of that episode that no other list had, without those that are easy to guess.
 // "# number|title", then: Spanish|German|part of speech|gender|note. No example sentences yet.
+// At the end: ten lessons with the common phrases.
 // They are not in the learning plan unless switched on (see "group" in app.js).
 (function () {
   "use strict";
@@ -2476,7 +2477,172 @@ gesticular|gestikulieren|v`;
     const [t, n, pos, g = "", note = ""] = line.split("|");
     topic.words.push({ t, n, pos, g, note });
   }
+  // The phrases that come up often, a lesson for every ten episodes. Each phrase is in the first ten where it is frequent.
+  // "# number of the ten", then: Spanish|German|note|example with [gap]|German example.
+  const PHRASES = `
+# 1
+ya que|da; weil (begründend)||No salimos, [ya que] está lloviendo.|Wir gehen nicht raus, da es regnet.
+por ejemplo|zum Beispiel||Me gusta la fruta, [por ejemplo] las peras.|Ich mag Obst, zum Beispiel Birnen.
+es decir|das heißt||Trabajo en casa, [es decir], no salgo mucho.|Ich arbeite zu Hause, das heißt, ich gehe nicht viel raus.
+por otro lado / por otra parte|andererseits; außerdem||Es bonito; [por otro lado], está muy lejos.|Es ist schön; andererseits ist es sehr weit weg.
+como siempre|wie immer||Llegó tarde, [como siempre].|Er kam zu spät, wie immer.
+de este modo / de esta forma|auf diese Weise; so||[De este modo] ahorramos tiempo.|Auf diese Weise sparen wir Zeit.
+en mi opinión|meiner Meinung nach||[En mi opinión], es demasiado caro.|Meiner Meinung nach ist es zu teuer.
+por tanto / por lo tanto|daher; folglich||Está enferma; [por tanto], no viene.|Sie ist krank; daher kommt sie nicht.
+de hecho|tatsächlich; sogar (bekräftigend)||Me gusta; [de hecho], lo compré ayer.|Es gefällt mir; ich habe es gestern sogar gekauft.
+por cierto|übrigens||[Por cierto], ¿has llamado a tu madre?|Übrigens, hast du deine Mutter angerufen?
+por último|zuletzt; zum Schluss||[Por último], añade la sal.|Zum Schluss gib das Salz dazu.
+en general|im Allgemeinen||[En general] duermo bien.|Im Allgemeinen schlafe ich gut.
+así que|also; sodass||No hay autobús, [así que] vamos andando.|Es fährt kein Bus, also gehen wir zu Fuß.
+en primer lugar|an erster Stelle; zunächst||[En primer lugar], quiero dar las gracias.|Zunächst möchte ich mich bedanken.
+desde luego|selbstverständlich; auf jeden Fall||[Desde luego], tienes razón.|Du hast auf jeden Fall recht.
+de forma (+ Adjektiv) / de manera (+ Adjektiv)|auf … Weise (+ Adjektiv)|Dasselbe wie ein Adverb auf -mente: de forma clara = claramente.|Lo explicó [de forma] clara.|Er hat es auf klare Weise erklärt.
+además de|außer; neben (zusätzlich zu)||[Además de] inglés, habla francés.|Neben Englisch spricht sie Französisch.
+en lugar de / en vez de|anstatt; statt||Bebe agua [en lugar de] café.|Er trinkt Wasser statt Kaffee.
+el hecho de que|die Tatsache, dass|Oft mit Subjuntivo.|[El hecho de que] llames ya me ayuda.|Die Tatsache, dass du anrufst, hilft mir schon.
+todo el mundo|alle; jeder|Das Verb steht in der Einzahl.|[Todo el mundo] conoce esa canción.|Alle kennen dieses Lied.
+al mismo tiempo / a la vez|gleichzeitig||Canta y baila [al mismo tiempo].|Sie singt und tanzt gleichzeitig.
+antes de (+ Infinitiv)|bevor (gleiche Person)|Gegenteil: después de.|Lávate las manos [antes de] comer.|Wasch dir die Hände, bevor du isst.
+después de (+ Infinitiv)|nachdem (gleiche Person)|Gegenteil: antes de.|[Después de] comer, damos un paseo.|Nachdem wir gegessen haben, gehen wir spazieren.
+por primera vez|zum ersten Mal||Ayer comí pulpo [por primera vez].|Gestern habe ich zum ersten Mal Tintenfisch gegessen.
+desde hace|seit (+ Zeitdauer)|desde = seit (+ Zeitpunkt): desde 2020.|Vivo aquí [desde hace] tres años.|Ich wohne hier seit drei Jahren.
+ya no|nicht mehr||[Ya no] vivo en Berlín.|Ich wohne nicht mehr in Berlin.
+cada vez más|immer mehr|cada vez menos = immer weniger.|[Cada vez más] gente va en bici.|Immer mehr Leute fahren Fahrrad.
+cada vez que|jedes Mal, wenn||[Cada vez que] la veo, sonríe.|Jedes Mal, wenn ich sie sehe, lächelt sie.
+a largo plazo|langfristig|Gegenteil: a corto plazo.|[A largo plazo], vale la pena.|Langfristig lohnt es sich.
+a veces|manchmal||[A veces] trabajo desde casa.|Manchmal arbeite ich von zu Hause.
+hace (… años)|vor (… Jahren)||Nos conocimos [hace] diez años.|Wir haben uns vor zehn Jahren kennengelernt.
+hasta que|bis (+ Satz)|Für die Zukunft mit Subjuntivo.|Espera [hasta que] vuelva.|Warte, bis ich zurückkomme.
+tener que (+ Infinitiv)|müssen (persönlich)||[Tengo que] irme.|Ich muss gehen.
+lo que|das, was; was||No entiendo [lo que] dices.|Ich verstehe nicht, was du sagst.
+espero que (+ Subjuntivo)|ich hoffe, dass||[Espero que] tengas un buen día.|Ich hoffe, dass du einen schönen Tag hast.
+empezar a (+ Infinitiv)|anfangen, etwas zu tun||[Empezó a] llover.|Es fing an zu regnen.
+lo (+ Adjektiv)|das … (+ Adjektiv: das Wichtige, das Gute)||[Lo] importante es practicar.|Das Wichtige ist, zu üben.
+me gustaría / me encantaría|ich würde gern||[Me gustaría] aprender a nadar.|Ich würde gern schwimmen lernen.
+no creo que (+ Subjuntivo)|ich glaube nicht, dass|creo que = ich glaube, dass (ohne Subjuntivo).|[No creo que] venga.|Ich glaube nicht, dass er kommt.
+dejar de (+ Infinitiv)|aufhören, etwas zu tun||[Dejé de] fumar hace un año.|Ich habe vor einem Jahr aufgehört zu rauchen.
+para que (+ Subjuntivo)|damit||Te lo explico [para que] lo entiendas.|Ich erkläre es dir, damit du es verstehst.
+darse cuenta de|bemerken; sich klar werden über||[Me di cuenta de] que no tenía las llaves.|Ich bemerkte, dass ich die Schlüssel nicht hatte.
+seguir (+ Gerundio)|weiterhin (etwas tun)||[Sigo buscando] trabajo.|Ich suche weiterhin Arbeit.
+estar relacionado con|zusammenhängen mit||El problema [está relacionado con] el dinero.|Das Problem hängt mit dem Geld zusammen.
+ayudar a (+ Infinitiv)|helfen, etwas zu tun||Leer [ayuda a] aprender palabras.|Lesen hilft, Wörter zu lernen.
+se trata de|es handelt sich um; es geht um||[Se trata de] una novela corta.|Es handelt sich um einen kurzen Roman.
+llegar a (+ Infinitiv)|es schaffen, etwas zu tun; schließlich (etwas tun)||Nunca [llegué a] conocerlo.|Ich habe es nie geschafft, ihn kennenzulernen.
+ser capaz de|fähig sein, etwas zu tun||[Es capaz de] dormir en cualquier sitio.|Er ist fähig, überall zu schlafen.
+estar de acuerdo (con)|einverstanden sein (mit)||No [estoy de acuerdo] contigo.|Ich bin nicht deiner Meinung.
+estar a punto de|kurz davor sein, etwas zu tun||El tren [está a punto de] salir.|Der Zug fährt gleich ab.
+ponerse en contacto con|sich in Verbindung setzen mit||[Me puse en contacto con] el hotel.|Ich habe mich mit dem Hotel in Verbindung gesetzt.
+depender de|abhängen von||[Depende del] tiempo.|Es hängt vom Wetter ab.
+al (+ Infinitiv)|beim (+ Verb); als (man etwas tat)||[Al] ver la hora, salió corriendo.|Als er sah, wie spät es war, rannte er los.
+he de decir|ich muss sagen||[He de decir] que me ha sorprendido.|Ich muss sagen, dass es mich überrascht hat.
+# 2
+por eso|deshalb||Es tímido, [por eso] habla poco.|Er ist schüchtern, deshalb redet er wenig.
+la verdad es que|ehrlich gesagt||[La verdad es que] no tengo ganas.|Ehrlich gesagt habe ich keine Lust.
+en realidad|in Wirklichkeit; eigentlich||[En realidad] no es tan difícil.|Eigentlich ist es gar nicht so schwer.
+pues bien|nun gut; also (Überleitung)||[Pues bien], empecemos con la primera pregunta.|Also gut, fangen wir mit der ersten Frage an.
+en este caso|in diesem Fall||[En este caso], prefiero esperar.|In diesem Fall warte ich lieber.
+la mayoría de|die meisten; die Mehrheit von||[La mayoría de] mis amigos vive aquí.|Die meisten meiner Freunde wohnen hier.
+alrededor de / cerca de|ungefähr; rund (vor Zahlen)|alrededor de heißt auch „um … herum“, cerca de auch „in der Nähe von“.|Éramos [alrededor de] treinta personas.|Wir waren ungefähr dreißig Leute.
+a pesar de|trotz|a pesar de que = obwohl.|Salimos [a pesar de] la lluvia.|Wir sind trotz des Regens rausgegangen.
+gracias a|dank (+ Nomen)||Lo conseguí [gracias a] tu ayuda.|Ich habe es dank deiner Hilfe geschafft.
+al menos / por lo menos|mindestens; wenigstens||Duermo [al menos] siete horas.|Ich schlafe mindestens sieben Stunden.
+un par de|ein paar||Vuelvo en [un par de] días.|Ich komme in ein paar Tagen zurück.
+la falta de|der Mangel an||[La falta de] sueño es peligrosa.|Schlafmangel ist gefährlich.
+en cuanto a|was … betrifft||[En cuanto al] precio, podemos hablar.|Was den Preis betrifft, können wir reden.
+gran parte de|ein Großteil von||Pasé [gran parte del] día en el tren.|Ich habe einen Großteil des Tages im Zug verbracht.
+el punto de vista|der Standpunkt; die Sichtweise||Entiendo tu [punto de vista].|Ich verstehe deinen Standpunkt.
+una serie de|eine Reihe von||Hizo [una serie de] preguntas.|Er stellte eine Reihe von Fragen.
+más o menos|mehr oder weniger; ungefähr||Somos [más o menos] veinte.|Wir sind ungefähr zwanzig.
+por parte de|vonseiten; durch (jemanden)||Recibió apoyo [por parte de] sus amigos.|Er bekam Unterstützung vonseiten seiner Freunde.
+de nuevo|wieder; erneut||Me llamó [de nuevo] por la tarde.|Sie rief mich am Nachmittag wieder an.
+poco a poco|nach und nach||[Poco a poco] entiendo más.|Nach und nach verstehe ich mehr.
+a partir de|ab; von … an||[A partir de] mañana hago deporte.|Ab morgen mache ich Sport.
+hoy en día|heutzutage||[Hoy en día] todo es digital.|Heutzutage ist alles digital.
+siempre que|immer wenn; sofern|Mit Subjuntivo heißt es „sofern“.|[Siempre que] puedo, voy a pie.|Immer wenn ich kann, gehe ich zu Fuß.
+te animo a (+ Infinitiv)|ich ermutige dich, etwas zu tun|os animo a = ich ermutige euch.|[Te animo a] intentarlo otra vez.|Ich ermutige dich, es noch einmal zu versuchen.
+no solo … sino también|nicht nur … sondern auch||No solo canta, [sino también] compone.|Sie singt nicht nur, sondern komponiert auch.
+tener en cuenta|berücksichtigen||Hay que [tener en cuenta] el tiempo.|Man muss das Wetter berücksichtigen.
+hacer referencia a|sich beziehen auf||El título [hace referencia a] una canción.|Der Titel bezieht sich auf ein Lied.
+si tuviera|wenn ich … hätte|si + Imperfecto de Subjuntivo, dann Condicional: Si tuviera …, viajaría.|[Si tuviera] tiempo, viajaría más.|Wenn ich Zeit hätte, würde ich mehr reisen.
+# 3
+por un lado / por una parte|einerseits||[Por un lado] quiero ir, por otro no.|Einerseits will ich hin, andererseits nicht.
+en definitiva|letztlich; kurz gesagt||[En definitiva], fue un buen año.|Kurz gesagt, es war ein gutes Jahr.
+por lo que|weshalb; sodass (nach einem Komma)||Estaba cerrado, [por lo que] volvimos a casa.|Es war geschlossen, weshalb wir nach Hause gingen.
+en fin|na ja; also gut||[En fin], así es la vida.|Na ja, so ist das Leben.
+igual que|genauso wie||Cocina [igual que] su madre.|Er kocht genauso wie seine Mutter.
+de verdad|wirklich; echt||¿[De verdad] quieres irte?|Willst du wirklich gehen?
+al principio|am Anfang||[Al principio] no entendía nada.|Am Anfang verstand ich nichts.
+al final|am Ende; schließlich||[Al final] nos quedamos en casa.|Am Ende sind wir zu Hause geblieben.
+volver a (+ Infinitiv)|etwas wieder tun||[Volví a] leer el libro.|Ich habe das Buch noch einmal gelesen.
+pensar en|denken an||[Pienso en] ti.|Ich denke an dich.
+hay que (+ Infinitiv)|man muss||[Hay que] comprar pan.|Man muss Brot kaufen.
+dar la sensación de que|den Eindruck machen, dass||Me [da la sensación de que] miente.|Ich habe den Eindruck, dass er lügt.
+a mí me|mir; mich (betont, z. B. + gusta)||[A mí me] gusta más el mar.|Mir gefällt das Meer besser.
+la razón por la que|der Grund, weshalb||Esa es [la razón por la que] me fui.|Das ist der Grund, weshalb ich gegangen bin.
+estar seguro de que|sicher sein, dass||[Estoy seguro de que] va a funcionar.|Ich bin sicher, dass es klappen wird.
+valer la pena / merecer la pena|sich lohnen||El museo [vale la pena].|Das Museum lohnt sich.
+dar igual|egal sein||Me [da igual] el color.|Die Farbe ist mir egal.
+# 4
+lo cierto es que / el caso es que|Tatsache ist, dass||[El caso es que] no llegamos a tiempo.|Tatsache ist, dass wir nicht rechtzeitig ankamen.
+en mi caso|in meinem Fall||[En mi caso], funcionó muy bien.|In meinem Fall hat es sehr gut funktioniert.
+a lo mejor|vielleicht (umgangssprachlich)|Ohne Subjuntivo.|[A lo mejor] llueve mañana.|Vielleicht regnet es morgen.
+un montón de|ein Haufen; jede Menge||Tengo [un montón de] cosas que hacer.|Ich habe jede Menge zu tun.
+a la hora de|wenn es darum geht, etwas zu tun; beim (+ Verb)||[A la hora de] cocinar, soy un desastre.|Beim Kochen bin ich eine Katastrophe.
+desde que|seit (+ Satz)||[Desde que] vivo aquí, duermo mejor.|Seit ich hier wohne, schlafe ich besser.
+a lo largo de|im Laufe von; entlang||[A lo largo del] día bebo mucha agua.|Im Laufe des Tages trinke ich viel Wasser.
+como si (+ Subjuntivo Imperfecto)|als ob||Habla [como si] lo supiera todo.|Er redet, als ob er alles wüsste.
+acabar (+ Gerundio)|am Ende etwas tun||[Acabamos cenando] en casa.|Am Ende haben wir zu Hause zu Abend gegessen.
+es posible que (+ Subjuntivo)|es ist möglich, dass|Genauso: es importante que, es necesario que.|[Es posible que] llueva.|Es ist möglich, dass es regnet.
+querer que (+ Subjuntivo)|wollen, dass (jemand etwas tut)||[Quiero que] me escuches.|Ich will, dass du mir zuhörst.
+tratar de (+ Infinitiv)|versuchen, etwas zu tun||[Trato de] dormir ocho horas.|Ich versuche, acht Stunden zu schlafen.
+# 5
+es que|es ist nämlich so, dass (Erklärung, Ausrede)||No puedo, [es que] tengo trabajo.|Ich kann nicht, ich habe nämlich Arbeit.
+de acuerdo con|laut; in Übereinstimmung mit||[De acuerdo con] el informe, hay mejoras.|Laut dem Bericht gibt es Verbesserungen.
+de vez en cuando|ab und zu||[De vez en cuando] como carne.|Ab und zu esse ich Fleisch.
+en muchas ocasiones|bei vielen Gelegenheiten; oft||[En muchas ocasiones] es mejor callar.|Oft ist es besser zu schweigen.
+hasta ahora|bis jetzt||[Hasta ahora] todo va bien.|Bis jetzt läuft alles gut.
+llevar (+ Zeit + Gerundio)|seit … etwas tun (+ Zeitdauer)||[Llevo] dos años estudiando español.|Ich lerne seit zwei Jahren Spanisch.
+echar un vistazo a / echar un ojo a|einen Blick werfen auf||¿Puedes [echar un vistazo a] esto?|Kannst du einen Blick darauf werfen?
+cuanto más … más|je mehr … desto mehr||[Cuanto más] leo, más aprendo.|Je mehr ich lese, desto mehr lerne ich.
+tener sentido|Sinn ergeben||Eso no [tiene sentido].|Das ergibt keinen Sinn.
+tener que ver con|zu tun haben mit||No [tiene nada que ver con] el dinero.|Es hat nichts mit dem Geld zu tun.
+tener claro|sicher wissen; sich im Klaren sein|estar claro = klar sein.|[Tengo claro] lo que quiero.|Ich weiß genau, was ich will.
+puede que (+ Subjuntivo)|es kann sein, dass||[Puede que] tengas razón.|Es kann sein, dass du recht hast.
+# 6
+o sea|also; das heißt (gesprochen)||[O sea], no vienes.|Du kommst also nicht.
+una especie de|eine Art (von)||Es [una especie de] sopa fría.|Es ist eine Art kalte Suppe.
+todavía no|noch nicht||[Todavía no] he comido.|Ich habe noch nicht gegessen.
+llamar la atención|auffallen; Aufmerksamkeit erregen||Me [llamó la atención] su voz.|Mir fiel ihre Stimme auf.
+ir (+ Gerundio)|allmählich etwas tun||[Vamos mejorando] poco a poco.|Wir werden nach und nach besser.
+tener la oportunidad de|die Gelegenheit haben, etwas zu tun||[Tuve la oportunidad de] viajar a Perú.|Ich hatte die Gelegenheit, nach Peru zu reisen.
+hacer falta|nötig sein||No [hace falta] reservar.|Es ist nicht nötig zu reservieren.
+dar vergüenza|peinlich sein|dar miedo = Angst machen, dar pena = leidtun.|Me [da vergüenza] cantar en público.|Es ist mir peinlich, vor Leuten zu singen.
+# 7
+sin duda|zweifellos||Es, [sin duda], su mejor libro.|Es ist zweifellos sein bestes Buch.
+a día de hoy|bis zum heutigen Tag; Stand heute||[A día de hoy], seguimos en contacto.|Bis zum heutigen Tag sind wir in Kontakt.
+mientras que|während (Gegensatz)||Ella es alta, [mientras que] él es bajo.|Sie ist groß, während er klein ist.
+formar parte de|Teil sein von; dazugehören zu||[Formo parte de] un coro.|Ich gehöre zu einem Chor.
+# 8
+el resto de|der Rest von||Pasé [el resto del] día leyendo.|Ich habe den Rest des Tages gelesen.
+echar de menos|vermissen||[Echo de menos] a mis amigos.|Ich vermisse meine Freunde.
+# 9
+a favor de|für (dafür sein)|Gegenteil: en contra de = gegen.|Estoy [a favor de] la propuesta.|Ich bin für den Vorschlag.
+tener ganas de|Lust haben auf||[Tengo ganas de] verte.|Ich habe Lust, dich zu sehen.
+# 10
+de todos modos / en cualquier caso|jedenfalls; trotzdem||[De todos modos], gracias por todo.|Jedenfalls danke für alles.`;
+  for (const line of PHRASES.trim().split("\n")) {
+    if (line[0] === "#") {
+      const k = +line.slice(2);
+      topic = { id: "podp" + String(k).padStart(2, "0"), name: `Redewendungen ${k * 10 - 9}–${k * 10}`, group: "podcast", ten: k, words: [] };
+      L.topics.push(topic);
+      continue;
+    }
+    const [t, n, note, ex, exN] = line.split("|");
+    topic.words.push({ t, n, pos: "phr", g: "", note, ex: ex.replace(/[[\]]/g, ""), exN });
+    L.gaps[t] = [ex, exN];
+  }
   L.synonyms.push(
+    ["en general", "generalmente"], ["un par de", "unos cuantos"], ["hoy en día", "en la actualidad"], ["echar un vistazo a", "ojear"], ["sin duda", "indudablemente"],
     ["veloz", "rápido"], ["aproximarse", "acercarse"], ["perjuicio", "daño"], ["tranquilidad", "calma"], ["agredir", "atacar"],
     ["solventar", "solucionar", "resolver"], ["planificar", "planear"], ["integrante", "miembro"], ["gigantesco", "enorme"], ["célebre", "famoso"],
     ["festejar", "celebrar"], ["encarcelar", "encerrar"], ["seleccionar", "escoger"], ["occidente", "oeste"], ["bici", "bicicleta"],
