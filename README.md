@@ -113,7 +113,8 @@ top). Sentences you got wrong come first. The counts are stored with those of th
 they don't count towards the goal of the day. A wrong ending or the other word of a pair ("tu" for "tú") is a mistake here.
 Further words that no other list had are the topic "Lektionen" (`lang/es-lessons.js`). It is
 in the learning plan right after the own words unless switched off (`addNew` in `app.js`).
-`lang/es-podcast.js` has a lesson for each of the first 100 episodes of a podcast. They are listed under "Themen" in a
+`lang/es-podcast.js` has a lesson for each of the first 100 episodes of a podcast and ten with the common phrases, one for every ten
+episodes. They are listed under "Themen" in a
 section of their own and are not in the learning plan unless switched on there one by one.
 
 ## Pronunciation
