@@ -219,6 +219,8 @@
     const listed = new Map([...L.deck.map((d) => ["d:" + d.t + "|" + d.n, d]), ...(L.extra || []).map((d) => ["x:" + d.t + "|" + d.n, d]),
       ...(L.topics || []).flatMap((tp) => tp.words.map((d) => ["t:" + tp.id + ":" + d.t + "|" + d.n, d]))]);
     for (const c of cards) { const d = listed.get(c.id); if (d && d.ex && !c.exMine && (c.ex !== d.ex || c.exN !== (d.exN || ""))) Object.assign(c, { ex: d.ex, exN: d.exN || "" }); }
+    // The same for words you added yourself: only where there is no sentence yet.
+    for (const c of cards) { const x = !listed.has(c.id) && !c.ex && !c.exMine && ownExample(c.t); if (x) Object.assign(c, { ex: x[0], exN: x[1] }); }
     // A theme word that was merged into another card ("quizás" into "quizá / quizás"): keep the
     // better progress on the merged card and drop the old one.
     const valid = new Set((L.topics || []).flatMap((tp) => tp.words.map((d) => "t:" + tp.id + ":" + d.t + "|" + d.n)));
@@ -276,6 +278,8 @@
   }
   // After a change to the plan or the tenses: remember which of the additions are switched off.
   function noteOff() { if (L.id === "es-de") S.off = [...(S.decks.includes(L.lessons) ? [] : [L.lessons]), ...ADDED.filter((t) => !S.vTenses.includes(t))]; }
+  // Example sentence for a word you add yourself (L.ownEx), or undefined.
+  const ownExample = (t) => (L.ownEx || {})[t.trim().toLowerCase()];
   const bareT = (t) => SRS.stripAccents(stripArt(t.split(" / ")[0], L.target.articleWords)[1].toLowerCase());
   // Counts one day that is missing after a restore as studied, so the streak goes on. Only where all the
   // conditions below hold. The real numbers are unknown, so it is one card.
@@ -1899,7 +1903,8 @@
     // German translation: keep the noun capitalised.
     if (L.native.code === "de" && nWord && looksNoun) n = (nArt ? nArt.toLowerCase() + " " : "") + nWord.charAt(0).toUpperCase() + nWord.slice(1);
     const finalT = (g ? newArt + " " : art && !g ? art + " " : "") + word;
-    return { t: finalT.trim(), n, g, pos: pos || (looksNoun ? "n" : phrase ? "phr" : ""), guessed, warn, alts, changes, note: hit && hit.note ? hit.note : "", deckHit: !!hit, tr, fromBi, noBi: !hit && !be && !n, comp, parts };
+    const [ex, exN] = ownExample(finalT) || ["", ""];
+    return { t: finalT.trim(), n, g, ex, exN, pos: pos || (looksNoun ? "n" : phrase ? "phr" : ""), guessed, warn, alts, changes, note: hit && hit.note ? hit.note : "", deckHit: !!hit, tr, fromBi, noBi: !hit && !be && !n, comp, parts };
   }
 
   async function aiCheck(t, n) {

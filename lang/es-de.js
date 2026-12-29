@@ -20,6 +20,8 @@
   elFem: ("agua águila ágata ágora ala alba alga álgebra alma alta alza ama anca ancla áncora ánfora ánima ansia arca área aria arma arpa asa asma aspa asta " +
     "aula aura ave acta afta haba habla hacha hada hambre hampa haya").split(" "),
   pluralOnly: ["vacaciones", "gafas", "tijeras", "afueras", "celos", "alrededores", "víveres", "modales"], // las vacaciones, not la
+  // Example sentences for words that are not in any list, used when you add them yourself.
+  ownEx: { "dispuesto a": ["¿Hasta dónde estás dispuesto a llegar?", "Wie weit bist du bereit zu gehen?"] },
   phrasesUrl: "lang/es-phrases.txt", // expressions of several words ("dispuesto a"), see phrases.js
   wordsUrl: "lang/es-words.txt", // offline spelling list (from the LibreOffice Spanish dictionary, MPL 1.1)
   // Guess the gender of a Spanish noun from its ending. Returns [gender, reason, reliable].
