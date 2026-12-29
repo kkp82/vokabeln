@@ -120,7 +120,7 @@ section of their own and are not in the learning plan unless switched on there o
 ## Pronunciation
 `audio/` holds recordings of all Spanish words, sentences and verb forms the app reads aloud (Latin
 American accent), made with the text-to-speech model Supertonic 3 (see `audio/LICENSE.txt`). `audio.js`
-plays them and saves them for offline use (about 90 MB). Your own words, edited sentences and other languages
+plays them and saves them for offline use (about 105 MB). Your own words, edited sentences and other languages
 are read by the voice of the device. After changing word lists or sentences, run
 `scripts/build-audio.py`: it only records what is missing.
 
