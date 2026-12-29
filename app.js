@@ -13,7 +13,7 @@
       mode: "Modus", typeMode: "Tippen & prüfen", flipMode: "Nur umdrehen",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Gemischt", wotd: "Wort des Tages", days: (n) => `${n} ${n === 1 ? "Tag" : "Tage"}`,
       close: "Schließen", back: "Zurück", isNew: "NEU", tapToFlip: "Tippen zum Umdrehen", flip: "Umdrehen",
-      answerIn: (t) => `Auf ${t}`, withArticle: ", mit Artikel", dontKnow: "Weiß nicht", onlyArt: "Das war erst der Artikel – tippe einfach weiter", onlyPron: "Das Verb fehlt noch – tippe einfach weiter", check: "Prüfen",
+      answerIn: (t) => `Auf ${t}`, withArticle: ", mit Artikel", dontKnow: "Weiß nicht", copyIt: "Schreib es einmal richtig ab", copyNot: "Noch nicht ganz richtig – vergleiche mit der Lösung", onlyArt: "Das war erst der Artikel – tippe einfach weiter", onlyPron: "Das Verb fehlt noch – tippe einfach weiter", check: "Prüfen",
       right: "Richtig!", accent: "Fast! Nur der Akzent fehlt", article: "Fast! Der Artikel stimmt nicht", typo: "Fast! Ein kleiner Tippfehler", wrong: "Leider falsch",
       you: "Du", correct: "Richtig", countWrong: "Als Fehler zählen", countRight: "War nur ein Tippfehler – richtig zählen", next: "Weiter",
       didYouKnow: "Wusstest du es?", again: "Nochmal", hard: "Schwer", good: "Gut", easy: "Leicht",
@@ -70,7 +70,7 @@
       mode: "Mode", typeMode: "Type & check", flipMode: "Flip only",
       dirN2T: (n, t) => `${n} → ${t}`, dirMix: "Mixed", wotd: "Word of the day", days: (n) => `${n} ${n === 1 ? "day" : "days"}`,
       close: "Close", back: "Back", isNew: "NEW", tapToFlip: "Tap to flip", flip: "Flip",
-      answerIn: (t) => `In ${t}`, withArticle: ", with article", dontKnow: "Don't know", onlyArt: "That was only the article – just keep typing", onlyPron: "The verb is still missing – just keep typing", check: "Check",
+      answerIn: (t) => `In ${t}`, withArticle: ", with article", dontKnow: "Don't know", copyIt: "Copy it correctly once", copyNot: "Not quite right yet – compare it with the answer", onlyArt: "That was only the article – just keep typing", onlyPron: "The verb is still missing – just keep typing", check: "Check",
       right: "Correct!", accent: "Almost! Only the accent/umlaut is missing", article: "Almost! Wrong article", typo: "Almost! A small typo", wrong: "Not quite",
       you: "You", correct: "Correct", countWrong: "Count as mistake", countRight: "Just a typo – count as correct", next: "Next",
       didYouKnow: "Did you know it?", again: "Again", hard: "Hard", good: "Good", easy: "Easy",
@@ -799,7 +799,7 @@
     const root = document.documentElement;
     function update() {
       const a = document.activeElement;
-      const typing = !!a && (a.id === "ans" || a.id === "vans");
+      const typing = !!a && ["ans", "vans", "copy"].includes(a.id);
       const kb = typing && vv.height < root.clientHeight - 80;
       root.classList.toggle("kb", kb);
       if (kb) {
@@ -1082,10 +1082,23 @@
       <div class="bar"><div style="width:${pct}%"></div></div><span class="count">${Math.min(sess.done + 1, sess.total)}/${sess.total}</span>${muteBtn()}</div>`;
   }
 
+  // The row of special letters under an answer field.
+  const charKeys = (chars) => (chars.length ? `<div class="keys">${chars.map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>` : "");
+  function bindKeys(inp) {
+    $app.querySelectorAll("[data-ch]").forEach((b) => (b.onclick = () => {
+      const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s;
+      inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(e);
+      inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+    }));
+  }
+
   // Sent too early (return key next to the space bar): add the space and let them go on typing.
   function keepTyping(inp, msg) {
     inp.value = inp.value.trim() + " ";
     inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+    labelSays(inp, msg);
+  }
+  function labelSays(inp, msg) {
     const label = $app.querySelector(`label[for="${inp.id}"]`);
     label.textContent = msg; label.setAttribute("role", "status"); label.style.color = "var(--warn-deep)";
   }
@@ -1122,16 +1135,12 @@
         <form id="f" class="col" autocomplete="off">
           <label for="ans" class="small" style="font-weight:600">${esc(label)}${needArt ? T.withArticle : ""}</label>
           <input id="ans" class="input" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" lang="${dir === "n2t" ? L.target.code : L.native.code}">
-          ${chars.length ? `<div class="keys">${chars.map((ch) => `<button type="button" data-ch="${ch}">${ch}</button>`).join("")}</div>` : ""}
+          ${charKeys(chars)}
           <div class="row"><button type="button" class="btn" id="idk" style="flex:1">${T.dontKnow}</button><button class="btn primary" style="flex:2">${T.check}</button></div>
         </form>`;
       const inp = document.getElementById("ans");
       setTimeout(() => inp.focus(), 50);
-      $app.querySelectorAll("[data-ch]").forEach((b) => (b.onclick = () => {
-        const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s;
-        inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(e);
-        inp.focus(); inp.setSelectionRange(s + 1, s + 1);
-      }));
+      bindKeys(inp);
       document.getElementById("f").onsubmit = (e) => {
         e.preventDefault();
         if (!inp.value.trim()) return;
@@ -1206,6 +1215,7 @@
 
   function renderBack(c, dir, res, gap = null, aloud = true) {
     const spoken = gap ? gap.full : c.ex || c.t;
+    const copy = gap ? gap.form : c.t; // what to copy after a mistake: always the word you are learning
     const pv = SRS.preview(c);
     let verdict = "", actions = "";
     const g = (k, sug) => `<button class="grade g-${k}${sug ? " suggest" : ""}" data-grade="${k}">${T[k]}<span>${T.inDays(pv[k])}</span></button>`;
@@ -1219,9 +1229,13 @@
       const almost = res.result !== "wrong";
       verdict = `<div class="verdict ${almost ? "almost" : "bad"}"><div class="title">${icon.alert} ${T[res.result]}</div>
         ${res.typed ? `<div class="difflines"><span class="k">${T.you}</span><span>${diffHtml(d.typed, "x")}</span><span class="k">${T.correct}</span><span>${diffHtml(d.expected, "y")}</span></div>` : ""}</div>`;
-      actions = almost
-        ? `<button class="btn primary" data-grade="again">${T.countWrong} · ${T.next}</button><button class="btn" data-grade="hard">${res.result === "form" ? T.countForm : T.countRight}</button>`
-        : `<button class="btn primary" data-grade="again">${T.next}</button>`;
+      // A mistake: the word has to be copied correctly once before it goes on.
+      actions = `<form id="cf" class="col" autocomplete="off">
+          <div class="small" style="font-weight:600"><label for="copy">${T.copyIt}</label>${SRS.norm(copy) !== SRS.norm(c.t) ? `: <b style="color:var(--ink)">${esc(copy)}</b>` : ""}</div>
+          <input id="copy" class="input" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" lang="${L.target.code}">
+          ${charKeys(L.target.chars)}
+          <button class="btn primary">${almost ? T.countWrong + " · " : ""}${T.next}</button></form>`;
+      if (almost) actions += `<button class="btn" data-grade="hard">${res.result === "form" ? T.countForm : T.countRight}</button>`;
       if (res.typed) actions += `<button class="btn ghost small" id="alsook">${T.alsoOkBtn}</button>`;
     }
     $app.innerHTML = `${topbar()}
@@ -1244,6 +1258,21 @@
     document.getElementById("quit").onclick = () => { sess = null; go("home"); };
     $app.querySelectorAll("[data-grade]").forEach((b) => (b.onclick = () => grade(c, b.dataset.grade)));
     if (res && aloud) speak(spoken, L.target.tts);
+    const inp = document.getElementById("copy");
+    if (inp) {
+      bindKeys(inp);
+      document.getElementById("cf").onsubmit = (e) => {
+        e.preventDefault();
+        const arts = L.target.articleWords;
+        if (!inp.value.trim()) return inp.focus();
+        if (SRS.norm(inp.value) === SRS.norm(copy) || SRS.check(inp.value, copy, arts).result === "right") return grade(c, "again");
+        if (SRS.onlyArticle(inp.value, copy, arts)) return keepTyping(inp, T.onlyArt);
+        labelSays(inp, T.copyNot); inp.focus();
+      };
+      // A slip leaves a choice: on a phone the keyboard would hide the other button.
+      if (res.result === "wrong" || matchMedia("(pointer: fine)").matches) inp.focus({ preventScroll: true });
+      return;
+    }
     const first = $app.querySelector(".suggest") || $app.querySelector("[data-grade]");
     if (first) first.focus({ preventScroll: true });
   }

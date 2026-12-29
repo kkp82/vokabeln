@@ -55,6 +55,11 @@ On the phone the return key sits next to the space bar. If only the article is t
 (`onlyArticle` in `srs.js`), or only a pronoun or "no" in the verb trainer (`onlyPronoun` in `app.js`), nothing
 is graded: the app adds the space and you go on typing.
 
+## Copying a word after a mistake
+After a wrong answer (also "Weiß nicht", or a slip you count as a mistake) the word has to be typed correctly once,
+with article and accents, before the next card comes (`#cf` in `renderBack`, `app.js`). It is always the word you are
+learning, also when the translation was asked; in a gap sentence it is the form from the gap. Not in "Nur umdrehen".
+
 ## Goal of the day
 10 new words, 20 verb forms and all reviews due today. The home screen shows what is left of each and one bar for
 everything together (`dayGoal` in `app.js`). Each part counts up to its full number only.
