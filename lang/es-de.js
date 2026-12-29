@@ -16,6 +16,9 @@
     chaqueta: "Esp.", chamarra: "Méx.", bolígrafo: "Esp.", pluma: "Méx.", "plátano": "Esp.", banana: "Am.", melocotón: "Esp.", durazno: "Am.", aguacate: "Esp.", palta: "Chile",
     frijol: "Am.", judía: "Esp.", chamba: "Méx.", lana: "Méx.", chamaco: "Méx.", platicar: "Méx.", tío: "Esp.", güey: "Méx.", madero: "Esp.", poli: "Esp." },
   biUrl: "lang/es-de-dict.tsv", // Spanish -> German word list (FreeDict: Ding es-de + Wiktionary, see es-de-dict.LICENSE.txt)
+  // Feminine, but with "el" in the singular because the first a is stressed: el agua fría.
+  elFem: ("agua águila ágata ágora ala alba alga álgebra alma alta alza ama anca ancla áncora ánfora ánima ansia arca área aria arma arpa asa asma aspa asta " +
+    "aula aura ave acta afta haba habla hacha hada hambre hampa haya").split(" "),
   pluralOnly: ["vacaciones", "gafas", "tijeras", "afueras", "celos", "alrededores", "víveres", "modales"], // las vacaciones, not la
   phrasesUrl: "lang/es-phrases.txt", // expressions of several words ("dispuesto a"), see phrases.js
   wordsUrl: "lang/es-words.txt", // offline spelling list (from the LibreOffice Spanish dictionary, MPL 1.1)

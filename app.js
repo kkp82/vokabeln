@@ -720,6 +720,9 @@
     alert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
   };
   const articleOf = (g) => L.target.articles[g] || "";
+  // Feminine words with a stressed a at the start take "el" (el agua), plural-only words "los"/"las".
+  const isElFem = (w) => { const [a, more] = w.toLowerCase().split(" "); return (L.elFem || []).includes(a) && !(more && a === "alta"); };
+  const articleFor = (g, w) => g === "f" && isElFem(w) ? articleOf("m") : g && (L.pluralOnly || []).includes(w) ? { m: "los", f: "las" }[g] : articleOf(g);
   const genderFromArticle = (a) => {
     a = a.toLowerCase();
     for (const [g, art] of Object.entries(L.target.articles)) if (art === a) return g;
@@ -1340,7 +1343,7 @@
         if (!line) continue;
         const [w, g, pos, de, rank] = line.split("\t");
         const parts = de ? de.split("|").map((x) => x.split("~")) : [];
-        const e = { w, g, pos, tr: parts.map((x) => x[0]), labs: parts.map((x) => (x[1] ? x[1].split(",") : [])), rank: +rank || 99999 };
+        const e = { w, g: pos === "n" && isElFem(w) ? "f" : g, pos, tr: parts.map((x) => x[0]), labs: parts.map((x) => (x[1] ? x[1].split(",") : [])), rank: +rank || 99999 };
         const k = w.toLowerCase();
         if (!byT.has(k)) byT.set(k, e);
         const b = SRS.stripAccents(k); if (!byBare.has(b)) byBare.set(b, e);
@@ -1441,7 +1444,7 @@
   // List of target-word suggestions: the best one recommended, a few more, the rare ones folded away.
   function pickList(list, nativeWord) {
     const row = (e, rec) => {
-      const w = (e.g ? articleOf(e.g) + " " : "") + e.w;
+      const w = (e.g ? articleFor(e.g, e.w) + " " : "") + e.w;
       return `<button type="button" class="item" data-pick="${esc(w)}" data-n="${esc(nativeWord(e))}" style="align-items:center">
         <span><b style="font-size:17px">${esc(w)}</b>${e.note ? `<br><span class="small">${esc(e.note)}</span>` : ""}</span>${rec ? `<span class="tag new">${T.recommended}</span>` : ""}</button>`;
     };
@@ -1885,11 +1888,13 @@
     const [nArt, nWord] = stripArt(n, L.native.articleWords);
     const phrase = !!comp || (!!be && word.includes(" ") && (be.pos === "phr" || be.pos === "v" || (!be.pos && !be.g && /^\S+([aei]r|ír)(se)? /.test(word))));
     const looksNoun = phrase ? false : pos === "n" || !!art || !!nArt || (L.native.code === "de" && /^[A-ZÄÖÜ]/.test(nWord) && !/\s/.test(nWord)) || (L.target.code === "de" && /^[A-ZÄÖÜ]/.test(word));
+    // "el agua", "el hambre": feminine in spite of the article.
+    if (looksNoun && isElFem(word)) g = "f";
     if (gChoice === "none") g = "";
     else if (gChoice) g = gChoice;
     else if (looksNoun && !g) { [g, why, sure] = L.guessGender(word); guessed = !sure; }
     if (g) pos = "n";
-    const newArt = !g ? "" : (L.pluralOnly || []).includes(word) ? { m: "los", f: "las" }[g] : articleOf(g);
+    const newArt = g ? articleFor(g, word) : "";
     if (g && newArt !== art) changes.push(T.chArticle(newArt, why));
     // German translation: keep the noun capitalised.
     if (L.native.code === "de" && nWord && looksNoun) n = (nArt ? nArt.toLowerCase() + " " : "") + nWord.charAt(0).toUpperCase() + nWord.slice(1);
@@ -1974,7 +1979,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         const back = biReverse(ni.value);
         pv.innerHTML = back.length ? `<div class="panel" style="gap:10px"><div class="small" style="font-weight:600">${T.meant}</div>
           ${pickList(back, (e) => e.nat || ni.value)}</div>` : "";
-        pending = back[0] ? [(back[0].g ? articleOf(back[0].g) + " " : "") + back[0].w, back[0].nat || ni.value] : null;
+        pending = back[0] ? [(back[0].g ? articleFor(back[0].g, back[0].w) + " " : "") + back[0].w, back[0].nat || ni.value] : null;
         return;
       }
       const r = current();
@@ -1984,7 +1989,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       if (asNative.length) {
         pv.innerHTML = `<div class="panel" style="gap:10px"><div class="small" style="font-weight:600">${T.isNative(L.native.name)}</div>
           ${pickList(asNative, (e) => e.nat || ti.value)}</div>`;
-        pending = [(asNative[0].g ? articleOf(asNative[0].g) + " " : "") + asNative[0].w, asNative[0].nat || ti.value];
+        pending = [(asNative[0].g ? articleFor(asNative[0].g, asNative[0].w) + " " : "") + asNative[0].w, asNative[0].nat || ti.value];
         return;
       }
       if (r.fromBi) ni.placeholder = r.n;
@@ -2028,7 +2033,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     $app.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => {
       gChoice = b.dataset.g;
       $app.querySelectorAll("[data-g]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      if (ai) { ai.g = gChoice === "none" ? "" : gChoice || ai.g; const [, w] = stripArt(ai.t, L.target.articleWords); ai.t = (ai.g ? articleOf(ai.g) + " " : "") + w; ai.guessed = false; }
+      if (ai) { ai.g = gChoice === "none" ? "" : gChoice || ai.g; const [, w] = stripArt(ai.t, L.target.articleWords); ai.t = (ai.g ? articleFor(ai.g, w) + " " : "") + w; ai.guessed = false; }
       showPreview();
     }));
     const aib = document.getElementById("aibtn");
@@ -2121,7 +2126,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
       c.tags = [...new Set(f.get("tags").split(",").map((x) => x.trim()).filter(Boolean).map(tagId))];
       if (c.deck && c.deck !== "top200" && !c.tags.includes(c.deck)) c.tags.unshift(c.deck);
       const [a] = stripArt(c.t, L.target.articleWords);
-      if (a) c.g = genderFromArticle(a) || c.g;
+      if (a) c.g = isElFem(stripArt(c.t, L.target.articleWords)[1]) ? "f" : genderFromArticle(a) || c.g;
       persist(); renderWords(document.getElementById("q").value);
     };
     box.querySelector('[data-a="del"]').onclick = () => {
