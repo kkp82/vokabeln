@@ -51,6 +51,7 @@
       examples: "Beispiel", plural: "Plural",
       gapTitle: "Ergänze den Satz", gapWord: "Gesucht", gapAnswer: "Das fehlende Wort", gapAnswers: (n) => `Die fehlenden ${n} Wörter`, gapStarts: (x) => `beginnt mit „${x}“`, form: "Richtiges Wort, aber hier in einer anderen Form", countForm: "Wort gewusst – richtig zählen",
       gapPractice: "Mit Sätzen üben", gapSetting: "Lückensätze beim täglichen Lernen", gapOn: "An", gapOff: "Aus", gapHelp: (n, k) => `Wenn an: Wörter, die du mindestens ${n}× falsch hattest, kommen auch beim normalen Lernen als Satz mit Lücke, bis du sie ${k}-mal hintereinander wusstest. Bei „Oft falsch“ und „Stolpersteine“ startest du Sätze mit „Mit Sätzen üben“.`,
+      podcast: "Podcast-Lektionen", episodes: "Folgen", podcastHint: "Eine Lektion je Folge des Intermediate Spanish Podcast (1 bis 100). Tippe auf den Titel, um die Wörter zu sehen. In deine tägliche Runde kommen sie nur, wenn du „Im Lernplan“ einschaltest.",
       topics: "Themen", inPlan: "Im Lernplan", learnNow: "Jetzt lernen", learnedOf: (a, b) => `${a} von ${b} gelernt`, ownTags: "Deine Themen", planOrder: "Reihenfolge im Lernplan", planHint: "Neue Wörter kommen in dieser Reihenfolge dran. Mit den Pfeilen verschieben.", ownWords: "Deine eigenen Wörter", ownAll: "alle sofort", moveUp: "Nach oben", moveDown: "Nach unten", inOrder: "Der Reihe nach", mixed: "Abwechselnd", inOrderHint: "Erst das oberste Thema fertig, dann das nächste.", mixedHint: "Jeden Tag ein Wort aus jedem Thema im Wechsel.",
       topicsHint: "Aktive Themen liefern neue Wörter in deine tägliche Runde. „Jetzt lernen“ übt nur dieses Thema.", noOwnTags: "Beim Hinzufügen eines Wortes kannst du ein Thema wählen oder ein neues anlegen.",
       tagLabel: "Thema", newTag: "Neues Thema …", all: "Alle", own: "Eigene", tagsField: "Themen (mit Komma getrennt)", exField: "Beispielsatz (Spanisch)", exNField: "Beispielsatz (Deutsch)",
@@ -108,6 +109,7 @@
       examples: "Example", plural: "Plural",
       gapTitle: "Complete the sentence", gapWord: "Word", gapAnswer: "The missing word", gapAnswers: (n) => `The ${n} missing words`, gapStarts: (x) => `starts with “${x}”`, form: "Right word, but another form here", countForm: "I knew the word – count as right",
       gapPractice: "Practise with sentences", gapSetting: "Gap sentences in daily learning", gapOn: "On", gapOff: "Off", gapHelp: (n, k) => `When on: words you got wrong at least ${n} times also come as a sentence with a gap in normal learning, until you know them ${k} times in a row. Under “Often wrong” and “tricky words”, start sentences with “Practise with sentences”.`,
+      podcast: "Podcast lessons", episodes: "Episodes", podcastHint: "One lesson for each episode. Tap the title to see the words. They only join your daily round if you switch on “In my plan”.",
       topics: "Topics", inPlan: "In my plan", learnNow: "Learn now", learnedOf: (a, b) => `${a} of ${b} learned`, ownTags: "Your topics", planOrder: "Order in your plan", planHint: "New words come in this order. Move with the arrows.", ownWords: "Your own words", ownAll: "all right away", moveUp: "Move up", moveDown: "Move down", inOrder: "One after another", mixed: "Alternating", inOrderHint: "Finish the top topic first, then the next.", mixedHint: "One word from each topic in turn.",
       topicsHint: "Active topics add new words to your daily round. “Learn now” practises just that topic.", noOwnTags: "When you add a word you can pick a topic or create a new one.",
       tagLabel: "Topic", newTag: "New topic …", all: "All", own: "Own", tagsField: "Topics (comma separated)", exField: "Example sentence", exNField: "Example translation",
@@ -848,10 +850,14 @@
     const tp = (L.topics || []).find((t) => t.id === name || t.name.toLowerCase() === name.toLowerCase());
     return tp ? tp.id : name;
   }
-  // Names of all themes and tags: theme decks first, then your own tags.
-  function allTags() {
-    const out = new Map((L.topics || []).map((t) => [t.id, t.name]));
-    for (const c of cards) for (const t of c.tags || []) if (!out.has(t)) out.set(t, t);
+  // Topics with a "group" (the podcast lessons) are too many for the lists of themes. They have their own section
+  // under "Themen", and their new words stay out of the way until they are learned or put in the plan.
+  const lessonOf = (id) => (/^pod\d/.test(id || "") && (L.topics || []).find((t) => t.group && t.id === id)) || null;
+  const shelved = (c) => c.step < 0 && !c.boost && !S.decks.includes(c.deck) && !!lessonOf(c.deck);
+  // Names of all themes and tags: theme decks first, then your own tags. Without the lessons if they are to be picked from.
+  function allTags(pick = false) {
+    const out = new Map((L.topics || []).filter((t) => !pick || !t.group).map((t) => [t.id, t.name]));
+    for (const c of cards) for (const t of c.tags || []) if (!out.has(t) && !(pick && lessonOf(t))) out.set(t, t);
     return out;
   }
   const hasTag = (c, t) => !c.hidden && ((c.tags || []).includes(t) || (c.deck || (c.src === "deck" ? "top200" : "")) === t);
@@ -1501,7 +1507,7 @@
   // ---------- topics ----------
   // The learning plan: which decks deliver new words, in which order.
   function planPanel() {
-    const names = new Map([[OWN, T.ownWords], ["top200", L.deckName], ...(L.topics || []).map((t) => [t.id, t.name])]);
+    const names = new Map([[OWN, T.ownWords], ["top200", L.deckName], ...(L.topics || []).map((t) => [t.id, t.group ? lessonName(t) : t.name])]);
     const ids = planIds().filter((id) => names.has(id));
     const up = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>`;
     const dn = up.replace("M6 15l6-6 6 6", "M6 9l6 6 6-6");
@@ -1512,7 +1518,27 @@
       <div class="chips"><button class="chip" data-mix="0" aria-pressed="${!S.newMix}">${T.inOrder}</button><button class="chip" data-mix="1" aria-pressed="${!!S.newMix}">${T.mixed}</button></div>
       <span class="small">${S.newMix ? T.mixedHint : T.inOrderHint}</span></section>`;
   }
+  // The podcast lessons: one line per episode, ten at a time.
+  const lessonName = (t) => t.no + " · " + t.title;
+  let podOpen = false, podPage = -1;
+  function podcastPanel() {
+    const list = (L.topics || []).filter((t) => t.group === "podcast");
+    if (!list.length) return "";
+    const n = new Map(list.map((t) => [t.id, [0, 0, 0]])); // all, learned, last answer
+    for (const c of cards) { const x = !c.hidden && n.get(c.deck); if (x) { x[0]++; if (c.step >= 0) x[1]++; x[2] = Math.max(x[2], c.last || 0); } }
+    // Opens where you learned last.
+    if (podPage < 0) podPage = Math.floor(list.reduce((best, t, i) => (n.get(t.id)[2] > n.get(list[best].id)[2] ? i : best), 0) / 10);
+    const sum = (i) => [...n.values()].reduce((a, x) => a + x[i], 0);
+    return `<details class="panel" id="pod" ${podOpen ? "open" : ""}><summary><b>${T.podcast}</b> <span class="small">${T.learnedOf(sum(1), sum(0))}</span></summary>
+      <p class="small" style="margin:10px 0">${T.podcastHint}</p>
+      <div class="chips" role="group" aria-label="${T.episodes}">${Array.from({ length: Math.ceil(list.length / 10) }, (_, i) => `<button class="chip" data-page="${i}" aria-pressed="${i === podPage}">${list[i * 10].no}–${list[Math.min(i * 10 + 9, list.length - 1)].no}</button>`).join("")}</div>
+      <ul class="lessons">${list.slice(podPage * 10, podPage * 10 + 10).map((t) => { const [all, done] = n.get(t.id); return `<li>
+        <button class="lname" data-lesson="${t.id}"><b>${esc(lessonName(t))}</b><span class="small">${T.learnedOf(done, all)}</span></button>
+        <div class="row"><button class="chip" data-deck="${t.id}" aria-pressed="${S.decks.includes(t.id)}">${T.inPlan}</button><span class="grow"></span>
+        <button class="btn small" data-learn="${t.id}" ${all ? "" : "disabled"}>${T.learnNow}</button></div></li>`; }).join("")}</ul></details>`;
+  }
   function renderTopics() {
+    if (lessonOf(wordTag)) wordTag = "";
     const tags = allTags(), topicIds = new Set((L.topics || []).map((t) => t.id));
     const row = (id, name, toggle) => {
       const list = cards.filter((c) => hasTag(c, id)), learned = list.filter((c) => c.step >= 0).length;
@@ -1526,10 +1552,15 @@
       <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.topics}</h1></div>
       <p class="small" style="margin:0">${T.topicsHint}</p>
       ${planPanel()}
+      ${podcastPanel()}
       ${row("top200", L.deckName, true)}
-      ${(L.topics || []).map((t) => row(t.id, t.name, true)).join("")}
+      ${(L.topics || []).filter((t) => !t.group).map((t) => row(t.id, t.name, true)).join("")}
       <div class="label">${T.ownTags}</div>
       ${own.length ? own.map(([id, name]) => row(id, name, false)).join("") : `<p class="small" style="margin:0">${T.noOwnTags}</p>`}`;
+    const pod = document.getElementById("pod");
+    if (pod) pod.ontoggle = () => { podOpen = pod.open; };
+    $app.querySelectorAll("[data-page]").forEach((b) => (b.onclick = () => { podPage = +b.dataset.page; renderTopics(); $app.querySelector(`[data-page="${podPage}"]`).focus(); }));
+    $app.querySelectorAll("[data-lesson]").forEach((b) => (b.onclick = () => { wordTag = b.dataset.lesson; go("words"); }));
     $app.querySelectorAll("[data-deck]").forEach((b) => (b.onclick = () => {
       const id = b.dataset.deck;
       S.decks = S.decks.includes(id) ? S.decks.filter((x) => x !== id) : [...S.decks, id];
@@ -1965,7 +1996,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     const chosen = new Set(lastTags);
     const tc = document.getElementById("tagchips"), nt = document.getElementById("newtag");
     function drawTags() {
-      const names = allTags();
+      const names = allTags(true);
       for (const t of chosen) if (!names.has(t)) names.set(t, t);
       tc.innerHTML = [...names].map(([id, name]) => `<button type="button" class="chip" data-tag="${esc(id)}" aria-pressed="${chosen.has(id)}">${esc(name)}</button>`).join("");
     }
@@ -2079,11 +2110,12 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   const lastWrong = (c) => (c.history || []).reduce((m, h) => (h[1] === "again" && h[0] > m ? h[0] : m), 0);
   function renderWords(q = "", tag = wordTag) {
     wordTag = tag;
+    const lesson = lessonOf(tag);
     const status = (c) => (c.step < 0 ? T.status.new : daysUntil(c.due) <= 0 ? T.status.dueToday : T.status.inD(daysUntil(c.due)));
     $app.innerHTML = `
-      <div class="row"><button class="icon-btn" data-go="home" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.words}</h1><span class="small grow" style="text-align:right">${cards.length}</span></div>
+      <div class="row"><button class="icon-btn" data-go="${lesson ? "topics" : "home"}" aria-label="${T.back}" style="color:var(--ink)">${icon.back}</button><h1>${T.words}</h1><span class="small grow" style="text-align:right">${cards.filter((c) => (lesson ? hasTag(c, tag) : !shelved(c))).length}</span></div>
       <input id="q" class="input soft" type="search" placeholder="${T.search}" aria-label="${T.search}" value="${esc(q)}">
-      <div class="chips" id="wtags" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${[["", T.all], [WRONG, T.oftWrong], [RETIRED, T.retiredTab], ...allTags()].map(([id, name]) => `<button class="chip" style="flex:none" data-wt="${esc(id)}" aria-pressed="${id === tag}">${esc(name)}</button>`).join("")}</div>
+      <div class="chips" id="wtags" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px">${[["", T.all], [WRONG, T.oftWrong], [RETIRED, T.retiredTab], ...(lesson ? [[tag, lessonName(lesson)]] : []), ...allTags(true)].map(([id, name]) => `<button class="chip" style="flex:none" data-wt="${esc(id)}" aria-pressed="${id === tag}">${esc(name)}</button>`).join("")}</div>
       <div id="wtop"></div>
       <div class="list" id="wl"></div>`;
     document.getElementById("wtags").onclick = (e) => { const b = e.target.closest("[data-wt]"); if (b) renderWords(document.getElementById("q").value, b.dataset.wt); };
@@ -2096,8 +2128,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         ? cards.filter((c) => !c.hidden && c.retired && match(c)).sort((a, b) => b.retired - a.retired)
         : wrong
         ? cards.filter((c) => !c.hidden && wrongCount(c) > 0 && match(c)).sort((a, b) => wrongCount(b) - wrongCount(a) || lastWrong(b) - lastWrong(a)).slice(0, 300)
-        : cards.filter((c) => !c.hidden && (!wordTag || hasTag(c, wordTag))).filter(match)
-          .sort((a, b) => (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
+        : cards.filter((c) => !c.hidden && (wordTag ? hasTag(c, wordTag) : s || !shelved(c))).filter(match)
+          .sort((a, b) => (lesson ? a.order - b.order : 0) || shelved(a) - shelved(b) || (b.src === "user") - (a.src === "user") || (b.created || 0) - (a.created || 0) || (a.order ?? 0) - (b.order ?? 0)).slice(0, 300);
       const top = document.getElementById("wtop");
       const practice = list.filter((c) => !c.arch).slice(0, 20);
       top.innerHTML = retired ? `<div class="small" style="margin:4px 0 8px">${list.length ? T.retiredHint : ""}</div>` : wrong ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin:4px 0 8px"><span class="small" style="flex:1 0 100%">${list.length ? T.wrongHint : ""}</span>${practice.length ? `<button class="btn small primary" id="wpract">${T.wrongPractice(practice.length)}</button><button class="btn small" id="wgaps">${T.gapPractice}</button>` : ""}</div>` : "";
@@ -2182,7 +2214,7 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
     const acc = tot ? Math.round((ok / tot) * 100) : 0;
     const topic = currentTopic(), deck = cards.filter((c) => hasTag(c, topic)), deckDone = deck.filter((c) => c.step >= 0).length;
     const topicName = (L.topics || []).find((t) => t.id === topic)?.name || L.deckName;
-    const buckets = [cards.filter((c) => c.step < 0 && !c.hidden).length, ...SRS.STEPS.map((_, i) => learned.filter((c) => c.step === i).length)];
+    const buckets = [cards.filter((c) => c.step < 0 && !c.hidden && !shelved(c)).length, ...SRS.STEPS.map((_, i) => learned.filter((c) => c.step === i).length)];
     const labels = [T.newShort, ...SRS.STEPS.map((d) => d + (L.ui === "de" ? " T" : " d"))];
     const max = Math.max(1, ...buckets.slice(1), Math.min(buckets[0], Math.max(...buckets.slice(1), 1) * 2));
     // Reviews due per day for the next 8 days; today includes anything overdue.

@@ -5,6 +5,7 @@ require("../lang/es-de.js");
 require("../lang/es-gaps.js");
 require("../lang/es-gaps-more.js");
 require("../lang/es-lessons.js");
+require("../lang/es-podcast.js");
 require("../lang/es-grammar.js");
 const GAPS = require("../gaps.js"), V = require("../verbs.js"), SENTENCES = require("../verb-sentences.js");
 const L = global.LANGS["es-de"];
