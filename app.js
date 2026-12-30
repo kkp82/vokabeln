@@ -2399,7 +2399,14 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
   Recordings.saveAll();
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const hadController = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    let looked = Date.now();
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      // The browser only looks for a new version when the app is started. One that stays open in the background
+      // for days would miss new lessons, so look whenever it comes back to the front, at most every 10 minutes.
+      const look = () => { if (document.hidden || Date.now() - looked < 600000) return; looked = Date.now(); reg.update().catch(() => {}); };
+      document.addEventListener("visibilitychange", look);
+      window.addEventListener("pageshow", look);
+    }).catch(() => {});
     // A new version was installed: reload once you are back on the home screen.
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!hadController) return;
