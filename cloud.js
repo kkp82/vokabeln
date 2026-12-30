@@ -75,6 +75,18 @@
     }
     return out;
   }
+  // A list changed on both sides, such as the learning plan: what either side added is in, what either side took
+  // out is gone. The order comes from here, or from the other side if only that one moved something.
+  function mergeList(b, l, r) {
+    const keep = (x) => (l.includes(x) && r.includes(x)) || !b.includes(x), order = (a, c) => a.filter((x) => c.includes(x));
+    const [first, second] = same(order(l, b), order(b, l)) ? [r, l] : [l, r], out = first.filter(keep);
+    second.forEach((x, i) => {
+      if (!keep(x) || out.includes(x)) return;
+      const before = second.slice(0, i).reverse().find((y) => out.includes(y)); // right after its neighbour there
+      out.splice(before === undefined ? 0 : out.indexOf(before) + 1, 0, x);
+    });
+    return out;
+  }
   const dayOf = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
   function merge(base, local, remote) {
@@ -83,7 +95,10 @@
     const settings = {}, bs = (base || {}).settings || {}, ls = local.settings || {}, rs = remote.settings || {};
     // First contact: the settings of the side with more progress, normally the ones online.
     const fuller = summary(remote).learned >= summary(local).learned ? { ...ls, ...rs } : { ...rs, ...ls };
-    for (const k of new Set([...Object.keys(ls), ...Object.keys(rs)])) settings[k] = !based ? fuller[k] : rs[k] === undefined || same(rs[k], bs[k]) ? ls[k] : ls[k] === undefined || same(ls[k], bs[k]) ? rs[k] : ls[k];
+    for (const k of new Set([...Object.keys(ls), ...Object.keys(rs)])) {
+      settings[k] = !based ? fuller[k] : rs[k] === undefined || same(rs[k], bs[k]) ? ls[k] : ls[k] === undefined || same(ls[k], bs[k]) ? rs[k]
+        : Array.isArray(ls[k]) && Array.isArray(rs[k]) ? mergeList(bs[k] || [], ls[k], rs[k]) : ls[k];
+    }
     const out = { ...local, settings }; delete out.at; delete out.up;
     const le = local.epoch || 0, re = remote.epoch || 0;
     if (!based || le === re) {

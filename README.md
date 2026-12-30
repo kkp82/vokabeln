@@ -35,7 +35,7 @@ export, backup or upload. Public repositories are refused.
 - **When:** at start, when the app comes back to the front, under a minute after a change, after a round, and when
   the app is put away. Studying never waits for it and works offline.
 - **How it merges** (`merge` in `cloud.js`): both sides are compared with their last common state. For a card reviewed on
-  both, the later review sets the schedule. Answers of one day add up. Deletions and edits carry over; a card deleted
+  both, the later review sets the schedule. Answers of one day add up. Changes to the learning plan from both sides are combined. Deletions and edits carry over; a card deleted
   here but changed there stays. Without a common state (new device, lost storage) both sides are united, so an empty
   device never removes anything.
 - **Reset or restore on purpose** counts for all devices (`newEpoch` in `app.js`); what was learned elsewhere after that is kept.
