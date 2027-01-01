@@ -124,6 +124,8 @@ plays them and saves them for offline use (about 105 MB). Your own words, edited
 are read by the voice of the device. After changing word lists or sentences, run
 `scripts/build-audio.py`: it only records what is missing.
 
+The settings show the version that is running. Raise `VERSION` in `app.js` together with `CACHE` in `sw.js`.
+
 ## Wörterbuch / Dictionary
 
 `lang/es-de-dict.tsv` (about 32,000 Spanish words with German translations) is built from FreeDict's
