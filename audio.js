@@ -39,12 +39,22 @@
   // Afterwards the AudioContext can stay "interrupted" or claim to be "running" and still be silent
   // (WebKit bugs 263627, 276016, 281955), so it is replaced instead of resumed.
   const drop = () => { stale = true; };
-  document.addEventListener("visibilitychange", () => { if (document.hidden) drop(); });
-  window.addEventListener("pagehide", drop);
+  // iOS treats Web Audio like a ringtone: silent mode mutes it (WebKit bug 237322). "playback" is heard anyway.
+  // It pauses music and podcasts of other apps, so it only holds while the sound output is in use.
+  const session = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* not supported */ } };
+  // Stops and gives the sound output back.
+  function release() {
+    stop();
+    if (ctx) { ctx.close().catch(() => {}); ctx = null; }
+    session("auto");
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) release(); });
+  window.addEventListener("pagehide", release);
 
   // Gets the sound output ready. Call it inside a tap: iOS only lets the sound start from there.
   function wake() {
     if (ctx && (stale || ctx.state === "closed" || ctx.state === "interrupted")) { ctx.close().catch(() => {}); ctx = null; }
+    session("playback");
     if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); stale = false; }
     if (ctx.state !== "running") ctx.resume().catch(() => {});
     return ctx;
@@ -106,5 +116,5 @@
     }
   }
 
-  window.Recordings = { has, play, stop, wake, saveAll, progress: () => index && { saved, total: index.files.length } };
+  window.Recordings = { has, play, stop, wake, release, saveAll, progress: () => index && { saved, total: index.files.length } };
 })();

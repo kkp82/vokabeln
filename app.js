@@ -748,14 +748,14 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".mute-btn"); if (!b) return;
     S.mute = !S.mute; saveSettings();
-    if (S.mute) { Recordings.stop(); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+    if (S.mute) { Recordings.release(); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
     document.documentElement.classList.toggle("muted", !!S.mute);
     document.querySelectorAll(".mute-btn").forEach((x) => (x.outerHTML = muteBtn()));
     toast(S.mute ? T.mutedToast : T.soundToast);
   });
-  // Every tap and key keeps the sound output ready, so that it is already running when a word is read aloud.
+  // While practising, every tap and key keeps the sound output ready, so that it already runs when a word is read aloud.
   for (const type of ["touchend", "click", "keydown"])
-    document.addEventListener(type, () => { if (!S.mute) try { Recordings.wake(); } catch { /* no sound output */ } }, { capture: true, passive: true });
+    document.addEventListener(type, () => { if (!S.mute && ["study", "verbs", "grammar"].includes(view)) try { Recordings.wake(); } catch { /* no sound output */ } }, { capture: true, passive: true });
   // Reads a text aloud: the recording if there is one (Spanish only), otherwise the voice of the device.
   function speak(text, lang) {
     if (S.mute) return;
@@ -925,10 +925,12 @@
   }
 
   // ---------- router ----------
+  const VERSION = 68; // shown in the settings; keep it the same as CACHE in sw.js
   let view = "home", updatePending = false, shownDay = "";
   function go(v, arg) {
     if (v === "verbs" && view !== "verbs") vs = null;
     if (v === "grammar") gs = null;
+    if (v === "home") Recordings.release(); // music of other apps may go on
     if (updatePending && v === "home") return reload(); document.querySelectorAll(".toast:not(.act)").forEach((t) => t.remove()); view = v; window.scrollTo(0, 0); render(arg); }
   function render(arg) {
     shownDay = dayKey();
@@ -2354,7 +2356,8 @@ Fix spelling and accents, add the definite article and gender for nouns, fill in
         <div class="list">${getBackups().map((b, i) => `<div class="item"><span>${esc(fmtWhen(b.at))}<br><span class="small">${T.bkLearned(b.learned)} · ${esc(T.bkWhy[b.why] || b.why)}</span></span><button class="btn small" style="flex:none" data-restore="${i}">${T.restore}</button></div>`).join("") || `<div class="empty small">${T.noBackups}</div>`}</div>
       </section>
       <p class="small">${T.install} ${T.offline}</p>
-      ${Recordings.progress() ? `<p class="small" id="voice">${T.voiceInfo(Recordings.progress())}</p>` : ""}`;
+      ${Recordings.progress() ? `<p class="small" id="voice">${T.voiceInfo(Recordings.progress())}</p>` : ""}
+      <p class="small">Version ${VERSION}</p>`;
     const num = (id, lo, hi) => Math.max(lo, Math.min(hi, parseInt(document.getElementById(id).value, 10) || lo));
     document.getElementById("lang").onchange = async (e) => { S.lang = e.target.value; saveSettings(); await load(); renderSettings(); syncCloud(); };
     document.getElementById("region").onchange = (e) => { S.region = e.target.value; saveSettings(); };
