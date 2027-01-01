@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const CACHE = "audio-vokabeln", DIR = "audio/", WAIT = 4000;
-  let index = null, ctx = null, source = null, turn = 0, saved = 0;
+  let index = null, ctx = null, stale = false, source = null, turn = 0, saved = 0;
 
   const ready = (async () => {
     try { index = await (await fetch(DIR + "index.json")).json(); } catch { /* the device voice takes over */ }
@@ -35,26 +35,58 @@
 
   const has = (text) => !!index && Object.prototype.hasOwnProperty.call(index.clips, text);
 
-  // Plays the recording of a text; calls fallback() if that does not work. Call it inside a tap: iOS only
-  // lets the sound start (or resume after the app was in the background) from there.
+  // iOS cuts off the sound output when the app goes to the background, the screen locks or a call comes in.
+  // Afterwards the AudioContext can stay "interrupted" or claim to be "running" and still be silent
+  // (WebKit bugs 263627, 276016, 281955), so it is replaced instead of resumed.
+  const drop = () => { stale = true; };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) drop(); });
+  window.addEventListener("pagehide", drop);
+
+  // Gets the sound output ready. Call it inside a tap: iOS only lets the sound start from there.
+  function wake() {
+    if (ctx && (stale || ctx.state === "closed" || ctx.state === "interrupted")) { ctx.close().catch(() => {}); ctx = null; }
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); stale = false; }
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  // Waits until test() is true, at most ms milliseconds.
+  async function until(test, ms) {
+    for (const end = Date.now() + ms; !test(); ) {
+      if (Date.now() > end) return false;
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    return true;
+  }
+
+  // Plays the recording of a text; calls fallback() if that does not work. Call it inside a tap (see wake).
   function play(text, fallback) {
     stop();
     const mine = turn;
     let over = false;
     const fail = () => { if (over) return; over = true; clearTimeout(timer); if (mine === turn) { stop(); fallback(); } };
     const timer = setTimeout(fail, WAIT);
+    const gone = () => over || mine !== turn;
     (async () => {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!ctx || ctx.state === "closed") ctx = new AC();
-      const running = ctx.state === "running" ? null : ctx.resume();
+      wake();
       const [f, from, length] = index.clips[text];
       const bytes = await (await file(index.files[f])).slice(from, from + length).arrayBuffer();
-      const sound = await ctx.decodeAudioData(bytes);
-      await running;
+      // Two tries: if the clock of the output stands still, nothing can be heard, so start again with a new one.
+      for (let i = 0; i < 2 && !gone(); i++) {
+        const out = wake();
+        if (await until(() => gone() || out.state === "running", 800) && !gone()) {
+          const sound = await out.decodeAudioData(bytes.slice(0));
+          if (gone()) break;
+          const node = source = out.createBufferSource(), t0 = out.currentTime;
+          node.buffer = sound; node.connect(out.destination);
+          node.start(t0 < 0.3 ? t0 + 0.15 : 0); // a new output swallows the beginning of short words
+          if (await until(() => gone() || out.currentTime > t0, 800)) { over = true; break; }
+          try { node.stop(); } catch { /* never started */ }
+        }
+        if (!gone() && out === ctx) drop();
+      }
       if (over || mine !== turn) { clearTimeout(timer); return; }
-      over = true; clearTimeout(timer);
-      source = ctx.createBufferSource();
-      source.buffer = sound; source.connect(ctx.destination); source.start();
+      fail();
     })().catch(fail);
   }
 
@@ -74,5 +106,5 @@
     }
   }
 
-  window.Recordings = { has, play, stop, saveAll, progress: () => index && { saved, total: index.files.length } };
+  window.Recordings = { has, play, stop, wake, saveAll, progress: () => index && { saved, total: index.files.length } };
 })();
